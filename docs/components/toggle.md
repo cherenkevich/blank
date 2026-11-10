@@ -17,8 +17,14 @@ or `checked` with `onChange` when the parent owns the value.
 
 The [CSS](../../src/components/Toggle/Toggle.css) moves the thumb between the
 track ends in 160 ms with an ease-out curve. Rapid changes can reverse the
-transition from its current position. Reduced motion makes the thumb switch
-positions instantly. Keyboard focus has its own visible outline.
+transition from its current position. On press, the thumb scales to 95% in 100 ms and returns in 160 ms. The
+track transitions its color over 160 ms. Reduced motion skips the thumb
+scale and moves it to the new position instantly. Keyboard focus has its own visible outline.
 
 Mobile taps suppress the native gray flash. Selection is disabled on the track
 and thumb. The label remains selectable and copyable.
+
+Drag horizontally on the control to move the thumb. The track previews
+the state as the thumb crosses the midpoint. Release to
+commit the state through the native input. Vertical gestures
+can scroll the page, and a canceled drag restores the current state.
