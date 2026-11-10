@@ -2,7 +2,7 @@
 
 Toggle is Blank's binary setting control. The
 [Figma component](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=60%3A1478)
-and the [Storybook examples](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-toggle--states)
+and the [Storybook examples](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-toggle--variants)
 show the two sizes and on, off, and disabled states.
 
 | Size | Track | Thumb |

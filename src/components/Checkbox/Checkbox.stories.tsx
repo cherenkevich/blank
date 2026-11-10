@@ -32,7 +32,7 @@ function SelectionExample() {
 
 export const MixedSelection: Story = { render: () => <SelectionExample /> }
 
-export const States: Story = {
+export const Variants: Story = {
   render: () => (
     <>
       {(['light', 'dark'] as const).map(theme => (

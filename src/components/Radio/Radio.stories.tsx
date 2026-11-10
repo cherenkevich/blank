@@ -21,7 +21,7 @@ function RadioGroup() {
   )
 }
 
-export const States: Story = {
+export const Variants: Story = {
   render: () => (
     <div style={{ background: 'var(--blank-color-layer-page)', padding: 'var(--blank-spacing-16)', display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-8)' }}>
       <Radio name="enabled" value="off" label="Unselected" />

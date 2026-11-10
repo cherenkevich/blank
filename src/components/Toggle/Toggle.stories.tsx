@@ -11,7 +11,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const States: Story = {
+export const Variants: Story = {
   render: () => (
     <div style={{
       display: 'grid',

@@ -36,4 +36,4 @@ function AvatarMatrix() {
   )
 }
 
-export const Sizes: Story = { render: () => <AvatarMatrix /> }
+export const Variants: Story = { render: () => <AvatarMatrix /> }
