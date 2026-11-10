@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Indicator } from './Indicator'
 
@@ -11,42 +12,65 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+const tones = ['attention', 'action-primary', 'neutral-primary'] as const
+const sizes = ['m', 's', 'xs-large', 'xs'] as const
 
-export const Variants: Story = {
-  render: () => (
-    <div style={{ display: 'grid', gap: 'var(--blank-spacing-24)' }}>
-      {(['light', 'dark'] as const).map(theme => (
-        <div key={theme} data-theme={theme} style={{
-          background: 'var(--blank-color-layer-page)',
-          color: 'var(--blank-color-content-primary)',
-          padding: 'var(--blank-spacing-16)',
-        }}>
-          <table style={{ borderSpacing: 'var(--blank-spacing-12)' }}>
-            <caption>{theme === 'light' ? 'Light' : 'Dark'}</caption>
-            <thead><tr><th scope="col">Tone</th><th scope="col">Digit M</th><th scope="col">Digit S</th><th scope="col">Dot M</th><th scope="col">Dot S</th><th scope="col">Hidden M</th><th scope="col">Hidden S</th></tr></thead>
-            <tbody>
-              {(['attention', 'action-primary', 'neutral-primary'] as const).map(tone => (
-                <tr key={tone}>
-                  <th scope="row">{tone.replaceAll('-', ' ')}</th>
-                  {([12, 'dot', 'hidden'] as const).flatMap(value => (['m', 's'] as const).map(size => (
-                    <td key={value + size}><Indicator value={value} size={size} tone={tone} /></td>
-                  )))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+function randomCounts() {
+  const singles = Array.from({ length: 9 }, (_, index) => index + 1)
+  const doubles = Array.from({ length: 90 }, (_, index) => index + 10)
+
+  const draw = (pool: number[]) => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
+
+  return [false, true].map(hasBorder => {
+    const columns = sizes.map(size => {
+      const extra = hasBorder && size === 's'
+        ? 100 + Math.floor(Math.random() * 900)
+        : draw(singles.length > sizes.length * 2 && Math.random() < 0.5 ? singles : doubles)
+      return [draw(singles), draw(doubles), extra]
+    })
+
+    return tones.map(() => columns.map(draw))
+  })
+}
+
+function IndicatorMatrices() {
+  const [counts] = useState(randomCounts)
+
+  return (
+    <div style={{ display: 'grid', gap: 'var(--blank-spacing-16)' }}>
+      {[false, true].map((hasBorder, matrix) => (
+        <div
+          key={String(hasBorder)}
+          role="group"
+          aria-label={hasBorder ? 'Indicators with border' : 'Indicators without border'}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+            placeItems: 'center',
+            gap: 'var(--blank-spacing-12) var(--blank-spacing-8)',
+            padding: 'var(--blank-spacing-12)',
+            borderRadius: 'var(--blank-radius-s)',
+          }}
+        >
+          {tones.flatMap((tone, index) =>
+            (['digit', 'dot'] as const).flatMap(kind => sizes.map((size, column) => {
+              const value = kind === 'digit' ? counts[matrix][index][column] : kind
+              return (
+                <Indicator
+                  key={`${tone}-${value}-${size}`}
+                  tone={tone}
+                  size={size}
+                  value={value}
+                  hasBorder={hasBorder}
+                  label={`${tone}, ${size.toUpperCase()}, ${value}`}
+                />
+              )
+            })),
+          )}
         </div>
       ))}
     </div>
-  ),
+  )
 }
 
-export const WithBorder: Story = {
-  args: { value: 12, hasBorder: true, label: '12 unread messages' },
-  decorators: [Story => (
-    <div style={{ padding: 'var(--blank-spacing-8)', borderRadius: 'var(--blank-radius-s)', background: 'var(--blank-color-bg-neutral-primary)' }}>
-      <Story />
-    </div>
-  )],
-}
+export const Variants: Story = { render: () => <IndicatorMatrices /> }

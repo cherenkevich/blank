@@ -1,40 +1,33 @@
-import mediumAction from './m-action-primary.svg'
-import mediumAttention from './m-attention.svg'
-import mediumNeutral from './m-neutral-primary.svg'
-import smallAction from './s-action-primary.svg'
-import smallAttention from './s-attention.svg'
-import smallNeutral from './s-neutral-primary.svg'
 import './Indicator.css'
-
-const dots = {
-  m: { attention: mediumAttention, 'action-primary': mediumAction, 'neutral-primary': mediumNeutral },
-  s: { attention: smallAttention, 'action-primary': smallAction, 'neutral-primary': smallNeutral },
-}
 
 export type IndicatorProps = {
   value: number | 'dot' | 'hidden'
-  size?: keyof typeof dots
-  tone?: keyof typeof dots.m
+  size?: 'xs' | 'xs-large' | 's' | 'm'
+  tone?: 'attention' | 'action-primary' | 'neutral-primary'
   hasBorder?: boolean
   label?: string
 }
 
 export function Indicator({ value, size = 'm', tone = 'attention', hasBorder = false, label }: IndicatorProps) {
-  const kind = typeof value === 'number' ? 'digit' : value
+  const isDigit = typeof value === 'number'
+  const visualSize = value === 'hidden' && (size === 'm' || size === 's')
+    ? (size === 'm' ? 'xs-large' : 'xs')
+    : size
+  const isCompact = visualSize === 'xs' || visualSize === 'xs-large'
+  const accessibleLabel = label ?? (isCompact && isDigit ? String(value) : undefined)
 
   return (
     <span
       className="blank-indicator"
-      data-size={size}
+      data-size={visualSize}
       data-tone={tone}
-      data-kind={kind}
+      data-kind={isDigit ? 'digit' : 'dot'}
       data-bordered={hasBorder || undefined}
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={!label && kind !== 'digit' ? true : undefined}
+      role={accessibleLabel ? 'img' : undefined}
+      aria-label={accessibleLabel}
+      aria-hidden={!accessibleLabel && !isDigit ? true : undefined}
     >
-      {kind === 'digit' && value}
-      {kind === 'dot' && <img src={dots[size][tone]} alt="" />}
+      {isDigit && !isCompact && (value > 99 ? '99+' : value)}
     </span>
   )
 }
