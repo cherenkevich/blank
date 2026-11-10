@@ -34,3 +34,9 @@ the two files agree.
 The frontend and Storybook load the same CSS. Use semantic variables such as
 `var(--blank-color-layer-page)` in components. Light is the default. Set
 `data-theme="dark"` or `data-theme="light"` on a root element to select a mode.
+
+## Documentation
+
+[DESIGN.md](DESIGN.md) records Blank's design and interaction principles.
+The [decision log](docs/decisions.md) and [component notes](docs/components/)
+capture the reasoning and behavior that help with future changes.

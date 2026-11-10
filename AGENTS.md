@@ -1,0 +1,10 @@
+# Blank
+
+Read [DESIGN.md](DESIGN.md) before changing tokens, components, or interaction
+behavior. Use [README.md](README.md) for local development and deployment.
+
+When a change establishes a reusable design rule, update DESIGN.md. Record
+component-specific behavior in its notes under docs/components/. Use
+docs/decisions.md for decisions whose reasoning will matter later. Update the
+relevant section in the same change and summarize the outcome and why it was
+chosen. Keep chat transcripts and routine edits out of the decision log.
