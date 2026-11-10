@@ -13,3 +13,10 @@ Use Node.js 24 and run `npm ci` to install dependencies.
 | `npm run build-storybook` | Build the catalog into `storybook-static/` |
 
 Keep component source and its stories together in `src/`. Storybook configuration lives in `.storybook/`.
+
+## Deploy
+
+Run `./scripts/deploy.sh` with SSH access to the production droplet.
+The script builds and uploads `dist/`, switches the live release, and
+checks it over HTTPS. Apache serves the active release at
+https://blank.cherenkevich.com/.
