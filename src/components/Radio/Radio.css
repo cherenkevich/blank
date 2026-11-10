@@ -5,9 +5,8 @@
 
 .blank-radio .blank-selection__input:checked + .blank-selection__indicator {
   border: 0;
-  background: var(--radio-selected) center no-repeat;
-  background-clip: border-box;
-  background-origin: border-box;
+  /* The exported artwork has 2 px of transparent space around the 20 px circle. */
+  background: var(--radio-selected) center / var(--blank-spacing-24) no-repeat;
 }
 
 .blank-radio .blank-selection__input:checked:disabled + .blank-selection__indicator {
@@ -22,9 +21,4 @@
   .blank-radio:hover .blank-selection__input:checked:enabled + .blank-selection__indicator {
     --radio-selected: url('./checked-active.svg');
   }
-}
-
-.blank-radio .blank-selection__input:checked + .blank-selection__indicator {
-  inline-size: var(--blank-spacing-24);
-  block-size: var(--blank-spacing-24);
 }
