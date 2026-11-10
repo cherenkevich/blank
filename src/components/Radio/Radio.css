@@ -1,0 +1,30 @@
+.blank-radio {
+  --selection-radius: var(--blank-radius-full);
+  --radio-selected: url('./checked.svg');
+}
+
+.blank-radio .blank-selection__input:checked + .blank-selection__indicator {
+  border: 0;
+  background: var(--radio-selected) center no-repeat;
+  background-clip: border-box;
+  background-origin: border-box;
+}
+
+.blank-radio .blank-selection__input:checked:disabled + .blank-selection__indicator {
+  --radio-selected: url('./checked-disabled.svg');
+}
+
+.blank-radio:active .blank-selection__input:checked:enabled + .blank-selection__indicator {
+  --radio-selected: url('./checked-active.svg');
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-radio:hover .blank-selection__input:checked:enabled + .blank-selection__indicator {
+    --radio-selected: url('./checked-active.svg');
+  }
+}
+
+.blank-radio .blank-selection__input:checked + .blank-selection__indicator {
+  inline-size: var(--blank-spacing-24);
+  block-size: var(--blank-spacing-24);
+}

@@ -1,0 +1,47 @@
+.blank-checkbox {
+  --selection-radius: var(--blank-radius-xxs);
+}
+
+.blank-checkbox .blank-selection__input:is(:checked, :indeterminate) + .blank-selection__indicator {
+  border-color: transparent;
+  background: var(--blank-color-bg-action-primary);
+}
+
+.blank-checkbox .blank-selection__input:is(:checked, :indeterminate):disabled + .blank-selection__indicator {
+  background: var(--blank-color-bg-neutral-secondary);
+}
+
+.blank-checkbox .blank-selection__input:is(:checked, :indeterminate) + .blank-selection__indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--checkbox-mark) center no-repeat;
+}
+
+.blank-checkbox .blank-selection__input:checked + .blank-selection__indicator {
+  --checkbox-mark: url('./check.svg');
+}
+
+.blank-checkbox .blank-selection__input:checked:disabled + .blank-selection__indicator {
+  --checkbox-mark: url('./check-disabled.svg');
+}
+
+.blank-checkbox .blank-selection__input:indeterminate + .blank-selection__indicator {
+  --checkbox-mark: url('./mixed.svg');
+}
+
+.blank-checkbox .blank-selection__input:indeterminate:disabled + .blank-selection__indicator {
+  --checkbox-mark: url('./mixed-disabled.svg');
+}
+
+.blank-checkbox:active .blank-selection__input:is(:checked, :indeterminate):enabled + .blank-selection__indicator {
+  border-color: transparent;
+  background: var(--blank-color-bg-active-action-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-checkbox:hover .blank-selection__input:is(:checked, :indeterminate):enabled + .blank-selection__indicator {
+    border-color: transparent;
+    background: var(--blank-color-bg-active-action-primary);
+  }
+}

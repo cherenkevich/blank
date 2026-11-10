@@ -40,4 +40,6 @@ on the web.
 ## Implementation notes
 
 - [Toggle](docs/components/toggle.md)
+- [Radio](docs/components/radio.md)
+- [Checkbox](docs/components/checkbox.md)
 - [Decision log](docs/decisions.md)
