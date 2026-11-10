@@ -17,6 +17,8 @@ Keep component source and its stories together in `src/`. Storybook configuratio
 ## Deploy
 
 Run `./scripts/deploy.sh` with SSH access to the production droplet.
-The script builds and uploads `dist/`, switches the live release, and
-checks it over HTTPS. Apache serves the active release at
-https://blank.cherenkevich.com/.
+The script builds and uploads the frontend and Storybook in one release.
+It switches the live release and checks both over HTTPS.
+
+- Frontend at https://blank.cherenkevich.com/
+- Storybook at https://blank.cherenkevich.com/storybook/
