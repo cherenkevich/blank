@@ -22,3 +22,15 @@ It switches the live release and checks both over HTTPS.
 
 - Frontend at https://blank.cherenkevich.com/
 - Storybook at https://blank.cherenkevich.com/storybook/
+
+## Design tokens
+
+`src/tokens/figma.variables.json` is the snapshot of the Blank Figma Variables
+collections. It preserves Figma IDs, names, scopes, modes, and aliases.
+Run `npm run tokens:generate` after updating the snapshot, and commit the
+generated `src/tokens/tokens.css` with it. `npm run tokens:check` verifies that
+the two files agree.
+
+The frontend and Storybook load the same CSS. Use semantic variables such as
+`var(--blank-color-layer-page)` in components. Light is the default. Set
+`data-theme="dark"` or `data-theme="light"` on a root element to select a mode.

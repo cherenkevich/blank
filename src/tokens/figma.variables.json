@@ -1,0 +1,5523 @@
+{
+  "fileKey": "5omh9L8ky2tWmx1SDm2MWn",
+  "collections": [
+    {
+      "id": "VariableCollectionId:4:2",
+      "name": "Primitives",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "4:0"
+        }
+      ],
+      "defaultModeId": "4:0",
+      "variables": [
+        {
+          "id": "VariableID:4:58",
+          "name": "color/base/black",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Absolute color primitive.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:59",
+          "name": "color/base/white",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Absolute color primitive.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:14",
+          "name": "color/brand-primary/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-50: oklch(97% 0.014 254.604). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9490196108818054,
+              "g": 0.9529411792755127,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:15",
+          "name": "color/brand-primary/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-100: oklch(93.2% 0.032 255.585). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9098039269447327,
+              "g": 0.9098039269447327,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:16",
+          "name": "color/brand-primary/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-200: oklch(88.2% 0.059 254.128). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8352941274642944,
+              "g": 0.8313725590705872,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:17",
+          "name": "color/brand-primary/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-300: oklch(80.9% 0.105 251.813). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7215686440467834,
+              "g": 0.7019608020782471,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:18",
+          "name": "color/brand-primary/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-400: oklch(70.7% 0.165 254.624). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5882353186607361,
+              "g": 0.5176470875740051,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:19",
+          "name": "color/brand-primary/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-500: oklch(62.3% 0.214 259.815). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.4901960790157318,
+              "g": 0.33725491166114807,
+              "b": 1,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:20",
+          "name": "color/brand-primary/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-600: oklch(54.6% 0.245 262.881). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.40392157435417175,
+              "g": 0.125490203499794,
+              "b": 0.9607843160629272,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:21",
+          "name": "color/brand-primary/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-700: oklch(48.8% 0.243 264.376). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.37254902720451355,
+              "g": 0.08627451211214066,
+              "b": 0.9058823585510254,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:22",
+          "name": "color/brand-primary/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-800: oklch(42.4% 0.199 265.638). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.30588236451148987,
+              "g": 0.09803921729326248,
+              "b": 0.7411764860153198,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:23",
+          "name": "color/brand-primary/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-900: oklch(37.9% 0.146 265.522). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.25882354378700256,
+              "g": 0.125490203499794,
+              "b": 0.5882353186607361,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:24",
+          "name": "color/brand-primary/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-950: oklch(28.2% 0.091 267.935). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.15294118225574493,
+              "g": 0.07450980693101883,
+              "b": 0.37254902720451355,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5354",
+          "name": "color/brand-secondary/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9960784316062927,
+              "g": 0.9725490212440491,
+              "b": 0.929411768913269,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5365",
+          "name": "color/brand-tertiary/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9607843160629272,
+              "g": 1,
+              "b": 0.8901960849761963,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5366",
+          "name": "color/brand-tertiary/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9058823585510254,
+              "g": 1,
+              "b": 0.7568627595901489,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5367",
+          "name": "color/brand-tertiary/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8078431487083435,
+              "g": 0.9960784316062927,
+              "b": 0.5176470875740051,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5368",
+          "name": "color/brand-tertiary/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.658823549747467,
+              "g": 0.9803921580314636,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5369",
+          "name": "color/brand-tertiary/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.529411792755127,
+              "g": 0.9176470637321472,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5370",
+          "name": "color/brand-tertiary/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.42352941632270813,
+              "g": 0.8196078538894653,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5371",
+          "name": "color/brand-tertiary/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.3137255012989044,
+              "g": 0.6549019813537598,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5372",
+          "name": "color/brand-tertiary/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.23529411852359772,
+              "g": 0.501960813999176,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5373",
+          "name": "color/brand-tertiary/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.1921568661928177,
+              "g": 0.4000000059604645,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5374",
+          "name": "color/brand-tertiary/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.1725490242242813,
+              "g": 0.364705890417099,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5375",
+          "name": "color/brand-tertiary/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.06666667014360428,
+              "g": 0.1882352977991104,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5355",
+          "name": "color/brand-secondary/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9921568632125854,
+              "g": 0.9333333373069763,
+              "b": 0.8313725590705872,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5356",
+          "name": "color/brand-secondary/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9725490212440491,
+              "g": 0.8588235378265381,
+              "b": 0.6470588445663452,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5357",
+          "name": "color/brand-secondary/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9607843160629272,
+              "g": 0.7568627595901489,
+              "b": 0.3921568691730499,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5358",
+          "name": "color/brand-secondary/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.95686274766922,
+              "g": 0.5960784554481506,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5359",
+          "name": "color/brand-secondary/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9450980424880981,
+              "g": 0.49803921580314636,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5360",
+          "name": "color/brand-secondary/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8745098114013672,
+              "g": 0.40392157435417175,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5361",
+          "name": "color/brand-secondary/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7215686440467834,
+              "g": 0.30588236451148987,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5362",
+          "name": "color/brand-secondary/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5843137502670288,
+              "g": 0.23529411852359772,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5363",
+          "name": "color/brand-secondary/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5098039507865906,
+              "g": 0.20392157137393951,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:98:5364",
+          "name": "color/brand-secondary/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.2549019753932953,
+              "g": 0.09019608050584793,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:3",
+          "name": "color/neutral/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-50: oklch(98.5% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9686274528503418,
+              "g": 0.9686274528503418,
+              "b": 0.9686274528503418,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:4",
+          "name": "color/neutral/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-100: oklch(97% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.929411768913269,
+              "g": 0.929411768913269,
+              "b": 0.929411768913269,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:5",
+          "name": "color/neutral/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-200: oklch(92.2% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8549019694328308,
+              "g": 0.8549019694328308,
+              "b": 0.8588235378265381,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:6",
+          "name": "color/neutral/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-300: oklch(87% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7607843279838562,
+              "g": 0.7607843279838562,
+              "b": 0.7647058963775635,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:7",
+          "name": "color/neutral/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-400: oklch(70.8% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.6431372761726379,
+              "g": 0.6431372761726379,
+              "b": 0.6470588445663452,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:8",
+          "name": "color/neutral/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-500: oklch(55.6% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.529411792755127,
+              "g": 0.529411792755127,
+              "b": 0.5333333611488342,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:9",
+          "name": "color/neutral/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-600: oklch(43.9% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.4274509847164154,
+              "g": 0.4274509847164154,
+              "b": 0.4313725531101227,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:10",
+          "name": "color/neutral/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-700: oklch(37.1% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.3333333432674408,
+              "g": 0.3333333432674408,
+              "b": 0.33725491166114807,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:11",
+          "name": "color/neutral/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-800: oklch(26.9% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.24313725531101227,
+              "g": 0.24313725531101227,
+              "b": 0.24705882370471954,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:12",
+          "name": "color/neutral/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-900: oklch(20.5% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.1568627506494522,
+              "g": 0.1568627506494522,
+              "b": 0.1568627506494522,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:13",
+          "name": "color/neutral/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-neutral-950: oklch(14.5% 0 0). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.0784313753247261,
+              "g": 0.0784313753247261,
+              "b": 0.0784313753247261,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:25",
+          "name": "color/red/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-50: oklch(97.1% 0.013 17.38). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9921568632125854,
+              "g": 0.9529411792755127,
+              "b": 0.9529411792755127,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:26",
+          "name": "color/red/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-100: oklch(93.6% 0.032 17.717). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9843137264251709,
+              "g": 0.8941176533699036,
+              "b": 0.8941176533699036,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:27",
+          "name": "color/red/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-200: oklch(88.5% 0.062 18.334). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9764705896377563,
+              "g": 0.8039215803146362,
+              "b": 0.8078431487083435,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:28",
+          "name": "color/red/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-300: oklch(80.8% 0.114 19.571). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9686274528503418,
+              "g": 0.658823549747467,
+              "b": 0.6705882549285889,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:29",
+          "name": "color/red/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-400: oklch(70.4% 0.191 22.216). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9450980424880981,
+              "g": 0.45098039507865906,
+              "b": 0.47058823704719543,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:30",
+          "name": "color/red/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-500: oklch(63.7% 0.237 25.331). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9019607901573181,
+              "g": 0.27450981736183167,
+              "b": 0.2980392277240753,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:31",
+          "name": "color/red/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-600: oklch(57.7% 0.245 27.325). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.843137264251709,
+              "g": 0.19607843458652496,
+              "b": 0.21960784494876862,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:32",
+          "name": "color/red/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-700: oklch(50.5% 0.213 27.518). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7058823704719543,
+              "g": 0.16078431904315948,
+              "b": 0.18039216101169586,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:33",
+          "name": "color/red/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-800: oklch(44.4% 0.177 26.899). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5803921818733215,
+              "g": 0.14901961386203766,
+              "b": 0.16470588743686676,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:34",
+          "name": "color/red/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-900: oklch(39.6% 0.141 25.723). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.47843137383461,
+              "g": 0.14901961386203766,
+              "b": 0.16078431904315948,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:35",
+          "name": "color/red/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-red-950: oklch(25.8% 0.092 26.042). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.25882354378700256,
+              "g": 0.062745101749897,
+              "b": 0.07058823853731155,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:36",
+          "name": "color/amber/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-50: oklch(98.7% 0.022 95.277). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 1,
+              "g": 0.9843137264251709,
+              "b": 0.929411768913269,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:37",
+          "name": "color/amber/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-100: oklch(96.2% 0.059 95.617). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9921568632125854,
+              "g": 0.9529411792755127,
+              "b": 0.8039215803146362,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:38",
+          "name": "color/amber/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-200: oklch(92.4% 0.12 95.746). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9882352948188782,
+              "g": 0.9019607901573181,
+              "b": 0.5882353186607361,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:39",
+          "name": "color/amber/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-300: oklch(87.9% 0.169 91.605). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9882352948188782,
+              "g": 0.8274509906768799,
+              "b": 0.3529411852359772,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:40",
+          "name": "color/amber/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-400: oklch(82.8% 0.189 84.429). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9764705896377563,
+              "g": 0.7372549176216125,
+              "b": 0.15294118225574493,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:41",
+          "name": "color/amber/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-500: oklch(76.9% 0.188 70.08). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9647058844566345,
+              "g": 0.6470588445663452,
+              "b": 0.11764705926179886,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:42",
+          "name": "color/amber/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-600: oklch(66.6% 0.179 58.318). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.843137264251709,
+              "g": 0.47058823704719543,
+              "b": 0.09803921729326248,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:43",
+          "name": "color/amber/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-700: oklch(55.5% 0.163 48.998). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.6941176652908325,
+              "g": 0.3333333432674408,
+              "b": 0.09803921729326248,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:44",
+          "name": "color/amber/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-800: oklch(47.3% 0.137 46.201). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5607843399047852,
+              "g": 0.26274511218070984,
+              "b": 0.10196078568696976,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:45",
+          "name": "color/amber/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-900: oklch(41.4% 0.112 45.904). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.45490196347236633,
+              "g": 0.21960784494876862,
+              "b": 0.10196078568696976,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:46",
+          "name": "color/amber/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-amber-950: oklch(27.9% 0.077 45.635). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.25882354378700256,
+              "g": 0.10980392247438431,
+              "b": 0.03921568766236305,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:47",
+          "name": "color/green/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-50: oklch(98.2% 0.018 155.826). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9372549057006836,
+              "g": 0.9882352948188782,
+              "b": 0.9607843160629272,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:48",
+          "name": "color/green/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-100: oklch(96.2% 0.044 156.743). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8549019694328308,
+              "g": 0.9764705896377563,
+              "b": 0.9058823585510254,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:49",
+          "name": "color/green/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-200: oklch(92.5% 0.084 155.995). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7215686440467834,
+              "g": 0.9450980424880981,
+              "b": 0.8235294222831726,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:50",
+          "name": "color/green/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-300: oklch(87.1% 0.15 154.449). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5215686559677124,
+              "g": 0.9058823585510254,
+              "b": 0.7098039388656616,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:51",
+          "name": "color/green/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-400: oklch(79.2% 0.209 151.711). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.2980392277240753,
+              "g": 0.8235294222831726,
+              "b": 0.5686274766921997,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:52",
+          "name": "color/green/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-500: oklch(72.3% 0.219 149.579). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.21176470816135406,
+              "g": 0.7333333492279053,
+              "b": 0.47843137383461,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:53",
+          "name": "color/green/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-600: oklch(62.7% 0.194 149.214). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.1764705926179886,
+              "g": 0.6431372761726379,
+              "b": 0.42352941632270813,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:54",
+          "name": "color/green/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-700: oklch(52.7% 0.154 150.069). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.12941177189350128,
+              "g": 0.4745098054409027,
+              "b": 0.32156863808631897,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:55",
+          "name": "color/green/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-800: oklch(44.8% 0.119 151.328). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.11764705926179886,
+              "g": 0.37254902720451355,
+              "b": 0.26274511218070984,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:56",
+          "name": "color/green/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-900: oklch(39.3% 0.095 152.535). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.10588235408067703,
+              "g": 0.30588236451148987,
+              "b": 0.2235294133424759,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:4:57",
+          "name": "color/green/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-green-950: oklch(26.6% 0.065 152.934). Figma: sRGB conversion with channel clipping outside sRGB gamut. Raw palette value, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.04313725605607033,
+              "g": 0.1725490242242813,
+              "b": 0.125490203499794,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:107",
+          "name": "color/blue/50",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-50: oklch(97% 0.014 254.604). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9372549057006836,
+              "g": 0.95686274766922,
+              "b": 0.9921568632125854,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:106",
+          "name": "color/blue/100",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-100: oklch(93.2% 0.032 255.585). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8745098114013672,
+              "g": 0.9137254953384399,
+              "b": 0.9803921580314636,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:103",
+          "name": "color/blue/200",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-200: oklch(88.2% 0.059 254.128). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.772549033164978,
+              "g": 0.8470588326454163,
+              "b": 0.9686274528503418,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:100",
+          "name": "color/blue/300",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-300: oklch(80.9% 0.105 251.813). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.615686297416687,
+              "g": 0.7490196228027344,
+              "b": 0.9607843160629272,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:102",
+          "name": "color/blue/400",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-400: oklch(70.7% 0.165 254.624). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.4313725531101227,
+              "g": 0.6078431606292725,
+              "b": 0.9411764740943909,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:101",
+          "name": "color/blue/500",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-500: oklch(62.3% 0.214 259.815). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.3137255012989044,
+              "g": 0.48235294222831726,
+              "b": 0.9137254953384399,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:99",
+          "name": "color/blue/600",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-600: oklch(54.6% 0.245 262.881). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.239215686917305,
+              "g": 0.38823530077934265,
+              "b": 0.8705882430076599,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:98",
+          "name": "color/blue/700",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-700: oklch(48.8% 0.243 264.376). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.1921568661928177,
+              "g": 0.3019607961177826,
+              "b": 0.772549033164978,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:97",
+          "name": "color/blue/800",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-800: oklch(42.4% 0.199 265.638). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.16862745583057404,
+              "g": 0.250980406999588,
+              "b": 0.6196078658103943,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:105",
+          "name": "color/blue/900",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-900: oklch(37.9% 0.146 265.522). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.16078431904315948,
+              "g": 0.2235294133424759,
+              "b": 0.48627451062202454,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:32:104",
+          "name": "color/blue/950",
+          "type": "COLOR",
+          "scopes": [],
+          "description": "Tailwind CSS v4.3.0 --color-blue-950: oklch(28.2% 0.091 267.935). Figma: sRGB conversion with channel clipping outside sRGB gamut. Brand palette slot; initial value is Tailwind Blue, not a UI role.",
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.10588235408067703,
+              "g": 0.13725490868091583,
+              "b": 0.2862745225429535,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:23:38",
+          "name": "font/family/display",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared display font family. Change this value when adapting the starter kit to a new project.",
+          "valuesByMode": {
+            "4:0": "Inter"
+          }
+        },
+        {
+          "id": "VariableID:23:37",
+          "name": "font/family/body",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared body font family. Change this value when adapting the starter kit to a new project.",
+          "valuesByMode": {
+            "4:0": "Inter"
+          }
+        },
+        {
+          "id": "VariableID:23:35",
+          "name": "font/family/mono",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared mono font family. Change this value when adapting the starter kit to a new project.",
+          "valuesByMode": {
+            "4:0": "Inter"
+          }
+        },
+        {
+          "id": "VariableID:23:36",
+          "name": "font/family/accent",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared accent font family. Change this value when adapting the starter kit to a new project.",
+          "valuesByMode": {
+            "4:0": "Inter"
+          }
+        },
+        {
+          "id": "VariableID:32:29",
+          "name": "radius/xxxs",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 2
+          }
+        },
+        {
+          "id": "VariableID:32:28",
+          "name": "radius/xxs",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 4
+          }
+        },
+        {
+          "id": "VariableID:230:12859",
+          "name": "radius/xs",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 6
+          }
+        },
+        {
+          "id": "VariableID:32:26",
+          "name": "radius/s",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 8
+          }
+        },
+        {
+          "id": "VariableID:232:4196",
+          "name": "radius/m · Rare",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 10
+          }
+        },
+        {
+          "id": "VariableID:32:30",
+          "name": "radius/l",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 12
+          }
+        },
+        {
+          "id": "VariableID:32:31",
+          "name": "radius/xl",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 16
+          }
+        },
+        {
+          "id": "VariableID:349:10231",
+          "name": "radius/xxl",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 20
+          }
+        },
+        {
+          "id": "VariableID:340:30562",
+          "name": "radius/xxxl",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 24
+          }
+        },
+        {
+          "id": "VariableID:32:32",
+          "name": "radius/full",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "valuesByMode": {
+            "4:0": 999
+          }
+        },
+        {
+          "id": "VariableID:32:113",
+          "name": "spacing/0",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 0
+          }
+        },
+        {
+          "id": "VariableID:32:114",
+          "name": "spacing/1",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 1
+          }
+        },
+        {
+          "id": "VariableID:32:115",
+          "name": "spacing/2",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 2
+          }
+        },
+        {
+          "id": "VariableID:32:116",
+          "name": "spacing/4",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 4
+          }
+        },
+        {
+          "id": "VariableID:43:2850",
+          "name": "spacing/6",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 6
+          }
+        },
+        {
+          "id": "VariableID:32:117",
+          "name": "spacing/8",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 8
+          }
+        },
+        {
+          "id": "VariableID:43:2851",
+          "name": "spacing/10 · Rare",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 10
+          }
+        },
+        {
+          "id": "VariableID:32:118",
+          "name": "spacing/12",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 12
+          }
+        },
+        {
+          "id": "VariableID:32:119",
+          "name": "spacing/16",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 16
+          }
+        },
+        {
+          "id": "VariableID:32:120",
+          "name": "spacing/20",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 20
+          }
+        },
+        {
+          "id": "VariableID:32:121",
+          "name": "spacing/24",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 24
+          }
+        },
+        {
+          "id": "VariableID:32:122",
+          "name": "spacing/32",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 32
+          }
+        },
+        {
+          "id": "VariableID:32:123",
+          "name": "spacing/40",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 40
+          }
+        },
+        {
+          "id": "VariableID:32:124",
+          "name": "spacing/48",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 48
+          }
+        },
+        {
+          "id": "VariableID:32:125",
+          "name": "spacing/56",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 56
+          }
+        },
+        {
+          "id": "VariableID:32:126",
+          "name": "spacing/64",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 64
+          }
+        },
+        {
+          "id": "VariableID:32:127",
+          "name": "spacing/80",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 80
+          }
+        },
+        {
+          "id": "VariableID:32:128",
+          "name": "spacing/96",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 96
+          }
+        },
+        {
+          "id": "VariableID:32:129",
+          "name": "spacing/112",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 112
+          }
+        },
+        {
+          "id": "VariableID:32:130",
+          "name": "spacing/128",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 128
+          }
+        },
+        {
+          "id": "VariableID:32:131",
+          "name": "spacing/160",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 160
+          }
+        },
+        {
+          "id": "VariableID:32:132",
+          "name": "spacing/192",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 192
+          }
+        },
+        {
+          "id": "VariableID:32:133",
+          "name": "spacing/256",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT",
+            "GAP"
+          ],
+          "valuesByMode": {
+            "4:0": 256
+          }
+        },
+        {
+          "id": "VariableID:32:112",
+          "name": "stroke/xs",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "4:0": 0.5
+          }
+        },
+        {
+          "id": "VariableID:32:109",
+          "name": "stroke/s",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "4:0": 1
+          }
+        },
+        {
+          "id": "VariableID:32:108",
+          "name": "stroke/m",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "4:0": 1.5
+          }
+        },
+        {
+          "id": "VariableID:32:110",
+          "name": "stroke/l",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "4:0": 2
+          }
+        },
+        {
+          "id": "VariableID:32:140",
+          "name": "opacity/0",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 0
+          }
+        },
+        {
+          "id": "VariableID:260:11456",
+          "name": "opacity/5",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 5
+          }
+        },
+        {
+          "id": "VariableID:32:142",
+          "name": "opacity/10",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 10
+          }
+        },
+        {
+          "id": "VariableID:32:143",
+          "name": "opacity/20",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 20
+          }
+        },
+        {
+          "id": "VariableID:32:144",
+          "name": "opacity/30",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 30
+          }
+        },
+        {
+          "id": "VariableID:32:145",
+          "name": "opacity/40",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 40
+          }
+        },
+        {
+          "id": "VariableID:32:141",
+          "name": "opacity/50",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 50
+          }
+        },
+        {
+          "id": "VariableID:32:146",
+          "name": "opacity/60",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 60
+          }
+        },
+        {
+          "id": "VariableID:32:147",
+          "name": "opacity/70",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 70
+          }
+        },
+        {
+          "id": "VariableID:32:148",
+          "name": "opacity/80",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 80
+          }
+        },
+        {
+          "id": "VariableID:32:149",
+          "name": "opacity/90",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 90
+          }
+        },
+        {
+          "id": "VariableID:32:150",
+          "name": "opacity/100",
+          "type": "FLOAT",
+          "scopes": [
+            "OPACITY",
+            "COLOR_OPACITY"
+          ],
+          "valuesByMode": {
+            "4:0": 100
+          }
+        },
+        {
+          "id": "VariableID:90:5137",
+          "name": "color/orange/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 1,
+              "g": 0.9686274528503418,
+              "b": 0.9333333373069763,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5138",
+          "name": "color/orange/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9960784316062927,
+              "g": 0.929411768913269,
+              "b": 0.843137264251709,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5139",
+          "name": "color/orange/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9921568632125854,
+              "g": 0.843137264251709,
+              "b": 0.6823529601097107,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5140",
+          "name": "color/orange/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9960784316062927,
+              "g": 0.7254902124404907,
+              "b": 0.46666666865348816,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5141",
+          "name": "color/orange/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9843137264251709,
+              "g": 0.5490196347236633,
+              "b": 0.21176470816135406,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5142",
+          "name": "color/orange/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9725490212440491,
+              "g": 0.4156862795352936,
+              "b": 0.054901961237192154,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5143",
+          "name": "color/orange/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9254902005195618,
+              "g": 0.3294117748737335,
+              "b": 0.019607843831181526,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5144",
+          "name": "color/orange/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7607843279838562,
+              "g": 0.24705882370471954,
+              "b": 0.054901961237192154,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5145",
+          "name": "color/orange/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.6000000238418579,
+              "g": 0.20392157137393951,
+              "b": 0.08627451211214066,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5146",
+          "name": "color/orange/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.47843137383461,
+              "g": 0.18431372940540314,
+              "b": 0.0941176488995552,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5147",
+          "name": "color/orange/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.2549019753932953,
+              "g": 0.08627451211214066,
+              "b": 0.03921568766236305,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5148",
+          "name": "color/yellow/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9882352948188782,
+              "g": 0.9882352948188782,
+              "b": 0.9215686321258545,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5149",
+          "name": "color/yellow/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9686274528503418,
+              "g": 0.9803921580314636,
+              "b": 0.7960784435272217,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5150",
+          "name": "color/yellow/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9490196108818054,
+              "g": 0.9529411792755127,
+              "b": 0.6039215922355652,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5151",
+          "name": "color/yellow/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9254902005195618,
+              "g": 0.9019607901573181,
+              "b": 0.3490196168422699,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5152",
+          "name": "color/yellow/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9019607901573181,
+              "g": 0.8196078538894653,
+              "b": 0.0235294122248888,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5153",
+          "name": "color/yellow/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8509804010391235,
+              "g": 0.7372549176216125,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5154",
+          "name": "color/yellow/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.729411780834198,
+              "g": 0.5686274766921997,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5155",
+          "name": "color/yellow/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5803921818733215,
+              "g": 0.4117647111415863,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5156",
+          "name": "color/yellow/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.47843137383461,
+              "g": 0.32549020648002625,
+              "b": 0,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5157",
+          "name": "color/yellow/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.40392157435417175,
+              "g": 0.2705882489681244,
+              "b": 0.04313725605607033,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5158",
+          "name": "color/yellow/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.23137255012989044,
+              "g": 0.1411764770746231,
+              "b": 0.0117647061124444,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5159",
+          "name": "color/cyan/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9450980424880981,
+              "g": 0.9921568632125854,
+              "b": 0.9803921580314636,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5160",
+          "name": "color/cyan/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8156862854957581,
+              "g": 0.9803921580314636,
+              "b": 0.9411764740943909,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5161",
+          "name": "color/cyan/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.6274510025978088,
+              "g": 0.9607843160629272,
+              "b": 0.886274516582489,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5162",
+          "name": "color/cyan/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.3843137323856354,
+              "g": 0.9176470637321472,
+              "b": 0.8196078538894653,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5163",
+          "name": "color/cyan/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.125490203499794,
+              "g": 0.8235294222831726,
+              "b": 0.729411780834198,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5164",
+          "name": "color/cyan/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.05098039284348488,
+              "g": 0.7254902124404907,
+              "b": 0.6431372761726379,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5165",
+          "name": "color/cyan/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.03529411926865578,
+              "g": 0.6470588445663452,
+              "b": 0.5803921818733215,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5166",
+          "name": "color/cyan/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.06666667014360428,
+              "g": 0.4627451002597809,
+              "b": 0.42352941632270813,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5167",
+          "name": "color/cyan/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.07450980693101883,
+              "g": 0.3686274588108063,
+              "b": 0.3450980484485626,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5168",
+          "name": "color/cyan/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.0941176488995552,
+              "g": 0.30588236451148987,
+              "b": 0.2862745225429535,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5169",
+          "name": "color/cyan/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.03529411926865578,
+              "g": 0.18431372940540314,
+              "b": 0.1764705926179886,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5170",
+          "name": "color/purple/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9764705896377563,
+              "g": 0.9647058844566345,
+              "b": 0.9882352948188782,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5171",
+          "name": "color/purple/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9490196108818054,
+              "g": 0.9137254953384399,
+              "b": 0.9725490212440491,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5172",
+          "name": "color/purple/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9058823585510254,
+              "g": 0.8470588326454163,
+              "b": 0.95686274766922,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5173",
+          "name": "color/purple/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8392156958580017,
+              "g": 0.7254902124404907,
+              "b": 0.929411768913269,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5174",
+          "name": "color/purple/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7333333492279053,
+              "g": 0.545098066329956,
+              "b": 0.8823529481887817,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5175",
+          "name": "color/purple/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.6470588445663452,
+              "g": 0.40392157435417175,
+              "b": 0.8470588326454163,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5176",
+          "name": "color/purple/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5568627715110779,
+              "g": 0.3019607961177826,
+              "b": 0.7803921699523926,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5177",
+          "name": "color/purple/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.47843137383461,
+              "g": 0.250980406999588,
+              "b": 0.6823529601097107,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5178",
+          "name": "color/purple/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.40392157435417175,
+              "g": 0.21568627655506134,
+              "b": 0.5529412031173706,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5179",
+          "name": "color/purple/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.3294117748737335,
+              "g": 0.18039216101169586,
+              "b": 0.43921568989753723,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5180",
+          "name": "color/purple/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.21960784494876862,
+              "g": 0.10588235408067703,
+              "b": 0.3137255012989044,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5181",
+          "name": "color/pink/50",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9843137264251709,
+              "g": 0.9529411792755127,
+              "b": 0.9764705896377563,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5182",
+          "name": "color/pink/100",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9725490212440491,
+              "g": 0.9098039269447327,
+              "b": 0.9607843160629272,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5183",
+          "name": "color/pink/200",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.95686274766922,
+              "g": 0.8235294222831726,
+              "b": 0.929411768913269,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5184",
+          "name": "color/pink/300",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9411764740943909,
+              "g": 0.6745098233222961,
+              "b": 0.8784313797950745,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5185",
+          "name": "color/pink/400",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.9137254953384399,
+              "g": 0.4588235318660736,
+              "b": 0.7882353067398071,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5186",
+          "name": "color/pink/500",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.8823529481887817,
+              "g": 0.3137255012989044,
+              "b": 0.7019608020782471,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5187",
+          "name": "color/pink/600",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.843137264251709,
+              "g": 0.24313725531101227,
+              "b": 0.6235294342041016,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5188",
+          "name": "color/pink/700",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.7019608020782471,
+              "g": 0.15294118225574493,
+              "b": 0.46666666865348816,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5189",
+          "name": "color/pink/800",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.5764706134796143,
+              "g": 0.13725490868091583,
+              "b": 0.3843137323856354,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5190",
+          "name": "color/pink/900",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.4745098054409027,
+              "g": 0.13725490868091583,
+              "b": 0.32549020648002625,
+              "a": 1
+            }
+          }
+        },
+        {
+          "id": "VariableID:90:5191",
+          "name": "color/pink/950",
+          "type": "COLOR",
+          "scopes": [],
+          "valuesByMode": {
+            "4:0": {
+              "r": 0.29019609093666077,
+              "g": 0.062745101749897,
+              "b": 0.1882352977991104,
+              "a": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:407:4198",
+      "name": "Themes",
+      "modes": [
+        {
+          "name": "Light",
+          "modeId": "407:0"
+        },
+        {
+          "name": "Dark",
+          "modeId": "414:0"
+        }
+      ],
+      "defaultModeId": "407:0",
+      "variables": [
+        {
+          "id": "VariableID:407:4264",
+          "name": "color/layer/page",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:59"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4265",
+          "name": "color/layer/layer",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:4"
+              },
+              "opacity": 30
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:11"
+              },
+              "opacity": 30
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4266",
+          "name": "color/layer/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:58"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:58"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4267",
+          "name": "color/layer/island",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:59"
+              },
+              "opacity": 100
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:12"
+              },
+              "opacity": 100
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4268",
+          "name": "color/content/primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:3"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4269",
+          "name": "color/content-active/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:21"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:17"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4270",
+          "name": "color/content-active/inverted-action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:20"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:18"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4271",
+          "name": "color/content/secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4272",
+          "name": "color/content/tertiary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4273",
+          "name": "color/content/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:20"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:18"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4274",
+          "name": "color/content/action-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:20"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:18"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4275",
+          "name": "color/content/danger-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:31"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:29"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4276",
+          "name": "color/content/danger-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:31"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:29"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4277",
+          "name": "color/content/warning-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:42"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:40"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4278",
+          "name": "color/content/warning-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:42"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:40"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4279",
+          "name": "color/content/positive-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:53"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:51"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4280",
+          "name": "color/content/positive-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:53"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:51"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4281",
+          "name": "color/content/inverted-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:3"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4282",
+          "name": "color/content/inverted-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6508",
+          "name": "color/content/inverted-tertiary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4283",
+          "name": "color/content/inverted-action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:18"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:17"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4286",
+          "name": "color/bg/neutral-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:3"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4287",
+          "name": "color/bg/neutral-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:6"
+              },
+              "opacity": 17
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:8"
+              },
+              "opacity": 17
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4289",
+          "name": "color/bg/neutral-secondary-dark",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4290",
+          "name": "color/bg/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:20"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:20"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4291",
+          "name": "color/bg-active/neutral-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:12"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:5"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4292",
+          "name": "color/bg-active/neutral-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:6"
+              },
+              "opacity": 35
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:10"
+              },
+              "opacity": 35
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4293",
+          "name": "color/bg-active/neutral-secondary-dark",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:12"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:145"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:12"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:145"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4294",
+          "name": "color/bg-active/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:21"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:21"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4295",
+          "name": "color/bg-active/action-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:17"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:18"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4296",
+          "name": "color/bg-active/danger-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:32"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:32"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4297",
+          "name": "color/bg-active/danger-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:28"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:29"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4298",
+          "name": "color/bg-active/warning-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:43"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:43"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4299",
+          "name": "color/bg-active/warning-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:39"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:40"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4300",
+          "name": "color/bg-active/positive-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:54"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:54"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4301",
+          "name": "color/bg-active/positive-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:50"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:51"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4302",
+          "name": "color/border/neutral-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:7"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:9"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4303",
+          "name": "color/border-active/neutral-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:7"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:9"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4304",
+          "name": "color/border-active/neutral-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:5"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:11"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4305",
+          "name": "color/border-active/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:20"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:17"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4306",
+          "name": "color/border-active/danger-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:31"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:28"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4307",
+          "name": "color/border/neutral-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:5"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:11"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4308",
+          "name": "color/border/separator",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:5"
+              },
+              "opacity": 70
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:11"
+              },
+              "opacity": 70
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4310",
+          "name": "color/border/action-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:20"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:18"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4311",
+          "name": "color/border/action-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:20"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:18"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4312",
+          "name": "color/border/danger-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:31"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:29"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4313",
+          "name": "color/border/danger-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:31"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:29"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4314",
+          "name": "color/border/warning-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:42"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:40"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4315",
+          "name": "color/border/warning-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:42"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:40"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4316",
+          "name": "color/border/positive-primary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:53"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:52"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4317",
+          "name": "color/border/positive-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:53"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:52"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4309",
+          "name": "color/border/inverted-separator",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:5"
+              },
+              "opacity": 40
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:4"
+              },
+              "opacity": 40
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4320",
+          "name": "color/bg/action-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:20"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:260:11456"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:20"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:260:11456"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4321",
+          "name": "color/bg/danger-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:31"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:31"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4322",
+          "name": "color/bg/danger-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:31"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:260:11456"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:29"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:260:11456"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4323",
+          "name": "color/bg/warning-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:42"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:42"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4324",
+          "name": "color/bg/warning-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:42"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:40"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4325",
+          "name": "color/bg/positive-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:53"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:53"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4326",
+          "name": "color/bg/positive-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:53"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:52"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:142"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6536",
+          "name": "color/static/content/black",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:58"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:58"
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6546",
+          "name": "color/static/bg/black",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "EFFECT_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:58"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:58"
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6558",
+          "name": "color/static/bg/neutral-primary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6557",
+          "name": "color/static/bg/neutral-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:6"
+              },
+              "opacity": 17
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:6"
+              },
+              "opacity": 17
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6547",
+          "name": "color/static/bg/white",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "EFFECT_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:59"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:59"
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6537",
+          "name": "color/static/content/primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:13"
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6538",
+          "name": "color/static/content/secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6539",
+          "name": "color/static/content/tertiary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:13"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6540",
+          "name": "color/static/content/inverted-primary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": 100
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": 100
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6541",
+          "name": "color/static/content/inverted-secondary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:141"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6542",
+          "name": "color/static/content/inverted-tertiary",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            },
+            "414:0": {
+              "color": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:4:3"
+              },
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:144"
+              }
+            }
+          }
+        },
+        {
+          "id": "VariableID:511:6535",
+          "name": "color/static/content/white",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "407:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:59"
+            },
+            "414:0": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:4:59"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VariableCollectionId:407:4199",
+      "name": "Sizes",
+      "modes": [
+        {
+          "name": "Value",
+          "modeId": "407:1"
+        }
+      ],
+      "defaultModeId": "407:1",
+      "variables": [
+        {
+          "id": "VariableID:407:4200",
+          "name": "typography/heading/l/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/display alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:38"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4201",
+          "name": "typography/heading/l/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 40
+          }
+        },
+        {
+          "id": "VariableID:407:4202",
+          "name": "typography/heading/l/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 48
+          }
+        },
+        {
+          "id": "VariableID:407:4203",
+          "name": "typography/heading/l/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": -0.5
+          }
+        },
+        {
+          "id": "VariableID:407:4204",
+          "name": "typography/heading/l/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4205",
+          "name": "typography/heading/l/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 700
+          }
+        },
+        {
+          "id": "VariableID:407:4206",
+          "name": "typography/heading/m/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/display alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:38"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4207",
+          "name": "typography/heading/m/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 32
+          }
+        },
+        {
+          "id": "VariableID:407:4208",
+          "name": "typography/heading/m/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 40
+          }
+        },
+        {
+          "id": "VariableID:407:4209",
+          "name": "typography/heading/m/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": -0.4000000059604645
+          }
+        },
+        {
+          "id": "VariableID:407:4210",
+          "name": "typography/heading/m/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4211",
+          "name": "typography/heading/m/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 700
+          }
+        },
+        {
+          "id": "VariableID:407:4212",
+          "name": "typography/heading/s/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/display alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:38"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4213",
+          "name": "typography/heading/s/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 24
+          }
+        },
+        {
+          "id": "VariableID:407:4214",
+          "name": "typography/heading/s/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 32
+          }
+        },
+        {
+          "id": "VariableID:407:4215",
+          "name": "typography/heading/s/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": -0.30000001192092896
+          }
+        },
+        {
+          "id": "VariableID:407:4216",
+          "name": "typography/heading/s/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4217",
+          "name": "typography/heading/s/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 700
+          }
+        },
+        {
+          "id": "VariableID:407:4218",
+          "name": "typography/heading/xs/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Typography role setting; font weight is a configurable starting value.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:38"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4219",
+          "name": "typography/heading/xs/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Value in pixels, from supplied Bolt reference.",
+          "valuesByMode": {
+            "407:1": 20
+          }
+        },
+        {
+          "id": "VariableID:407:4220",
+          "name": "typography/heading/xs/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Value in pixels, from supplied Bolt reference.",
+          "valuesByMode": {
+            "407:1": 25
+          }
+        },
+        {
+          "id": "VariableID:407:4221",
+          "name": "typography/heading/xs/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": -0.20000000298023224
+          }
+        },
+        {
+          "id": "VariableID:407:4222",
+          "name": "typography/heading/xs/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Typography role setting; font weight is a configurable starting value.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4223",
+          "name": "typography/heading/xs/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Typography role setting; font weight is a configurable starting value.",
+          "valuesByMode": {
+            "407:1": 700
+          }
+        },
+        {
+          "id": "VariableID:407:4224",
+          "name": "typography/body/l/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4225",
+          "name": "typography/body/l/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 18
+          }
+        },
+        {
+          "id": "VariableID:407:4226",
+          "name": "typography/body/l/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 24
+          }
+        },
+        {
+          "id": "VariableID:407:4227",
+          "name": "typography/body/l/line-height-compact",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Compact line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 22
+          }
+        },
+        {
+          "id": "VariableID:407:4228",
+          "name": "typography/body/l/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4229",
+          "name": "typography/body/l/letter-spacing-tabular",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4230",
+          "name": "typography/body/l/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4231",
+          "name": "typography/body/l/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:407:4232",
+          "name": "typography/body/l/paragraph-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "PARAGRAPH_SPACING"
+          ],
+          "description": "Paragraph spacing in pixels for Body L. Aliased to the spacing scale.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:32:119"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4233",
+          "name": "typography/body/m/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4234",
+          "name": "typography/body/m/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 16
+          }
+        },
+        {
+          "id": "VariableID:407:4235",
+          "name": "typography/body/m/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 24
+          }
+        },
+        {
+          "id": "VariableID:407:4236",
+          "name": "typography/body/m/line-height-compact",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Compact line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 20
+          }
+        },
+        {
+          "id": "VariableID:407:4237",
+          "name": "typography/body/m/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4238",
+          "name": "typography/body/m/letter-spacing-tabular",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4239",
+          "name": "typography/body/m/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4240",
+          "name": "typography/body/m/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:407:4241",
+          "name": "typography/body/m/paragraph-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "PARAGRAPH_SPACING"
+          ],
+          "description": "Paragraph spacing in pixels for Body M. Aliased to the spacing scale.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:32:118"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4242",
+          "name": "typography/body/s/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4243",
+          "name": "typography/body/xs/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4244",
+          "name": "typography/body/xs/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 12
+          }
+        },
+        {
+          "id": "VariableID:407:4245",
+          "name": "typography/body/xs/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 16
+          }
+        },
+        {
+          "id": "VariableID:407:4246",
+          "name": "typography/body/xs/line-height-compact",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Compact line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 15
+          }
+        },
+        {
+          "id": "VariableID:407:4247",
+          "name": "typography/body/xs/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4248",
+          "name": "typography/body/xs/letter-spacing-tabular",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4249",
+          "name": "typography/body/xs/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4250",
+          "name": "typography/body/xs/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:407:4251",
+          "name": "typography/body/xs/paragraph-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "PARAGRAPH_SPACING"
+          ],
+          "description": "Paragraph spacing in pixels for Body XS. Aliased to the spacing scale.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:32:117"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4252",
+          "name": "typography/body/s/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 14
+          }
+        },
+        {
+          "id": "VariableID:407:4253",
+          "name": "typography/body/s/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 20
+          }
+        },
+        {
+          "id": "VariableID:407:4254",
+          "name": "typography/body/s/line-height-compact",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Compact line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 18
+          }
+        },
+        {
+          "id": "VariableID:407:4255",
+          "name": "typography/body/s/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4256",
+          "name": "typography/body/s/letter-spacing-tabular",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:407:4257",
+          "name": "typography/body/s/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 400
+          }
+        },
+        {
+          "id": "VariableID:407:4258",
+          "name": "typography/body/s/font-weight-emphasis",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Emphasis numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:407:4259",
+          "name": "typography/body/s/paragraph-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "PARAGRAPH_SPACING"
+          ],
+          "description": "Paragraph spacing in pixels for Body S. Aliased to the spacing scale.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:32:118"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4260",
+          "name": "typography/accent/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:36"
+            }
+          }
+        },
+        {
+          "id": "VariableID:407:4261",
+          "name": "typography/accent/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 12
+          }
+        },
+        {
+          "id": "VariableID:407:4262",
+          "name": "typography/accent/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 16
+          }
+        },
+        {
+          "id": "VariableID:407:4263",
+          "name": "typography/accent/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 1.5
+          }
+        },
+        {
+          "id": "VariableID:407:4288",
+          "name": "typography/accent/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:439:6150",
+          "name": "typography/label/l/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:439:6151",
+          "name": "typography/label/l/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 18
+          }
+        },
+        {
+          "id": "VariableID:439:6152",
+          "name": "typography/label/l/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 24
+          }
+        },
+        {
+          "id": "VariableID:439:6154",
+          "name": "typography/label/l/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:439:6156",
+          "name": "typography/label/l/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:439:6159",
+          "name": "typography/label/m/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:439:6160",
+          "name": "typography/label/m/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 16
+          }
+        },
+        {
+          "id": "VariableID:439:6161",
+          "name": "typography/label/m/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 24
+          }
+        },
+        {
+          "id": "VariableID:439:6163",
+          "name": "typography/label/m/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:439:6165",
+          "name": "typography/label/m/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        },
+        {
+          "id": "VariableID:439:6168",
+          "name": "typography/label/s/font-family",
+          "type": "STRING",
+          "scopes": [
+            "FONT_FAMILY"
+          ],
+          "description": "Shared family/body alias. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:23:37"
+            }
+          }
+        },
+        {
+          "id": "VariableID:439:6178",
+          "name": "typography/label/s/font-size",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "description": "Font size in px. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 14
+          }
+        },
+        {
+          "id": "VariableID:439:6179",
+          "name": "typography/label/s/line-height",
+          "type": "FLOAT",
+          "scopes": [
+            "LINE_HEIGHT"
+          ],
+          "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 20
+          }
+        },
+        {
+          "id": "VariableID:439:6181",
+          "name": "typography/label/s/letter-spacing",
+          "type": "FLOAT",
+          "scopes": [
+            "LETTER_SPACING"
+          ],
+          "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 0
+          }
+        },
+        {
+          "id": "VariableID:439:6183",
+          "name": "typography/label/s/font-weight",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "description": "Regular numeric weight; chosen font must support this weight. Starter value; edit directly for this role.",
+          "valuesByMode": {
+            "407:1": 500
+          }
+        }
+      ]
+    }
+  ]
+}
