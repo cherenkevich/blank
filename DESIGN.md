@@ -46,4 +46,5 @@ on the web.
 - [Toggle](docs/components/toggle.md)
 - [Radio](docs/components/radio.md)
 - [Checkbox](docs/components/checkbox.md)
+- [Spinner](docs/components/spinner.md)
 - [Decision log](docs/decisions.md)
