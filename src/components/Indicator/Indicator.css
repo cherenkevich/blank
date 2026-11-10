@@ -1,0 +1,58 @@
+.blank-indicator {
+  --indicator-size: var(--blank-spacing-20);
+  --indicator-small-dot: var(--blank-spacing-12);
+  --indicator-padding: var(--blank-spacing-6);
+  --indicator-background: var(--blank-color-bg-danger-primary);
+  --indicator-ink: var(--blank-color-static-content-white);
+
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--indicator-size);
+  block-size: var(--indicator-size);
+  border-radius: var(--blank-radius-full);
+  color: var(--indicator-ink);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.blank-indicator[data-size='s'] {
+  --indicator-size: var(--blank-spacing-16);
+  --indicator-small-dot: var(--blank-spacing-6);
+  --indicator-padding: var(--blank-spacing-4);
+}
+
+.blank-indicator[data-tone='action-primary'] {
+  --indicator-background: var(--blank-color-bg-action-primary);
+}
+
+.blank-indicator[data-tone='neutral-primary'] {
+  --indicator-background: var(--blank-color-bg-neutral-secondary);
+  --indicator-ink: var(--blank-color-content-primary);
+}
+
+.blank-indicator[data-kind='digit'] {
+  padding-inline: var(--indicator-padding);
+  background: var(--indicator-background);
+  font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-xs-font-size);
+  font-weight: var(--blank-typography-body-xs-font-weight-emphasis);
+  line-height: var(--blank-typography-body-xs-line-height);
+  letter-spacing: var(--blank-typography-body-xs-letter-spacing);
+}
+
+.blank-indicator[data-kind='hidden'] {
+  min-inline-size: var(--indicator-small-dot);
+  block-size: var(--indicator-small-dot);
+  background: var(--indicator-background);
+}
+
+.blank-indicator[data-bordered] {
+  box-shadow: 0 0 0 var(--blank-spacing-2)
+    var(--blank-indicator-backing, var(--blank-color-static-content-white));
+}
+
+.blank-indicator img {
+  display: block;
+}

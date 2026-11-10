@@ -47,4 +47,5 @@ on the web.
 - [Radio](docs/components/radio.md)
 - [Checkbox](docs/components/checkbox.md)
 - [Spinner](docs/components/spinner.md)
+- [Indicator](docs/components/indicator.md)
 - [Decision log](docs/decisions.md)
