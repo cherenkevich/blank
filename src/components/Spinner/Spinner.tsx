@@ -1,22 +1,9 @@
-import large from './l-default.svg'
-import largeNeutral from './l-neutral.svg'
-import medium from './m-default.svg'
-import mediumNeutral from './m-neutral.svg'
-import small from './s-default.svg'
-import smallNeutral from './s-neutral.svg'
-import extraSmall from './xs-default.svg'
-import extraSmallNeutral from './xs-neutral.svg'
+import { spinnerSizeToken } from './sizes'
+import type { SpinnerSize } from './sizes'
 import './Spinner.css'
 
-const artwork = {
-  l: { default: large, neutral: largeNeutral },
-  m: { default: medium, neutral: mediumNeutral },
-  s: { default: small, neutral: smallNeutral },
-  xs: { default: extraSmall, neutral: extraSmallNeutral },
-}
-
 export type SpinnerProps = {
-  size?: keyof typeof artwork
+  size?: SpinnerSize
   tone?: 'default' | 'neutral'
   label?: string
   decorative?: boolean
@@ -26,16 +13,25 @@ export function Spinner({ size = 'm', tone = 'default', label = 'Loading', decor
   return (
     <span
       className="blank-spinner"
-      data-size={size}
+      style={{ inlineSize: spinnerSizeToken(size), blockSize: spinnerSizeToken(size) }}
       data-tone={tone}
       role={decorative ? undefined : 'status'}
       aria-hidden={decorative || undefined}
     >
-      <span
-        className="blank-spinner__arc"
-        style={{ maskImage: `url("${artwork[size][tone]}")` }}
-        aria-hidden="true"
-      />
+      <svg className="blank-spinner__graphic" viewBox="0 0 32 32" aria-hidden="true">
+        <circle
+          className="blank-spinner__arc"
+          cx="16"
+          cy="16"
+          r="12"
+          pathLength="4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray="3 1"
+        />
+      </svg>
       {!decorative && <span className="blank-spinner__label">{label}</span>}
     </span>
   )
