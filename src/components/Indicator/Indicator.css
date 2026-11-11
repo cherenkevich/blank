@@ -12,6 +12,7 @@
   block-size: var(--indicator-size);
   border-radius: var(--blank-radius-full);
   color: var(--indicator-ink);
+  background: var(--indicator-background);
   vertical-align: middle;
   -webkit-user-select: none;
   user-select: none;
@@ -32,11 +33,6 @@
   --indicator-ink: var(--blank-color-content-primary);
 }
 
-.blank-indicator[data-kind='digit'],
-.blank-indicator[data-kind='dot'] {
-  background: var(--indicator-background);
-}
-
 .blank-indicator[data-kind='dot']:is([data-size='s'], [data-size='m'])::before {
   content: '';
   inline-size: var(--blank-spacing-4);
@@ -45,7 +41,7 @@
   background: currentColor;
 }
 
-.blank-indicator[data-kind='digit']:is([data-size='s'], [data-size='m']) {
+.blank-indicator[data-kind='text']:is([data-size='s'], [data-size='m']) {
   padding-inline: var(--indicator-padding);
   font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-xs-font-size);

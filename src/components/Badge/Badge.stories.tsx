@@ -67,7 +67,7 @@ export const Variants: Story = {
                     size={size}
                     tone={tone}
                     avatar={{ name: 'Alex Carter', src: size === 'xs' ? photoXS : photo, decorative: true }}
-                    indicator={{ value: 1 }}
+                    indicator={{ kind: 'text', value: 1 }}
                   />
                   <Badge
                     size={size}
@@ -93,7 +93,7 @@ export const Variants: Story = {
                     label="Monthly subscription"
                     size={size}
                     avatar={option.avatar ? { name: 'Alex Carter', src: size === 'xs' ? photoXS : photo, decorative: true } : undefined}
-                    indicator={option.indicator ? { value: 1 } : undefined}
+                    indicator={option.indicator ? { kind: 'text', value: 1 } : undefined}
                   />
                 </div>
               ))}

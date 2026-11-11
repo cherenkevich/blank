@@ -30,3 +30,10 @@ mobile.
 Each control owns its input props and CSS in its component folder. The
 small amount of duplicated code keeps either control independently editable
 while both continue to use the same design tokens and interaction rules.
+
+## Format indicator counts at the call site
+
+Indicator accepts numbers and strings through the same text variant because
+they use the same layout. Callers format counts such as `99+` where the
+meaning of the count is known. An explicit kind keeps text such as `dot`
+available as content alongside the dot and hidden variants.

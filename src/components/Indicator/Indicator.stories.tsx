@@ -6,7 +6,7 @@ const meta = {
   title: 'Blank/Components/Indicator',
   component: Indicator,
   parameters: { layout: 'centered' },
-  args: { value: 1 },
+  args: { kind: 'text', value: 1 },
 } satisfies Meta<typeof Indicator>
 
 export default meta
@@ -19,13 +19,13 @@ function randomCounts() {
   const singles = Array.from({ length: 9 }, (_, index) => index + 1)
   const doubles = Array.from({ length: 90 }, (_, index) => index + 10)
 
-  const draw = (pool: number[]) => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
+  const draw = <T,>(pool: T[]) => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]
 
   return [false, true].map(hasBorder => {
     const columns = sizes.map(size => {
-      const extra = hasBorder && size === 's'
-        ? 100 + Math.floor(Math.random() * 900)
-        : draw(singles.length > sizes.length * 2 && Math.random() < 0.5 ? singles : doubles)
+      if (hasBorder && size === 's') return [draw(singles), draw(doubles), '99+']
+      if (size === 'm' && (hasBorder || Math.random() < 0.5)) return [draw(singles), draw(doubles), 'New']
+      const extra = draw(singles.length > sizes.length * 2 && Math.random() < 0.5 ? singles : doubles)
       return [draw(singles), draw(doubles), extra]
     })
 
@@ -53,16 +53,18 @@ function IndicatorMatrices() {
           }}
         >
           {tones.flatMap((tone, index) =>
-            (['digit', 'dot'] as const).flatMap(kind => sizes.map((size, column) => {
-              const value = kind === 'digit' ? counts[matrix][index][column] : kind
+            (['text', 'dot'] as const).flatMap(kind => sizes.map((size, column) => {
+              const content = kind === 'text'
+                ? { kind, value: counts[matrix][index][column] }
+                : { kind }
               return (
                 <Indicator
-                  key={`${tone}-${value}-${size}`}
+                  key={`${tone}-${kind}-${size}`}
                   tone={tone}
                   size={size}
-                  value={value}
+                  {...content}
                   hasBorder={hasBorder}
-                  label={`${tone}, ${size.toUpperCase()}, ${value}`}
+                  label={`${tone}, ${size.toUpperCase()}, ${content.value ?? kind}`}
                 />
               )
             })),

@@ -13,7 +13,7 @@ library is being prepared.
 
 Avatar is 20 px in L, 16 px in M and S, and 12 px in XS. L uses
 Avatar M for more presence. Badge L uses Indicator M. Badge M, S, and XS
-use Indicator S. Indicator keeps the dimensions for its digit, inner dot,
+use Indicator S. Indicator keeps the dimensions for its text, inner dot,
 or solid signal variant. When Avatar
 leads or Indicator ends the row, its outer inset equals half the
 difference between Badge height and that element's height. The gap from Avatar to the label is 6, 5, 4, and 3 px from L through XS.

@@ -16,7 +16,7 @@ export type BadgeProps = BadgeAppearance & ({
   avatar?: Omit<AvatarProps, 'size'>
   leadingIcon?: ReactNode
   trailingIcon?: ReactNode
-  indicator?: Omit<IndicatorProps, 'size'>
+  indicator?: IndicatorProps & { size?: never }
 } & (
   | { onClick: () => void; dismiss?: never }
   | { onClick?: never; dismiss?: { label: string; icon: ReactNode; onDismiss: () => void } }
