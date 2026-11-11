@@ -28,7 +28,7 @@
 .blank-avatar[data-size='s'] { --avatar-size: var(--blank-spacing-16); --avatar-initials-size: 6px; }
 
 .blank-avatar[data-initials-tone='default'] {
-  background-color: rgb(194 194 195 / 17%);
+  background-color: var(--blank-color-static-bg-neutral-secondary);
 }
 
 .blank-avatar[data-initials-tone]:not([data-initials-tone='default']) {

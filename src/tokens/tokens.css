@@ -221,7 +221,7 @@
   --blank-color-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-content-inverted-action-primary: var(--blank-color-brand-primary-400);
   --blank-color-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.17 * 100%), transparent);
+  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-bg-active-neutral-primary: var(--blank-color-neutral-900);
@@ -261,7 +261,7 @@
   --blank-color-static-content-black: var(--blank-color-base-black);
   --blank-color-static-bg-black: var(--blank-color-base-black);
   --blank-color-static-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.17 * 100%), transparent);
+  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-static-bg-white: var(--blank-color-base-white);
   --blank-color-static-content-primary: var(--blank-color-neutral-950);
   --blank-color-static-content-secondary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-50) * 100%), transparent);
@@ -375,7 +375,7 @@
   --blank-color-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-content-inverted-action-primary: var(--blank-color-brand-primary-400);
   --blank-color-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.17 * 100%), transparent);
+  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-bg-active-neutral-primary: var(--blank-color-neutral-900);
@@ -415,7 +415,7 @@
   --blank-color-static-content-black: var(--blank-color-base-black);
   --blank-color-static-bg-black: var(--blank-color-base-black);
   --blank-color-static-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.17 * 100%), transparent);
+  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-static-bg-white: var(--blank-color-base-white);
   --blank-color-static-content-primary: var(--blank-color-neutral-950);
   --blank-color-static-content-secondary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-50) * 100%), transparent);
@@ -449,7 +449,7 @@
   --blank-color-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-content-inverted-action-primary: var(--blank-color-brand-primary-300);
   --blank-color-bg-neutral-primary: var(--blank-color-neutral-50);
-  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-500) calc(0.17 * 100%), transparent);
+  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-500) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-bg-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-bg-active-neutral-primary: var(--blank-color-neutral-200);
@@ -489,7 +489,7 @@
   --blank-color-static-content-black: var(--blank-color-base-black);
   --blank-color-static-bg-black: var(--blank-color-base-black);
   --blank-color-static-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.17 * 100%), transparent);
+  --blank-color-static-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-static-bg-white: var(--blank-color-base-white);
   --blank-color-static-content-primary: var(--blank-color-neutral-950);
   --blank-color-static-content-secondary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-50) * 100%), transparent);

@@ -3334,14 +3334,20 @@
                 "type": "VARIABLE_ALIAS",
                 "id": "VariableID:4:6"
               },
-              "opacity": 17
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
             },
             "414:0": {
               "color": {
                 "type": "VARIABLE_ALIAS",
                 "id": "VariableID:4:8"
               },
-              "opacity": 17
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
             }
           }
         },
@@ -4272,14 +4278,20 @@
                 "type": "VARIABLE_ALIAS",
                 "id": "VariableID:4:6"
               },
-              "opacity": 17
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
             },
             "414:0": {
               "color": {
                 "type": "VARIABLE_ALIAS",
                 "id": "VariableID:4:6"
               },
-              "opacity": 17
+              "opacity": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:32:143"
+              }
             }
           }
         },
