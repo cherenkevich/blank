@@ -16,3 +16,10 @@ so the sizes and border can be compared on the same image.
 Initials use Avatar-specific font sizes. Set `tone="always-inverted"` for
 white initials on black, or pass a palette color such as `tone="blue"` for
 white initials on its 500 shade. The tone applies when initials are shown.
+
+Use `tone="auto"` for a stable palette color based on the initials, whether
+supplied or derived from the name. One or two ASCII letters map to one of
+the nine palette colors at shade 500. Case does not affect the mapping.
+Other initials keep their text and use the default gray. Several sets of
+initials can share a color. The auto row in Storybook picks one or two
+random letters on mount and uses the same initials at every size.

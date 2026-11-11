@@ -2,7 +2,6 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 import type { AvatarProps } from './Avatar'
-import { avatarColors } from './avatarColors'
 import portrait1 from './portraits/portrait-01.jpg'
 import portrait2 from './portraits/portrait-02.jpg'
 import portrait3 from './portraits/portrait-03.jpg'
@@ -36,16 +35,22 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const sizes = ['xl', 'l', 'm', 's'] as const
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+function randomInitials() {
+  const length = Math.random() < 0.5 ? 1 : 2
+  return Array.from({ length }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('')
+}
 
 function AvatarMatrix({ name, src }: AvatarProps) {
   const [randomPortrait] = useState(() => portraits[Math.floor(Math.random() * portraits.length)])
   const portrait = src === 'random' ? randomPortrait : src
-  const [color] = useState(() => avatarColors[Math.floor(Math.random() * avatarColors.length)])
+  const [initials] = useState(randomInitials)
   const rows = [
     { src: portrait },
     {},
     { tone: 'always-inverted' },
-    { tone: color },
+    { tone: 'auto', initials },
     { src: portrait, hasBorder: true },
   ] as const
 
