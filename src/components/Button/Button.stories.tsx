@@ -62,21 +62,19 @@ function Examples() {
             <Button variant={variant} label="Disabled" disabled />
             <Button variant={variant} label="Loading" loading />
           </div>
-          {variant !== 'warning' && variant !== 'danger' && (
-            <div style={row}>
-              {iconSizes.map(size => (
-                <Button
-                  key={size}
-                  variant={variant}
-                  size={size}
-                  icon={<Icon src={size === 's' ? addSmall : add} />}
-                  aria-label="Add"
-                />
-              ))}
-              <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" disabled />
-              <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" loading />
-            </div>
-          )}
+          <div style={row}>
+            {iconSizes.map(size => (
+              <Button
+                key={size}
+                variant={variant}
+                size={size}
+                icon={<Icon src={size === 's' ? addSmall : add} />}
+                aria-label="Add"
+              />
+            ))}
+            <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" disabled />
+            <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" loading />
+          </div>
         </section>
       ))}
     </div>

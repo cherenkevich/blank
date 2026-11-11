@@ -9,9 +9,9 @@ Use an icon and an accessible name for an icon-only button. Text buttons
 support XS through L, with heights of 32, 40, 48, and 56 px. Icon buttons
 are square and support S through L. Both default to M and Primary.
 
-Primary, Secondary, Tertiary, and Floating are shared styles. The text
-button matrix also includes Warning and Danger. Floating uses the shared
-elevation tokens and a light surface in both themes.
+Both button forms share Primary, Secondary, Tertiary, Floating, Warning,
+and Danger, with the same colors and interaction states. Floating uses
+the shared elevation tokens and a light surface in both themes.
 
 Loading shows a centered Spinner that inherits the button's text color.
 The button is circular by default. Set `fullWidth` on a text button to
