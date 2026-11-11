@@ -1,19 +1,13 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import xl from './xl-initials.svg'
-import l from './l-initials.svg'
-import m from './m-initials.svg'
-import s from './s-initials.svg'
 import type { avatarColors } from './avatarColors'
 import './Avatar.css'
-
-const backgrounds = { xl, l, m, s }
 
 export type AvatarProps = {
   name: string
   src?: string
   initials?: string
-  size?: keyof typeof backgrounds
+  size?: 's' | 'm' | 'l' | 'xl'
   tone?: 'default' | 'always-inverted' | typeof avatarColors[number]
   decorative?: boolean
   hasBorder?: boolean
@@ -44,10 +38,7 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
       {showPhoto ? (
         <img className="blank-avatar__photo" src={src} alt="" onError={() => setFailedSrc(src)} />
       ) : (
-        <>
-          {tone === 'default' && <img className="blank-avatar__backdrop" src={backgrounds[size]} alt="" />}
-          <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
-        </>
+        <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
       )}
     </span>
   )

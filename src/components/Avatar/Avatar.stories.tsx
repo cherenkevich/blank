@@ -1,23 +1,45 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
+import type { AvatarProps } from './Avatar'
 import { avatarColors } from './avatarColors'
-import portrait from './fixtures/portrait.jpg'
+import portrait1 from './portraits/portrait-01.jpg'
+import portrait2 from './portraits/portrait-02.jpg'
+import portrait3 from './portraits/portrait-03.jpg'
+import portrait4 from './portraits/portrait-04.jpg'
+
+const portraits = [portrait1, portrait2, portrait3, portrait4]
+const portraitOptions = {
+  Random: 'random',
+  'Portrait 1': portrait1,
+  'Portrait 2': portrait2,
+  'Portrait 3': portrait3,
+  'Portrait 4': portrait4,
+}
 
 const meta = {
   title: 'Blank/Components/Avatar',
   component: Avatar,
   parameters: { layout: 'centered' },
-  args: { name: 'Alex Carter', src: portrait },
+  args: { name: 'Alex Carter', src: 'Random' },
+  argTypes: {
+    src: {
+      name: 'Portrait',
+      control: 'select',
+      options: Object.keys(portraitOptions),
+      mapping: portraitOptions,
+    },
+  },
 } satisfies Meta<typeof Avatar>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-
 const sizes = ['xl', 'l', 'm', 's'] as const
 
-function AvatarMatrix() {
+function AvatarMatrix({ name, src }: AvatarProps) {
+  const [randomPortrait] = useState(() => portraits[Math.floor(Math.random() * portraits.length)])
+  const portrait = src === 'random' ? randomPortrait : src
   const [color] = useState(() => avatarColors[Math.floor(Math.random() * avatarColors.length)])
   const rows = [
     { src: portrait },
@@ -30,10 +52,10 @@ function AvatarMatrix() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', placeItems: 'center', gap: 'var(--blank-spacing-16)' }}>
       {rows.flatMap((props, row) => sizes.map(size => (
-        <Avatar key={`${row}-${size}`} name="Alex Carter" size={size} {...props} />
+        <Avatar key={`${row}-${size}`} name={name} size={size} {...props} />
       )))}
     </div>
   )
 }
 
-export const Variants: Story = { render: () => <AvatarMatrix /> }
+export const Variants: Story = { render: args => <AvatarMatrix {...args} /> }
