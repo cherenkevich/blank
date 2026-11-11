@@ -1,5 +1,5 @@
 .blank-button {
-  --button-icon-size: var(--blank-spacing-24);
+  --button-icon-size: var(--button-line-height);
   --button-icon-offset: var(--blank-spacing-4);
   --button-height: var(--blank-spacing-48);
   --button-padding: var(--blank-spacing-20);
@@ -33,6 +33,11 @@
     transform var(--button-press-duration, 160ms) cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+.blank-button[data-size='m'] {
+  --button-icon-size: var(--blank-spacing-20);
+  --button-icon-offset: 3px;
+}
+
 .blank-button[data-size='l'] {
   --button-height: var(--blank-spacing-56);
   --button-padding: var(--blank-spacing-24);
@@ -42,7 +47,6 @@
 
 .blank-button[data-size='s'],
 .blank-button[data-size='xs'] {
-  --button-icon-size: var(--blank-spacing-20);
   --button-height: var(--blank-spacing-40);
   --button-padding: var(--blank-spacing-16);
   --button-gap: var(--blank-spacing-6);
@@ -50,7 +54,14 @@
   --button-line-height: var(--blank-typography-body-s-line-height);
 }
 
+.blank-button[data-size='s'] {
+  --button-icon-size: 18px;
+  --button-icon-offset: var(--blank-spacing-2);
+}
+
 .blank-button[data-size='xs'] {
+  --button-icon-size: var(--blank-spacing-16);
+  --button-icon-offset: var(--blank-spacing-1);
   --button-height: var(--blank-spacing-32);
   --button-padding: var(--blank-spacing-12);
   --button-gap: var(--blank-spacing-4);
@@ -137,6 +148,8 @@
 }
 
 .blank-button__icon {
+  --blank-icon-size: var(--button-icon-size);
+
   display: grid;
   place-items: center;
   flex: none;

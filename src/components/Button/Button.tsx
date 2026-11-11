@@ -6,11 +6,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'floating' | 
 export type ButtonSize = 'xs' | 's' | 'm' | 'l'
 
 type ButtonContent =
-  | { label: string; size?: ButtonSize; leadingIcon?: ReactNode; trailingIcon?: ReactNode; icon?: never }
-  | { label?: never; size?: Exclude<ButtonSize, 'xs'>; icon: ReactNode; 'aria-label': string; leadingIcon?: never; trailingIcon?: never }
+  | { label: string; leadingIcon?: ReactNode; trailingIcon?: ReactNode; icon?: never }
+  | { label?: never; icon: ReactNode; 'aria-label': string; leadingIcon?: never; trailingIcon?: never }
 
 export type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> & ButtonContent & {
   variant?: ButtonVariant
+  size?: ButtonSize
   loading?: boolean
   fullWidth?: boolean
 }

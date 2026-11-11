@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Icon } from '../Icon/Icon'
+import type { IconName } from '../Icon/Icon'
+import catalog from '../Icon/catalog.json'
 import { Button } from './Button'
-import type { ButtonSize, ButtonVariant } from './Button'
-import add from './fixtures/add.svg'
-import addSmall from './fixtures/add-small.svg'
-import chevron from './fixtures/chevron.svg'
-import chevronSmall from './fixtures/chevron-small.svg'
+import type { ButtonVariant } from './Button'
 
 const meta = {
   title: 'Blank/Components/Button',
@@ -18,65 +17,62 @@ type Story = StoryObj<typeof Button>
 
 const sizes = ['xs', 's', 'm', 'l'] as const
 const variants: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'floating', 'warning', 'danger']
-const iconSizes = ['s', 'm', 'l'] as const satisfies readonly ButtonSize[]
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
-function Icon({ src }: { src: string }) {
-  return (
-    <span style={{
-      inlineSize: '100%',
-      blockSize: '100%',
-      background: 'currentColor',
-      mask: `url("${src}") center no-repeat`,
-    }} />
-  )
-}
-
 function Examples() {
-  const [iconPositions] = useState(() => {
-    const positions = ['leading', 'trailing', 'none', 'leading', 'trailing', 'none']
+  const [examples] = useState(() => {
+    const positions = ['leading', 'trailing', 'leading', 'trailing', 'leading', 'trailing']
     for (let index = positions.length - 1; index > 0; index--) {
       const swap = Math.floor(Math.random() * (index + 1))
       const position = positions[index]
       positions[index] = positions[swap]
       positions[swap] = position
     }
-    return positions
+    const availableIcons = Object.keys(catalog) as IconName[]
+    return variants.map((variant, index) => {
+      const [name] = availableIcons.splice(Math.floor(Math.random() * availableIcons.length), 1)
+      return { variant, name, position: positions[index] }
+    })
   })
 
   return (
     <div style={{ display: 'grid', gap: 'var(--blank-spacing-24)' }}>
-      {variants.map((variant, index) => (
-        <section key={variant} aria-label={variant} style={{ display: 'grid', gap: 'var(--blank-spacing-8)' }}>
-          <div style={row}>
-            {sizes.map(size => (
-              <Button
-                key={size}
-                variant={variant}
-                size={size}
-                label="Button"
-                leadingIcon={iconPositions[index] === 'leading' && <Icon src={size === 'xs' || size === 's' ? addSmall : add} />}
-                trailingIcon={iconPositions[index] === 'trailing' && <Icon src={size === 'xs' || size === 's' ? chevronSmall : chevron} />}
-              />
-            ))}
-            <Button variant={variant} label="Disabled" disabled />
-            <Button variant={variant} label="Loading" loading />
-          </div>
-          <div style={row}>
-            {iconSizes.map(size => (
-              <Button
-                key={size}
-                variant={variant}
-                size={size}
-                icon={<Icon src={size === 's' ? addSmall : add} />}
-                aria-label="Add"
-              />
-            ))}
-            <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" disabled />
-            <Button variant={variant} icon={<Icon src={add} />} aria-label="Add" loading />
-          </div>
-        </section>
-      ))}
+      {examples.map(({ variant, name, position }) => {
+        const icon = <Icon name={name} variant="stroke" />
+        const label = catalog[name].sourceName
+
+        return (
+          <section key={variant} aria-label={variant} style={{ display: 'grid', gap: 'var(--blank-spacing-8)' }}>
+            <div style={row}>
+              {sizes.map(size => (
+                <Button
+                  key={size}
+                  variant={variant}
+                  size={size}
+                  label="Button"
+                  leadingIcon={position === 'leading' && icon}
+                  trailingIcon={position === 'trailing' && icon}
+                />
+              ))}
+              <Button variant={variant} label="Disabled" disabled />
+              <Button variant={variant} label="Loading" loading />
+            </div>
+            <div style={row}>
+              {sizes.map(size => (
+                <Button
+                  key={size}
+                  variant={variant}
+                  size={size}
+                  icon={icon}
+                  aria-label={label}
+                />
+              ))}
+              <Button variant={variant} icon={icon} aria-label={label} disabled />
+              <Button variant={variant} icon={icon} aria-label={label} loading />
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }
