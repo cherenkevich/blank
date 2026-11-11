@@ -7,6 +7,9 @@ on the web.
 
 ## Foundations
 
+- Load the same self-hosted Inter font in the frontend and Storybook preview.
+  The font files and SIL Open Font License live in `src/fonts/`.
+
 - Preserve the names, modes, and aliases of Figma Variables in the source
   snapshot. Regenerate the CSS when the snapshot changes. See the
   [token workflow](README.md#design-tokens).
@@ -16,6 +19,7 @@ on the web.
 - Use the shared opacity tokens for component states.
 - Use the Figma effect styles in `src/tokens/shadows.css` for elevation.
   Both the frontend and Storybook load these shared shadow tokens.
+- Render Accent in uppercase wherever its tracking is applied.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
   details available for inspection.
@@ -26,8 +30,10 @@ on the web.
 - Keep the React component, its CSS, and its stories together under
   `src/components/`. Use a native HTML control where it provides the required
   semantics and keyboard behavior.
-- In Storybook, cover supported sizes and states in both themes. Check the
-  appearance against Figma and verify keyboard and touch interaction separately.
+- Give each component one Storybook page. Group its sizes, states, and
+  representative combinations in compact matrices or sections. Use the
+  shared Dark mode Toggle in the upper-right corner to check both themes.
+  Check the appearance against Figma and verify keyboard and touch separately.
 
 ## Interaction
 
@@ -36,7 +42,7 @@ on the web.
 - Let motion communicate the change in state. Use short, interruptible
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
-- Radio, Checkbox, and Toggle scale their visible control to 95% on press.
+- Radio and Checkbox scale their visible control to 95% on press.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled
   controls and when reduced motion is requested.
@@ -51,5 +57,8 @@ on the web.
 - [Checkbox](docs/components/checkbox.md)
 - [Spinner](docs/components/spinner.md)
 - [Indicator](docs/components/indicator.md)
+- [Avatar](docs/components/avatar.md)
+- [Badge](docs/components/badge.md)
 - [Segments](docs/components/segments.md)
+- [Button](docs/components/button.md)
 - [Decision log](docs/decisions.md)

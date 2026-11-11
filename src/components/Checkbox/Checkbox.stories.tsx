@@ -11,8 +11,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-
 function SelectionExample() {
   const [email, setEmail] = useState(true)
   const [sms, setSms] = useState(false)
@@ -30,21 +28,16 @@ function SelectionExample() {
   )
 }
 
-export const MixedSelection: Story = { render: () => <SelectionExample /> }
-
 export const Variants: Story = {
   render: () => (
-    <>
-      {(['light', 'dark'] as const).map(theme => (
-        <div key={theme} data-theme={theme} style={{ background: 'var(--blank-color-layer-page)', padding: 'var(--blank-spacing-16)', display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-8)' }}>
-          <Checkbox label="Unchecked" />
-          <Checkbox label="Checked" defaultChecked />
-          <Checkbox label="Mixed" indeterminate />
-          <Checkbox label="Disabled unchecked" disabled />
-          <Checkbox label="Disabled checked" disabled defaultChecked />
-          <Checkbox label="Disabled mixed" disabled indeterminate />
-        </div>
-      ))}
-    </>
+    <div style={{ padding: 'var(--blank-spacing-16)', display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-8)' }}>
+      <Checkbox label="Unchecked" />
+      <Checkbox label="Checked" defaultChecked />
+      <Checkbox label="Mixed" indeterminate />
+      <Checkbox label="Disabled unchecked" disabled />
+      <Checkbox label="Disabled checked" disabled defaultChecked />
+      <Checkbox label="Disabled mixed" disabled indeterminate />
+      <SelectionExample />
+    </div>
   ),
 }

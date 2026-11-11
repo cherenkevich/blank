@@ -4,7 +4,7 @@ import './Spinner.css'
 
 export type SpinnerProps = {
   size?: SpinnerSize
-  tone?: 'default' | 'neutral'
+  tone?: 'default' | 'neutral' | 'inherit'
   label?: string
   decorative?: boolean
 }

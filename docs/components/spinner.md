@@ -13,3 +13,6 @@ for assistive technology.
 
 Use the same size beside text of the corresponding font size. Storybook
 shows the six sizes in both tones on one page.
+
+Use `tone="inherit"` inside a control when the spinner should take the
+control's foreground color. Button uses it for its loading state.

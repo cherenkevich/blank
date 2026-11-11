@@ -131,6 +131,7 @@ export default function TokenCatalog({ theme }: { theme: 'light' | 'dark' }) {
                       fontWeight: property(variant.weight),
                       lineHeight: property(variant.line),
                       letterSpacing: property(variant.tracking),
+                      textTransform: group === 'typography/accent' ? 'uppercase' : undefined,
                       fontVariantNumeric: variant.numeric ? 'tabular-nums' : undefined,
                     }}>{variant.numeric ? 'Invoice 0123456789 · 1,280.50' : 'The quick brown fox jumps over the lazy dog.'}</p>
                   </div>

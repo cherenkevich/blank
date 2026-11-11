@@ -2,8 +2,9 @@ import { useState } from 'react'
 import TokenCatalog from './TokenCatalog'
 import './App.css'
 
-export default function App() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+export default function App({ previewTheme }: { previewTheme?: 'light' | 'dark' }) {
+  const [localTheme, setTheme] = useState<'light' | 'dark'>('light')
+  const theme = previewTheme ?? localTheme
 
   return (
     <div className="token-demo" data-theme={theme}>
@@ -14,15 +15,17 @@ export default function App() {
             <h1>Token playground</h1>
             <p>Explore the colors, type, spacing, and shapes that make up Blank.</p>
           </div>
-          <fieldset className="token-demo__theme">
-            <legend>Preview theme</legend>
-            {(['light', 'dark'] as const).map(option => (
-              <label key={option}>
-                <input type="radio" name="blank-theme" checked={theme === option} onChange={() => setTheme(option)} />
-                {option === 'light' ? 'Light' : 'Dark'}
-              </label>
-            ))}
-          </fieldset>
+          {previewTheme === undefined && (
+            <fieldset className="token-demo__theme">
+              <legend>Preview theme</legend>
+              {(['light', 'dark'] as const).map(option => (
+                <label key={option}>
+                  <input type="radio" name="blank-theme" checked={theme === option} onChange={() => setTheme(option)} />
+                  {option === 'light' ? 'Light' : 'Dark'}
+                </label>
+              ))}
+            </fieldset>
+          )}
         </header>
 
         <TokenCatalog theme={theme} />

@@ -8,3 +8,7 @@ component-specific behavior in its notes under docs/components/. Use
 docs/decisions.md for decisions whose reasoning will matter later. Update the
 relevant section in the same change and summarize the outcome and why it was
 chosen. Keep chat transcripts and routine edits out of the decision log.
+
+Deploy completed changes to production by default using `scripts/deploy.sh`.
+Verify the release before reporting completion. Skip deployment when the user
+asks to keep the change local.

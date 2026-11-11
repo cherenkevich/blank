@@ -42,3 +42,5 @@
 @keyframes blank-spinner-rotate {
   to { stroke-dashoffset: -4; }
 }
+
+.blank-spinner[data-tone='inherit'] { color: inherit; }

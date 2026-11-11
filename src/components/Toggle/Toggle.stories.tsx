@@ -18,7 +18,6 @@ export const Variants: Story = {
       gridTemplateColumns: 'repeat(2, auto)',
       gap: 'var(--blank-spacing-12)',
       padding: 'var(--blank-spacing-16)',
-      background: 'var(--blank-color-layer-page)',
     }}>
       {(['m', 's'] as const).map(size => (
         <div key={size} style={{ display: 'grid', gap: 'var(--blank-spacing-8)' }}>

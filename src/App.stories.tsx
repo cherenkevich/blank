@@ -7,4 +7,8 @@ const meta = {
 } satisfies Meta<typeof App>
 
 export default meta
-export const Default: StoryObj<typeof meta> = {}
+export const Default: StoryObj<typeof meta> = {
+  render: (args, { globals }) => (
+    <App {...args} previewTheme={globals.blankTheme === 'dark' ? 'dark' : 'light'} />
+  ),
+}

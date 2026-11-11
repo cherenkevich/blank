@@ -1,0 +1,193 @@
+.blank-button {
+  --button-icon-size: var(--blank-spacing-24);
+  --button-icon-offset: var(--blank-spacing-4);
+  --button-height: var(--blank-spacing-48);
+  --button-padding: var(--blank-spacing-20);
+  --button-gap: var(--blank-spacing-8);
+  --button-font-size: var(--blank-typography-body-m-font-size);
+  --button-line-height: var(--blank-typography-body-m-line-height);
+  --button-background: var(--blank-color-bg-action-primary);
+  --button-active: var(--blank-color-bg-active-action-primary);
+  --button-ink: var(--blank-color-static-content-inverted-primary);
+  --button-disabled-background: var(--blank-color-bg-neutral-secondary);
+  --button-disabled-ink: var(--blank-color-content-tertiary);
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-block-size: var(--button-height);
+  min-inline-size: var(--button-height);
+  max-inline-size: 100%;
+  padding: 0 var(--button-padding);
+  border: 0;
+  border-radius: var(--blank-radius-full);
+  color: var(--button-ink);
+  background: var(--button-background);
+  font: 500 var(--button-font-size)/var(--button-line-height) var(--blank-font-family-body), system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms ease, color 100ms ease, box-shadow 100ms ease,
+    transform var(--button-press-duration, 160ms) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.blank-button[data-size='l'] {
+  --button-height: var(--blank-spacing-56);
+  --button-padding: var(--blank-spacing-24);
+  --button-font-size: var(--blank-typography-body-l-font-size);
+  --button-line-height: var(--blank-typography-body-l-line-height);
+}
+
+.blank-button[data-size='s'],
+.blank-button[data-size='xs'] {
+  --button-icon-size: var(--blank-spacing-20);
+  --button-height: var(--blank-spacing-40);
+  --button-padding: var(--blank-spacing-16);
+  --button-gap: var(--blank-spacing-6);
+  --button-font-size: var(--blank-typography-body-s-font-size);
+  --button-line-height: var(--blank-typography-body-s-line-height);
+}
+
+.blank-button[data-size='xs'] {
+  --button-height: var(--blank-spacing-32);
+  --button-padding: var(--blank-spacing-12);
+  --button-gap: var(--blank-spacing-4);
+}
+
+.blank-button:is([data-icon-only], [data-loading]) {
+  inline-size: var(--button-height);
+  padding-inline: 0;
+}
+
+.blank-button[data-full-width]:not([data-icon-only]) {
+  inline-size: 100%;
+}
+
+.blank-button[data-variant='secondary'] {
+  --button-background: var(--blank-color-bg-neutral-secondary);
+  --button-active: var(--blank-color-bg-active-neutral-secondary);
+  --button-ink: var(--blank-color-content-primary);
+}
+
+.blank-button[data-variant='tertiary'] {
+  --button-background: transparent;
+  --button-active: var(--blank-color-bg-active-action-secondary);
+  --button-ink: var(--blank-color-content-action-primary);
+  --button-active-ink: var(--blank-color-content-active-action-primary);
+  --button-disabled-background: transparent;
+}
+
+.blank-button[data-variant='floating'] {
+  --button-background: var(--blank-color-static-bg-white);
+  --button-active: var(--button-background);
+  --button-ink: var(--blank-color-static-content-primary);
+  --button-disabled-background: var(--button-background);
+  --button-disabled-ink: var(--blank-color-static-content-tertiary);
+  --button-shadow: var(--blank-shadow-elevation-m);
+  --button-active-shadow: var(--blank-shadow-elevation-s);
+  box-shadow: var(--button-shadow);
+}
+
+.blank-button[data-variant='warning'] {
+  --button-background: var(--blank-color-bg-warning-primary);
+  --button-active: var(--blank-color-bg-active-warning-primary);
+}
+
+.blank-button[data-variant='danger'] {
+  --button-background: var(--blank-color-bg-danger-primary);
+  --button-active: var(--blank-color-bg-active-danger-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-button:enabled:hover {
+    color: var(--button-active-ink, var(--button-ink));
+    background: var(--button-active);
+    box-shadow: var(--button-active-shadow, none);
+  }
+}
+
+.blank-button:enabled:active {
+  color: var(--button-active-ink, var(--button-ink));
+  background: var(--button-active);
+  box-shadow: var(--button-active-shadow, none);
+}
+
+.blank-button:focus-visible {
+  outline: 2px solid var(--blank-color-border-action-primary);
+  outline-offset: 2px;
+}
+
+.blank-button:disabled {
+  cursor: default;
+}
+
+.blank-button:disabled:not([data-loading]) {
+  color: var(--button-disabled-ink);
+  background: var(--button-disabled-background);
+  box-shadow: var(--button-active-shadow, none);
+}
+
+.blank-button__content {
+  display: flex;
+  align-items: center;
+  gap: var(--button-gap);
+  min-inline-size: 0;
+}
+
+.blank-button__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+}
+
+.blank-button__icon > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.blank-button__icon--leading {
+  margin-inline-start: calc(-1 * var(--button-icon-offset));
+}
+
+.blank-button__icon--trailing {
+  margin-inline-end: calc(-1 * var(--button-icon-offset));
+}
+
+.blank-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blank-button[data-loading] .blank-button__content {
+  display: none;
+}
+
+.blank-button__loading {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-button:enabled:active {
+    --button-press-duration: 100ms;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blank-button { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .blank-button { border: 1px solid ButtonText; }
+  .blank-button:disabled:not([data-loading]) { border-color: GrayText; }
+  .blank-button:focus-visible { outline-color: Highlight; }
+}

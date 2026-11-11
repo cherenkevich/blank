@@ -5,7 +5,9 @@
   --toggle-track-padding: var(--blank-spacing-2);
   --toggle-travel: calc(var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding));
   --toggle-track-off: var(--blank-color-bg-neutral-secondary-dark);
-  --toggle-track-on: var(--blank-color-green-500);
+  --toggle-track-on: var(--blank-color-bg-positive-primary);
+  --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-base-black) 8%);
+  --toggle-track-on-hover: var(--blank-color-bg-active-positive-primary);
   --toggle-easing: cubic-bezier(0.23, 1, 0.32, 1);
 
   display: inline-flex;
@@ -95,11 +97,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blank-toggle:hover .blank-toggle__input:not(:checked):enabled + .blank-toggle__track:not([data-dragging]) {
-    background: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-base-black) 8%);
+    background: var(--toggle-track-off-hover);
   }
 
   .blank-toggle:hover .blank-toggle__input:checked:enabled + .blank-toggle__track:not([data-dragging]) {
-    background: var(--blank-color-green-600);
+    background: var(--toggle-track-on-hover);
   }
 }
 
@@ -132,9 +134,9 @@
 }
 
 .blank-toggle__track[data-dragging='on'] {
-  background: var(--toggle-track-on);
+  background: var(--toggle-track-on-hover);
 }
 
 .blank-toggle__track[data-dragging='off'] {
-  background: var(--toggle-track-off);
+  background: var(--toggle-track-off-hover);
 }

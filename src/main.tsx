@@ -1,3 +1,4 @@
+import './fonts/inter.css'
 import './tokens/tokens.css'
 import './tokens/shadows.css'
 
