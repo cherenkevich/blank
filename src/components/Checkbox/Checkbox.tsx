@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { ComponentPropsWithoutRef } from 'react'
+import { Icon } from '../Icon/Icon'
 import './Checkbox.css'
 
 export type CheckboxProps = { indeterminate?: boolean } & Pick<ComponentPropsWithoutRef<'input'>,
@@ -29,7 +30,14 @@ export function Checkbox({ label, indeterminate = false, onChange, ...inputProps
             onChange?.(event)
           }}
         />
-        <span className="blank-checkbox__indicator" aria-hidden="true" />
+        <span className="blank-checkbox__indicator" aria-hidden="true">
+          <span className="blank-checkbox__mark blank-checkbox__mark--checked">
+            <Icon name="checkmark-2-small" variant="stroke" />
+          </span>
+          <span className="blank-checkbox__mark blank-checkbox__mark--mixed">
+            <Icon name="minus-small" variant="stroke" />
+          </span>
+        </span>
       </span>
       {label && <span>{label}</span>}
     </label>
