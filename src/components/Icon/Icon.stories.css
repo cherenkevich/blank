@@ -1,0 +1,115 @@
+.blank-icon-catalog {
+  display: grid;
+  grid-template-columns: minmax(var(--blank-spacing-16), 1fr) minmax(0, 72rem) minmax(var(--blank-spacing-16), 1fr);
+  gap: var(--blank-spacing-12) 0;
+  padding-block: var(--blank-spacing-64) var(--blank-spacing-16);
+}
+
+.blank-icon-catalog > * {
+  grid-column: 2;
+}
+
+.blank-icon-catalog__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--blank-spacing-12);
+}
+
+.blank-icon-catalog__filters {
+  display: grid;
+  gap: var(--blank-spacing-12);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.blank-icon-catalog__filters > input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.blank-icon-catalog__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--blank-spacing-8);
+}
+
+.blank-icon-catalog__category {
+  position: relative;
+  display: flex;
+  flex: none;
+  max-inline-size: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-icon-catalog__category > input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  appearance: none;
+  clip-path: inset(50%);
+}
+
+.blank-icon-catalog__category > input:focus-visible + .blank-badge {
+  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline-offset: var(--blank-spacing-2);
+}
+
+.blank-icon-catalog__filters [role='tabpanel'][aria-labelledby]:empty {
+  display: none;
+}
+
+.blank-icon-catalog__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.blank-icon-catalog__filters input {
+  font: inherit;
+}
+
+.blank-icon-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: var(--blank-spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blank-icon-catalog__grid li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--blank-spacing-8);
+  padding: var(--blank-spacing-12) var(--blank-spacing-8);
+  border-radius: var(--blank-radius-s);
+  background: var(--blank-color-bg-neutral-secondary);
+  font-size: var(--blank-typography-body-xs-font-size);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.blank-icon-catalog__name {
+  color: var(--blank-color-content-secondary);
+}
+
+@media (max-width: 40rem) {
+  .blank-icon-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .blank-icon-catalog__filters input {
+    font-size: max(1rem, 16px);
+  }
+}

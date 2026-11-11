@@ -37,6 +37,17 @@ on the web.
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
 
+## Icon sizing
+
+- Use 24 × 24 px as the base size for interface icons. Use 48 × 48 px when
+  an icon serves as an illustration, such as in an empty state.
+- Next to text, use the line height as the starting size for the icon.
+  Keep the icon within that height. A 16 px text style with a 24 px line
+  height pairs with a 24 px icon.
+- Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
+  Scale the drawing and stroke together. At 16 × 16 px the default
+  stroke renders at about 1.17 px.
+
 ## Interaction
 
 - Give keyboard users a visible focus indicator.
@@ -65,4 +76,5 @@ on the web.
 - [Badge](docs/components/badge.md)
 - [Segments](docs/components/segments.md)
 - [Button](docs/components/button.md)
+- [Icon](docs/components/icon.md)
 - [Decision log](docs/decisions.md)

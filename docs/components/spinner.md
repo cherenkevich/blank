@@ -6,7 +6,8 @@ provides four sizes. The web scale extends it with XXS and XL. The sizes
 are XXS (12 px), XS (16 px), S (20 px), M (24 px), L (32 px), and XL (40 px).
 The default is M. Use the `tone` prop to choose Default or Neutral.
 
-The SVG circle follows the Figma proportions and uses the active theme.
+The SVG circle uses the active theme and the same default stroke as Icon,
+1.75 px at 24 × 24 px. The stroke scales with the drawing.
 The visible stroke travels around a fixed circle once every 800 ms. Reduced motion keeps it static. Pair a decorative spinner with
 visible loading text. A standalone spinner exposes its `label` as a status
 for assistive technology.

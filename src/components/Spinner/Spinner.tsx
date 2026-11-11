@@ -18,16 +18,16 @@ export function Spinner({ size = 'm', tone = 'default', label = 'Loading', decor
       role={decorative ? undefined : 'status'}
       aria-hidden={decorative || undefined}
     >
-      <svg className="blank-spinner__graphic" viewBox="0 0 32 32" aria-hidden="true">
+      <svg className="blank-spinner__graphic" viewBox="0 0 24 24" aria-hidden="true">
         <circle
           className="blank-spinner__arc"
-          cx="16"
-          cy="16"
-          r="12"
+          cx="12"
+          cy="12"
+          r="9"
           pathLength="4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeDasharray="3 1"
         />

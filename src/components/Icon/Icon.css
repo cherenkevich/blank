@@ -1,0 +1,17 @@
+.blank-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--blank-icon-size, var(--blank-spacing-24));
+  block-size: var(--blank-icon-size, var(--blank-spacing-24));
+  vertical-align: middle;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+@media (forced-colors: active) {
+  .blank-icon {
+    forced-color-adjust: none;
+  }
+}
