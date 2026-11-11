@@ -1,0 +1,5 @@
+<svg aria-hidden="false" role="img" aria-label="cards-chip, cards-stacked, pay" width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.25 8.75H3.75C2.64543 8.75 1.75 9.64543 1.75 10.75V17.25C1.75 18.3546 2.64543 19.25 3.75 19.25H15.25C16.3546 19.25 17.25 18.3546 17.25 17.25V10.75C17.25 9.64543 16.3546 8.75 15.25 8.75Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path>
+            <path d="M5.95642 8.16172L6.43395 5.4535C6.62576 4.36571 7.66308 3.63938 8.75087 3.83118L20.0762 5.82814C21.1639 6.01994 21.8903 7.05726 21.6985 8.14505L20.5698 14.5463C20.378 15.6341 19.3406 16.3604 18.2528 16.1686L17.502 16.0362" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"></path>
+            <rect x="4" y="12" width="3" height="2" rx="0.5" fill="currentColor"></rect>
+        </svg>

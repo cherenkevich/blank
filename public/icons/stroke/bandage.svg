@@ -1,0 +1,9 @@
+<svg aria-hidden="false" role="img" aria-label="bandage, plster, repair" width="24px" height="24px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.57738 12.7679L12.7679 4.57738C14.6055 2.73972 17.585 2.73972 19.4226 4.57738C21.2603 6.41504 21.2603 9.39448 19.4226 11.2321L11.2321 19.4226C9.39448 21.2603 6.41504 21.2603 4.57738 19.4226C2.73972 17.585 2.73972 14.6055 4.57738 12.7679Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M12 6L18 12" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M6 12L12 18" stroke="currentColor" stroke-width="1.5"></path>
+            <circle cx="11.9996" cy="10.0001" r="0.9" fill="currentColor"></circle>
+            <circle cx="9.99961" cy="12.0001" r="0.9" fill="currentColor"></circle>
+            <circle cx="13.9996" cy="12.0001" r="0.9" fill="currentColor"></circle>
+            <circle cx="11.9996" cy="14.0001" r="0.9" fill="currentColor"></circle>
+        </svg>
