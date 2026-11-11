@@ -37,8 +37,10 @@ on the web.
 
 ## Interaction
 
-- Give keyboard users a visible focus indicator. Gate hover feedback on
-  hover-capable pointers so a tap does not leave a hover style behind.
+- Give keyboard users a visible focus indicator.
+- Put every component `:hover` rule inside `@media (hover: hover)`. The
+  query may also require `(pointer: fine)`. Keep press and keyboard focus
+  feedback outside the hover query so it works with touch and keyboard input.
 - Let motion communicate the change in state. Use short, interruptible
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
