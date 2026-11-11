@@ -7,6 +7,11 @@ information that the tab text does not include.
 The default size is M. The [Figma component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=232-4080)
 sets the group heights for XS, S, M, and L to 32, 40, 48, and 56 px respectively.
 
+In size L, an item can include a `subline` below its label. It uses
+Body XS Compact Regular and the secondary content color. The indicator
+stays beside the main label. The track remains 56 px high, and each line
+truncates independently in Fill layouts.
+
 XS always uses the 6 px Indicator, including for numeric values. S defaults
 to the 16 px Indicator and supports the smaller variants. M and L default
 to 16 px and accept all Indicator sizes, including the 20 px count.

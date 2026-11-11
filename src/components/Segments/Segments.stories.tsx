@@ -14,6 +14,13 @@ const hugItems: Segment[] = [
   fillItems[1],
 ]
 
+const sublineItems: Segment[] = [
+  { ...hugItems[0], subline: 'Summary' },
+  { ...hugItems[1], subline: 'Last 7 days', indicator: { kind: 'text', value: 3, label: '3 updates' } },
+  { ...hugItems[2], subline: 'Preferences' },
+]
+const sublineFillItems = [sublineItems[0], sublineItems[2]]
+
 const sizes = ['xs', 's', 'm', 'l'] as const
 
 function randomizeExamples(hug: readonly Segment[]) {
@@ -71,6 +78,10 @@ function Examples(args: SegmentsProps) {
           <Segments {...args} label={`Project ${size}, fill`} size={size} layout="fill" items={fill} />
         </div>
       ))}
+      <div style={{ display: 'grid', gap: 8 }}>
+        <div><Segments {...args} label="Project L with sublines, hug" size="l" layout="hug" items={sublineItems} /></div>
+        <Segments {...args} label="Project L with sublines, fill" size="l" layout="fill" items={sublineFillItems} />
+      </div>
     </div>
   )
 }

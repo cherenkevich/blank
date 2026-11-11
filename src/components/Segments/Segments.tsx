@@ -7,6 +7,7 @@ import './Segments.css'
 export type Segment = {
   value: string
   label: string
+  subline?: string
   panel: ReactNode
   indicator?: IndicatorProps
   disabled?: boolean
@@ -121,23 +122,39 @@ export function Segments({
         onKeyDown={moveFocus}
       >
         <span ref={highlight} className="blank-segments__highlight" aria-hidden="true" hidden={selectedValue === undefined} />
-        {items.map((item, index) => (
-          <button
-            key={item.value}
-            className="blank-segments__tab"
-            type="button"
-            role="tab"
-            id={`${id}-tab-${index}`}
-            aria-controls={`${id}-panel-${index}`}
-            aria-selected={item === selected}
-            tabIndex={item === selected ? 0 : -1}
-            disabled={item.disabled}
-            onClick={event => select(item, event)}
-          >
-            <span className="blank-segments__label">{item.label}</span>
-            {!item.disabled && item.indicator && <Indicator {...item.indicator} size={getIndicatorSize(size, item.indicator.size)} />}
-          </button>
-        ))}
+        {items.map((item, index) => {
+          const subline = size === 'l' ? item.subline : undefined
+          const labelContent = (
+            <>
+              <span className="blank-segments__label">{item.label}</span>
+              {!item.disabled && item.indicator && (
+                <Indicator {...item.indicator} size={getIndicatorSize(size, item.indicator.size)} />
+              )}
+            </>
+          )
+
+          return (
+            <button
+              key={item.value}
+              className="blank-segments__tab"
+              type="button"
+              role="tab"
+              id={`${id}-tab-${index}`}
+              aria-controls={`${id}-panel-${index}`}
+              aria-selected={item === selected}
+              tabIndex={item === selected ? 0 : -1}
+              disabled={item.disabled}
+              onClick={event => select(item, event)}
+            >
+              {subline ? (
+                <span className="blank-segments__text">
+                  <span className="blank-segments__label-row">{labelContent}</span>
+                  <span className="blank-segments__subline">{subline}</span>
+                </span>
+              ) : labelContent}
+            </button>
+          )
+        })}
       </div>
       {items.map((item, index) => (
         <div
