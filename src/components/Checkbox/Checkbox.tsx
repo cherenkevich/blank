@@ -1,9 +1,13 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { SelectionInputProps } from '../selection/types'
-import '../selection/selection.css'
+import type { ComponentPropsWithoutRef } from 'react'
 import './Checkbox.css'
 
-export type CheckboxProps = SelectionInputProps & { indeterminate?: boolean }
+export type CheckboxProps = { indeterminate?: boolean } & Pick<ComponentPropsWithoutRef<'input'>,
+  'id' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'disabled' | 'required' | 'onChange' | 'aria-describedby'
+> & (
+  | { label: string; 'aria-label'?: never }
+  | { label?: never; 'aria-label': string }
+)
 
 export function Checkbox({ label, indeterminate = false, onChange, ...inputProps }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -13,19 +17,19 @@ export function Checkbox({ label, indeterminate = false, onChange, ...inputProps
   }, [indeterminate])
 
   return (
-    <label className="blank-selection blank-checkbox">
-      <span className="blank-selection__control">
+    <label className="blank-checkbox">
+      <span className="blank-checkbox__control">
         <input
           {...inputProps}
           ref={inputRef}
-          className="blank-selection__input"
+          className="blank-checkbox__input"
           type="checkbox"
           onChange={event => {
             event.currentTarget.indeterminate = indeterminate
             onChange?.(event)
           }}
         />
-        <span className="blank-selection__indicator" aria-hidden="true" />
+        <span className="blank-checkbox__indicator" aria-hidden="true" />
       </span>
       {label && <span>{label}</span>}
     </label>

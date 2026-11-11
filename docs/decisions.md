@@ -24,3 +24,9 @@ The first component was initially called Switcher in code. We renamed it
 Toggle to match Figma and use the same name in React and Storybook. Its
 [component notes](components/toggle.md) record the behavior we refined on
 mobile.
+
+## Keep Radio and Checkbox self-contained
+
+Each control owns its input props and CSS in its component folder. The
+small amount of duplicated code keeps either control independently editable
+while both continue to use the same design tokens and interaction rules.

@@ -1,24 +1,113 @@
 .blank-radio {
-  --selection-radius: var(--blank-radius-full);
   --radio-selected: url('./checked.svg');
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--blank-spacing-8);
+  color: var(--blank-color-content-primary);
+  font-family: var(--blank-typography-body-m-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight);
+  line-height: var(--blank-typography-body-m-line-height);
+  letter-spacing: var(--blank-typography-body-m-letter-spacing);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.blank-radio .blank-selection__input:checked + .blank-selection__indicator {
+.blank-radio__control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--blank-spacing-24);
+  block-size: var(--blank-spacing-24);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.blank-radio__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.blank-radio__indicator {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--blank-spacing-20);
+  block-size: var(--blank-spacing-20);
+  border: var(--blank-stroke-m) solid var(--blank-color-border-neutral-primary);
+  border-radius: var(--blank-radius-full);
+}
+
+.blank-radio__input:disabled + .blank-radio__indicator {
+  border-color: transparent;
+  background: var(--blank-color-bg-neutral-secondary);
+}
+
+.blank-radio:has(.blank-radio__input:disabled) {
+  color: var(--blank-color-content-tertiary);
+  cursor: default;
+}
+
+.blank-radio__input:focus-visible + .blank-radio__indicator {
+  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline-offset: var(--blank-spacing-2);
+}
+
+.blank-radio:active .blank-radio__input:enabled + .blank-radio__indicator {
+  border-color: var(--blank-color-border-active-neutral-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-radio__indicator {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-radio:active .blank-radio__input:enabled + .blank-radio__indicator {
+    transform: scale(0.95);
+    transition-duration: 100ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-radio:hover .blank-radio__input:enabled + .blank-radio__indicator {
+    border-color: var(--blank-color-border-active-neutral-primary);
+  }
+}
+
+@media (forced-colors: active) {
+  .blank-radio__input {
+    opacity: 1;
+  }
+
+  .blank-radio__indicator {
+    visibility: hidden;
+  }
+}
+
+.blank-radio .blank-radio__input:checked + .blank-radio__indicator {
   border: 0;
   /* The exported artwork has 2 px of transparent space around the 20 px circle. */
   background: var(--radio-selected) center / var(--blank-spacing-24) no-repeat;
 }
 
-.blank-radio .blank-selection__input:checked:disabled + .blank-selection__indicator {
+.blank-radio .blank-radio__input:checked:disabled + .blank-radio__indicator {
   --radio-selected: url('./checked-disabled.svg');
 }
 
-.blank-radio:active .blank-selection__input:checked:enabled + .blank-selection__indicator {
+.blank-radio:active .blank-radio__input:checked:enabled + .blank-radio__indicator {
   --radio-selected: url('./checked-active.svg');
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .blank-radio:hover .blank-selection__input:checked:enabled + .blank-selection__indicator {
+  .blank-radio:hover .blank-radio__input:checked:enabled + .blank-radio__indicator {
     --radio-selected: url('./checked-active.svg');
   }
 }
