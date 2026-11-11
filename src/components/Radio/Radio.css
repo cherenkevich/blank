@@ -1,6 +1,4 @@
 .blank-radio {
-  --radio-selected: url('./checked.svg');
-
   display: inline-flex;
   align-items: flex-start;
   gap: var(--blank-spacing-8);
@@ -37,9 +35,8 @@
 }
 
 .blank-radio__indicator {
+  position: relative;
   box-sizing: border-box;
-  display: grid;
-  place-items: center;
   inline-size: var(--blank-spacing-20);
   block-size: var(--blank-spacing-20);
   border: var(--blank-stroke-m) solid var(--blank-color-border-neutral-primary);
@@ -94,20 +91,34 @@
 
 .blank-radio .blank-radio__input:checked + .blank-radio__indicator {
   border: 0;
-  /* The exported artwork has 2 px of transparent space around the 20 px circle. */
-  background: var(--radio-selected) center / var(--blank-spacing-24) no-repeat;
+  background: var(--blank-color-bg-action-primary);
+}
+
+.blank-radio__input:checked + .blank-radio__indicator::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: var(--blank-spacing-8);
+  block-size: var(--blank-spacing-8);
+  border-radius: var(--blank-radius-full);
+  background: var(--blank-color-static-bg-white);
 }
 
 .blank-radio .blank-radio__input:checked:disabled + .blank-radio__indicator {
-  --radio-selected: url('./checked-disabled.svg');
+  background: var(--blank-color-static-bg-neutral-secondary);
+}
+
+.blank-radio__input:checked:disabled + .blank-radio__indicator::after {
+  background: var(--blank-color-static-content-tertiary);
 }
 
 .blank-radio:active .blank-radio__input:checked:enabled + .blank-radio__indicator {
-  --radio-selected: url('./checked-active.svg');
+  background: var(--blank-color-bg-active-action-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .blank-radio:hover .blank-radio__input:checked:enabled + .blank-radio__indicator {
-    --radio-selected: url('./checked-active.svg');
+    background: var(--blank-color-bg-active-action-primary);
   }
 }
