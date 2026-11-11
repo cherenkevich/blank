@@ -22,5 +22,10 @@ The gap from the label to Indicator is 6, 6, 5, and 4 px.
 The Badge Variants story collects all examples on one page.
 
 Pass `onClick` to make a text or icon-only Badge a native button. A
-dismissible text Badge keeps its separate remove button. Both actions
-scale to 97% on press and return in 160 ms. Reduced motion skips the scale.
+dismissible text Badge keeps its separate remove button. Both actions use
+a background tint on press to keep the shape and hit area steady.
+
+When a Badge is the visible label for a native radio or checkbox, place
+it directly inside the input's wrapping label. The press tint appears
+immediately and fades out over 100 ms on release. The tone can switch
+immediately while the tint fades. Reduced motion skips the fade.

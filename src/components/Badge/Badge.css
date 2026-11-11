@@ -1,3 +1,9 @@
+@property --blank-badge-press-tint {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 .blank-badge {
   --badge-height: 28px;
   --badge-padding: var(--blank-spacing-10);
@@ -23,7 +29,7 @@
   padding: 0 var(--badge-padding);
   border: 0;
   border-radius: var(--blank-radius-full);
-  background: var(--badge-surface);
+  background: color-mix(in srgb, var(--badge-surface), var(--badge-ink) var(--blank-badge-press-tint, 0%));
   color: var(--badge-ink);
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--badge-font-size);
@@ -160,15 +166,19 @@ button.blank-badge:focus-visible,
 
 @media (prefers-reduced-motion: no-preference) {
   button.blank-badge,
-  .blank-badge__dismiss {
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  label:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
+    transition: --blank-badge-press-tint 100ms cubic-bezier(0.23, 1, 0.32, 1);
   }
+}
 
-  button.blank-badge:active,
-  .blank-badge__dismiss:active {
-    transform: scale(0.97);
-    transition-duration: 100ms;
-  }
+button.blank-badge:active,
+label:active:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
+  --blank-badge-press-tint: 10%;
+  transition-duration: 0s;
+}
+
+.blank-badge__dismiss:active {
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 .blank-badge[data-tone='always-inverted'] > .blank-badge__indicator > .blank-indicator[data-kind='dot'] {
