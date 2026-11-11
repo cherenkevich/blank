@@ -1,0 +1,136 @@
+.blank-segments {
+  --segments-inset: var(--blank-spacing-2);
+  --segments-tab-padding: var(--blank-spacing-24);
+  --segments-height: var(--blank-spacing-48);
+  --segments-radius: var(--blank-radius-l);
+  --segments-tab-radius: var(--blank-radius-m);
+  --segments-gap: var(--blank-spacing-6);
+  --segments-font-size: var(--blank-typography-body-m-font-size);
+  --segments-line-height: var(--blank-typography-body-m-line-height-compact);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding: var(--segments-inset);
+  gap: var(--segments-inset);
+  min-block-size: var(--segments-height);
+  border-radius: var(--segments-radius);
+  background: var(--blank-color-bg-neutral-secondary);
+}
+
+.blank-segments[data-layout='fill'] {
+  display: grid;
+  inline-size: 100%;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.blank-segments[data-size='xs'] {
+  --segments-tab-padding: var(--blank-spacing-12);
+  --segments-height: var(--blank-spacing-32);
+  --segments-radius: var(--blank-radius-s);
+  --segments-tab-radius: var(--blank-radius-xs);
+  --segments-gap: var(--blank-spacing-4);
+  --segments-font-size: var(--blank-typography-body-xs-font-size);
+  --segments-line-height: var(--blank-typography-body-xs-line-height-compact);
+}
+
+.blank-segments[data-size='s'] {
+  --segments-tab-padding: var(--blank-spacing-16);
+  --segments-height: var(--blank-spacing-40);
+  --segments-radius: var(--blank-radius-m);
+  --segments-tab-radius: var(--blank-radius-s);
+  --segments-gap: var(--blank-spacing-4);
+  --segments-font-size: var(--blank-typography-body-s-font-size);
+  --segments-line-height: var(--blank-typography-body-s-line-height-compact);
+}
+
+.blank-segments[data-size='l'] {
+  --segments-height: var(--blank-spacing-56);
+}
+
+.blank-segments__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--segments-gap);
+  min-inline-size: 0;
+  padding: 0 var(--segments-tab-padding);
+  border: 0;
+  border-radius: var(--segments-tab-radius);
+  background: transparent;
+  color: var(--blank-color-content-primary);
+  font: 500 var(--segments-font-size)/var(--segments-line-height) var(--blank-font-family-body), system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-segments[data-layout='fill'] > .blank-segments__tab {
+  padding-inline: min(var(--segments-tab-padding), 15%);
+}
+
+.blank-segments__highlight {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: left center;
+  border-radius: var(--segments-tab-radius);
+  background: var(--blank-color-layer-island);
+  box-shadow: var(--blank-shadow-elevation-s);
+}
+
+[data-theme='dark'] .blank-segments__highlight {
+  background: color-mix(
+    in srgb,
+    var(--blank-color-layer-island),
+    var(--blank-color-content-primary) 20%
+  );
+}
+
+.blank-segments__tab > :is(.blank-segments__label, .blank-indicator) {
+  opacity: var(--segments-content-opacity, 1);
+  transition: opacity 100ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-segments__tab[aria-selected='false']:enabled:hover {
+    --segments-content-opacity: var(--blank-opacity-80);
+  }
+}
+
+.blank-segments__tab[aria-selected='false']:enabled:active {
+  --segments-content-opacity: var(--blank-opacity-80);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blank-segments__tab > :is(.blank-segments__label, .blank-indicator) {
+    transition: none;
+  }
+}
+
+.blank-segments__tab:focus-visible {
+  outline: 2px solid var(--blank-color-border-action-primary);
+  outline-offset: -2px;
+}
+
+.blank-segments__tab:disabled {
+  color: var(--blank-color-content-tertiary);
+  cursor: default;
+}
+
+.blank-segments__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blank-segments__tab > .blank-indicator {
+  flex: none;
+}

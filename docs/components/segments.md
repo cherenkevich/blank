@@ -1,0 +1,40 @@
+# Segments
+
+Segments switches between related panels. Each item has a unique value, a
+visible text label, and a panel. An item can also show a trailing Indicator. Give the indicator a label when it conveys
+information that the tab text does not include.
+
+The default size is M. The [Figma component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=232-4080)
+sets the group heights for XS, S, M, and L to 32, 40, 48, and 56 px respectively.
+
+XS always uses the 6 px Indicator, including for numeric values. S defaults
+to the 16 px Indicator and supports the smaller variants. M and L default
+to 16 px and accept all Indicator sizes, including the 20 px count.
+The indicator is optional in every size and is hidden on disabled tabs.
+
+Hug is the default layout. It sizes each tab to its content and scrolls
+horizontally if the group outgrows its container. Fill divides the available
+width equally and truncates long labels visually when space is limited.
+
+The selected tab is the entry point for keyboard navigation. Left and right
+arrows move focus and wrap around, skipping disabled tabs. Home and End move
+to the first and last enabled tab. Enter and Space open the focused tab.
+Panels stay mounted so their contents keep their state when switching tabs.
+
+The 2 px track inset also sets the gap between tabs. Tab padding on each
+side is 12 px in XS, 16 px in S, and 24 px in M and L, with room to shrink
+in narrow Fill layouts.
+
+The active surface uses Shadow/Elevation S. On pointer activation it moves
+and resizes over 160 ms to match the new tab. Keyboard activation and
+reduced motion update the position immediately.
+
+On enabled, unselected tabs, the label and Indicator fade to 80% opacity
+on hover and on press. The fade takes 100 ms and is instant with
+reduced motion.
+
+In Dark mode, the active surface mixes the island color with 20% primary
+content color so the selected tab stands out from the track.
+
+Tab labels are not selectable, including in Safari. Text inside tab panels
+can still be selected and copied.

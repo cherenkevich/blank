@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Segments } from './Segments'
+import type { Segment, SegmentsProps } from './Segments'
+
+const fillItems: Segment[] = [
+  { value: 'overview', label: 'Overview', panel: null },
+  { value: 'settings', label: 'Settings', panel: null },
+]
+
+const hugItems: Segment[] = [
+  fillItems[0],
+  { value: 'activity', label: 'Activity', panel: null },
+  fillItems[1],
+]
+
+const sizes = ['xs', 's', 'm', 'l'] as const
+
+function randomizeExamples(hug: readonly Segment[]) {
+  const slots = sizes.length * (hug.length + fillItems.length)
+  const indicators: Segment['indicator'][] = [
+    { value: 'dot', size: 'xs', label: 'New updates' },
+    { value: 'dot', size: 's', label: 'New updates' },
+    { value: 'hidden', size: 's', label: 'New updates' },
+    { value: 'hidden', size: 'm', label: 'New updates' },
+    { value: Math.floor(Math.random() * 9) + 1, size: 's' },
+    { value: Math.floor(Math.random() * 90) + 10, size: 'm' },
+    { value: 100 + Math.floor(Math.random() * 100), size: 'm' },
+  ]
+  while (indicators.length < slots) indicators.push(undefined)
+
+  for (let index = indicators.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    const indicator = indicators[index]
+    indicators[index] = indicators[swap]
+    indicators[swap] = indicator
+  }
+
+  const disabledSlot = Math.floor(Math.random() * slots)
+  let slot = 0
+  const decorate = (item: Segment): Segment => ({
+    ...item,
+    indicator: indicators.pop(),
+    disabled: slot++ === disabledSlot,
+  })
+  return sizes.map(size => ({
+    size,
+    hug: hug.map(decorate),
+    fill: fillItems.map(decorate),
+  }))
+}
+
+const meta = {
+  title: 'Blank/Components/Segments',
+  component: Segments,
+  parameters: { layout: 'padded' },
+  args: { label: 'Project', items: hugItems },
+} satisfies Meta<typeof Segments>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+function Examples(args: SegmentsProps) {
+  const [examples] = useState(() => randomizeExamples(args.items))
+
+  return (
+    <div style={{ display: 'grid', gap: 24, maxWidth: 560 }}>
+      {examples.map(({ size, hug, fill }) => (
+        <div key={size} style={{ display: 'grid', gap: 8 }}>
+          <div><Segments {...args} label={`Project ${size}, hug`} size={size} layout="hug" items={hug} /></div>
+          <Segments {...args} label={`Project ${size}, fill`} size={size} layout="fill" items={fill} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export const Variants: Story = {
+  render: args => <Examples {...args} />,
+}

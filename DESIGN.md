@@ -13,6 +13,9 @@ on the web.
 - Use semantic color roles in components, such as
   `--blank-color-content-primary`. Themes change the role's value. The default
   is Light, and `data-theme="dark"` selects Dark.
+- Use the shared opacity tokens for component states.
+- Use the Figma effect styles in `src/tokens/shadows.css` for elevation.
+  Both the frontend and Storybook load these shared shadow tokens.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
   details available for inspection.
@@ -48,4 +51,5 @@ on the web.
 - [Checkbox](docs/components/checkbox.md)
 - [Spinner](docs/components/spinner.md)
 - [Indicator](docs/components/indicator.md)
+- [Segments](docs/components/segments.md)
 - [Decision log](docs/decisions.md)
