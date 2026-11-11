@@ -30,6 +30,8 @@ on the web.
 - Keep the React component, its CSS, and its stories together under
   `src/components/`. Use a native HTML control where it provides the required
   semantics and keyboard behavior.
+- Prefer CSS for styling, state feedback, and transitions that it can express.
+  Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - Give each component one Storybook page. Group its sizes, states, and
   representative combinations in compact matrices or sections. Use the
   shared Dark mode Toggle in the upper-right corner to check both themes.

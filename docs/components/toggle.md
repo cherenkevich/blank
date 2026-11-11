@@ -13,7 +13,8 @@ show the two sizes and on, off, and disabled states.
 The [React component](../../src/components/Toggle/Toggle.tsx) uses a native
 checkbox with switch semantics. Supply a visible `label` or an `aria-label` for
 a switch without visible text. Use `defaultChecked` for local state
-or `checked` with `onChange` when the parent owns the value.
+or `checked` with `onChange` when the parent owns the value. Clicks, taps, and
+keyboard activation use the native checkbox behavior.
 
 The [CSS](../../src/components/Toggle/Toggle.css) moves the thumb between the
 track ends in 160 ms with an ease-out curve. Rapid changes can reverse the
@@ -24,7 +25,7 @@ scale and moves it to the new position instantly. Keyboard focus has its own vis
 Mobile taps suppress the native gray flash. Selection is disabled on the track
 and thumb. The label remains selectable and copyable.
 
-Drag horizontally on the control to move the thumb. The track previews
-the state as the thumb crosses the midpoint. Release to
-commit the state through the native input. Vertical gestures
-can scroll the page, and a canceled drag restores the current state.
+JavaScript tracks horizontal drags so the thumb can follow the pointer.
+The track previews the state as the thumb crosses the midpoint. Release to
+commit the state through the native input. Vertical gestures can scroll the
+page, and a canceled drag restores the current state.
