@@ -39,8 +39,11 @@
   block-size: var(--toggle-height);
 }
 
-.blank-toggle__input {
+.blank-toggle__input:enabled {
   touch-action: pan-y pinch-zoom;
+}
+
+.blank-toggle__input {
   position: absolute;
   inset: 0;
   z-index: 1;

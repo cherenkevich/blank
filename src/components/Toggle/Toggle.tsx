@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
 import { dragCompression } from '../drag-compression'
 import './Toggle.css'
@@ -14,7 +14,7 @@ export type ToggleProps = ToggleInputProps & {
   | { label?: never; 'aria-label': string }
 )
 
-export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
+export function Toggle({ label, size = 'm', disabled, ...inputProps }: ToggleProps) {
   const trackRef = useRef<HTMLSpanElement>(null)
   const thumbRef = useRef<HTMLSpanElement>(null)
   const gesture = useRef<{ id: number; x: number; y: number; start: number; travel: number; width: number; direction: number; position: number; dragging: boolean } | null>(null)
@@ -26,11 +26,21 @@ export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
     trackRef.current?.removeAttribute('data-dragging')
   }
 
+  useLayoutEffect(() => {
+    if (!disabled) return
+    gesture.current = null
+    if (pendingRelease.current !== null) {
+      cancelAnimationFrame(pendingRelease.current)
+      pendingRelease.current = null
+    }
+    clearDragStyles()
+  }, [disabled])
+
   function startDrag(event: PointerEvent<HTMLInputElement>) {
     suppressClick.current = false
     const track = trackRef.current
     const thumb = thumbRef.current
-    if (!event.isPrimary || event.button !== 0 || !track || !thumb) return
+    if (event.currentTarget.matches(':disabled') || !event.isPrimary || event.button !== 0 || !track || !thumb) return
     if (pendingRelease.current !== null) {
       cancelAnimationFrame(pendingRelease.current)
       pendingRelease.current = null
@@ -121,6 +131,7 @@ export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
           className="blank-toggle__input"
           type="checkbox"
           role="switch"
+          disabled={disabled}
           onPointerDown={startDrag}
           onPointerMove={moveDrag}
           onPointerUp={event => endDrag(event, true)}

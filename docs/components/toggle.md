@@ -31,4 +31,5 @@ compresses horizontally by up to 16%, using the same curve as Segments.
 The track previews the state as the thumb crosses the midpoint. Release
 commits the native input state before the thumb settles, so it expands
 from the same edge. Vertical gestures can scroll the
-page, and a canceled drag restores the current state.
+page, and a canceled drag restores the current state. A disabled Toggle
+ignores swipes. Disabling it during a swipe cancels the gesture.
