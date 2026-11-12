@@ -48,8 +48,19 @@
   max-inline-size: 54cqi;
 }
 
-.blank-input__layout:not(:has(.blank-input__overlay--end > *)) .blank-input__overlay--start:has(.blank-input__tags) {
-  max-inline-size: 70cqi;
+.blank-input__layout[data-tags] > .blank-input__overlay--start {
+  grid-column: 1 / -1;
+  z-index: 2;
+  max-inline-size: none;
+  flex-wrap: wrap;
+  gap: var(--blank-spacing-6);
+  padding-inline: var(--input-padding);
+}
+
+.blank-input__tag-entry {
+  --input-entry-end-inset: max(0px, var(--input-end-width, 0px) - var(--input-padding));
+  flex: 1 0 min(100%, calc(var(--blank-spacing-64) + var(--input-entry-end-inset)));
+  block-size: var(--blank-spacing-24);
 }
 
 .blank-input__overlay--end {
@@ -57,25 +68,29 @@
   max-inline-size: 40cqi;
 }
 
+.blank-input__layout[data-tags] > .blank-input__overlay--end {
+  position: absolute;
+  grid-area: auto;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+}
+
 .blank-input__overlay--start:has(> *) {
   padding-inline: var(--input-padding) var(--input-gap);
 }
 
+.blank-input__overlay--end:has(> *) {
+  padding-inline-end: var(--input-padding);
+}
+
 .blank-input__overlay--end:has(> :not(.blank-input__clear)),
-.blank-input__layout:has(input:not(:placeholder-shown)) .blank-input__overlay--end:has(> .blank-input__clear) {
-  padding-inline: var(--input-gap) var(--input-padding);
+.blank-input__layout[data-tags] > .blank-input__overlay--end:has(> .blank-input__clear),
+input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:has(> .blank-input__clear) {
+  padding-inline-start: var(--input-gap);
 }
 
 .blank-input__overlay :is(button, select, a[href], [tabindex], [contenteditable]) {
   pointer-events: auto;
-}
-
-.blank-input__tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--blank-spacing-6);
-  min-inline-size: 0;
 }
 
 .blank-input[data-size='s'] {
@@ -118,7 +133,7 @@
   pointer-events: none;
 }
 
-.blank-input:enabled:active:not(:has(:is(button, a[href], .blank-input__select--affix select):active)) .blank-input__layout::after {
+.blank-input:enabled:active:not(:has(:is(button, a[href], .blank-select > select):active)) .blank-input__layout::after {
   opacity: var(--blank-opacity-5);
 }
 
@@ -154,7 +169,6 @@
 }
 
 .blank-input__affix,
-.blank-input select,
 .blank-input [data-input-control] {
   font: inherit;
   font-size: max(16px, var(--blank-typography-body-m-font-size));
@@ -167,21 +181,19 @@
   color: var(--blank-color-content-secondary);
 }
 
-.blank-input[data-invalid] .blank-input__select--affix {
-  color: var(--blank-color-content-danger-primary);
+.blank-input__overlay > .blank-select {
+  --blank-select-focus-color: var(--input-focus-border);
 }
 
-.blank-input__select {
-  position: relative;
-  display: flex;
+.blank-input:disabled .blank-input__overlay > .blank-select {
+  --blank-select-disabled-opacity: 1;
 }
 
-.blank-input__select--affix {
-  min-inline-size: 0;
+.blank-input[data-invalid] .blank-input__overlay > .blank-select {
+  --blank-select-color: var(--blank-color-content-danger-primary);
 }
 
-.blank-input [data-input-control],
-.blank-input__select select {
+.blank-input [data-input-control] {
   box-sizing: border-box;
   min-inline-size: 0;
   border: 0;
@@ -203,8 +215,27 @@
   background: var(--input-background);
 }
 
+.blank-input__layout[data-tags] > [data-input-control] {
+  position: absolute;
+  inset: 0;
+  grid-area: auto;
+  padding-block: var(--input-entry-top, var(--input-padding)) var(--input-entry-bottom, var(--input-padding));
+}
+
 .blank-input [data-input-control]:focus {
   box-shadow: inset 0 0 0 1px var(--input-focus-border);
+}
+
+.blank-input__clear > button {
+  position: relative;
+  touch-action: manipulation;
+}
+
+.blank-input__clear > button::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--blank-spacing-10));
+  z-index: -1;
 }
 
 .blank-input:has(.blank-input__clear) input[type='search'][data-input-control]::-webkit-search-cancel-button {
@@ -212,36 +243,44 @@
   appearance: none;
 }
 
-.blank-input__layout:has(input:placeholder-shown) .blank-input__clear {
+input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
+  opacity: 0;
+  visibility: hidden;
+  interactivity: inert;
+}
+
+.blank-input__layout:not([data-tags]) > input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
   display: none;
 }
 
-.blank-input select {
-  appearance: none;
-  text-overflow: ellipsis;
-}
-
-.blank-input__select--affix select {
-  inline-size: 100%;
-  block-size: var(--blank-spacing-24);
-  padding: 0 calc(var(--blank-spacing-24) + var(--blank-spacing-2)) 0 0;
-  background: transparent;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.blank-input__select--affix:has(select:enabled:active) {
-  opacity: var(--blank-opacity-80);
+input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear button {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-input__select--affix {
-    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  .blank-input__clear {
+    transition:
+      opacity 100ms cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 0s,
+      display 100ms allow-discrete;
   }
 
-  .blank-input__select--affix:has(select:enabled:active) {
-    transition-duration: 100ms;
+  input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
+    transition-delay: 0s, 100ms, 0s;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .blank-input__layout:not([data-tags]) > input[data-input-control]:focus:not(:placeholder-shown) + .blank-input__overlay--end > .blank-input__clear {
+      opacity: 0;
+    }
+  }
+}
+
+.blank-input select[data-input-control] {
+  appearance: none;
+  text-overflow: ellipsis;
 }
 
 .blank-input__chevron {
@@ -254,12 +293,7 @@
   pointer-events: none;
 }
 
-.blank-input__select--affix .blank-input__chevron {
-  position: absolute;
-  inset-inline-end: 0;
-}
-
-.blank-input option {
+.blank-input select[data-input-control] option {
   background: var(--blank-color-layer-island);
   color: var(--blank-color-content-primary);
 }

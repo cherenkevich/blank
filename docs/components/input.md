@@ -9,7 +9,8 @@ measured widths reserve space for the text. Supply an accessible name with a lab
 value has an error. CSS applies the field’s focus appearance when the main control receives
 browser focus. Clicking a static affix, decorative icon, or empty part
 of the field focuses that control. Affix selectors and buttons remain in the Tab order.
-The main control alone displays a focus indicator. Pointer press briefly changes the surface
+The main control displays a focus indicator. Affix selectors underline the value
+when they receive keyboard focus. Pointer press briefly changes the surface
 opacity, with 100 ms on press and 160 ms on release. Keyboard focus is
 immediate.
 
@@ -23,23 +24,47 @@ All sizes use at least 16 px text in the editable field and its selectors.
 The web component omits Figma’s XS size, which uses 14 px text.
 
 Use `as="select"` with native options for a single-choice field. A text
-field can also have separate native selectors in `prefixSelect` and
+field can also use [Select](select.md) in `prefixSelect` and
 `suffixSelect`. Give each selector its own accessible name. Use `prefix`
 and `suffix` for static affixes in the secondary content color. If both are supplied on one side, the
 selector takes precedence. On pointer press, the selected value and its
 chevron briefly dim to 80% without moving. The browser renders the menu.
 
 Use `leadingIcon` and `trailingIcon` for icons or icon actions, `help`
-for a help action, and `loading` for a spinner. Pass `clearAction` with
-an accessible label to show Clear whenever the native text field has a
-value, including initial values and autofill. For controlled fields,
-provide an `onClear` callback that resets the value. Uncontrolled fields
-clear directly and emit an input event. A pointer press on Clear preserves
-focus in the field if it was already there. Clear is also reachable by Tab.
-The `tags` slot accepts rendered tags alongside
-the text control. The caller manages tag entry, removal, and validation.
+for a help action, and `loading` for a spinner. Editable text fields
+include Clear by default whenever the native field has a value, including
+initial values and autofill. Pass `clearAction={false}` to opt out, or
+supply a label and optional callback to customize the action. By default
+Clear empties the native value and emits an input event. The action fades
+over 100 ms. Clear sits inward of the trailing accessories and reserves
+text space only while the field contains a value. Tag fields retain that
+space on the entry row to keep the tags from reflowing during typing. A pointer press on Clear preserves
+focus in the field if it was already there. Clear is also reachable by Tab and extends its 24 px button to a 44 px
+tap target. Adjacent controls retain priority where their targets meet.
+The `tags` slot flows its items and the text entry in order, wrapping
+the entry after the last tag. Trailing actions reserve space in the
+entry row, leaving the full field width available to preceding tag rows. The caller manages tag entry, removal, and validation.
 Disabling the field also disables the native controls inside these slots.
 
 The demo clears the error after the first edit. Its tag example adds a
 nonempty tag on Enter and uses the dismissible Badge in size S with
 the inverted tone.
+
+## Regression check
+
+With Storybook running, use Node 24 and a local Chromium or Chrome executable.
+
+```sh
+CHROMIUM_BIN=/path/to/chromium node scripts/check-input.mjs
+```
+
+Pass a Storybook base URL as the first argument to verify a deployment.
+The check exercises the existing Variants story. It covers the initially
+filled Search field, first character and Clear in every editable field,
+focus preservation with and without prior focus, the expanded hit target,
+trailing accessory priority, and tag entry and removal at 320–430 px.
+
+On iPhone Safari, repeat the tap, type, and Clear sequence with the software
+keyboard open. Add enough tags to wrap, then clear the draft and remove a
+tag. Check that the caret follows the final badge, Clear sits on the entry
+row, and the spinner remains at the trailing edge.

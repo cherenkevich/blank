@@ -12,3 +12,12 @@ chosen. Keep chat transcripts and routine edits out of the decision log.
 Deploy completed changes to production by default using `scripts/deploy.sh`.
 Verify the release before reporting completion. Skip deployment when the user
 asks to keep the change local.
+
+## Input changes
+
+Before changing Input layout, focus, Clear, or tags, read the behavior and
+verification notes in [docs/components/input.md](docs/components/input.md).
+Run the Input browser regression check against Storybook before and after
+deployment. Changes to trailing accessories must also pass the tag and focus
+checks. Report separately whether the interaction was verified on a physical
+iPhone in Safari.

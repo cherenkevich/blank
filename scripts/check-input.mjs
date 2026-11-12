@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const browser = process.env.CHROMIUM_BIN
+if (!browser) throw new Error('Set CHROMIUM_BIN to a Chromium or Chrome executable.')
+const origin = process.argv[2] ?? 'http://localhost:6006'
+const url = new URL('iframe.html?id=blank-components-input--variants&viewMode=story', origin.replace(/\/?$/, '/'))
+const profile = await mkdtemp(join(tmpdir(), 'blank-input-check-'))
+const chrome = spawn(browser, ['--headless', '--disable-gpu', '--remote-debugging-pipe', `--user-data-dir=${profile}`], {
+  stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe'],
+})
+chrome.on('error', error => console.error(error.message))
+const exited = new Promise(resolve => chrome.once('close', resolve))
+const pending = new Map()
+let buffer = ''
+let id = 0
+chrome.stdio[4].on('data', chunk => {
+  buffer += chunk
+  const messages = buffer.split('\0')
+  buffer = messages.pop()
+  for (const message of messages) {
+    const data = JSON.parse(message)
+    pending.get(data.id)?.(data)
+    pending.delete(data.id)
+  }
+})
+function call(method, params = {}, sessionId) {
+  const requestId = ++id
+  const response = new Promise((resolve, reject) => {
+    pending.set(requestId, data => data.error ? reject(new Error(data.error.message)) : resolve(data.result))
+    chrome.stdio[3].write(JSON.stringify({ id: requestId, method, params, sessionId }) + '\0')
+  })
+  return Promise.race([response, browserStopped])
+}
+const browserStopped = exited.then(() => { throw new Error('Chromium exited before the checks finished.') })
+const watchdog = setTimeout(() => chrome.kill(), 45_000)
+try {
+  const { targetId } = await call('Target.createTarget', { url: 'about:blank' })
+  const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true })
+  const page = (method, params) => call(method, params, sessionId)
+  const run = async expression => {
+    const result = await page('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception.description)
+    return result.result.value
+  }
+  const resize = width => page('Emulation.setDeviceMetricsOverride', { width, height: 760, deviceScaleFactor: 1, mobile: false })
+  await resize(1280)
+  await page('Page.navigate', { url: url.href })
+  for (let i = 0; i < 35; i++) {
+    if (await run("document.querySelectorAll('.blank-input').length === 17").catch(() => false)) break
+    await delay(300)
+  }
+  assert.equal(await run("document.querySelectorAll('.blank-input').length"), 17, 'Input story loaded')
+  await resize(375)
+  await page('Emulation.setTouchEmulationEnabled', {enabled:true,maxTouchPoints:1})
+  await page('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+  const labels = await run("Array.from(document.querySelectorAll('input[data-input-control]:enabled'), input => input.getAttribute('aria-label'))")
+  assert.equal(labels.length, 13)
+  const find = selector => 'document.querySelector(' + JSON.stringify(selector) + ')'
+  async function tap(selector, entry = false) {
+    const el = find(selector)
+    const point = await run("(() => { const el = " + el + "; el.scrollIntoView({block:'center'}); const r = el.getBoundingClientRect(); return {x:" + (entry ? "r.left + parseFloat(getComputedStyle(el).paddingLeft) + 5" : "r.left + r.width/2") + ",y:" + (entry ? "r.top + parseFloat(getComputedStyle(el).paddingTop) + 12" : "r.top + r.height/2") + "} })()")
+    await page('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[point]})
+    await page('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]})
+  }
+  for (const label of labels) {
+    const field = 'input[aria-label="' + label + '"]'
+    const clear = '.blank-input:has(' + field + ') .blank-input__clear'
+    const input = find(field)
+    const action = find(clear)
+    if (label !== 'Search') assert.equal(await run('getComputedStyle(' + action + ').opacity'), '0')
+    else assert.equal(await run('getComputedStyle(' + action + ').opacity'), '1')
+    await tap(field, true)
+    assert.equal(await run(input + ' === document.activeElement'), true, label)
+    await page('Input.insertText', {text:'1'})
+    assert.equal(await run('getComputedStyle(' + action + ').opacity'), '1', label)
+    await tap(clear + ' button')
+    assert.equal(await run(input + '.value'), '', label)
+    assert.equal(await run(input + ' === document.activeElement'), true, label)
+    assert.equal(await run('getComputedStyle(' + action + ').opacity'), '0', label)
+  }
+  const other = 'input[aria-label="Distance"]'
+  const search = 'input[aria-label="Search"]'
+  await tap(search, true)
+  await page('Input.insertText', { text: 'Amsterdam' })
+  await tap(other, true)
+  await tap('button[aria-label="Clear search"]')
+  assert.equal(await run(find(search) + '.value'), '')
+  assert.equal(await run(find(other) + ' === document.activeElement'), true)
+  await tap(search, true)
+  await page('Input.insertText', {text:'Amsterdam'})
+  const button = find('button[aria-label="Clear search"]')
+  const point = await run("(() => { const b = " + button + "; b.scrollIntoView({block:'center'}); const r = b.getBoundingClientRect(); const x = r.left + r.width/2; const y = r.top + r.height/2; if (r.width !== 24 || r.height !== 24) throw Error('Visible button changed size'); for (const [dx,dy] of [[21,0],[-21,0],[0,21],[0,-21]]) { if (document.elementFromPoint(x+dx,y+dy)?.closest('button') !== b) throw Error('Tap target missed at '+dx+','+dy); } return {x:x-20,y:y}; })()")
+  await page('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[point]})
+  await page('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]})
+  assert.equal(await run(find(search) + '.value'), '')
+  assert.equal(await run(find(search) + ' === document.activeElement'), true)
+  assert.equal(await run("document.querySelectorAll('.blank-input:disabled .blank-input__clear, .blank-input:has(select[data-input-control]) .blank-input__clear').length"), 0)
+  const budget = 'input[aria-label="Budget"]'
+  await tap(budget, true)
+  await page('Input.insertText', {text:'123'})
+  assert.equal(await run("(() => { const select=document.querySelector('select[aria-label=Currency]'); select.scrollIntoView({block:'center'}); const r=select.getBoundingClientRect(); return document.elementFromPoint(r.left+1,r.top+r.height/2)===select })()"), true)
+  const loading = 'input[aria-label="Checking availability"]'
+  const wrapper = '.blank-input:has(' + loading + ')'
+  const spinner = wrapper + ' .blank-spinner'
+  const clearLoading = wrapper + ' button[aria-label="Clear text"]'
+  const rect = selector => run(find(selector) + '.getBoundingClientRect().toJSON()')
+  const rightPadding = () => run('parseFloat(getComputedStyle(' + find(loading) + ').paddingRight)')
+  const emptyPadding = await rightPadding()
+  const emptySpinner = await rect(spinner)
+  const field = await rect(loading)
+  assert.equal(Math.round(field.right - emptySpinner.right), 12)
+  await tap(loading, true)
+  await page('Input.insertText', {text:'Loading'})
+  await delay(100)
+  assert.ok((await rect(clearLoading)).right < (await rect(spinner)).left)
+  assert.equal((await rect(spinner)).right, emptySpinner.right)
+  assert.equal(await rightPadding(), emptyPadding + 32)
+  await tap(clearLoading)
+  await delay(90)
+  assert.equal(await rightPadding(), emptyPadding)
+  assert.equal((await rect(spinner)).right, emptySpinner.right)
+  const tags = 'input[aria-label="Add a tag"]'
+  const tagField = '.blank-input:has(' + tags + ')'
+  const entry = tagField + ' .blank-input__tag-entry'
+  const longTag = 'A long tag that should use the whole row before the next editable line'
+  for (const width of [320, 375, 390, 430]) {
+    await resize(width)
+    await delay(90)
+    await tap(tags, true)
+    await page('Input.insertText', { text: longTag })
+    for (const type of ['keyDown', 'keyUp']) {
+      await page('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+    }
+    const badge = 'button[aria-label="Remove ' + longTag + '"]'
+    await delay(90)
+    assert.deepEqual(await rect(tags), await rect(tagField))
+    assert.ok((await rect(badge)).right > (await rect(tags)).right - 15)
+    assert.ok((await rect(entry)).top >= (await rect(badge)).bottom)
+    await page('Input.insertText', { text: 'Draft' })
+    const clearDraft = tagField + ' button[aria-label="Clear text"]'
+    assert.equal((await rect(clearDraft)).top, (await rect(entry)).top)
+    await tap(clearDraft)
+    assert.equal(await run(find(tags) + '.value'), '')
+    await tap(badge)
+    assert.equal(await run(find(badge) + ' === null'), true)
+    assert.equal(await run('document.documentElement.scrollWidth'), width)
+  }
+  console.log('Input regressions passed: Clear visibility and focus, 44 px target, spinner priority, and tag wrapping at 320–430 px.')
+} finally {
+  clearTimeout(watchdog)
+  chrome.kill()
+  await exited
+  await rm(profile, { recursive: true, force: true })
+}
