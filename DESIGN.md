@@ -39,6 +39,8 @@ on the web.
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
 
+- Match Indicator size to the Segments group size and use one size throughout
+  the group.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 

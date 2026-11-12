@@ -12,9 +12,10 @@ Body XS Compact Regular and the secondary content color. The indicator
 stays beside the main label. The track remains 56 px high, and each line
 truncates independently in Fill layouts.
 
-XS always uses the 6 px Indicator, including for numeric values. S defaults
-to the 16 px Indicator and supports the smaller variants. M and L default
-to 16 px and accept all Indicator sizes, including the 20 px count.
+The group size sets one Indicator size for every tab. XS uses 6 px, S uses
+16 px, and M and L use 20 px. Pass the indicator content and tone on each
+item. A hidden indicator renders as a dot at the group's size. In XS,
+numeric values also render as dots and retain their accessible labels.
 The indicator is optional in every size and is hidden on disabled tabs.
 
 Hug is the default layout. It sizes each tab to its content and scrolls

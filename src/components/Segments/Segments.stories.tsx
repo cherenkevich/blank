@@ -26,13 +26,13 @@ const sizes = ['xs', 's', 'm', 'l'] as const
 function randomizeExamples(hug: readonly Segment[]) {
   const slots = sizes.length * (hug.length + fillItems.length)
   const indicators: Segment['indicator'][] = [
-    { kind: 'dot', size: 'xs', label: 'New updates' },
-    { kind: 'dot', size: 's', label: 'New updates' },
-    { kind: 'hidden', size: 's', label: 'New updates' },
-    { kind: 'hidden', size: 'm', label: 'New updates' },
-    { kind: 'text', value: Math.floor(Math.random() * 9) + 1, size: 's' },
-    { kind: 'text', value: Math.floor(Math.random() * 90) + 10, size: 'm' },
-    { kind: 'text', value: '99+', size: 'm' },
+    { kind: 'dot', label: 'New updates' },
+    { kind: 'dot', label: 'New updates' },
+    { kind: 'dot', label: 'New updates' },
+    { kind: 'dot', label: 'New updates' },
+    { kind: 'text', value: Math.floor(Math.random() * 9) + 1 },
+    { kind: 'text', value: Math.floor(Math.random() * 90) + 10 },
+    { kind: 'text', value: '99+' },
   ]
   while (indicators.length < slots) indicators.push(undefined)
 

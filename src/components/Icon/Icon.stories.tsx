@@ -42,7 +42,6 @@ const options: readonly Segment[] = [
     indicator: {
       kind: 'text',
       value: defaultIconStrokeWidth,
-      size: 'm',
       tone: 'neutral-primary',
       label: `Default width ${defaultIconStrokeWidth}`,
     },

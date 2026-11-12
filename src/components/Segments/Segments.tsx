@@ -9,7 +9,7 @@ export type Segment = {
   label: string
   subline?: string
   panel: ReactNode
-  indicator?: IndicatorProps
+  indicator?: IndicatorProps & { size?: never }
   disabled?: boolean
 }
 
@@ -23,11 +23,12 @@ export type SegmentsProps = {
   onValueChange?: (value: string) => void
 }
 
-function getIndicatorSize(size: NonNullable<SegmentsProps['size']>, requested: IndicatorProps['size']) {
-  if (size === 'xs') return 'xs'
-  if (size === 's' && requested === 'm') return 's'
-  return requested ?? 's'
-}
+const indicatorSizes = {
+  xs: 'xs',
+  s: 's',
+  m: 'm',
+  l: 'm',
+} satisfies Record<NonNullable<SegmentsProps['size']>, IndicatorProps['size']>
 
 export function Segments({
   label, items, size = 'm', layout = 'hug', value, defaultValue, onValueChange,
@@ -124,11 +125,14 @@ export function Segments({
         <span ref={highlight} className="blank-segments__highlight" aria-hidden="true" hidden={selectedValue === undefined} />
         {items.map((item, index) => {
           const subline = size === 'l' ? item.subline : undefined
+          const indicator = item.indicator?.kind === 'hidden'
+            ? { ...item.indicator, kind: 'dot' as const }
+            : item.indicator
           const labelContent = (
             <>
               <span className="blank-segments__label">{item.label}</span>
-              {!item.disabled && item.indicator && (
-                <Indicator {...item.indicator} size={getIndicatorSize(size, item.indicator.size)} />
+              {!item.disabled && indicator && (
+                <Indicator {...indicator} size={indicatorSizes[size]} />
               )}
             </>
           )
