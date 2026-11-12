@@ -206,6 +206,7 @@ function Examples() {
         }
         separator
       />
+      <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
     </div>
   )
