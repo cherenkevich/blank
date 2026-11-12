@@ -11,6 +11,17 @@ html[data-theme] body.sb-main-padded {
   padding-block-start: var(--blank-spacing-64);
 }
 
+html:has(.blank-bookmark-demo),
+body:has(.blank-bookmark-demo),
+#storybook-root:has(.blank-bookmark-demo) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-bookmark-demo {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .blank-preview-theme {
   position: fixed;
   z-index: 10;

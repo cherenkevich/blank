@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from '../Avatar/Avatar'
 import portrait from '../Avatar/portraits/portrait-01.jpg'
 import { Badge } from '../Badge/Badge'
+import { Bookmark } from '../Bookmark/Bookmark'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Date } from '../Date/Date'
@@ -208,6 +209,8 @@ function Examples() {
         separator
       />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
+      <ListItem primary="Reading list" lead={<Bookmark aria-label="Bookmark reading list" />} separator />
+      <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
       {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
     </div>
   )

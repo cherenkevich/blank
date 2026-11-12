@@ -1,0 +1,96 @@
+.blank-bookmark {
+  --blank-icon-size: var(--blank-spacing-24);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--blank-spacing-24);
+  block-size: var(--blank-spacing-24);
+  border-radius: var(--blank-radius-l);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.blank-bookmark__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-bookmark__artwork,
+.blank-bookmark__outline {
+  display: grid;
+}
+
+.blank-bookmark__outline {
+  color: var(--blank-color-content-tertiary);
+}
+
+.blank-bookmark__artwork {
+  pointer-events: none;
+}
+
+.blank-bookmark__fill {
+  display: none;
+  color: var(--blank-color-content-danger-primary);
+}
+
+.blank-bookmark__input:checked + .blank-bookmark__artwork .blank-bookmark__outline {
+  display: none;
+}
+
+.blank-bookmark__input:checked + .blank-bookmark__artwork .blank-bookmark__fill {
+  display: grid;
+}
+
+.blank-bookmark__input:disabled {
+  cursor: default;
+}
+
+.blank-bookmark__input:is(:disabled, :enabled:active) + .blank-bookmark__artwork {
+  opacity: var(--blank-opacity-60);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-bookmark__artwork {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-bookmark__input:enabled:active:not(:focus-visible) + .blank-bookmark__artwork {
+    transform: scale(0.95);
+    transition-duration: 100ms;
+  }
+}
+
+.blank-bookmark:has(> .blank-bookmark__input:focus-visible) {
+  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline-offset: var(--blank-spacing-2);
+}
+
+@media (forced-colors: active) {
+  .blank-bookmark__outline,
+  .blank-bookmark__fill {
+    color: CanvasText;
+  }
+
+  .blank-bookmark__input:disabled + .blank-bookmark__artwork {
+    opacity: 1;
+  }
+
+  .blank-bookmark__input:disabled + .blank-bookmark__artwork :is(.blank-bookmark__outline, .blank-bookmark__fill) {
+    color: GrayText;
+  }
+
+  .blank-bookmark:has(> .blank-bookmark__input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

@@ -88,7 +88,7 @@ on the web.
   `prefers-reduced-motion` is set.
 - On Toggle and Segments drags, hold the moving surface at the track inset
   and compress it horizontally past the edge using the shared resistance curve.
-- Radio and Checkbox scale their visible control to 95% on press.
+- Radio, Checkbox, and Bookmark scale their visible control to 95% on press.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled
   controls and when reduced motion is requested.
@@ -103,6 +103,7 @@ on the web.
 - [Toggle](docs/components/toggle.md)
 - [Radio](docs/components/radio.md)
 - [Checkbox](docs/components/checkbox.md)
+- [Bookmark](docs/components/bookmark.md)
 - [Spinner](docs/components/spinner.md)
 - [Indicator](docs/components/indicator.md)
 - [Avatar](docs/components/avatar.md)
