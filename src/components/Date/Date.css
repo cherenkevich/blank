@@ -10,6 +10,8 @@
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-secondary);
   white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .blank-date__weekday {
