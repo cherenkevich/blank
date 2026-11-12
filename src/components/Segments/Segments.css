@@ -77,6 +77,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.blank-segments__tab[aria-selected='true'] {
+  touch-action: pan-y pinch-zoom;
+}
+
 .blank-segments[data-layout='fill'] > .blank-segments__tab {
   padding-inline: min(var(--segments-tab-padding), 15%);
 }

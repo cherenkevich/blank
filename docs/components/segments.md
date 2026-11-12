@@ -40,6 +40,11 @@ The active surface uses Shadow/Elevation S. On pointer activation it moves
 and resizes over 160 ms to match the new tab. Keyboard activation and
 reduced motion update the position immediately.
 
+Drag the selected tab horizontally to move its highlight with the pointer.
+Releasing selects the nearest enabled tab. Cancellation returns the
+highlight to the selected tab. Vertical touch scrolling remains available,
+and overflowing Hug groups can still scroll horizontally from other tabs.
+
 On enabled, unselected tabs, the label and Indicator fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with
 reduced motion.
