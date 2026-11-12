@@ -21,6 +21,14 @@ on the web.
 - Use the shared opacity tokens for component states.
 - Use the Figma effect styles in `src/tokens/shadows.css` for elevation.
   Both the frontend and Storybook load these shared shadow tokens.
+- Use the shared `--blank-corner-smoothing` value from `src/tokens/corners.css`
+  in `superellipse()` on Button, Icon Button, Badge, Checkbox, Image,
+  Segments, and text Indicators. Use `squircle` on catalog surfaces.
+  Keep each `border-radius` for sizing and as the browser fallback.
+  Preserve circular controls, avatars, status dots, and the matched shapes
+  of the Toggle track and thumb.
+- Use native CSS for corner shapes. Use standard rounded corners when CSS
+  cannot reproduce the desired contour. Do not use SVG masks.
 - Render Accent in uppercase wherever its tracking is applied.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token

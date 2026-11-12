@@ -42,6 +42,7 @@
 }
 
 .blank-indicator[data-kind='text']:is([data-size='s'], [data-size='m']) {
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   padding-inline: var(--indicator-padding);
   font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-xs-font-size);

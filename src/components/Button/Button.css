@@ -72,6 +72,11 @@
   padding-inline: 0;
 }
 
+.blank-button:not([data-loading]),
+.blank-button[data-icon-only] {
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+}
+
 .blank-button[data-full-width]:not([data-icon-only]) {
   inline-size: 100%;
 }

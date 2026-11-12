@@ -99,6 +99,11 @@
   padding: 0;
 }
 
+.blank-badge:not([data-layout='icon']),
+.blank-badge[data-dismissible] {
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+}
+
 .blank-badge:not([data-layout='icon']):has(> .blank-badge__avatar:first-child) {
   padding-inline-start: var(--badge-avatar-inset);
 }

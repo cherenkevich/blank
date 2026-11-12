@@ -1,5 +1,6 @@
 import '../src/fonts/inter.css'
 import '../src/tokens/tokens.css'
+import '../src/tokens/corners.css'
 import '../src/tokens/shadows.css'
 import type { Preview } from '@storybook/react-vite'
 import { useGlobals } from 'storybook/preview-api'

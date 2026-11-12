@@ -1,5 +1,6 @@
 import './fonts/inter.css'
 import './tokens/tokens.css'
+import './tokens/corners.css'
 import './tokens/shadows.css'
 
 import { StrictMode } from 'react'

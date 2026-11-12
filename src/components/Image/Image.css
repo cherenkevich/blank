@@ -1,16 +1,14 @@
 .blank-image {
   display: block;
   flex: none;
-  border-radius: var(--blank-radius-xxs);
+  border-radius: calc(var(--blank-radius-l) * 0.6);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   object-fit: cover;
 }
 
-.blank-image[data-size="l"] {
-  border-radius: var(--blank-radius-xs);
-}
-
+.blank-image[data-size="l"],
 .blank-image[data-size="poster"] {
-  border-radius: var(--blank-radius-s);
+  border-radius: var(--blank-radius-l);
 }
 
 .blank-image[data-fit="scale-down"] {

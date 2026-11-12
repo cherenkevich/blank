@@ -21,6 +21,7 @@
   gap: var(--segments-inset);
   min-block-size: var(--segments-height);
   border-radius: var(--segments-radius);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-secondary);
 }
 
@@ -71,6 +72,7 @@
   padding: 0 var(--segments-tab-padding);
   border: 0;
   border-radius: var(--segments-tab-radius);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: transparent;
   color: var(--blank-color-content-primary);
   font: 500 var(--segments-font-size)/var(--segments-line-height) var(--blank-font-family-body), system-ui, sans-serif;
@@ -107,6 +109,7 @@
   pointer-events: none;
   transform-origin: left center;
   border-radius: var(--segments-tab-radius);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island);
   box-shadow: var(--blank-shadow-elevation-s);
 }

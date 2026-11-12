@@ -18,6 +18,7 @@ html[data-theme] body.sb-main-padded {
   inset-inline-end: var(--blank-spacing-8);
   padding: var(--blank-spacing-8);
   border-radius: var(--blank-radius-s);
+  corner-shape: squircle;
   background: var(--blank-color-layer-island);
   box-shadow: 0 0 0 var(--blank-stroke-xs) var(--blank-color-border-separator);
 }

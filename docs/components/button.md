@@ -8,13 +8,14 @@ Pass a label and optional leading or trailing icon for a text button.
 Use an icon and an accessible name for an icon-only button. Text buttons
 support XS through L, with heights of 32, 40, 48, and 56 px. Icon buttons
 are square and support XS through L. Both default to M and Primary.
+Icon buttons use the shared superellipse curve, including when loading.
 
 Both button forms share Primary, Secondary, Tertiary, Floating, Warning,
 and Danger, with the same colors and interaction states. Floating uses
 the shared elevation tokens and a light surface in both themes.
 
 Loading shows a centered Spinner that inherits the button's text color.
-The button is circular by default. Set `fullWidth` on a text button to
+A loading text button is circular by default. Set `fullWidth` on it to
 fill its container, including during loading. The native button
 blocks activation while loading or disabled. The button defaults to
 `type="button"` and can also be used as a form submit button.

@@ -41,6 +41,7 @@
   block-size: var(--blank-spacing-20);
   border: var(--blank-stroke-m) solid var(--blank-color-border-neutral-primary);
   border-radius: var(--blank-radius-xxs);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .blank-checkbox__input:disabled + .blank-checkbox__indicator {

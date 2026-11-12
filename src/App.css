@@ -64,6 +64,7 @@ body {
   margin: 0;
   border: 1px solid var(--blank-color-border-neutral-primary);
   border-radius: var(--blank-radius-l);
+  corner-shape: squircle;
 }
 
 .token-demo__theme label {
@@ -99,6 +100,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--blank-color-border-neutral-secondary);
   border-radius: var(--blank-radius-l);
+  corner-shape: squircle;
 }
 
 .token-demo__swatch {
@@ -125,6 +127,7 @@ body {
   padding: var(--blank-spacing-8) var(--blank-spacing-12);
   border: 1px solid var(--blank-color-border-neutral-primary);
   border-radius: var(--blank-radius-s);
+  corner-shape: squircle;
   background: var(--blank-color-layer-page);
   color: var(--blank-color-content-primary);
   font: inherit;
