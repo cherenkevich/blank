@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { paletteColors } from '../../tokens/paletteColors'
 import { Badge } from './Badge'
 import type { BadgeProps } from './Badge'
 import { Icon } from '../Icon/Icon'
@@ -49,18 +50,25 @@ const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
 const rowLayout = { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
 function Examples() {
-  const [groups] = useState(() => {
+  const [{ groups, coloredRows }] = useState(() => {
     const availableIcons = (Object.keys(catalog) as IconName[]).filter(name => name !== 'cross-medium')
     function pickIcon() {
       return availableIcons.splice(Math.floor(Math.random() * availableIcons.length), 1)[0]
     }
-    return tones.map(tone => ({
+    const groups = tones.map(tone => ({
       tone,
       rows: sizes.map(size => ({
         size,
         contentIconName: tone === 'light' ? undefined : pickIcon(),
       })),
     }))
+    const colors = [...paletteColors]
+    const coloredRows = sizes.map(size => ({
+      size,
+      color: colors.splice(Math.floor(Math.random() * colors.length), 1)[0],
+      iconName: pickIcon(),
+    }))
+    return { groups, coloredRows }
   })
 
   return (
@@ -106,6 +114,17 @@ function Examples() {
           })}
         </div>
       ))}
+      <div role="group" aria-label="colored" style={groupLayout}>
+        {coloredRows.map(({ size, color, iconName }) => {
+          const icon = <Icon name={iconName} variant="stroke" />
+          return (
+            <div key={size} style={rowLayout}>
+              <Badge size={size} tone="colored" color={color} label="Monthly subscription" leadingIcon={icon} />
+              <Badge size={size} tone="colored" color={color} icon={icon} accessibleLabel={catalog[iconName].sourceName} />
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

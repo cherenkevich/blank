@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import type { PaletteColor } from '../../tokens/paletteColors'
 import { Avatar } from '../Avatar/Avatar'
 import type { AvatarProps } from '../Avatar/Avatar'
 import { Icon } from '../Icon/Icon'
@@ -8,8 +9,10 @@ import './Badge.css'
 
 type BadgeAppearance = {
   size?: 'xs' | 's' | 'm' | 'l'
-  tone?: 'default' | 'light' | 'inverted' | 'always-inverted'
-}
+} & (
+  | { tone?: 'default' | 'light' | 'inverted' | 'always-inverted'; color?: never }
+  | { tone: 'colored'; color: PaletteColor }
+)
 
 type BadgeAction =
   | { onClick?: () => void; dismiss?: never }
@@ -39,6 +42,9 @@ export function Badge(props: BadgeProps) {
     className: 'blank-badge',
     'data-size': size,
     'data-tone': props.tone ?? 'default',
+    style: props.tone === 'colored'
+      ? { '--badge-palette-color': `var(--blank-color-${props.color}-500)` } as CSSProperties
+      : undefined,
     'data-layout': iconOnly ? 'icon' : undefined,
     'data-dismissible': props.dismiss ? true : undefined,
   }

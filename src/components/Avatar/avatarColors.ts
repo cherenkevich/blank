@@ -1,4 +1,4 @@
-export const avatarColors = ['red', 'amber', 'green', 'blue', 'orange', 'yellow', 'cyan', 'purple', 'pink'] as const
+import { paletteColors } from '../../tokens/paletteColors'
 
 export function getAvatarColor(initials: string) {
   const letters = initials.trim()
@@ -6,7 +6,7 @@ export function getAvatarColor(initials: string) {
 
   let index = 0
   for (const letter of letters.toUpperCase()) {
-    index = (index * 31 + letter.charCodeAt(0) - 65) % avatarColors.length
+    index = (index * 31 + letter.charCodeAt(0) - 65) % paletteColors.length
   }
-  return avatarColors[index]
+  return paletteColors[index]
 }

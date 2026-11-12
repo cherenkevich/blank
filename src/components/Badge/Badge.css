@@ -88,6 +88,11 @@
   --badge-outline-opacity: 0.125;
 }
 
+.blank-badge[data-tone='colored'] {
+  --badge-surface: var(--badge-palette-color);
+  --badge-ink: var(--blank-color-static-content-white);
+}
+
 .blank-badge[data-layout='icon']:not([data-dismissible]) {
   justify-content: center;
   inline-size: var(--badge-height);

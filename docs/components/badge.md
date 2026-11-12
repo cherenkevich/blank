@@ -2,10 +2,15 @@
 
 Badge uses the [Chip in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=232%3A1013)
 as its reference. It supports XS (20 px), S (24 px), M (28 px), and L (32 px),
-with Default, Light, Inverted, and Always Inverted palettes. Light uses a
+with Default, Light, Inverted, Always Inverted, and Colored palettes. Light uses a
 transparent surface and a 0.5 px separator outline in both themes. Always
 Inverted has an outer 0.5 px white outline at 30% opacity in Light and
 12.5% in Dark, where it matches the separator over the page background.
+
+Set `tone="colored"` and pass a `color` from the shared Avatar palette.
+Colored badges use shade 500 with white content in both themes. The
+Storybook example picks a different color for each size on mount and
+shares it between each full and compact pair.
 
 The text layout accepts an Avatar, leading and trailing icons, an Indicator,
 and an optional dismiss button. An icon-only Badge takes an accessible label

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { getAvatarColor } from './avatarColors'
-import type { avatarColors } from './avatarColors'
+import type { PaletteColor } from '../../tokens/paletteColors'
 import './Avatar.css'
 
 export type AvatarProps = {
@@ -9,7 +9,7 @@ export type AvatarProps = {
   src?: string
   initials?: string
   size?: 's' | 'm' | 'l' | 'xl'
-  tone?: 'auto' | 'default' | 'always-inverted' | typeof avatarColors[number]
+  tone?: 'auto' | 'default' | 'always-inverted' | PaletteColor
   decorative?: boolean
   hasBorder?: boolean
 }
