@@ -19,24 +19,34 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-function DismissibleExample({ size, tone, leadingIcon }: Pick<BadgeProps, 'size' | 'tone'> & { leadingIcon: ReactNode }) {
+function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeProps, 'size'> & {
+  leadingIcon: ReactNode
+  compactLabel?: string
+}) {
   const [visible, setVisible] = useState(true)
+  const tone = 'inverted'
+  const dismiss = { label: 'Remove monthly subscription', onDismiss: () => setVisible(false) }
 
-  return visible ? (
-    <Badge
-      label="Monthly subscription"
-      size={size}
-      tone={tone}
-      leadingIcon={leadingIcon}
-      dismiss={{ label: 'Remove monthly subscription', onDismiss: () => setVisible(false) }}
-    />
+  if (!visible) {
+    return compactLabel ? (
+      <Badge size={size} tone={tone} icon={<Icon name="circle-plus" variant="stroke" />}
+        accessibleLabel="Restore compact subscription badge" onClick={() => setVisible(true)} />
+    ) : (
+      <Badge label="Restore subscription badge" size={size} tone={tone} onClick={() => setVisible(true)} />
+    )
+  }
+
+  return compactLabel ? (
+    <Badge size={size} tone={tone} icon={leadingIcon} accessibleLabel={compactLabel} dismiss={dismiss} />
   ) : (
-    <Badge label="Restore subscription badge" size={size} tone={tone} onClick={() => setVisible(true)} />
+    <Badge size={size} tone={tone} label="Monthly subscription" leadingIcon={leadingIcon} dismiss={dismiss} />
   )
 }
 
 const sizes = ['l', 'm', 's', 'xs'] as const
 const tones = ['default', 'light', 'inverted', 'always-inverted'] as const
+const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
+const rowLayout = { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
 function Examples() {
   const [groups] = useState(() => {
@@ -56,19 +66,14 @@ function Examples() {
   return (
     <div style={{ display: 'grid', gap: 'var(--blank-spacing-16)' }}>
       {groups.map(({ tone, rows }) => (
-        <div key={tone} role="group" aria-label={tone} style={{ display: 'grid', gap: 'var(--blank-spacing-8)' }}>
+        <div key={tone} role="group" aria-label={tone} style={groupLayout}>
           {rows.map(({ size, contentIconName }) => {
             const contentIcon = contentIconName && <Icon name={contentIconName} variant="stroke" />
             const avatar = tone === 'light'
               ? { name: 'Alex Carter', src: size === 'xs' ? photoXS : photo, decorative: true }
               : undefined
             return (
-              <div key={size} style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: 'var(--blank-spacing-8)',
-              }}>
+              <div key={size} style={rowLayout}>
                 {tone === 'default' ? (
                   <Badge
                     label="Monthly subscription"
@@ -76,7 +81,7 @@ function Examples() {
                     trailingIcon={contentIcon}
                   />
                 ) : tone === 'inverted' ? (
-                  <DismissibleExample size={size} tone={tone} leadingIcon={contentIcon} />
+                  <DismissibleExample size={size} leadingIcon={contentIcon} />
                 ) : (
                   <Badge
                     label="Monthly subscription"
@@ -89,7 +94,12 @@ function Examples() {
                 )}
                 {avatar && <Badge size={size} tone={tone} avatar={avatar} accessibleLabel={avatar.name} />}
                 {tone !== 'default' && contentIconName && (
-                  <Badge size={size} tone={tone} icon={contentIcon} accessibleLabel={catalog[contentIconName].sourceName} />
+                  tone === 'inverted' ? (
+                    <DismissibleExample size={size} leadingIcon={contentIcon}
+                      compactLabel={catalog[contentIconName].sourceName} />
+                  ) : (
+                    <Badge size={size} tone={tone} icon={contentIcon} accessibleLabel={catalog[contentIconName].sourceName} />
+                  )
                 )}
               </div>
             )

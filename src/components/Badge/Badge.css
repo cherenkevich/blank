@@ -1,9 +1,3 @@
-@property --blank-badge-press-tint {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
 .blank-badge {
   --badge-height: 28px;
   --badge-padding: var(--blank-spacing-10);
@@ -33,7 +27,7 @@
   padding: 0 var(--badge-padding);
   border: 0;
   border-radius: var(--blank-radius-full);
-  background: color-mix(in srgb, var(--badge-surface), var(--badge-ink) var(--blank-badge-press-tint, 0%));
+  background: var(--badge-surface);
   color: var(--badge-ink);
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--badge-font-size);
@@ -94,7 +88,7 @@
   --badge-outline-opacity: 0.125;
 }
 
-.blank-badge[data-layout='icon'] {
+.blank-badge[data-layout='icon']:not([data-dismissible]) {
   justify-content: center;
   inline-size: var(--badge-height);
   padding: 0;
@@ -188,34 +182,23 @@
 }
 
 .blank-badge__dismiss {
-  --badge-dismiss-hit-inset: calc((var(--badge-height) - var(--badge-icon-size)) / 2);
-
-  display: inline-grid;
-  flex: none;
-  inline-size: var(--badge-height);
-  block-size: var(--badge-height);
-  margin-inline-start: calc(var(--badge-icon-gap) - var(--badge-gap) - var(--badge-dismiss-hit-inset));
-  margin-inline-end: calc(-1 * (var(--badge-dismiss-offset) + var(--badge-dismiss-hit-inset)));
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-}
-
-.blank-badge__dismiss > .blank-badge__icon {
-  opacity: var(--blank-opacity-30);
+  margin-inline-start: calc(var(--badge-icon-gap) - var(--badge-gap));
+  margin-inline-end: calc(-1 * var(--badge-dismiss-offset));
+  opacity: var(--blank-opacity-40);
 }
 
 button.blank-badge,
-.blank-badge__dismiss {
+label:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button.blank-badge {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-button.blank-badge:focus-visible,
-.blank-badge__dismiss:focus-visible {
+button.blank-badge:focus-visible {
   outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
   outline-offset: var(--blank-spacing-2);
 }
@@ -223,14 +206,14 @@ button.blank-badge:focus-visible,
 @media (prefers-reduced-motion: no-preference) {
   button.blank-badge,
   label:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
-    transition: --blank-badge-press-tint 100ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
-}
 
-button.blank-badge:active,
-label:active:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
-  --blank-badge-press-tint: 10%;
-  transition-duration: 0s;
+  button.blank-badge:enabled:active,
+  label:active:has(> input:is([type='radio'], [type='checkbox']):enabled) > .blank-badge {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
 }
 
 .blank-badge[data-tone='always-inverted'] > .blank-badge__indicator > .blank-indicator[data-kind='dot'] {

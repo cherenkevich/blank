@@ -12,9 +12,10 @@ and an optional dismiss button. An icon-only Badge takes an accessible label
 and becomes a button when given an `onClick` handler. The surrounding feature
 owns removal and other actions. Pass the shared Icon to the center,
 leading, or trailing slot. Icons are 12 px in XS and 16 px in S, M, and L.
-A dismissible Badge uses the catalog's `cross-medium` at 30% opacity.
-The dismiss button follows the trailing icon when both are present. Its
-hit area is square, with each side equal to the badge height.
+A dismissible Badge uses the catalog's `cross-medium` at 40% opacity.
+The cross follows the trailing icon when both are present. A badge with
+only a leading asset and a cross keeps its height and expands to fit both.
+The entire badge is the remove target.
 
 Avatar is 20 px in L, 16 px in M and S, and 12 px in XS. L uses
 Avatar M for more presence. Badge L uses Indicator M. Badge M, S, and XS
@@ -29,11 +30,12 @@ Use the leading asset from the text badge in its compact round form.
 Pass the same `avatar` or pass the leading Icon as `icon`. The Badge
 Variants story pairs the forms for badges with a leading asset.
 
-Pass `onClick` to make a text or icon-only Badge a native button. The
-Badge button tints its background on press. A dismissible text Badge
-keeps a separate remove button with a transparent background on press.
+Pass `onClick` to make a text or icon-only Badge a native button. Pressing
+the main action scales the badge to 97% in 100 ms and returns it to full
+size in 160 ms with the same ease-out as Button. Reduced motion skips
+the scale. Use `dismiss` to make the entire badge one remove button, or
+`onClick` for a different action.
 
 When a Badge is the visible label for a native radio or checkbox, place
-it directly inside the input's wrapping label. The press tint appears
-immediately and fades out over 100 ms on release. The tone can switch
-immediately while the tint fades. Reduced motion skips the fade.
+it directly inside the input's wrapping label. The badge scales on press
+while the label remains the activation area.
