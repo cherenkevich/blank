@@ -1,16 +1,16 @@
 .blank-image {
   display: block;
   flex: none;
-  border-radius: var(--blank-radius-xs);
+  border-radius: var(--blank-radius-xxs);
   object-fit: cover;
 }
 
 .blank-image[data-size="l"] {
-  border-radius: var(--blank-radius-m);
+  border-radius: var(--blank-radius-xs);
 }
 
 .blank-image[data-size="poster"] {
-  border-radius: var(--blank-radius-l);
+  border-radius: var(--blank-radius-s);
 }
 
 .blank-image[data-fit="scale-down"] {
