@@ -17,6 +17,7 @@
   --badge-indicator-gap: calc(var(--badge-label-gap) + var(--blank-spacing-1));
   --badge-avatar-inset: calc((var(--badge-height) - var(--badge-avatar-size)) / 2);
   --badge-gap: var(--blank-spacing-4);
+  --badge-label-extra-gap: var(--blank-spacing-2);
   --badge-surface: var(--blank-color-bg-neutral-secondary);
   --badge-ink: var(--blank-color-content-primary);
   --badge-font-size: var(--blank-typography-body-s-font-size);
@@ -42,6 +43,7 @@
 }
 
 .blank-badge[data-size='l'] {
+  --badge-label-extra-gap: var(--blank-spacing-1);
   --badge-icon-gap: var(--blank-spacing-4);
   --badge-label-gap: var(--blank-spacing-6);
   --badge-indicator-gap: var(--badge-label-gap);
@@ -151,12 +153,12 @@
   white-space: nowrap;
 }
 
-.blank-badge:is([data-size='xs'], [data-size='s']) > .blank-badge__label:not(:first-child) {
-  margin-inline-start: var(--blank-spacing-1);
+.blank-badge__label:not(:first-child) {
+  margin-inline-start: var(--badge-label-extra-gap);
 }
 
-.blank-badge:is([data-size='xs'], [data-size='s']) > .blank-badge__label:not(:last-child) {
-  margin-inline-end: var(--blank-spacing-1);
+.blank-badge__label:not(:last-child) {
+  margin-inline-end: var(--badge-label-extra-gap);
 }
 
 .blank-badge__icon {
