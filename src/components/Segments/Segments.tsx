@@ -59,15 +59,11 @@ function trackBounds(group: HTMLDivElement, tabs: NodeListOf<HTMLButtonElement>)
   const inset = parseFloat(getComputedStyle(group).paddingLeft)
   const first = tabs[0]
   const last = tabs[tabs.length - 1]
-  const firstRect = first.getBoundingClientRect()
-  const lastRect = last.getBoundingClientRect()
-  const contentWidth = Math.max(firstRect.right, lastRect.right) - Math.min(firstRect.left, lastRect.left)
   const left = Math.min(first.offsetLeft, last.offsetLeft)
   const right = Math.max(first.offsetLeft + first.offsetWidth, last.offsetLeft + last.offsetWidth)
   return {
     left: Math.min(inset, left),
     right: Math.max(group.clientWidth - inset, right),
-    scrollable: contentWidth + 2 * inset > group.getBoundingClientRect().width + 0.01,
   }
 }
 
@@ -121,9 +117,7 @@ export function Segments({
     if (tab) placeHighlight(plate, tab, shouldAnimate)
     const tabs = group.querySelectorAll<HTMLButtonElement>('button[role="tab"]')
     const updateLayout = () => {
-      const geometry = trackBounds(group, tabs)
-      bounds.current = geometry
-      group.toggleAttribute('data-scrollable', geometry.scrollable)
+      bounds.current = trackBounds(group, tabs)
       if (tab && !drag.current?.start && (plate.offsetLeft !== tab.offsetLeft || plate.offsetTop !== tab.offsetTop ||
           plate.offsetWidth !== tab.offsetWidth || plate.offsetHeight !== tab.offsetHeight)) {
         placeHighlight(plate, tab, false)

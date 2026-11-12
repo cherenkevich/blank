@@ -18,9 +18,9 @@ item. A hidden indicator renders as a dot at the group's size. In XS,
 numeric values also render as dots and retain their accessible labels.
 The indicator is optional in every size and is hidden on disabled tabs.
 
-Hug is the default layout. It sizes each tab to its content and scrolls
-horizontally if the group outgrows its container. Fill divides the available
-width equally and truncates long labels visually when space is limited.
+Hug is the default layout. It sizes each tab to its content. Fill divides
+the available width equally and truncates labels and sublines with an
+ellipsis when space is limited. The track hides overflow in both layouts.
 
 Use `iconOnly` for a Hug group of square tabs in any size. Each item takes
 an `icon` and a `label` for its accessible name. The icon slots are 16, 18,
@@ -46,8 +46,7 @@ at its center before release. At either end of the track, the outer edge
 holds at the track inset while the highlight compresses by up to 16%.
 Releasing selects the enabled tab nearest the drag center. Cancellation
 returns the highlight to the selected tab. Vertical touch scrolling remains
-available. The track leaves room for the highlight shadow when the tabs fit
-and enables horizontal scrolling only when they overflow.
+available outside the track.
 
 On enabled, unselected tabs, the label and Indicator fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with

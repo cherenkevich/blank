@@ -21,6 +21,11 @@ const sublineItems: Segment[] = [
   { ...hugItems[2], subline: 'Preferences' },
 ]
 const sublineFillItems = [sublineItems[0], sublineItems[2]]
+const longLabelFillItems: Segment[] = [
+  { ...sublineItems[0], label: 'Project overview', subline: 'All project information' },
+  { ...sublineItems[1], label: 'Recent activity', subline: 'Updates from the last 7 days' },
+  { ...sublineItems[2], label: 'Project settings', subline: 'Manage your preferences' },
+]
 
 const viewItems: IconSegment[] = [
   { value: 'grid', label: 'Grid', icon: <Icon name="layout-grid-2" variant="stroke" />, panel: null },
@@ -95,6 +100,7 @@ function Examples(args: SegmentsProps) {
       <div style={{ ...exampleGrid, gap: 8 }}>
         <div><Segments {...args} iconOnly={false} label="Project L with sublines, hug" size="l" layout="hug" items={sublineItems} /></div>
         <Segments {...args} iconOnly={false} label="Project L with sublines, fill" size="l" layout="fill" items={sublineFillItems} />
+        <Segments label="Project tabs with long labels" size="l" layout="fill" items={longLabelFillItems} />
       </div>
     </div>
   )

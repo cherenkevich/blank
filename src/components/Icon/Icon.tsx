@@ -7,7 +7,7 @@ import './Icon.css'
 export type IconName = keyof typeof catalog
 export type IconVariant = 'fill' | 'stroke'
 
-type IconAction = Pick<ComponentPropsWithoutRef<'button'>, 'aria-expanded' | 'aria-controls' | 'disabled'> & {
+type IconAction = Pick<ComponentPropsWithoutRef<'button'>, 'aria-expanded' | 'aria-controls' | 'disabled' | 'onPointerDown'> & {
   onClick: MouseEventHandler<HTMLButtonElement>
   'aria-label': string
 }

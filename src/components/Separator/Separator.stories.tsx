@@ -5,7 +5,7 @@ import type { SeparatorVariant } from './Separator'
 const meta = {
   title: 'Blank/Components/Separator',
   component: Separator,
-  parameters: { layout: 'padded', controls: { disable: true } },
+  parameters: { layout: 'padded', componentDemoPadding: 'none', controls: { disable: true } },
 } satisfies Meta<typeof Separator>
 
 export default meta

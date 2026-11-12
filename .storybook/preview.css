@@ -11,6 +11,22 @@ html[data-theme] body.sb-main-padded {
   padding-block-start: var(--blank-spacing-64);
 }
 
+[data-component-demo] {
+  display: contents;
+}
+
+body:has(> #storybook-root > [data-component-demo='default']) {
+  padding-inline: var(--blank-spacing-24);
+}
+
+body:has(> #storybook-root > [data-component-demo='none']) {
+  padding-inline: 0;
+}
+
+body.sb-show-main.sb-main-centered > #storybook-root:has(> [data-component-demo]) {
+  padding-inline: 0;
+}
+
 html:has(.blank-bookmark-demo),
 body:has(.blank-bookmark-demo),
 #storybook-root:has(.blank-bookmark-demo) {

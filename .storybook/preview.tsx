@@ -13,7 +13,7 @@ const preview: Preview = {
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [
-    Story => {
+    (Story, { title, parameters }) => {
       const [globals, updateGlobals] = useGlobals()
       return (
         <>
@@ -21,7 +21,11 @@ const preview: Preview = {
             dark={globals.blankTheme === 'dark'}
             onChange={dark => updateGlobals({ blankTheme: dark ? 'dark' : 'light' })}
           />
-          <Story />
+          {title.startsWith('Blank/Components/') ? (
+            <div data-component-demo={parameters.componentDemoPadding ?? 'default'}>
+              <Story />
+            </div>
+          ) : <Story />}
         </>
       )
     },

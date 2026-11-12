@@ -1,0 +1,145 @@
+.blank-md {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--blank-color-content-primary);
+  font-family: var(--blank-typography-body-m-font-family), sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  line-height: var(--blank-typography-body-m-line-height);
+  overflow-wrap: anywhere;
+}
+
+.blank-md :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr, table) {
+  margin-block: 0;
+}
+
+.blank-md > * + * {
+  margin-block-start: var(--blank-typography-body-m-paragraph-spacing);
+}
+
+.blank-md > :where(h1, h2, h3, h4, h5, h6):where(:not(:first-child)) {
+  margin-block-start: var(--blank-spacing-32);
+}
+
+.blank-md > :where(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--blank-spacing-8);
+}
+
+.blank-md :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--blank-font-family-display), sans-serif;
+  font-weight: var(--blank-typography-heading-l-font-weight-emphasis);
+  font-size: var(--md-heading-size);
+  line-height: var(--md-heading-leading);
+  letter-spacing: var(--md-heading-tracking, normal);
+}
+
+.blank-md h1 {
+  --md-heading-size: var(--blank-typography-heading-l-font-size);
+  --md-heading-leading: var(--blank-typography-heading-l-line-height);
+  --md-heading-tracking: var(--blank-typography-heading-l-letter-spacing);
+}
+
+.blank-md h2 {
+  --md-heading-size: var(--blank-typography-heading-m-font-size);
+  --md-heading-leading: var(--blank-typography-heading-m-line-height);
+  --md-heading-tracking: var(--blank-typography-heading-m-letter-spacing);
+}
+
+.blank-md h3 {
+  --md-heading-size: var(--blank-typography-heading-s-font-size);
+  --md-heading-leading: var(--blank-typography-heading-s-line-height);
+  --md-heading-tracking: var(--blank-typography-heading-s-letter-spacing);
+}
+
+.blank-md h4 {
+  --md-heading-size: var(--blank-typography-heading-xs-font-size);
+  --md-heading-leading: var(--blank-typography-heading-xs-line-height);
+  --md-heading-tracking: var(--blank-typography-heading-xs-letter-spacing);
+}
+
+.blank-md h5 {
+  --md-heading-size: var(--blank-typography-body-m-font-size);
+  --md-heading-leading: var(--blank-typography-body-m-line-height);
+}
+
+.blank-md h6 {
+  --md-heading-size: var(--blank-typography-body-s-font-size);
+  --md-heading-leading: var(--blank-typography-body-s-line-height);
+}
+
+.blank-md :where(ul, ol) {
+  padding-inline-start: var(--blank-spacing-24);
+}
+
+.blank-md li + li,
+.blank-md li > :where(ul, ol) {
+  margin-block-start: var(--blank-spacing-4);
+}
+
+.blank-md li > p + p,
+.blank-md blockquote > p + p {
+  margin-block-start: var(--blank-typography-body-m-paragraph-spacing);
+}
+
+.blank-md a {
+  color: var(--blank-color-content-action-primary);
+  text-underline-offset: 0.16em;
+}
+
+.blank-md a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.blank-md blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--blank-spacing-16);
+  border-inline-start: var(--blank-spacing-2) solid var(--blank-color-border-neutral-primary);
+  font-style: italic;
+}
+
+.blank-md code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+.blank-md :not(pre) > code {
+  padding: var(--blank-spacing-2) var(--blank-spacing-4);
+  border-radius: var(--blank-spacing-4);
+  background: var(--blank-color-layer-layer);
+}
+
+.blank-md pre {
+  padding: var(--blank-spacing-16);
+  border-radius: var(--blank-radius-s);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background: var(--blank-color-layer-layer);
+  overflow: auto;
+  overflow-wrap: normal;
+}
+
+.blank-md hr {
+  border: 0;
+  border-block-start: var(--blank-stroke-xs) solid var(--blank-color-border-separator);
+}
+
+.blank-md table {
+  max-inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.blank-md :where(th, td) {
+  padding: var(--blank-spacing-8) var(--blank-spacing-12);
+  border: var(--blank-stroke-xs) solid var(--blank-color-border-separator);
+  text-align: start;
+}
+
+.blank-md th {
+  background: var(--blank-color-layer-layer);
+}
+
+.blank-md img {
+  max-inline-size: 100%;
+  block-size: auto;
+}

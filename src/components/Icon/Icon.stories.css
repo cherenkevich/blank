@@ -1,6 +1,6 @@
 .blank-icon-catalog {
   display: grid;
-  grid-template-columns: minmax(var(--blank-spacing-16), 1fr) minmax(0, 72rem) minmax(var(--blank-spacing-16), 1fr);
+  grid-template-columns: 1fr minmax(0, 72rem) 1fr;
   gap: var(--blank-spacing-12) 0;
   padding-block: var(--blank-spacing-64) var(--blank-spacing-16);
 }

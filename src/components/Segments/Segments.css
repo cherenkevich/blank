@@ -16,6 +16,7 @@
   grid-auto-flow: column;
   grid-auto-columns: max-content;
   max-inline-size: 100%;
+  overflow: hidden;
   vertical-align: middle;
   padding: var(--segments-inset);
   gap: var(--segments-inset);
@@ -23,10 +24,6 @@
   border-radius: var(--segments-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-secondary);
-}
-
-.blank-segments[data-scrollable] {
-  overflow-x: auto;
 }
 
 .blank-segments[data-layout='fill'] {
@@ -88,6 +85,7 @@
 
 .blank-segments[data-layout='fill'] > .blank-segments__tab {
   padding-inline: min(var(--segments-tab-padding), 15%);
+  overflow: clip;
 }
 
 .blank-segments[data-icon-only] > .blank-segments__tab {
@@ -155,6 +153,7 @@
 
 .blank-segments__text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
 }
 

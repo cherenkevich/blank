@@ -45,6 +45,9 @@ on the web.
   representative combinations in compact matrices or sections. Use the
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
+- Give Storybook component demos 24 px of page padding on each side.
+  List Item and Separator use their own horizontal spacing and have zero
+  page padding on the sides.
 
 - Match Indicator size to the Segments group size and use one size throughout
   the group.
@@ -80,6 +83,8 @@ on the web.
 ## Interaction
 
 - Give keyboard users a visible focus indicator.
+- Use at least 16 px text in editable fields and selects to avoid automatic
+  zoom on focus in iOS Safari.
 - Put every component `:hover` rule inside `@media (hover: hover)`. The
   query may also require `(pointer: fine)`. Keep press and keyboard focus
   feedback outside the hover query so it works with touch and keyboard input.
@@ -119,4 +124,6 @@ on the web.
 - [Image](docs/components/image.md)
 - [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
+- [Input](docs/components/input.md)
+- [Md](docs/components/md.md)
 - [Decision log](docs/decisions.md)
