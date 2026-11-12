@@ -63,31 +63,31 @@
 }
 
 .blank-toggle__thumb {
+  position: relative;
+  inset-inline-start: 0;
   inline-size: var(--toggle-thumb-width);
   border-radius: inherit;
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-static-bg-white);
   justify-self: start;
-  transform: translateX(var(--toggle-drag-offset, 0px));
-  transition: transform 160ms var(--toggle-easing), scale 160ms var(--toggle-easing);
+  transform: translateX(0);
+  transform-origin: left center;
+  transition: inset-inline-start 160ms var(--toggle-easing), transform 160ms var(--toggle-easing),
+    scale 160ms var(--toggle-easing);
 }
 
 .blank-toggle__input:checked + .blank-toggle__track:not([data-dragging]) {
   background: var(--toggle-track-on);
 }
 
-.blank-toggle__input:checked + .blank-toggle__track .blank-toggle__thumb {
-  transform: translateX(var(--toggle-drag-offset, var(--toggle-travel)));
-}
-
-.blank-toggle:dir(rtl) {
-  --toggle-travel: calc(-1 * (var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding)));
+.blank-toggle__input:checked + .blank-toggle__track:not([data-dragging]) .blank-toggle__thumb {
+  inset-inline-start: var(--toggle-travel);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-toggle:active .blank-toggle__input:enabled + .blank-toggle__track .blank-toggle__thumb {
+  .blank-toggle:active .blank-toggle__input:enabled + .blank-toggle__track:not([data-dragging]) .blank-toggle__thumb {
     scale: 0.95;
-    transition-duration: 160ms, 100ms;
+    transition-duration: 160ms, 160ms, 100ms;
   }
 }
 

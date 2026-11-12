@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
+import { dragCompression } from '../drag-compression'
 import './Toggle.css'
 
 type ToggleInputProps = Pick<ComponentPropsWithoutRef<'input'>,
@@ -16,21 +17,33 @@ export type ToggleProps = ToggleInputProps & {
 export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
   const trackRef = useRef<HTMLSpanElement>(null)
   const thumbRef = useRef<HTMLSpanElement>(null)
-  const gesture = useRef<{ id: number; x: number; y: number; start: number; travel: number; direction: number; position: number; dragging: boolean } | null>(null)
+  const gesture = useRef<{ id: number; x: number; y: number; start: number; travel: number; width: number; direction: number; position: number; dragging: boolean } | null>(null)
   const suppressClick = useRef(false)
+  const pendingRelease = useRef<number | null>(null)
+
+  function clearDragStyles() {
+    thumbRef.current?.style.removeProperty('transform')
+    trackRef.current?.removeAttribute('data-dragging')
+  }
 
   function startDrag(event: PointerEvent<HTMLInputElement>) {
     suppressClick.current = false
     const track = trackRef.current
     const thumb = thumbRef.current
     if (!event.isPrimary || event.button !== 0 || !track || !thumb) return
+    if (pendingRelease.current !== null) {
+      cancelAnimationFrame(pendingRelease.current)
+      pendingRelease.current = null
+      clearDragStyles()
+    }
 
     const style = getComputedStyle(track)
-    const travel = track.clientWidth - thumb.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+    const width = thumb.offsetWidth
+    const travel = track.clientWidth - width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
     if (travel <= 0) return
     const start = event.currentTarget.checked ? travel : 0
     gesture.current = {
-      id: event.pointerId, x: event.clientX, y: event.clientY, start, travel,
+      id: event.pointerId, x: event.clientX, y: event.clientY, start, travel, width,
       direction: style.direction === 'rtl' ? -1 : 1, position: start, dragging: false,
     }
   }
@@ -38,7 +51,8 @@ export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
   function moveDrag(event: PointerEvent<HTMLInputElement>) {
     const drag = gesture.current
     const track = trackRef.current
-    if (!drag || drag.id !== event.pointerId || !track) return
+    const thumb = thumbRef.current
+    if (!drag || drag.id !== event.pointerId || !track || !thumb) return
     const dx = event.clientX - drag.x
     const dy = event.clientY - drag.y
 
@@ -52,25 +66,51 @@ export function Toggle({ label, size = 'm', ...inputProps }: ToggleProps) {
       drag.dragging = true
     }
 
-    drag.position = Math.max(0, Math.min(drag.travel, drag.start + dx * drag.direction))
+    const desiredPosition = drag.start + dx * drag.direction
+    drag.position = Math.max(0, Math.min(drag.travel, desiredPosition))
+    const overshoot = desiredPosition - drag.position
+    const compression = dragCompression(overshoot)
+    const offset = drag.position * drag.direction + (overshoot * drag.direction > 0 ? drag.width * compression : 0)
     track.dataset.dragging = drag.position >= drag.travel / 2 ? 'on' : 'off'
-    track.style.setProperty('--toggle-drag-offset', `${drag.position * drag.direction}px`)
+    thumb.style.transform = `translateX(${offset}px) scaleX(${1 - compression})`
   }
 
   function endDrag(event: PointerEvent<HTMLInputElement>, commit: boolean) {
     const drag = gesture.current
     if (!drag || drag.id !== event.pointerId) return
+    if (commit && drag.dragging) moveDrag(event)
     gesture.current = null
     if (!drag.dragging) return
 
-    const track = trackRef.current
-    track?.style.removeProperty('--toggle-drag-offset')
-    track?.removeAttribute('data-dragging')
     suppressClick.current = true
 
+    const thumb = thumbRef.current
+    const before = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? thumb?.getBoundingClientRect()
+      : undefined
     const input = event.currentTarget
     const checked = drag.position >= drag.travel / 2
     if (commit && checked !== input.checked) input.click()
+
+    if (!before || !thumb) {
+      // Keep the drag geometry through the native click and its default action.
+      pendingRelease.current = requestAnimationFrame(() => {
+        pendingRelease.current = null
+        clearDragStyles()
+      })
+      return
+    }
+
+    // Move the layout anchor first, then settle from the last dragged geometry.
+    thumb.style.transitionProperty = 'none'
+    clearDragStyles()
+    const after = thumb.getBoundingClientRect()
+    if (after.width) {
+      thumb.style.transform = `translateX(${before.left - after.left}px) scaleX(${before.width / after.width})`
+      thumb.getBoundingClientRect()
+    }
+    thumb.style.removeProperty('transition-property')
+    thumb.style.removeProperty('transform')
   }
 
   return (

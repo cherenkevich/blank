@@ -74,6 +74,8 @@ on the web.
 - Let motion communicate the change in state. Use short, interruptible
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
+- On Toggle and Segments drags, hold the moving surface at the track inset
+  and compress it horizontally past the edge using the shared resistance curve.
 - Radio and Checkbox scale their visible control to 95% on press.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled

@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { Indicator } from '../Indicator/Indicator'
 import type { IndicatorProps } from '../Indicator/Indicator'
+import { dragCompression } from '../drag-compression'
 import './Segments.css'
 
 export type Segment = {
@@ -191,7 +192,7 @@ export function Segments({
     const desiredLeft = center - width / 2
     const left = Math.max(minLeft, Math.min(maxRight - width, desiredLeft))
     const overshoot = desiredLeft - left
-    const compression = width * 0.16 * Math.abs(overshoot) / (Math.abs(overshoot) + 24)
+    const compression = width * dragCompression(overshoot)
     const compressedLeft = left + (overshoot > 0 ? compression : 0)
     plate.style.transform = `translateX(${compressedLeft - plate.offsetLeft}px) scaleX(${(width - compression) / plate.offsetWidth})`
     return progress <= 0.5 ? previous : next

@@ -26,6 +26,9 @@ Mobile taps suppress the native gray flash. Selection is disabled on the track
 and thumb. The label remains selectable and copyable.
 
 JavaScript tracks horizontal drags so the thumb can follow the pointer.
-The track previews the state as the thumb crosses the midpoint. Release to
-commit the state through the native input. Vertical gestures can scroll the
+At either end, the outside edge stays at the track inset and the thumb
+compresses horizontally by up to 16%, using the same curve as Segments.
+The track previews the state as the thumb crosses the midpoint. Release
+commits the native input state before the thumb settles, so it expands
+from the same edge. Vertical gestures can scroll the
 page, and a canceled drag restores the current state.
