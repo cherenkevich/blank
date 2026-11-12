@@ -25,4 +25,4 @@ Reduced motion skips the scale.
 Icon slots are 16 px in XS, 18 px in S, 20 px in M, and 24 px in L.
 The shared Icon inherits the slot size in both button forms.
 Text buttons offset each icon toward the outside edge by 1 px in XS,
-2 px in S, 3 px in M, and 4 px in L. The gap to the label follows the button size.
+2 px in S, 3 px in M, and 4 px in L. The gap to the label is 5 px in XS, 7 px in S, and 8 px in M and L.

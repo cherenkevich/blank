@@ -49,7 +49,7 @@
 .blank-button[data-size='xs'] {
   --button-height: var(--blank-spacing-40);
   --button-padding: var(--blank-spacing-16);
-  --button-gap: var(--blank-spacing-6);
+  --button-gap: calc(var(--blank-spacing-6) + var(--blank-spacing-1));
   --button-font-size: var(--blank-typography-body-s-font-size);
   --button-line-height: var(--blank-typography-body-s-line-height);
 }
@@ -64,7 +64,7 @@
   --button-icon-offset: var(--blank-spacing-1);
   --button-height: var(--blank-spacing-32);
   --button-padding: var(--blank-spacing-12);
-  --button-gap: var(--blank-spacing-4);
+  --button-gap: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
 }
 
 .blank-button:is([data-icon-only], [data-loading]) {
