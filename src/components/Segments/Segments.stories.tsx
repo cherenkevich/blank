@@ -28,6 +28,7 @@ const viewItems: IconSegment[] = [
 ]
 
 const sizes = ['xs', 's', 'm', 'l'] as const
+const exampleGrid = { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }
 
 function randomizeExamples(hug: readonly Segment[]) {
   const slots = sizes.length * (hug.length + fillItems.length)
@@ -77,7 +78,7 @@ function Examples(args: SegmentsProps) {
   const [examples] = useState(() => randomizeExamples(args.items))
 
   return (
-    <div style={{ display: 'grid', gap: 24, maxWidth: 560 }}>
+    <div style={{ ...exampleGrid, gap: 24, maxWidth: 560 }}>
       <section aria-label="Icon-only Segments" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         {sizes.map(size => (
           <div key={size}>
@@ -86,12 +87,12 @@ function Examples(args: SegmentsProps) {
         ))}
       </section>
       {examples.map(({ size, hug, fill }) => (
-        <div key={size} style={{ display: 'grid', gap: 8 }}>
+        <div key={size} style={{ ...exampleGrid, gap: 8 }}>
           <div><Segments {...args} iconOnly={false} label={`Project ${size}, hug`} size={size} layout="hug" items={hug} /></div>
           <Segments {...args} iconOnly={false} label={`Project ${size}, fill`} size={size} layout="fill" items={fill} />
         </div>
       ))}
-      <div style={{ display: 'grid', gap: 8 }}>
+      <div style={{ ...exampleGrid, gap: 8 }}>
         <div><Segments {...args} iconOnly={false} label="Project L with sublines, hug" size="l" layout="hug" items={sublineItems} /></div>
         <Segments {...args} iconOnly={false} label="Project L with sublines, fill" size="l" layout="fill" items={sublineFillItems} />
       </div>
