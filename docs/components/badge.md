@@ -28,8 +28,9 @@ use Indicator S. Indicator keeps the dimensions for its text, inner dot,
 or solid signal variant. When Avatar
 leads or Indicator ends the row, its outer inset equals half the
 difference between Badge height and that element's height. The gap from Avatar to the label is 7, 7, 6, and 5 px from L through XS.
-The gap from the label to Indicator is 7, 8, 7, and 6 px. A trailing text
-Indicator in Badge L gets 1 px of extra outer inset.
+The gap from the label to Indicator is 7, 8, 7, and 6 px. A trailing
+Indicator gets 1 px of extra outer inset in M and S. In L, the extra
+inset applies to text Indicators.
 
 Use the leading asset from the text badge in its compact round form.
 Pass the same `avatar` or pass the leading Icon as `icon`. The Badge

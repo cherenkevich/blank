@@ -112,6 +112,7 @@
   padding-inline-end: calc((var(--badge-height) - var(--badge-indicator-size)) / 2);
 }
 
+.blank-badge:is([data-size='m'], [data-size='s']):has(> .blank-badge__indicator:last-child),
 .blank-badge[data-size='l']:has(> .blank-badge__indicator:last-child > [data-kind='text']) {
   padding-inline-end: calc((var(--badge-height) - var(--badge-indicator-size)) / 2 + var(--blank-spacing-1));
 }
