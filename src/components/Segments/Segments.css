@@ -16,13 +16,16 @@
   grid-auto-flow: column;
   grid-auto-columns: max-content;
   max-inline-size: 100%;
-  overflow-x: auto;
   vertical-align: middle;
   padding: var(--segments-inset);
   gap: var(--segments-inset);
   min-block-size: var(--segments-height);
   border-radius: var(--segments-radius);
   background: var(--blank-color-bg-neutral-secondary);
+}
+
+.blank-segments[data-scrollable] {
+  overflow-x: auto;
 }
 
 .blank-segments[data-layout='fill'] {

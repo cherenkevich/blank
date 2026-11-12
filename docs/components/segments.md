@@ -41,9 +41,13 @@ and resizes over 160 ms to match the new tab. Keyboard activation and
 reduced motion update the position immediately.
 
 Drag the selected tab horizontally to move its highlight with the pointer.
-Releasing selects the nearest enabled tab. Cancellation returns the
-highlight to the selected tab. Vertical touch scrolling remains available,
-and overflowing Hug groups can still scroll horizontally from other tabs.
+The highlight interpolates between enabled tab widths and matches each tab
+at its center before release. At either end of the track, the outer edge
+holds at the track inset while the highlight compresses by up to 16%.
+Releasing selects the enabled tab nearest the drag center. Cancellation
+returns the highlight to the selected tab. Vertical touch scrolling remains
+available. The track leaves room for the highlight shadow when the tabs fit
+and enables horizontal scrolling only when they overflow.
 
 On enabled, unselected tabs, the label and Indicator fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with

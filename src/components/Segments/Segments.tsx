@@ -54,6 +54,22 @@ function tabCenter(tab: HTMLButtonElement) {
   return tab.offsetLeft + tab.offsetWidth / 2
 }
 
+function trackBounds(group: HTMLDivElement, tabs: NodeListOf<HTMLButtonElement>) {
+  const inset = parseFloat(getComputedStyle(group).paddingLeft)
+  const first = tabs[0]
+  const last = tabs[tabs.length - 1]
+  const firstRect = first.getBoundingClientRect()
+  const lastRect = last.getBoundingClientRect()
+  const contentWidth = Math.max(firstRect.right, lastRect.right) - Math.min(firstRect.left, lastRect.left)
+  const left = Math.min(first.offsetLeft, last.offsetLeft)
+  const right = Math.max(first.offsetLeft + first.offsetWidth, last.offsetLeft + last.offsetWidth)
+  return {
+    left: Math.min(inset, left),
+    right: Math.max(group.clientWidth - inset, right),
+    scrollable: contentWidth + 2 * inset > group.getBoundingClientRect().width + 0.01,
+  }
+}
+
 function placeHighlight(plate: HTMLSpanElement, tab: HTMLButtonElement, animate: boolean) {
   const before = plate.getBoundingClientRect()
   const wasVisible = before.width > 0 && !plate.hidden
@@ -85,6 +101,7 @@ export function Segments({
     ?? items.find(item => !item.disabled)
 
   const track = useRef<HTMLDivElement>(null)
+  const bounds = useRef({ left: 0, right: 0 })
   const highlight = useRef<HTMLSpanElement>(null)
   const animateSelection = useRef(false)
   const drag = useRef<Drag | null>(null)
@@ -97,18 +114,24 @@ export function Segments({
     const tab = group?.querySelector<HTMLButtonElement>('[aria-selected="true"]')
     const shouldAnimate = animateSelection.current
     animateSelection.current = false
-    if (!group || !plate || !tab) return
+    if (!group || !plate || !items.length) return
 
     drag.current = null
-    placeHighlight(plate, tab, shouldAnimate)
-    const observer = new ResizeObserver(() => {
-      if (!drag.current?.start && (plate.offsetLeft !== tab.offsetLeft || plate.offsetTop !== tab.offsetTop ||
+    if (tab) placeHighlight(plate, tab, shouldAnimate)
+    const tabs = group.querySelectorAll<HTMLButtonElement>('button[role="tab"]')
+    const updateLayout = () => {
+      const geometry = trackBounds(group, tabs)
+      bounds.current = geometry
+      group.toggleAttribute('data-scrollable', geometry.scrollable)
+      if (tab && !drag.current?.start && (plate.offsetLeft !== tab.offsetLeft || plate.offsetTop !== tab.offsetTop ||
           plate.offsetWidth !== tab.offsetWidth || plate.offsetHeight !== tab.offsetHeight)) {
         placeHighlight(plate, tab, false)
       }
-    })
+    }
+    updateLayout()
+    const observer = new ResizeObserver(updateLayout)
     observer.observe(group)
-    group.querySelectorAll('[role="tab"]').forEach(button => observer.observe(button))
+    tabs.forEach(button => observer.observe(button))
     return () => observer.disconnect()
   }, [iconOnly, items, layout, selectedValue, size])
 
@@ -125,7 +148,7 @@ export function Segments({
     const group = event.currentTarget
     const tab = (event.target as Element).closest<HTMLButtonElement>('button[aria-selected="true"]:enabled')
     if (tab?.parentElement !== group) return
-    const tabs = enabledTabs(group)
+    const tabs = enabledTabs(group).sort((a, b) => a.offsetLeft - b.offsetLeft)
     if (tabs.length < 2) return
 
     drag.current = {
@@ -156,20 +179,28 @@ export function Segments({
       suppressClick.current = true
     }
 
-    const width = plate.offsetWidth * gesture.start.scale
-    const center = plate.offsetLeft + width / 2
     const offset = gesture.start.offset + dx + group.scrollLeft - gesture.scrollLeft
-    const first = tabCenter(gesture.tabs[0])
-    const last = tabCenter(gesture.tabs[gesture.tabs.length - 1])
-    const bounded = Math.max(Math.min(first, last), Math.min(Math.max(first, last), center + offset))
-    const resisted = bounded + (center + offset - bounded) * 0.2
-    plate.style.transform = `translateX(${resisted - center}px) scaleX(${gesture.start.scale})`
+    const center = plate.offsetLeft + plate.offsetWidth * gesture.start.scale / 2 + offset
+    const nextIndex = gesture.tabs.findIndex(tab => tabCenter(tab) >= center)
+    const previous = gesture.tabs[nextIndex === -1 ? gesture.tabs.length - 1 : Math.max(0, nextIndex - 1)]
+    const next = nextIndex === -1 ? previous : gesture.tabs[nextIndex]
+    const progress = previous === next ? 0 : (center - tabCenter(previous)) / (tabCenter(next) - tabCenter(previous))
+    const width = previous.offsetWidth + (next.offsetWidth - previous.offsetWidth) * progress
+
+    const { left: minLeft, right: maxRight } = bounds.current
+    const desiredLeft = center - width / 2
+    const left = Math.max(minLeft, Math.min(maxRight - width, desiredLeft))
+    const overshoot = desiredLeft - left
+    const compression = width * 0.16 * Math.abs(overshoot) / (Math.abs(overshoot) + 24)
+    const compressedLeft = left + (overshoot > 0 ? compression : 0)
+    plate.style.transform = `translateX(${compressedLeft - plate.offsetLeft}px) scaleX(${(width - compression) / plate.offsetWidth})`
+    return progress <= 0.5 ? previous : next
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>, commit: boolean) {
     const gesture = drag.current
     if (!gesture || gesture.pointerId !== event.pointerId) return
-    if (commit && gesture.start) moveDrag(event)
+    const destination = commit && gesture.start ? moveDrag(event) : undefined
     drag.current = null
     const plate = highlight.current
     if (!gesture.start || !plate) return
@@ -177,21 +208,7 @@ export function Segments({
     const group = event.currentTarget
     const current = group.querySelector<HTMLButtonElement>('button[aria-selected="true"]')
     if (!current) return
-    const { left, width } = plate.getBoundingClientRect()
-    const center = left + width / 2
-    let target = current
-    let closest = Infinity
-    if (commit) {
-      for (const tab of gesture.tabs) {
-        const bounds = tab.getBoundingClientRect()
-        const distance = Math.abs(bounds.left + bounds.width / 2 - center)
-        if (distance < closest) {
-          closest = distance
-          target = tab
-        }
-      }
-    }
-
+    const target = destination ?? current
     const item = items.find((_, index) => target.id === `${id}-tab-${index}`)
     if (item && item !== selected) {
       if (group.contains(document.activeElement)) target.focus({ preventScroll: true })
