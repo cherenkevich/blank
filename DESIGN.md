@@ -48,6 +48,8 @@ on the web.
 
 - Match Indicator size to the Segments group size and use one size throughout
   the group.
+- Use the same Radius/L and shared corner smoothing for the 40 × 40 px
+  Date and Image leads.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
@@ -100,5 +102,6 @@ on the web.
 - [Icon](docs/components/icon.md)
 - [List Item](docs/components/list-item.md)
 - [Image](docs/components/image.md)
+- [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
 - [Decision log](docs/decisions.md)

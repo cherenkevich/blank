@@ -5,6 +5,7 @@ import portrait from '../Avatar/portraits/portrait-01.jpg'
 import { Badge } from '../Badge/Badge'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
+import { Date } from '../Date/Date'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import { Image } from '../Image/Image'
@@ -25,8 +26,17 @@ export default meta
 type Story = StoryObj<typeof ListItem>
 
 const exampleCount = 200
-const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image'] as const
+const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image', 'date'] as const
 const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'spinner', 'badge'] as const
+const dates = [
+  { weekday: 'Sat', day: 26 },
+  { weekday: 'Sun', day: 27 },
+  { weekday: 'Mon', day: 28 },
+  { weekday: 'Tue', day: 29 },
+  { weekday: 'Wed', day: 30 },
+  { weekday: 'Thu', day: 1 },
+  { weekday: 'Fri', day: 2 },
+] as const
 const indicators = [
   { kind: 'dot', size: 'xs', label: 'New' },
   { kind: 'text', size: 's', value: 3, label: '3 unread' },
@@ -115,6 +125,7 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
     checkbox: <Checkbox {...control} />,
     radio: <Radio {...radio} />,
     spinner,
+    date: <Date {...dates[example.id % dates.length]} />,
     image: <Image src={example.imageSize === 'poster' ? poster : portrait} alt="" size={example.imageSize} />,
   }[example.lead]
   const trail = {

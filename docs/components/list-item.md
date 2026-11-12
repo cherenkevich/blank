@@ -21,6 +21,7 @@ an accessible name for a small icon action. Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use [Image](image.md) in Lead for thumbnails and posters.
+Use [Date](date.md) in Lead for a weekday and day of the month.
 
 Add `separator` to draw a Separator below the row. Its start follows the
 text column, including the rendered Lead width and the gap. Pass a
