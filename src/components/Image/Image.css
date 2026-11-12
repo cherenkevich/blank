@@ -1,7 +1,7 @@
 .blank-image {
   display: block;
   flex: none;
-  border-radius: calc(var(--blank-radius-l) * 0.6);
+  border-radius: var(--blank-radius-s);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   object-fit: cover;
 }
