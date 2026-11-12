@@ -1,0 +1,9 @@
+:root {
+  text-wrap-style: balance;
+}
+
+:where(a:any-link) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 0.25em;
+}

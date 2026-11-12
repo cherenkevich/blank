@@ -2,6 +2,7 @@ import './fonts/inter.css'
 import './tokens/tokens.css'
 import './tokens/corners.css'
 import './tokens/shadows.css'
+import './typography.css'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

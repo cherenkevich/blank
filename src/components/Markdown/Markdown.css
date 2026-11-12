@@ -1,0 +1,121 @@
+.blank-markdown {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--blank-color-content-primary);
+  font-family: var(--blank-typography-body-m-font-family), sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  line-height: var(--blank-typography-body-m-line-height);
+  overflow-wrap: anywhere;
+}
+
+.blank-markdown :where(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, hr) {
+  margin-block: 0;
+}
+
+.blank-markdown > * + * {
+  margin-block-start: var(--blank-typography-body-m-paragraph-spacing);
+}
+
+.blank-markdown > :where(h1, h2, h3, h4, h5, h6):where(:not(:first-child)) {
+  margin-block-start: var(--blank-spacing-32);
+}
+
+.blank-markdown > :where(h1, h2, h3, h4, h5, h6) + * {
+  margin-block-start: var(--blank-spacing-8);
+}
+
+.blank-markdown :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--blank-font-family-display), sans-serif;
+  font-weight: var(--blank-typography-heading-l-font-weight-emphasis);
+  font-size: var(--markdown-heading-size);
+  line-height: var(--markdown-heading-leading);
+  letter-spacing: var(--markdown-heading-tracking, normal);
+}
+
+.blank-markdown h1 {
+  --markdown-heading-size: var(--blank-typography-heading-m-font-size);
+  --markdown-heading-leading: 36px;
+  --markdown-heading-tracking: var(--blank-typography-heading-l-letter-spacing);
+}
+
+.blank-markdown h2 {
+  --markdown-heading-size: 26px;
+  --markdown-heading-leading: 32px;
+  --markdown-heading-tracking: var(--blank-typography-heading-m-letter-spacing);
+}
+
+.blank-markdown h3 {
+  --markdown-heading-size: 22px;
+  --markdown-heading-leading: 28px;
+  --markdown-heading-tracking: var(--blank-typography-heading-s-letter-spacing);
+}
+
+.blank-markdown h4 {
+  --markdown-heading-tracking: var(--blank-typography-heading-xs-letter-spacing);
+}
+
+.blank-markdown :where(h4, h5, h6) {
+  --markdown-heading-size: var(--blank-typography-body-m-font-size);
+  --markdown-heading-leading: var(--blank-typography-body-m-line-height);
+}
+
+.blank-markdown :where(ul, ol) {
+  padding-inline-start: var(--blank-spacing-24);
+}
+
+.blank-markdown li + li,
+.blank-markdown li > :where(ul, ol) {
+  margin-block-start: var(--blank-spacing-4);
+}
+
+.blank-markdown li > p + p {
+  margin-block-start: var(--blank-typography-body-m-paragraph-spacing);
+}
+
+.blank-markdown a {
+  color: var(--blank-color-content-action-primary);
+}
+
+.blank-markdown a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.blank-markdown :where(em, i) {
+  font-style: inherit;
+}
+
+.blank-markdown :where(strong, b) {
+  font-weight: inherit;
+}
+
+.blank-markdown code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+.blank-markdown :not(pre) > code {
+  padding: var(--blank-spacing-2) var(--blank-spacing-4);
+  border-radius: var(--blank-spacing-4);
+  background: var(--blank-color-layer-layer);
+}
+
+.blank-markdown pre {
+  padding: var(--blank-spacing-16);
+  border-radius: var(--blank-radius-s);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background: var(--blank-color-layer-layer);
+  overflow: auto;
+  overflow-wrap: normal;
+}
+
+.blank-markdown hr {
+  border: 0;
+  border-block-start: var(--blank-stroke-xs) solid var(--blank-color-border-separator);
+}
+
+.blank-markdown img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
