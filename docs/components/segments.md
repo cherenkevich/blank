@@ -22,6 +22,11 @@ Hug is the default layout. It sizes each tab to its content and scrolls
 horizontally if the group outgrows its container. Fill divides the available
 width equally and truncates long labels visually when space is limited.
 
+Use `iconOnly` for a Hug group of square tabs in any size. Each item takes
+an `icon` and a `label` for its accessible name. The icon slots are 16, 18,
+20, and 24 px in XS, S, M, and L. Icon-only tabs use the same focus,
+selection, and panel behavior as text tabs.
+
 The selected tab is the entry point for keyboard navigation. Left and right
 arrows move focus and wrap around, skipping disabled tabs. Home and End move
 to the first and last enabled tab. Enter and Space open the focused tab.

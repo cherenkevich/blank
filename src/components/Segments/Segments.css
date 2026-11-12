@@ -1,4 +1,5 @@
 .blank-segments {
+  --segments-icon-size: var(--blank-spacing-20);
   --segments-inset: var(--blank-spacing-2);
   --segments-tab-padding: var(--blank-spacing-24);
   --segments-height: var(--blank-spacing-48);
@@ -31,6 +32,7 @@
 }
 
 .blank-segments[data-size='xs'] {
+  --segments-icon-size: var(--blank-spacing-16);
   --segments-tab-padding: var(--blank-spacing-12);
   --segments-height: var(--blank-spacing-32);
   --segments-radius: var(--blank-radius-s);
@@ -41,6 +43,7 @@
 }
 
 .blank-segments[data-size='s'] {
+  --segments-icon-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
   --segments-tab-padding: var(--blank-spacing-16);
   --segments-height: var(--blank-spacing-40);
   --segments-radius: var(--blank-radius-m);
@@ -51,6 +54,7 @@
 }
 
 .blank-segments[data-size='l'] {
+  --segments-icon-size: var(--blank-spacing-24);
   --segments-height: var(--blank-spacing-56);
 }
 
@@ -77,6 +81,20 @@
   padding-inline: min(var(--segments-tab-padding), 15%);
 }
 
+.blank-segments[data-icon-only] > .blank-segments__tab {
+  inline-size: calc(var(--segments-height) - 2 * var(--segments-inset));
+  padding-inline: 0;
+}
+
+.blank-segments__icon {
+  --blank-icon-size: var(--segments-icon-size);
+
+  display: grid;
+  place-items: center;
+  inline-size: var(--segments-icon-size);
+  block-size: var(--segments-icon-size);
+}
+
 .blank-segments__highlight {
   position: absolute;
   pointer-events: none;
@@ -94,7 +112,7 @@
   );
 }
 
-.blank-segments__tab :is(.blank-segments__label, .blank-segments__subline, .blank-indicator) {
+.blank-segments__tab :is(.blank-segments__label, .blank-segments__subline, .blank-segments__icon, .blank-indicator) {
   opacity: var(--segments-content-opacity, 1);
   transition: opacity 100ms ease;
 }
@@ -110,7 +128,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blank-segments__tab :is(.blank-segments__label, .blank-segments__subline, .blank-indicator) {
+  .blank-segments__tab :is(.blank-segments__label, .blank-segments__subline, .blank-segments__icon, .blank-indicator) {
     transition: none;
   }
 }

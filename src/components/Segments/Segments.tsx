@@ -13,15 +13,22 @@ export type Segment = {
   disabled?: boolean
 }
 
+export type IconSegment = Omit<Segment, 'subline' | 'indicator'> & {
+  icon: ReactNode
+  subline?: never
+  indicator?: never
+}
+
 export type SegmentsProps = {
   label: string
-  items: readonly Segment[]
   size?: 'xs' | 's' | 'm' | 'l'
-  layout?: 'hug' | 'fill'
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-}
+} & (
+  | { iconOnly?: false; layout?: 'hug' | 'fill'; items: readonly Segment[] }
+  | { iconOnly: true; layout?: 'hug'; items: readonly IconSegment[] }
+)
 
 const indicatorSizes = {
   xs: 'xs',
@@ -31,9 +38,10 @@ const indicatorSizes = {
 } satisfies Record<NonNullable<SegmentsProps['size']>, IndicatorProps['size']>
 
 export function Segments({
-  label, items, size = 'm', layout = 'hug', value, defaultValue, onValueChange,
+  label, items, size = 'm', iconOnly = false, layout: requestedLayout = 'hug', value, defaultValue, onValueChange,
 }: SegmentsProps) {
   const id = useId()
+  const layout = iconOnly ? 'hug' : requestedLayout
   const [internalValue, setInternalValue] = useState(defaultValue)
   const requestedValue = value ?? internalValue
   const selected = items.find(item => !item.disabled && item.value === requestedValue)
@@ -82,7 +90,7 @@ export function Segments({
     observer.observe(group)
     group.querySelectorAll('[role="tab"]').forEach(button => observer.observe(button))
     return () => observer.disconnect()
-  }, [items, layout, selectedValue, size])
+  }, [iconOnly, items, layout, selectedValue, size])
 
   function select(item: Segment, event: MouseEvent<HTMLButtonElement>) {
     if (item === selected) return
@@ -120,6 +128,7 @@ export function Segments({
         aria-label={label}
         data-size={size}
         data-layout={layout}
+        data-icon-only={iconOnly || undefined}
         onKeyDown={moveFocus}
       >
         <span ref={highlight} className="blank-segments__highlight" aria-hidden="true" hidden={selectedValue === undefined} />
@@ -146,11 +155,14 @@ export function Segments({
               id={`${id}-tab-${index}`}
               aria-controls={`${id}-panel-${index}`}
               aria-selected={item === selected}
+              aria-label={iconOnly ? item.label : undefined}
               tabIndex={item === selected ? 0 : -1}
               disabled={item.disabled}
               onClick={event => select(item, event)}
             >
-              {subline ? (
+              {iconOnly && 'icon' in item ? (
+                <span className="blank-segments__icon" aria-hidden="true">{item.icon}</span>
+              ) : subline ? (
                 <span className="blank-segments__text">
                   <span className="blank-segments__label-row">{labelContent}</span>
                   <span className="blank-segments__subline">{subline}</span>

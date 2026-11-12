@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Icon } from '../Icon/Icon'
 import { Segments } from './Segments'
-import type { Segment, SegmentsProps } from './Segments'
+import type { IconSegment, Segment, SegmentsProps } from './Segments'
 
 const fillItems: Segment[] = [
   { value: 'overview', label: 'Overview', panel: null },
@@ -20,6 +21,11 @@ const sublineItems: Segment[] = [
   { ...hugItems[2], subline: 'Preferences' },
 ]
 const sublineFillItems = [sublineItems[0], sublineItems[2]]
+
+const viewItems: IconSegment[] = [
+  { value: 'grid', label: 'Grid', icon: <Icon name="layout-grid-2" variant="stroke" />, panel: null },
+  { value: 'list', label: 'List', icon: <Icon name="list-bullets" variant="stroke" />, panel: null },
+]
 
 const sizes = ['xs', 's', 'm', 'l'] as const
 
@@ -72,15 +78,22 @@ function Examples(args: SegmentsProps) {
 
   return (
     <div style={{ display: 'grid', gap: 24, maxWidth: 560 }}>
+      <section aria-label="Icon-only Segments" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {sizes.map(size => (
+          <div key={size}>
+            <Segments iconOnly label={`View mode, ${size.toUpperCase()}`} size={size} items={viewItems} />
+          </div>
+        ))}
+      </section>
       {examples.map(({ size, hug, fill }) => (
         <div key={size} style={{ display: 'grid', gap: 8 }}>
-          <div><Segments {...args} label={`Project ${size}, hug`} size={size} layout="hug" items={hug} /></div>
-          <Segments {...args} label={`Project ${size}, fill`} size={size} layout="fill" items={fill} />
+          <div><Segments {...args} iconOnly={false} label={`Project ${size}, hug`} size={size} layout="hug" items={hug} /></div>
+          <Segments {...args} iconOnly={false} label={`Project ${size}, fill`} size={size} layout="fill" items={fill} />
         </div>
       ))}
       <div style={{ display: 'grid', gap: 8 }}>
-        <div><Segments {...args} label="Project L with sublines, hug" size="l" layout="hug" items={sublineItems} /></div>
-        <Segments {...args} label="Project L with sublines, fill" size="l" layout="fill" items={sublineFillItems} />
+        <div><Segments {...args} iconOnly={false} label="Project L with sublines, hug" size="l" layout="hug" items={sublineItems} /></div>
+        <Segments {...args} iconOnly={false} label="Project L with sublines, fill" size="l" layout="fill" items={sublineFillItems} />
       </div>
     </div>
   )
