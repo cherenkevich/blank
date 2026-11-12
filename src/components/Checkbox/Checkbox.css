@@ -39,13 +39,13 @@
   box-sizing: border-box;
   inline-size: var(--blank-spacing-20);
   block-size: var(--blank-spacing-20);
-  border: var(--blank-stroke-m) solid var(--blank-color-border-neutral-primary);
-  border-radius: var(--blank-radius-xxs);
+  box-shadow: inset 0 0 0 1.75px var(--control-stroke-color, var(--blank-color-content-tertiary));
+  border-radius: var(--blank-radius-xs);
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .blank-checkbox__input:disabled + .blank-checkbox__indicator {
-  border-color: transparent;
+  --control-stroke-color: transparent;
   background: var(--blank-color-bg-neutral-secondary);
 }
 
@@ -60,7 +60,7 @@
 }
 
 .blank-checkbox:active .blank-checkbox__input:enabled + .blank-checkbox__indicator {
-  border-color: var(--blank-color-border-active-neutral-primary);
+  --control-stroke-color: var(--blank-color-border-active-neutral-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -76,7 +76,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blank-checkbox:hover .blank-checkbox__input:enabled + .blank-checkbox__indicator {
-    border-color: var(--blank-color-border-active-neutral-primary);
+    --control-stroke-color: var(--blank-color-border-active-neutral-primary);
   }
 }
 
@@ -91,7 +91,7 @@
 }
 
 .blank-checkbox .blank-checkbox__input:is(:checked, :indeterminate) + .blank-checkbox__indicator {
-  border-color: transparent;
+  --control-stroke-color: transparent;
   background: var(--blank-color-bg-action-primary);
 }
 
@@ -127,13 +127,13 @@
 }
 
 .blank-checkbox:active .blank-checkbox__input:is(:checked, :indeterminate):enabled + .blank-checkbox__indicator {
-  border-color: transparent;
+  --control-stroke-color: transparent;
   background: var(--blank-color-bg-active-action-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .blank-checkbox:hover .blank-checkbox__input:is(:checked, :indeterminate):enabled + .blank-checkbox__indicator {
-    border-color: transparent;
+    --control-stroke-color: transparent;
     background: var(--blank-color-bg-active-action-primary);
   }
 }
