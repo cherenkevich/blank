@@ -15,7 +15,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof Button>
 
-const sizes = ['xs', 's', 'm', 'l'] as const
+const sizes = ['l', 'm', 's', 'xs'] as const
 const variants: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'floating', 'warning', 'danger']
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
@@ -40,7 +40,7 @@ function Examples() {
       <section aria-label="Buttons with indicators" style={{ display: 'grid', gap: 'var(--blank-spacing-12)' }}>
         <div style={row}>
           {sizes.map(size => (
-            <Button key={size} size={size} label="Updates" indicator={{ kind: 'dot', label: 'New updates' }} />
+            <Button key={size} size={size} fullWidth={size === 'l'} label="Updates" indicator={{ kind: 'dot', label: 'New updates' }} />
           ))}
         </div>
         <div style={row}>
@@ -68,6 +68,7 @@ function Examples() {
                   key={size}
                   variant={variant}
                   size={size}
+                  fullWidth={size === 'l'}
                   label="Button"
                   leadingIcon={position === 'leading' && icon}
                   trailingIcon={position === 'trailing' && icon}

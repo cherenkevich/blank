@@ -35,3 +35,6 @@ button form. Button sizes XS, S, M, and L use the existing Indicator sizes
 XS (6 px), XS Large (12 px), S (16 px), and M (20 px), respectively. At
 6 and 12 px, counts appear as dots and are announced through the button's
 accessible description.
+
+The Storybook demo shows sizes from L to XS. Text buttons in size L fill
+their group’s width, and the remaining examples wrap as needed.
