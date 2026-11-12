@@ -1,0 +1,42 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { ListItem } from '../ListItem/ListItem'
+import { Image } from './Image'
+import poster from './fixtures/poster.png'
+import uberM from './fixtures/uber-m.svg'
+import uberL from './fixtures/uber-l.svg'
+
+const meta = {
+  title: 'Blank/Components/Image',
+  component: Image,
+  parameters: { layout: 'padded', controls: { disable: true } },
+} satisfies Meta<typeof Image>
+
+export default meta
+type Story = StoryObj<typeof Image>
+
+const brandStyle = { backgroundColor: '#060606' }
+
+export const Sizes: Story = {
+  args: { src: poster, alt: '' },
+  render: () => (
+    <div style={{ maxInlineSize: 390 }}>
+      <ListItem
+        primary="Uber"
+        secondary="24 × 24"
+        lead={<Image src={uberM} alt="" size="m" fit="scale-down" style={brandStyle} />}
+        separator
+      />
+      <ListItem
+        primary="Uber"
+        secondary="40 × 40"
+        lead={<Image src={uberL} alt="" size="l" fit="scale-down" style={brandStyle} />}
+        separator
+      />
+      <ListItem
+        primary="Still life"
+        secondary="72 × 72"
+        lead={<Image src={poster} alt="Flowers against a dark background" size="poster" />}
+      />
+    </div>
+  ),
+}

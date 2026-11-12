@@ -1,6 +1,6 @@
 .blank-avatar {
   --avatar-size: var(--blank-spacing-40);
-  --avatar-initials-size: 12px;
+  --avatar-initials-size: var(--blank-typography-body-s-font-size);
   --avatar-tracking: 0.125em;
 
   display: inline-grid;

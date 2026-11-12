@@ -1,7 +1,6 @@
 html[data-theme] body {
   background: var(--blank-color-layer-page);
   color: var(--blank-color-content-primary);
-  font-family: var(--blank-font-family-body), system-ui, sans-serif;
 }
 
 html[data-theme='dark'] {

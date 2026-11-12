@@ -1,0 +1,169 @@
+import { useId, useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Avatar } from '../Avatar/Avatar'
+import portrait from '../Avatar/portraits/portrait-01.jpg'
+import { Badge } from '../Badge/Badge'
+import { Button } from '../Button/Button'
+import { Checkbox } from '../Checkbox/Checkbox'
+import { Icon } from '../Icon/Icon'
+import type { IconName } from '../Icon/Icon'
+import { Image } from '../Image/Image'
+import poster from '../Image/fixtures/poster.png'
+import { Radio } from '../Radio/Radio'
+import { Spinner } from '../Spinner/Spinner'
+import { Toggle } from '../Toggle/Toggle'
+import { ListItem } from './ListItem'
+import type { ListItemProps } from './ListItem'
+
+const meta = {
+  title: 'Blank/Components/List Item',
+  component: ListItem,
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+} satisfies Meta<typeof ListItem>
+
+export default meta
+type Story = StoryObj<typeof ListItem>
+
+const exampleCount = 200
+const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image'] as const
+const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'spinner', 'badge'] as const
+const indicators = [
+  { kind: 'dot', size: 'xs', label: 'New' },
+  { kind: 'text', size: 's', value: 3, label: '3 unread' },
+] satisfies NonNullable<ListItemProps['indicator']>[]
+
+const icons = [
+  'bell', 'bookmark', 'calendar-days', 'checkmark-2-small', 'circle-info', 'clock',
+  'cloud-check', 'cloud-download', 'cloud-simple', 'cloud-sync', 'cloud-upload', 'file-text', 'file-lock', 'files',
+  'folder-1', 'folder-2', 'folder-bookmarks', 'folder-download',
+] satisfies IconName[]
+const titles = [
+  'Account', 'Activity', 'Appearance', 'Archive', 'Attachments', 'Backup', 'Calendar', 'Contacts',
+  'Delivery', 'Devices', 'Documents', 'Downloads', 'Favorites', 'Files', 'Folders', 'History',
+  'Invitations', 'Language', 'Library', 'Messages', 'Notifications', 'Offline access', 'Permissions',
+  'Preferences', 'Privacy', 'Profile', 'Reminders', 'Security', 'Sharing', 'Storage',
+]
+
+function isControl(kind: string) {
+  return kind === 'checkbox' || kind === 'radio' || kind === 'toggle'
+}
+
+function hasTrailAction(trail: string) {
+  return isControl(trail) || trail === 'button' || trail === 'buttons' || trail === 'icon-button'
+}
+
+function sample<T>(options: readonly T[]): T {
+  return options[Math.floor(Math.random() * options.length)]
+}
+
+function shuffle<T>(items: readonly T[]): T[] {
+  const shuffled = [...items]
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    const item = shuffled[index]
+    shuffled[index] = shuffled[swap]
+    shuffled[swap] = item
+  }
+  return shuffled
+}
+
+function makeExamples() {
+  const combinations = leads.flatMap(lead =>
+    trails
+      .filter(trail => !(isControl(lead) && hasTrailAction(trail)) && !(lead === 'spinner' && trail === 'spinner'))
+      .map(trail => ({ lead, trail })),
+  )
+  const shuffledTitles = shuffle(titles)
+  const rowIndexes = Array.from({ length: exampleCount }, (_, index) => index)
+  const rowsWithIndicator = new Set(shuffle(rowIndexes).slice(0, Math.round(exampleCount / 15)))
+  const shuffledIcons = shuffle(icons)
+  let iconIndex = 0
+  const shuffledCombinations = Array.from(
+    { length: Math.ceil(exampleCount / combinations.length) },
+    () => shuffle(combinations),
+  ).flat()
+
+  return shuffledCombinations.slice(0, exampleCount).map(({ lead, trail }, index) => ({
+    id: index,
+    lead,
+    trail,
+    primary: shuffledTitles[index % shuffledTitles.length],
+    secondary: sample([undefined, 'Available on this device', 'Managed in settings']),
+    secondaryFirst: Math.random() < 0.3,
+    indicator: rowsWithIndicator.has(index) ? sample(indicators) : undefined,
+    imageSize: sample(['m', 'l', 'poster'] as const),
+    leadIcon: lead === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
+    trailIcon: trail === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
+    separator: index < exampleCount - 1,
+    opensDetails: !isControl(lead) && !hasTrailAction(trail) && Math.random() < 0.65,
+  }))
+}
+
+type Example = ReturnType<typeof makeExamples>[number]
+
+function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: string }) {
+  const id = useId()
+  const [status, setStatus] = useState<string>()
+  const { primary, leadIcon, trailIcon, opensDetails, separator, indicator, secondaryFirst } = example
+  const control = { id, 'aria-label': primary }
+  const radio = { ...control, name: radioGroup, value: id }
+  const spinner = <Spinner size="m" label="Syncing" />
+  const lead = {
+    none: undefined,
+    icon: leadIcon && <Icon name={leadIcon} variant="stroke" />,
+    avatar: <Avatar name={primary} size="xl" tone="auto" decorative />,
+    checkbox: <Checkbox {...control} />,
+    radio: <Radio {...radio} />,
+    spinner,
+    image: <Image src={example.imageSize === 'poster' ? poster : portrait} alt="" size={example.imageSize} />,
+  }[example.lead]
+  const trail = {
+    none: undefined,
+    icon: trailIcon && <Icon name={trailIcon} variant="stroke" />,
+    avatar: <Avatar name="Ari Patel" size="xl" />,
+    checkbox: <Checkbox {...control} />,
+    radio: <Radio {...radio} />,
+    toggle: <Toggle {...control} size="m" />,
+    button: <Button label="Save" size="xs" variant="secondary" onClick={() => setStatus('Saved')} />,
+    buttons: <>
+      <Button label="Decline" size="xs" variant="secondary" onClick={() => setStatus('Declined')} />
+      <Button label="Accept" size="xs" onClick={() => setStatus('Accepted')} />
+    </>,
+    'icon-button': <Button icon={<Icon name="cross-medium" variant="stroke" />} aria-label={`Dismiss ${primary}`} size="xs" variant="secondary" onClick={() => setStatus('Dismissed')} />,
+    spinner,
+    badge: <Badge size="s" label="Verified" />,
+  }[example.trail]
+  const action = isControl(example.lead) || isControl(example.trail)
+    ? { controlId: id }
+    : opensDetails ? { onClick: () => setStatus(current => current === 'Opened' ? undefined : 'Opened') } : undefined
+
+  return (
+    <ListItem
+      primary={primary}
+      secondary={status ?? example.secondary}
+      secondaryFirst={secondaryFirst}
+      indicator={indicator}
+      lead={lead}
+      trail={trail}
+      separator={separator}
+      action={action}
+    />
+  )
+}
+
+function Examples() {
+  const radioGroup = useId()
+  const [examples] = useState(makeExamples)
+
+  return (
+    <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
+      {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
+    </div>
+  )
+}
+
+export const ExamplesAndStates: Story = {
+  name: 'Examples',
+  args: { primary: 'Primary text' },
+  render: () => <Examples />,
+}

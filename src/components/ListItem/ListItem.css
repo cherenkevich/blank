@@ -1,0 +1,177 @@
+.blank-list-item {
+  --list-item-align: center;
+  --list-item-inline-padding: var(--blank-spacing-24);
+  --list-item-chevron-offset: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
+  --list-item-primary-height: var(--blank-typography-body-m-line-height-compact);
+  --list-item-secondary-height: var(--blank-typography-body-s-line-height-compact);
+  --list-item-primary-padding: var(--blank-spacing-1);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: var(--list-item-align);
+  padding: var(--blank-spacing-12) var(--list-item-inline-padding);
+  color: var(--blank-color-content-primary);
+}
+
+.blank-list-item[data-edge-to-edge] {
+  --list-item-inline-padding: 0px;
+  --list-item-chevron-offset: 0px;
+}
+
+.blank-list-item[data-action] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-list-item[data-action] {
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+.blank-list-item[data-layout="regular"] {
+  --list-item-align: flex-start;
+  --list-item-primary-height: var(--blank-typography-body-m-line-height);
+  --list-item-secondary-height: var(--blank-typography-body-s-line-height);
+  --list-item-primary-padding: var(--blank-spacing-2);
+}
+
+.blank-list-item__body {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: var(--list-item-align);
+  gap: var(--blank-spacing-12);
+  min-inline-size: 0;
+}
+
+.blank-list-item__column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.blank-list-item__column--end {
+  flex: 0 1 auto;
+  max-inline-size: 50%;
+  text-align: end;
+}
+
+.blank-list-item__primary {
+  display: flex;
+  align-items: center;
+  gap: var(--blank-spacing-6);
+  padding-block: var(--list-item-primary-padding);
+  font-family: var(--blank-typography-body-m-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight);
+  line-height: var(--list-item-primary-height);
+}
+
+.blank-list-item__column--end .blank-list-item__primary {
+  justify-content: flex-end;
+}
+
+.blank-list-item__primary-text {
+  min-inline-size: 0;
+}
+
+.blank-list-item__primary > .blank-indicator {
+  flex: none;
+}
+
+.blank-list-item__secondary {
+  color: var(--blank-color-content-secondary);
+  font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-s-font-size);
+  font-weight: var(--blank-typography-body-s-font-weight);
+  line-height: var(--list-item-secondary-height);
+}
+
+.blank-list-item__slot {
+  display: flex;
+  align-items: center;
+  gap: var(--blank-spacing-4);
+}
+
+.blank-list-item__lead {
+  grid-area: 1 / 1;
+  margin-inline-end: var(--blank-spacing-12);
+}
+
+.blank-list-item__trail {
+  grid-area: 1 / 3;
+  margin-inline-start: var(--blank-spacing-12);
+}
+
+.blank-list-item__slot > .blank-icon,
+.blank-list-item__chevron {
+  color: var(--blank-color-content-tertiary);
+}
+
+.blank-list-item__chevron {
+  grid-area: 1 / 4;
+  display: flex;
+  inline-size: var(--blank-spacing-24);
+}
+
+.blank-list-item__chevron .blank-icon {
+  position: relative;
+  inset-inline-start: var(--list-item-chevron-offset);
+}
+
+.blank-list-item__chevron:dir(rtl) .blank-icon {
+  transform: scaleX(-1);
+}
+
+.blank-list-item__separator {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  pointer-events: none;
+}
+
+.blank-list-item__separator--body {
+  grid-column: 2 / -1;
+}
+
+.blank-list-item__action {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-list-item[data-action] .blank-list-item__slot {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blank-list-item[data-action] .blank-list-item__slot :is(a, button, input, label) {
+  pointer-events: auto;
+}
+
+.blank-list-item:has(> .blank-list-item__action[data-pressed]),
+.blank-list-item:has(> :is(a, button).blank-list-item__action:active) {
+  opacity: var(--blank-opacity-80);
+  transition: none;
+}
+
+.blank-list-item__action:focus-visible {
+  outline: 2px solid var(--blank-color-border-action-primary);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .blank-list-item__action:focus-visible {
+    outline-color: Highlight;
+  }
+}

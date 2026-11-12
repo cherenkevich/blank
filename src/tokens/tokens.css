@@ -241,7 +241,7 @@
   --blank-color-border-active-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-border-active-danger-primary: var(--blank-color-red-600);
   --blank-color-border-neutral-secondary: var(--blank-color-neutral-200);
-  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-200) calc(0.7 * 100%), transparent);
+  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-200) calc(0.8 * 100%), transparent);
   --blank-color-border-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-border-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-600) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-border-danger-primary: var(--blank-color-red-600);
@@ -395,7 +395,7 @@
   --blank-color-border-active-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-border-active-danger-primary: var(--blank-color-red-600);
   --blank-color-border-neutral-secondary: var(--blank-color-neutral-200);
-  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-200) calc(0.7 * 100%), transparent);
+  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-200) calc(0.8 * 100%), transparent);
   --blank-color-border-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-border-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-600) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-border-danger-primary: var(--blank-color-red-600);
@@ -469,7 +469,7 @@
   --blank-color-border-active-action-primary: var(--blank-color-brand-primary-300);
   --blank-color-border-active-danger-primary: var(--blank-color-red-300);
   --blank-color-border-neutral-secondary: var(--blank-color-neutral-800);
-  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-800) calc(0.7 * 100%), transparent);
+  --blank-color-border-separator: color-mix(in srgb, var(--blank-color-neutral-800) calc(0.8 * 100%), transparent);
   --blank-color-border-action-primary: var(--blank-color-brand-primary-400);
   --blank-color-border-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-400) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-border-danger-primary: var(--blank-color-red-400);

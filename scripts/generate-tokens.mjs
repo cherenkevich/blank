@@ -42,7 +42,12 @@ function declarations(collection, modeId) {
   return collection.variables.map(variable => {
     const value = variable.valuesByMode[modeId]
     if (value === undefined) throw new Error(`Missing value for ${variable.name} in mode ${modeId}`)
-    return `  ${cssName(variable)}: ${formatValue(variable, value)};`
+    const name = cssName(variable)
+    // Web adjustment for the half-pixel separator. Preserve the Figma snapshot.
+    const webValue = name === '--blank-color-border-separator'
+      ? { ...value, opacity: 80 }
+      : value
+    return `  ${name}: ${formatValue(variable, webValue)};`
   }).join('\n')
 }
 

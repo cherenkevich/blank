@@ -1,0 +1,42 @@
+# List Item
+
+[Source in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=209-4712)
+
+Pass primary text and optionally secondary text. Set `secondaryFirst` to
+render secondary text above primary text. The optional `end` column takes
+the same text fields and aligns to the inline end. Pass `indicator` with
+[Indicator props](indicator.md) to place it 6 px after the primary text
+in either column.
+
+The default `layout="compact"` centers content vertically and uses Compact
+line heights. Use `layout="regular"` for top alignment and regular line
+heights. Both use regular font weight. Rows can grow when their text wraps.
+The chevron uses a 24 px slot and a 5 px inline offset. This keeps the
+visible stroke slightly inside the row’s 24 px inset.
+Set `edgeToEdge` to remove the default 24 px side padding and the chevron
+offset when the row should align with its container edges.
+
+Pass existing components to `lead` and `trail`. Use the icon-only Button with
+an accessible name for a small icon action. Use the 40 px Avatar (`xl`)
+in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
+Use the large Toggle (`m`) by default in List Item.
+Use [Image](image.md) in Lead for thumbnails and posters.
+
+Add `separator` to draw a Separator below the row. Its start follows the
+text column, including the rendered Lead width and the gap. Pass a
+[Separator variant](separator.md) to set fixed insets. Omit `separator` on
+the last row.
+
+Give the row one action. Pass `action={{ href }}` for navigation or
+`action={{ onClick }}` to open details. Either displays the chevron and
+uses one hit area across the row. Keep Lead and Trail passive in these rows.
+
+For a Checkbox, Radio, or Toggle, pass its input ID as `action={{ controlId }}`.
+The row's label surface activates the same native input. For independent
+Trail buttons, omit the row action and let the buttons own their hit areas.
+
+Text selection is disabled on rows with an action.
+Pressing the row action surface immediately reduces opacity to 80%.
+Opacity returns over 160 ms on release or cancellation. With reduced
+motion, opacity returns immediately. Independent controls keep their
+own press feedback.

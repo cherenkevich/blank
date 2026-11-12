@@ -37,3 +37,17 @@ Indicator accepts numbers and strings through the same text variant because
 they use the same layout. Callers format counts such as `99+` where the
 meaning of the count is known. An explicit kind keeps text such as `dot`
 available as content alongside the dot and hidden variants.
+
+## Give List Item one explicit row action
+
+A link or opening action displays a chevron and spans the row. A selection
+row uses a label associated with one native input, preserving its keyboard
+and form behavior. Keep independent Trail buttons on rows whose action
+belongs to the buttons so the row has a clear activation target.
+
+## Align List Item separators with the text column
+
+The four Figma Separator variants retain fixed insets for standalone use
+and explicit row overrides. The default inset for an enabled List Item
+separator follows the row's grid so its alignment updates with the
+rendered Lead width, including custom assets.

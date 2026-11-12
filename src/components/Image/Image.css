@@ -1,0 +1,18 @@
+.blank-image {
+  display: block;
+  flex: none;
+  border-radius: var(--blank-radius-xs);
+  object-fit: cover;
+}
+
+.blank-image[data-size="l"] {
+  border-radius: var(--blank-radius-m);
+}
+
+.blank-image[data-size="poster"] {
+  border-radius: var(--blank-radius-l);
+}
+
+.blank-image[data-fit="scale-down"] {
+  object-fit: scale-down;
+}

@@ -8,7 +8,9 @@ on the web.
 ## Foundations
 
 - Load the same self-hosted Inter font in the frontend and Storybook preview.
-  The font files and SIL Open Font License live in `src/fonts/`.
+  Preload the regular font and use a system sans-serif fallback while it
+  loads. The regular font lives in `public/fonts/` for a stable preload URL.
+  The italic font, font CSS, and SIL Open Font License live in `src/fonts/`.
 
 - Preserve the names, modes, and aliases of Figma Variables in the source
   snapshot. Regenerate the CSS when the snapshot changes. See the
@@ -37,6 +39,9 @@ on the web.
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
 
+- Place separators between list rows. Omit the separator on the last row.
+  When the leading asset varies in width, align the separator to the text column.
+
 ## Icon sizing
 
 - Use 24 × 24 px as the base size for interface icons. Use 48 × 48 px when
@@ -61,6 +66,8 @@ on the web.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled
   controls and when reduced motion is requested.
+- Use a subtle opacity change for press feedback on large interactive rows.
+  Keep their size and position steady.
 - Disable the browser's native tap highlight on design-system controls.
   Scope selection restrictions to the interactive surface so users can
   still copy adjacent text.
@@ -77,4 +84,7 @@ on the web.
 - [Segments](docs/components/segments.md)
 - [Button](docs/components/button.md)
 - [Icon](docs/components/icon.md)
+- [List Item](docs/components/list-item.md)
+- [Image](docs/components/image.md)
+- [Separator](docs/components/separator.md)
 - [Decision log](docs/decisions.md)

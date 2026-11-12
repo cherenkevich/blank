@@ -13,7 +13,7 @@ letter spacing to keep the letters centered. In Storybook, the Portrait control 
 picks one at random when the story opens. The photo rows share that choice
 so the sizes and border can be compared on the same image.
 
-Initials use Avatar-specific font sizes. Set `tone="always-inverted"` for
+Initials use 14 px in XL and Avatar-specific font sizes in smaller variants. Set `tone="always-inverted"` for
 white initials on black, or pass a palette color such as `tone="blue"` for
 white initials on its 500 shade. The tone applies when initials are shown.
 

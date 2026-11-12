@@ -1,0 +1,18 @@
+.blank-separator {
+  --separator-inset: var(--blank-spacing-24);
+  block-size: var(--blank-stroke-xs);
+  margin-inline: var(--separator-inset);
+  background-color: var(--blank-color-border-separator);
+}
+
+.blank-separator[data-variant="no-bleed"] {
+  margin-inline: 0;
+}
+
+.blank-separator[data-variant="left-20"] {
+  margin-inline-start: calc(var(--separator-inset) + var(--blank-spacing-24) + var(--blank-spacing-12));
+}
+
+.blank-separator[data-variant="left-36"] {
+  margin-inline-start: calc(var(--separator-inset) + var(--blank-spacing-40) + var(--blank-spacing-12));
+}
