@@ -1,10 +1,8 @@
 .blank-button {
-  --button-icon-size: var(--button-line-height);
   --button-icon-offset: var(--blank-spacing-4);
   --button-height: var(--blank-spacing-48);
   --button-padding: var(--blank-spacing-20);
   --button-gap: var(--blank-spacing-8);
-  --button-font-size: var(--blank-typography-body-m-font-size);
   --button-line-height: var(--blank-typography-body-m-line-height);
   --button-background: var(--blank-color-bg-action-primary);
   --button-active: var(--blank-color-bg-active-action-primary);
@@ -35,11 +33,11 @@
 }
 
 .blank-button[data-size='m'] {
-  --button-icon-size: var(--blank-spacing-20);
   --button-icon-offset: 3px;
 }
 
 .blank-button[data-size='l'] {
+  --button-icon-size: var(--button-line-height);
   --button-height: var(--blank-spacing-56);
   --button-padding: var(--blank-spacing-24);
   --button-font-size: var(--blank-typography-body-l-font-size);
@@ -51,17 +49,14 @@
   --button-height: var(--blank-spacing-40);
   --button-padding: var(--blank-spacing-16);
   --button-gap: calc(var(--blank-spacing-6) + var(--blank-spacing-1));
-  --button-font-size: var(--blank-typography-body-s-font-size);
   --button-line-height: var(--blank-typography-body-s-line-height);
 }
 
 .blank-button[data-size='s'] {
-  --button-icon-size: 18px;
   --button-icon-offset: var(--blank-spacing-2);
 }
 
 .blank-button[data-size='xs'] {
-  --button-icon-size: var(--blank-spacing-16);
   --button-icon-offset: var(--blank-spacing-1);
   --button-height: var(--blank-spacing-32);
   --button-padding: var(--blank-spacing-12);

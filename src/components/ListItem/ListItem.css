@@ -1,7 +1,6 @@
 .blank-list-item {
   --list-item-align: center;
   --list-item-inline-padding: var(--blank-spacing-24);
-  --list-item-chevron-offset: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
   --list-item-primary-height: var(--blank-typography-body-m-line-height-compact);
   --list-item-secondary-height: var(--blank-typography-body-s-line-height-compact);
   --list-item-primary-padding: var(--blank-spacing-1);
@@ -16,7 +15,6 @@
 
 .blank-list-item[data-edge-to-edge] {
   --list-item-inline-padding: 0px;
-  --list-item-chevron-offset: 0px;
 }
 
 .blank-list-item[data-action] {
@@ -112,18 +110,8 @@
 }
 
 .blank-list-item__chevron {
+  --blank-icon-size: var(--blank-typography-body-m-line-height-compact);
   grid-area: 1 / 4;
-  display: flex;
-  inline-size: var(--blank-spacing-24);
-}
-
-.blank-list-item__chevron .blank-icon {
-  position: relative;
-  inset-inline-start: var(--list-item-chevron-offset);
-}
-
-.blank-list-item__chevron:dir(rtl) .blank-icon {
-  transform: scaleX(-1);
 }
 
 .blank-list-item__separator {

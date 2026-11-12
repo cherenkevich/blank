@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import type { PointerEvent, ReactNode } from 'react'
-import { Icon } from '../Icon/Icon'
+import { NavigationChevron } from '../Icon/NavigationChevron'
 import { Indicator } from '../Indicator/Indicator'
 import type { IndicatorProps } from '../Indicator/Indicator'
 import { Separator } from '../Separator/Separator'
@@ -83,9 +83,7 @@ export function ListItem({
       </div>
       {Boolean(trail) && <div className="blank-list-item__slot blank-list-item__trail">{trail}</div>}
       {(action?.href !== undefined || action?.onClick) && (
-        <span className="blank-list-item__chevron">
-          <Icon name="chevron-right-medium" variant="stroke" />
-        </span>
+        <NavigationChevron className="blank-list-item__chevron" />
       )}
       {separator && (
         <Separator

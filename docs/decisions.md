@@ -51,3 +51,10 @@ The four Figma Separator variants retain fixed insets for standalone use
 and explicit row overrides. The default inset for an enabled List Item
 separator follows the row's grid so its alignment updates with the
 rendered Lead width, including custom assets.
+
+## Align List Item and Ghost Button chevrons
+
+List Item row actions and Ghost Button M share the same navigation chevron
+and slot geometry so adjacent rows end at the same visible edge. The
+20 px icon follows the M text size. The slot absorbs the transparent
+space at the end of the artwork and keeps the alignment in both directions.

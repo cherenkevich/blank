@@ -1,0 +1,17 @@
+:is(.blank-button, .blank-ghost-button) {
+  --button-font-size: var(--blank-typography-body-m-font-size);
+  --button-icon-size: var(--blank-spacing-20);
+}
+
+.blank-button[data-size='xs'],
+:is(.blank-button, .blank-ghost-button)[data-size='s'] {
+  --button-font-size: var(--blank-typography-body-s-font-size);
+}
+
+:is(.blank-button, .blank-ghost-button)[data-size='xs'] {
+  --button-icon-size: var(--blank-spacing-16);
+}
+
+:is(.blank-button, .blank-ghost-button)[data-size='s'] {
+  --button-icon-size: var(--blank-typography-body-s-line-height-compact);
+}

@@ -6,6 +6,7 @@ import { Badge } from '../Badge/Badge'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Date } from '../Date/Date'
+import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import { Image } from '../Image/Image'
@@ -27,7 +28,7 @@ type Story = StoryObj<typeof ListItem>
 
 const exampleCount = 200
 const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image', 'date'] as const
-const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'spinner', 'badge'] as const
+const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'ghost-button', 'spinner', 'badge'] as const
 const dates = [
   { weekday: 'Sat', day: 26 },
   { weekday: 'Sun', day: 27 },
@@ -59,7 +60,7 @@ function isControl(kind: string) {
 }
 
 function hasTrailAction(trail: string) {
-  return isControl(trail) || trail === 'button' || trail === 'buttons' || trail === 'icon-button'
+  return isControl(trail) || trail === 'button' || trail === 'buttons' || trail === 'icon-button' || trail === 'ghost-button'
 }
 
 function sample<T>(options: readonly T[]): T {
@@ -141,6 +142,7 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
       <Button label="Accept" size="xs" onClick={() => setStatus('Accepted')} />
     </>,
     'icon-button': <Button icon={<Icon name="cross-medium" variant="stroke" />} aria-label={`Dismiss ${primary}`} size="xs" variant="secondary" onClick={() => setStatus('Dismissed')} />,
+    'ghost-button': <GhostButton label="Details" size="m" aria-label={`Details for ${primary}`} onClick={() => setStatus(current => current ? undefined : 'Details opened')} />,
     spinner,
     badge: <Badge size="s" label="Verified" />,
   }[example.trail]
@@ -165,16 +167,30 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
 function Examples() {
   const radioGroup = useId()
   const [examples] = useState(makeExamples)
+  const [showAccount, setShowAccount] = useState(false)
+  const [showActivity, setShowActivity] = useState(false)
 
   return (
     <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
+      <ListItem
+        primary="Account"
+        secondary={showAccount ? 'Personal account' : undefined}
+        action={{ onClick: () => setShowAccount(value => !value) }}
+        separator
+      />
+      <ListItem
+        primary="Recent activity"
+        secondary={showActivity ? 'Synced just now' : undefined}
+        trail={<GhostButton label="Details" size="m" aria-expanded={showActivity} onClick={() => setShowActivity(value => !value)} />}
+        separator
+      />
       {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
     </div>
   )
 }
 
 export const ExamplesAndStates: Story = {
-  name: 'Examples',
+  name: 'Variants',
   args: { primary: 'Primary text' },
   render: () => <Examples />,
 }

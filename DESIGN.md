@@ -41,7 +41,7 @@ on the web.
   semantics and keyboard behavior.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
-- Give each component one Storybook page. Group its sizes, states, and
+- Give each component one Storybook story named Variants. Group its sizes, states, and
   representative combinations in compact matrices or sections. Use the
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
@@ -50,6 +50,9 @@ on the web.
   the group.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
   Date and Image leads.
+- Use Ghost Button size M in the List Item trail.
+- Use the same 20 px navigation chevron and optical alignment at the
+  trailing edge for List Item row actions and Ghost Button M.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
@@ -60,6 +63,10 @@ on the web.
 - Next to text, use the line height as the starting size for the icon.
   Keep the icon within that height. A 16 px text style with a 24 px line
   height pairs with a 24 px icon.
+- Share icon sizes between Button and Ghost Button. Pair 16 px icons with
+  14 px type in Button XS and 12 px type in Ghost Button XS. In both
+  components, pair 14 px type with 18 px icons in S and 16 px type with
+  20 px icons in M.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
   Scale the drawing and stroke together. At 16 × 16 px the default
   stroke renders at about 1.17 px.
@@ -99,6 +106,7 @@ on the web.
 - [Badge](docs/components/badge.md)
 - [Segments](docs/components/segments.md)
 - [Button](docs/components/button.md)
+- [Ghost Button](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
 - [List Item](docs/components/list-item.md)
 - [Image](docs/components/image.md)

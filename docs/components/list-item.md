@@ -11,10 +11,10 @@ in either column.
 The default `layout="compact"` centers content vertically and uses Compact
 line heights. Use `layout="regular"` for top alignment and regular line
 heights. Both use regular font weight. Rows can grow when their text wraps.
-The chevron uses a 24 px slot and a 5 px inline offset. This keeps the
-visible stroke slightly inside the row’s 24 px inset.
-Set `edgeToEdge` to remove the default 24 px side padding and the chevron
-offset when the row should align with its container edges.
+The row action uses the same 20 px navigation chevron and optical
+alignment as Ghost Button M. Its stroke uses the tertiary content color.
+Set `edgeToEdge` to remove the default 24 px side padding when the row
+should align with its container edges.
 
 Pass existing components to `lead` and `trail`. Use the icon-only Button with
 an accessible name for a small icon action. Use the 40 px Avatar (`xl`)
@@ -22,6 +22,7 @@ in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use [Image](image.md) in Lead for thumbnails and posters.
 Use [Date](date.md) in Lead for a weekday and day of the month.
+Use [Ghost Button](ghost-button.md) size M in Trail for an independent text action.
 
 Add `separator` to draw a Separator below the row. Its start follows the
 text column, including the rendered Lead width and the gap. Pass a

@@ -17,6 +17,7 @@ type Story = StoryObj<typeof Image>
 const brandStyle = { backgroundColor: '#060606' }
 
 export const Sizes: Story = {
+  name: 'Variants',
   args: { src: poster, alt: '' },
   render: () => (
     <div style={{ maxInlineSize: 390 }}>

@@ -11,5 +11,6 @@ export default meta
 type Story = StoryObj<typeof Date>
 
 export const Example: Story = {
+  name: 'Variants',
   args: { weekday: 'Sat', day: 26 },
 }

@@ -1,0 +1,13 @@
+.blank-navigation-chevron {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: var(--navigation-chevron-width, var(--blank-spacing-16));
+  padding-inline-start: var(--blank-spacing-2);
+  overflow: clip;
+}
+
+.blank-navigation-chevron:dir(rtl) .blank-icon {
+  scale: -1 1;
+}

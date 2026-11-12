@@ -1,0 +1,84 @@
+.blank-ghost-button {
+  --blank-icon-size: var(--button-icon-size);
+  --ghost-button-line-height: var(--blank-typography-body-m-line-height-compact);
+
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blank-color-content-action-primary);
+  font: var(--blank-typography-body-m-font-weight-emphasis) var(--button-font-size) / var(--ghost-button-line-height) var(--blank-typography-body-m-font-family);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.blank-ghost-button[data-size="s"] {
+  --ghost-button-line-height: var(--blank-typography-body-s-line-height-compact);
+}
+
+.blank-ghost-button[data-size="xs"] {
+  --button-font-size: var(--blank-typography-body-xs-font-size);
+  --ghost-button-line-height: var(--blank-typography-body-xs-line-height);
+}
+
+.blank-ghost-button__content,
+.blank-ghost-button__leading,
+.blank-ghost-button__trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.blank-ghost-button__leading {
+  margin-inline-end: var(--blank-spacing-6);
+}
+
+.blank-ghost-button__trailing {
+  margin-inline-start: var(--blank-spacing-6);
+}
+
+.blank-ghost-button[data-size="xs"] > .blank-ghost-button__content > .blank-navigation-chevron {
+  --navigation-chevron-width: calc(var(--blank-spacing-16) - var(--blank-spacing-2));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-ghost-button:enabled:hover {
+    color: var(--blank-color-content-active-action-primary);
+  }
+}
+
+.blank-ghost-button:enabled:active {
+  color: var(--blank-color-content-active-action-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-ghost-button__content {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-ghost-button:enabled:active:not(:focus-visible) .blank-ghost-button__content {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+}
+
+.blank-ghost-button:focus-visible {
+  outline: 2px solid var(--blank-color-border-action-primary);
+  outline-offset: 2px;
+}
+
+.blank-ghost-button:disabled {
+  color: var(--blank-color-content-tertiary);
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .blank-ghost-button:focus-visible {
+    outline-color: Highlight;
+  }
+}
