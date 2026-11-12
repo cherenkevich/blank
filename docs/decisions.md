@@ -58,3 +58,9 @@ List Item row actions and Ghost Button M share the same navigation chevron
 and slot geometry so adjacent rows end at the same visible edge. The
 20 px icon follows the M text size. The slot absorbs the transparent
 space at the end of the artwork and keeps the alignment in both directions.
+
+## Keep List Item trail icon actions compact
+
+Use Icon with native button semantics for independent help actions. A
+24 px target fits the trail without adding padding or shifting the artwork.
+The row body stays available for reading and selecting text.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { ComponentPropsWithoutRef, MouseEventHandler } from 'react'
 import type catalog from './catalog.json'
 import { defaultIconStrokeWidth, getIconUrl, loadStrokeSource } from './iconAssets'
 import './Icon.css'
@@ -6,13 +7,18 @@ import './Icon.css'
 export type IconName = keyof typeof catalog
 export type IconVariant = 'fill' | 'stroke'
 
+type IconAction = Pick<ComponentPropsWithoutRef<'button'>, 'aria-expanded' | 'aria-controls' | 'disabled'> & {
+  onClick: MouseEventHandler<HTMLButtonElement>
+  'aria-label': string
+}
+
 export type IconProps = {
   name: IconName
   variant: IconVariant
   strokeWidth?: number
-}
+} & (IconAction | { onClick?: never })
 
-export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth }: IconProps) {
+export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth, ...action }: IconProps) {
   const url = getIconUrl({ name, variant })
   const [source, setSource] = useState<{ url: string; svg: string }>()
 
@@ -33,5 +39,8 @@ export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth }: Ic
     return `data:image/svg+xml,${encodeURIComponent(svg)}`
   }, [source, strokeWidth, url])
 
-  return <span className="blank-icon" aria-hidden="true" style={{ maskImage: `url("${maskUrl}")` }} />
+  const artwork = <span className="blank-icon" aria-hidden="true" style={{ maskImage: `url("${maskUrl}")` }} />
+  return action.onClick
+    ? <button {...action} type="button" className="blank-icon-action">{artwork}</button>
+    : artwork
 }

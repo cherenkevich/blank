@@ -16,8 +16,11 @@ alignment as Ghost Button M. Its stroke uses the tertiary content color.
 Set `edgeToEdge` to remove the default 24 px side padding when the row
 should align with its container edges.
 
-Pass existing components to `lead` and `trail`. Use the icon-only Button with
-an accessible name for a small icon action. Use the 40 px Avatar (`xl`)
+Pass existing components to `lead` and `trail`. For a standalone gray action
+such as Help, pass [Icon](icon.md) with `onClick` and an accessible name.
+Omit the row's `action` prop. The icon uses the tertiary content color and
+owns a 24 × 24 px hit area with no additional padding.
+Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use [Image](image.md) in Lead for thumbnails and posters.

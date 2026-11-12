@@ -60,7 +60,7 @@ function isControl(kind: string) {
 }
 
 function hasTrailAction(trail: string) {
-  return isControl(trail) || trail === 'button' || trail === 'buttons' || trail === 'icon-button' || trail === 'ghost-button'
+  return isControl(trail) || trail === 'icon' || trail === 'button' || trail === 'buttons' || trail === 'icon-button' || trail === 'ghost-button'
 }
 
 function sample<T>(options: readonly T[]): T {
@@ -104,7 +104,6 @@ function makeExamples() {
     indicator: rowsWithIndicator.has(index) ? sample(indicators) : undefined,
     imageSize: sample(['m', 'l', 'poster'] as const),
     leadIcon: lead === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
-    trailIcon: trail === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
     separator: index < exampleCount - 1,
     opensDetails: !isControl(lead) && !hasTrailAction(trail) && Math.random() < 0.65,
   }))
@@ -115,7 +114,7 @@ type Example = ReturnType<typeof makeExamples>[number]
 function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: string }) {
   const id = useId()
   const [status, setStatus] = useState<string>()
-  const { primary, leadIcon, trailIcon, opensDetails, separator, indicator, secondaryFirst } = example
+  const { primary, leadIcon, opensDetails, separator, indicator, secondaryFirst } = example
   const control = { id, 'aria-label': primary }
   const radio = { ...control, name: radioGroup, value: id }
   const spinner = <Spinner size="m" label="Syncing" />
@@ -131,7 +130,15 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
   }[example.lead]
   const trail = {
     none: undefined,
-    icon: trailIcon && <Icon name={trailIcon} variant="stroke" />,
+    icon: (
+      <Icon
+        name="circle-info"
+        variant="stroke"
+        aria-label={`About ${primary}`}
+        aria-expanded={Boolean(status)}
+        onClick={() => setStatus(current => current ? undefined : 'Open Settings to manage this option.')}
+      />
+    ),
     avatar: <Avatar name="Ari Patel" size="xl" />,
     checkbox: <Checkbox {...control} />,
     radio: <Radio {...radio} />,
@@ -169,6 +176,7 @@ function Examples() {
   const [examples] = useState(makeExamples)
   const [showAccount, setShowAccount] = useState(false)
   const [showActivity, setShowActivity] = useState(false)
+  const [showBackupHelp, setShowBackupHelp] = useState(false)
 
   return (
     <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
@@ -182,6 +190,20 @@ function Examples() {
         primary="Recent activity"
         secondary={showActivity ? 'Synced just now' : undefined}
         trail={<GhostButton label="Details" size="m" aria-expanded={showActivity} onClick={() => setShowActivity(value => !value)} />}
+        separator
+      />
+      <ListItem
+        primary="Automatic backup"
+        secondary={showBackupHelp ? 'Backups run daily over Wi-Fi' : undefined}
+        trail={
+          <Icon
+            name="circle-info"
+            variant="stroke"
+            aria-label="About automatic backup"
+            aria-expanded={showBackupHelp}
+            onClick={() => setShowBackupHelp(value => !value)}
+          />
+        }
         separator
       />
       {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
