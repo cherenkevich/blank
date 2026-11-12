@@ -50,11 +50,12 @@ on the web.
   the group.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
   Date and Image leads.
-- Use Ghost Button size M in the List Item trail.
+- Use Ghost Button size M in the List Item trail with text and an optional
+  leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.
   The icon owns the row's only hit area, with no added padding.
-- Use the same 20 px navigation chevron and optical alignment at the
-  trailing edge for List Item row actions and Ghost Button M.
+- Use a 24 px navigation chevron for List Item row actions. Place the
+  chevron slot directly after the trail when both are present.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 

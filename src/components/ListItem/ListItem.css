@@ -110,8 +110,14 @@
 }
 
 .blank-list-item__chevron {
-  --blank-icon-size: var(--blank-typography-body-m-line-height-compact);
+  --blank-icon-size: var(--blank-spacing-24);
+  --navigation-chevron-width: var(--blank-spacing-24);
+  --navigation-chevron-inset: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
   grid-area: 1 / 4;
+}
+
+.blank-list-item[data-edge-to-edge] > .blank-list-item__chevron {
+  --navigation-chevron-inset: var(--blank-spacing-0);
 }
 
 .blank-list-item__separator {

@@ -52,12 +52,12 @@ and explicit row overrides. The default inset for an enabled List Item
 separator follows the row's grid so its alignment updates with the
 rendered Lead width, including custom assets.
 
-## Align List Item and Ghost Button chevrons
+## Reserve the List Item chevron for row actions
 
-List Item row actions and Ghost Button M share the same navigation chevron
-and slot geometry so adjacent rows end at the same visible edge. The
-20 px icon follows the M text size. The slot absorbs the transparent
-space at the end of the artwork and keeps the alignment in both directions.
+Use a 24 px chevron to signal that the whole List Item is interactive.
+An independent Ghost Button in the trail uses text and an optional leading
+icon. The chevron slot sits directly after passive trail content because
+the icon's internal spacing and optical offset already separate them.
 
 ## Keep List Item trail icon actions compact
 

@@ -20,4 +20,4 @@ On pointer press, the label and icons scale to 97% in 100 ms and return
 in 160 ms. The hit area stays steady. Reduced motion keeps the color feedback.
 
 Pass Ghost Button with `size="m"` as a List Item `trail` for an independent row action.
-Its navigation chevron shares the row action chevron's size and optical alignment.
+Set `hasChevron={false}` and use only the optional `leadingIcon` slot there.

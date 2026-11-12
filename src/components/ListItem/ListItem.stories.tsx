@@ -149,7 +149,7 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
       <Button label="Accept" size="xs" onClick={() => setStatus('Accepted')} />
     </>,
     'icon-button': <Button icon={<Icon name="cross-medium" variant="stroke" />} aria-label={`Dismiss ${primary}`} size="xs" variant="secondary" onClick={() => setStatus('Dismissed')} />,
-    'ghost-button': <GhostButton label="Details" size="m" aria-label={`Details for ${primary}`} onClick={() => setStatus(current => current ? undefined : 'Details opened')} />,
+    'ghost-button': <GhostButton label="Details" size="m" hasChevron={false} aria-label={`Details for ${primary}`} onClick={() => setStatus(current => current ? undefined : 'Details opened')} />,
     spinner,
     badge: <Badge size="s" label="Verified" />,
   }[example.trail]
@@ -183,13 +183,14 @@ function Examples() {
       <ListItem
         primary="Account"
         secondary={showAccount ? 'Personal account' : undefined}
+        trail={<Badge size="s" label="Verified" />}
         action={{ onClick: () => setShowAccount(value => !value) }}
         separator
       />
       <ListItem
         primary="Recent activity"
         secondary={showActivity ? 'Synced just now' : undefined}
-        trail={<GhostButton label="Details" size="m" aria-expanded={showActivity} onClick={() => setShowActivity(value => !value)} />}
+        trail={<GhostButton label="Details" size="m" hasChevron={false} leadingIcon={<Icon name="clock" variant="stroke" />} aria-expanded={showActivity} onClick={() => setShowActivity(value => !value)} />}
         separator
       />
       <ListItem

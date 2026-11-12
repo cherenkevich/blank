@@ -4,7 +4,7 @@
   align-items: center;
   box-sizing: border-box;
   inline-size: var(--navigation-chevron-width, var(--blank-spacing-16));
-  padding-inline-start: var(--blank-spacing-2);
+  padding-inline-start: var(--navigation-chevron-inset, var(--blank-spacing-2));
   overflow: clip;
 }
 
