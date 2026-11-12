@@ -27,6 +27,7 @@
   padding: 0 var(--badge-padding);
   border: 0;
   border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--badge-surface);
   color: var(--badge-ink);
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
@@ -97,11 +98,6 @@
   justify-content: center;
   inline-size: var(--badge-height);
   padding: 0;
-}
-
-.blank-badge:not([data-layout='icon']),
-.blank-badge[data-dismissible] {
-  corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .blank-badge:not([data-layout='icon']):has(> .blank-badge__avatar:first-child) {

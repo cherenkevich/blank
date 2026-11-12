@@ -7,6 +7,8 @@ initials derived from the name. The default initials tone uses the static
 secondary neutral background token at every size. Pass `initials` to override them. Use
 `decorative` when nearby text already identifies the person.
 
+Photos and initials use the shared superellipse curve at every size.
+
 Set `hasBorder` to draw a 1 px white ring outside the avatar in both themes.
 The ring leaves the image area intact. Initials compensate for trailing
 letter spacing to keep the letters centered. In Storybook, the Portrait control selects one of four bundled photos or

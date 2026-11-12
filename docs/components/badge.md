@@ -32,7 +32,7 @@ The gap from the label to Indicator is 7, 8, 7, and 6 px. A trailing
 Indicator gets 1 px of extra outer inset in M and S. In L, the extra
 inset applies to text Indicators.
 
-Use the leading asset from the text badge in its compact round form.
+Use the leading asset from the text badge in its compact form.
 Pass the same `avatar` or pass the leading Icon as `icon`. The Badge
 Variants story pairs the forms for badges with a leading asset.
 

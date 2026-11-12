@@ -11,6 +11,7 @@
   min-inline-size: var(--indicator-size);
   block-size: var(--indicator-size);
   border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--indicator-ink);
   background: var(--indicator-background);
   vertical-align: middle;
@@ -38,11 +39,11 @@
   inline-size: var(--blank-spacing-4);
   block-size: var(--blank-spacing-4);
   border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: currentColor;
 }
 
 .blank-indicator[data-kind='text']:is([data-size='s'], [data-size='m']) {
-  corner-shape: superellipse(var(--blank-corner-smoothing));
   padding-inline: var(--indicator-padding);
   font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-xs-font-size);

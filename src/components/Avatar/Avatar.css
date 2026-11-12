@@ -10,6 +10,7 @@
   block-size: var(--avatar-size);
   overflow: hidden;
   border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--blank-color-content-secondary);
   font-family: Inter, system-ui, sans-serif;
   font-size: var(--avatar-initials-size);

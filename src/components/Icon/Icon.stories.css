@@ -94,7 +94,7 @@
   gap: var(--blank-spacing-8);
   padding: var(--blank-spacing-12) var(--blank-spacing-8);
   border-radius: var(--blank-radius-s);
-  corner-shape: squircle;
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-secondary);
   font-size: var(--blank-typography-body-xs-font-size);
   text-align: center;

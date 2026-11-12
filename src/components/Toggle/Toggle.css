@@ -57,6 +57,7 @@
   inline-size: 100%;
   padding: var(--toggle-track-padding);
   border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--toggle-track-off);
   transition: background-color 160ms var(--toggle-easing);
 }
@@ -64,6 +65,7 @@
 .blank-toggle__thumb {
   inline-size: var(--toggle-thumb-width);
   border-radius: inherit;
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-static-bg-white);
   justify-self: start;
   transform: translateX(var(--toggle-drag-offset, 0px));

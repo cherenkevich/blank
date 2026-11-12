@@ -10,10 +10,11 @@ component displays the supplied value in S and M. Format counts at the
 call site when the context calls for a cap such as `99+`.
 
 Use `kind="dot"` for a status signal. At XS (6 px) and XS Large (12 px),
-both text and dot indicators render as a solid circle. Text indicators
+both text and dot indicators render as a solid dot. Text indicators
 retain their supplied value as an accessible label at these sizes.
-Use `kind="hidden"` to show only the compact circle, mapping M to XS Large
-and S to XS. Dot and text share a content color token. An Always Inverted
+Use `kind="hidden"` to show only the compact dot, mapping M to XS Large
+and S to XS. All variants use the shared superellipse curve. Dot and text
+share a content color token. An Always Inverted
 Badge sets the inner dot to static white in both themes.
 
 Enable `hasBorder` for a 1 px separating ring. The default ring is white.

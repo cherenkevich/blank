@@ -64,7 +64,7 @@ body {
   margin: 0;
   border: 1px solid var(--blank-color-border-neutral-primary);
   border-radius: var(--blank-radius-l);
-  corner-shape: squircle;
+  corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .token-demo__theme label {
@@ -100,7 +100,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--blank-color-border-neutral-secondary);
   border-radius: var(--blank-radius-l);
-  corner-shape: squircle;
+  corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .token-demo__swatch {
@@ -127,7 +127,7 @@ body {
   padding: var(--blank-spacing-8) var(--blank-spacing-12);
   border: 1px solid var(--blank-color-border-neutral-primary);
   border-radius: var(--blank-radius-s);
-  corner-shape: squircle;
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-page);
   color: var(--blank-color-content-primary);
   font: inherit;
@@ -172,6 +172,10 @@ body {
 .token-catalog__sample + .token-catalog__sample,
 .token-catalog__specimen details {
   margin-top: var(--blank-spacing-8);
+}
+
+.token-catalog__measure--radius {
+  corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .token-catalog__measure {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Indicator } from './Indicator'
+import './Indicator.stories.css'
 
 const meta = {
   title: 'Blank/Components/Indicator',
@@ -41,6 +42,7 @@ function IndicatorMatrices() {
       {[false, true].map((hasBorder, matrix) => (
         <div
           key={String(hasBorder)}
+          className="blank-indicator-story__group"
           role="group"
           aria-label={hasBorder ? 'Indicators with border' : 'Indicators without border'}
           style={{
@@ -49,7 +51,6 @@ function IndicatorMatrices() {
             placeItems: 'center',
             gap: 'var(--blank-spacing-12) var(--blank-spacing-8)',
             padding: 'var(--blank-spacing-12)',
-            borderRadius: 'var(--blank-radius-s)',
           }}
         >
           {tones.flatMap((tone, index) =>

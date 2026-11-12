@@ -15,7 +15,7 @@ and Danger, with the same colors and interaction states. Floating uses
 the shared elevation tokens and a light surface in both themes.
 
 Loading shows a centered Spinner that inherits the button's text color.
-A loading text button is circular by default. Set `fullWidth` on it to
+A loading text button has equal width and height by default. Set `fullWidth` on it to
 fill its container, including during loading. The native button
 blocks activation while loading or disabled. The button defaults to
 `type="button"` and can also be used as a form submit button.
