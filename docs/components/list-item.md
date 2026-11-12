@@ -42,7 +42,10 @@ For a Checkbox, Radio, or Toggle, pass its input ID as `action={{ controlId }}`.
 The row's label surface activates the same native input. For independent
 Trail buttons, omit the row action and let the buttons own their hit areas.
 
-Text selection is disabled on rows with an action.
+The primary and secondary text in both columns is selectable. The row
+suppresses selection tint on icons, indicators, and slots without
+changing the individual controls' selection styles. A click on selectable
+text activates the row unless it selects text.
 Pressing the row action surface immediately reduces opacity to 80%.
 Opacity returns over 160 ms on release or cancellation. With reduced
 motion, opacity returns immediately. Independent controls keep their

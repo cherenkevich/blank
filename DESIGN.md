@@ -94,6 +94,9 @@ on the web.
   controls and when reduced motion is requested.
 - Use a subtle opacity change for press feedback on large interactive rows.
   Keep their size and position steady.
+- In List Item, allow selection on the primary and secondary text in
+  both columns, including in rows with an action. Keep the selection
+  highlight on the text and preserve the controls' own selection styles.
 - Disable the browser's native tap highlight on design-system controls.
   Scope selection restrictions to the interactive surface so users can
   still copy adjacent text.
