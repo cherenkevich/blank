@@ -188,6 +188,21 @@
   inset: 0;
 }
 
+.blank-button__indicator {
+  --blank-indicator-backing: var(--blank-color-layer-page);
+
+  position: absolute;
+  display: grid;
+  inset-block-start: calc(var(--button-height) * 0.1464);
+  inset-inline-end: calc(var(--button-height) * 0.1464);
+  transform: translate(50%, -50%);
+  pointer-events: none;
+}
+
+.blank-button__indicator:dir(rtl) {
+  transform: translate(-50%, -50%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .blank-button:enabled:active {
     --button-press-duration: 100ms;

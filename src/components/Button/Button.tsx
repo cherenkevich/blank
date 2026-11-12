@@ -1,4 +1,7 @@
+import { useId } from 'react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import { Indicator } from '../Indicator/Indicator'
+import type { IndicatorProps } from '../Indicator/Indicator'
 import { Spinner } from '../Spinner/Spinner'
 import './Button.css'
 
@@ -9,18 +12,35 @@ type ButtonContent =
   | { label: string; leadingIcon?: ReactNode; trailingIcon?: ReactNode; icon?: never }
   | { label?: never; icon: ReactNode; 'aria-label': string; leadingIcon?: never; trailingIcon?: never }
 
+type ButtonIndicator =
+  | { kind: 'dot'; label?: string }
+  | { kind: 'text'; value: string | number; label?: string }
+
+const indicatorSizes = {
+  xs: 'xs',
+  s: 'xs-large',
+  m: 's',
+  l: 'm',
+} satisfies Record<ButtonSize, IndicatorProps['size']>
+
 export type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> & ButtonContent & {
   variant?: ButtonVariant
   size?: ButtonSize
   loading?: boolean
   fullWidth?: boolean
+  indicator?: ButtonIndicator
 }
 
 export function Button({
   label, icon, leadingIcon, trailingIcon, size = 'm', variant = 'primary',
-  loading = false, fullWidth = false, disabled = false, type = 'button', className, ...props
+  loading = false, fullWidth = false, disabled = false, type = 'button', className, indicator, ...props
 }: ButtonProps) {
   const iconOnly = label === undefined
+  const indicatorId = useId()
+  const indicatorLabel = indicator?.label ?? (indicator?.kind === 'text' ? String(indicator.value) : undefined)
+  const description = indicatorLabel
+    ? [props['aria-describedby'], indicatorId].filter(Boolean).join(' ')
+    : props['aria-describedby']
 
   return (
     <button
@@ -33,6 +53,7 @@ export function Button({
       data-full-width={fullWidth || undefined}
       data-loading={loading || undefined}
       aria-label={props['aria-label'] ?? label}
+      aria-describedby={description}
       aria-busy={loading || undefined}
       disabled={disabled || loading}
     >
@@ -50,6 +71,12 @@ export function Button({
           <Spinner size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'} tone="inherit" decorative />
         </span>
       )}
+      {indicator && (
+        <span className="blank-button__indicator" aria-hidden="true">
+          <Indicator {...indicator} size={indicatorSizes[size]} tone="attention" hasBorder />
+        </span>
+      )}
+      {indicatorLabel && <span id={indicatorId} hidden>{indicatorLabel}</span>}
     </button>
   )
 }

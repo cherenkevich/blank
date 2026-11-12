@@ -37,6 +37,25 @@ function Examples() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--blank-spacing-24)' }}>
+      <section aria-label="Buttons with indicators" style={{ display: 'grid', gap: 'var(--blank-spacing-12)' }}>
+        <div style={row}>
+          {sizes.map(size => (
+            <Button key={size} size={size} label="Updates" indicator={{ kind: 'dot', label: 'New updates' }} />
+          ))}
+        </div>
+        <div style={row}>
+          {sizes.map(size => (
+            <Button
+              key={size}
+              size={size}
+              variant="secondary"
+              icon={<Icon name="bell" variant="stroke" />}
+              aria-label="Notifications"
+              indicator={{ kind: 'text', value: 3, label: '3 unread' }}
+            />
+          ))}
+        </div>
+      </section>
       {examples.map(({ variant, name, position }) => {
         const icon = <Icon name={name} variant="stroke" />
         const label = catalog[name].sourceName
