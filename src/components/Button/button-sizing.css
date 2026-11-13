@@ -3,6 +3,10 @@
   --button-icon-size: var(--blank-spacing-20);
 }
 
+:is(.blank-ghost-button, .blank-select) {
+  --button-icon-size: var(--blank-spacing-24);
+}
+
 .blank-button[data-size='xs'],
 :is(.blank-button, .blank-ghost-button, .blank-select)[data-size='s'] {
   --button-font-size: var(--blank-typography-body-s-font-size);

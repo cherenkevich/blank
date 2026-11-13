@@ -36,6 +36,10 @@
   --navigation-chevron-width: calc(var(--blank-spacing-16) - var(--blank-spacing-2));
 }
 
+.blank-ghost-button[data-size="m"] > .blank-ghost-button__content > .blank-navigation-chevron {
+  --navigation-chevron-width: var(--blank-spacing-20);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .blank-ghost-button:enabled:hover {
     color: var(--blank-color-content-active-action-primary);
