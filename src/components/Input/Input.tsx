@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef } from 'react'
-import type { ComponentPropsWithRef, MouseEvent, PointerEvent, ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+import type { ComponentPropsWithRef, CSSProperties, MouseEvent, PointerEvent, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import { Select } from '../Select/Select'
 import type { SelectProps } from '../Select/Select'
@@ -31,7 +31,13 @@ type InputAppearance = {
 type TextInputProps = { as?: 'input' } & Omit<ComponentPropsWithRef<'input'>, 'size' | 'prefix' | 'children'>
 type SelectInputProps = { as: 'select' } & Omit<ComponentPropsWithRef<'select'>, 'size' | 'prefix' | 'multiple'>
 
-export type InputProps = InputAppearance & (TextInputProps | SelectInputProps)
+type TextareaAppearance = Pick<InputAppearance, 'size' | 'invalid' | 'leadingIcon' | 'clearAction'>
+type TextareaControlProps = { as: 'textarea' } & Omit<ComponentPropsWithRef<'textarea'>, 'children'>
+type TextareaProps = TextareaAppearance & TextareaControlProps & {
+  [Accessory in Exclude<keyof InputAppearance, keyof TextareaAppearance>]?: never
+}
+
+export type InputProps = (InputAppearance & (TextInputProps | SelectInputProps)) | TextareaProps
 
 function SelectionChevron() {
   return (
@@ -41,10 +47,24 @@ function SelectionChevron() {
   )
 }
 
-function renderControl(props: TextInputProps | SelectInputProps, canClear: boolean) {
+function renderControl(props: TextInputProps | SelectInputProps | TextareaControlProps, canClear: boolean) {
   if (props.as === 'select') {
     const { as: NativeSelect, ...nativeProps } = props
     return <NativeSelect {...nativeProps} data-input-control="" />
+  }
+
+  if (props.as === 'textarea') {
+    const { as: Textarea, rows = 3, placeholder, style, ...nativeProps } = props
+    const minRows = Number.isFinite(rows) ? Math.max(2, Math.floor(rows)) : 3
+    return (
+      <Textarea
+        {...nativeProps}
+        rows={minRows}
+        placeholder={placeholder || (canClear ? ' ' : undefined)}
+        style={{ ...style, '--input-rows': minRows } as CSSProperties}
+        data-input-control=""
+      />
+    )
   }
 
   const { as: Text = 'input', placeholder, ...nativeProps } = props
@@ -121,10 +141,58 @@ export function Input({
   const focusedBeforeClear = useRef<HTMLElement | null>(null)
   const hasError = ariaInvalid !== undefined && ariaInvalid !== false && ariaInvalid !== 'false'
   const isSelect = control.as === 'select'
+  const isTextarea = control.as === 'textarea'
+  const textareaRows = isTextarea ? control.rows : undefined
+  const maxLength = isTextarea ? control.maxLength : undefined
+  const hasCount = maxLength !== undefined && Number.isInteger(maxLength) && maxLength >= 0
+  const countId = useId()
+  const [uncontrolledLength, setUncontrolledLength] = useState(0)
+  const length = hasCount && control.value != null
+    ? String(control.value).replace(/\r\n?/g, '\n').length
+    : uncontrolledLength
+  const describedBy = control['aria-describedby']
   const hasTags = tags != null
   const { layout, start, end, tagEntry } = useInputLayout(hasTags)
   const canClear = clearAction !== false && !isSelect && !disabled && !control.readOnly
-    && ['text', 'search', 'email', 'tel', 'url', 'password', 'number'].includes(control.type ?? 'text')
+    && (isTextarea || ['text', 'search', 'email', 'tel', 'url', 'password', 'number'].includes(control.type ?? 'text'))
+
+  useLayoutEffect(() => {
+    if (!isTextarea) return
+    const needsFit = !CSS.supports('field-sizing', 'content')
+    if (!needsFit && !hasCount) return
+    const textarea = layout.current?.querySelector<HTMLTextAreaElement>('textarea[data-input-control]')
+    if (!textarea) return
+
+    function fit() {
+      if (!textarea) return
+      textarea.style.blockSize = '0px'
+      textarea.style.blockSize = `${textarea.scrollHeight}px`
+    }
+
+    const update = () => {
+      if (needsFit) fit()
+      if (hasCount && control.value == null) setUncontrolledLength(textarea.value.length)
+    }
+
+    update()
+    // The width and accessory insets can change where text wraps.
+    const observer = needsFit ? new ResizeObserver(fit) : undefined
+    observer?.observe(textarea)
+    textarea.addEventListener('input', update)
+    const form = textarea.form
+    let resetFrame = 0
+    const afterReset = () => {
+      cancelAnimationFrame(resetFrame)
+      resetFrame = requestAnimationFrame(update)
+    }
+    form?.addEventListener('reset', afterReset)
+    return () => {
+      observer?.disconnect()
+      textarea.removeEventListener('input', update)
+      form?.removeEventListener('reset', afterReset)
+      cancelAnimationFrame(resetFrame)
+    }
+  }, [isTextarea, hasCount, control.value, control.defaultValue, control.form, textareaRows, size, layout])
 
 
   function cancelClearPress() {
@@ -137,7 +205,7 @@ export function Input({
 
   function rememberFocusOnClearPress(event: PointerEvent<HTMLButtonElement>) {
     if (event.button !== 0 || !event.isPrimary) return
-    focusedBeforeClear.current = layout.current?.querySelector<HTMLInputElement>('input[data-input-control]:focus') ?? null
+    focusedBeforeClear.current = layout.current?.querySelector<HTMLElement>('[data-input-control]:focus') ?? null
     event.preventDefault()
   }
 
@@ -148,10 +216,11 @@ export function Input({
     if (clearAction && clearAction.onClear) {
       clearAction.onClear()
     } else {
-      const input = layout.current?.querySelector<HTMLInputElement>('input[data-input-control]')
+      const input = layout.current?.querySelector<HTMLInputElement | HTMLTextAreaElement>('[data-input-control]')
       if (input) {
         // Use the native setter so React observes the change when the input event fires.
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, '')
+        const prototype = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
+        Object.getOwnPropertyDescriptor(prototype, 'value')?.set?.call(input, '')
         input.dispatchEvent(new Event('input', { bubbles: true }))
       }
     }
@@ -168,7 +237,7 @@ export function Input({
       data-invalid={hasError || undefined}
       disabled={disabled}
     >
-      <div className="blank-input__layout" data-tags={hasTags || undefined} ref={layout}>
+      <div className="blank-input__layout" data-tags={hasTags || undefined} data-count={hasCount || undefined} ref={layout}>
         <div className="blank-input__overlay blank-input__overlay--start" ref={start}>
           {leadingIcon != null && <span className="blank-input__icon">{leadingIcon}</span>}
           {prefixSelect ? <Select {...prefixSelect} /> : prefix != null && <span className="blank-input__affix">{prefix}</span>}
@@ -179,7 +248,13 @@ export function Input({
             </>
           )}
         </div>
-        {renderControl({ ...control, disabled, 'aria-invalid': ariaInvalid, 'aria-busy': loading || control['aria-busy'] }, canClear)}
+        {renderControl({
+          ...control,
+          disabled,
+          'aria-invalid': ariaInvalid,
+          'aria-busy': loading || control['aria-busy'],
+          'aria-describedby': hasCount ? [describedBy, countId].filter(Boolean).join(' ') : describedBy,
+        }, canClear)}
         <div className="blank-input__overlay blank-input__overlay--end" ref={end}>
           {canClear && (
             <span
@@ -207,6 +282,7 @@ export function Input({
           {suffixSelect ? <Select {...suffixSelect} /> : suffix != null && <span className="blank-input__affix">{suffix}</span>}
           {isSelect && <SelectionChevron />}
         </div>
+        {hasCount && <span className="blank-input__count" id={countId}>{length} / {maxLength}</span>}
       </div>
     </fieldset>
   )

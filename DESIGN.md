@@ -30,7 +30,7 @@ on the web.
   cannot reproduce the desired contour. Do not use SVG masks.
 - Render Accent in uppercase wherever its tracking is applied.
 - Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
-  whitespace settings.
+  whitespace settings. Textarea uses `text-wrap-style: auto`.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
@@ -97,6 +97,11 @@ on the web.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
+
+- Grow multiline fields with their content. Align their leading icon and Clear
+  with the first line, using the insets of the matching Input size. Place the
+  character count in its own row below the text with the same trailing inset
+  as a static Input suffix.
 
 - Give keyboard users a visible focus indicator.
 - Keep loading Button and Icon Button available for pointer and keyboard

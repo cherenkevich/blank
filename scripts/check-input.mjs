@@ -173,7 +173,62 @@ try {
     assert.equal(await run(find(badge) + ' === null'), true)
     assert.equal(await run('document.documentElement.scrollWidth'), width)
   }
-  console.log('Input regressions passed: Clear visibility and focus, 44 px target, affix select targets, spinner priority, and tag wrapping at 320–430 px.')
+  for (const [label, size, rows, inset] of [
+    ['Notes, S', 's', 2, 8],
+    ['Description, M', 'm', 3, 12],
+    ['Feedback, L', 'l', 3, 16],
+  ]) {
+    const field = 'textarea[aria-label="' + label + '"]'
+    const clear = '.blank-input:has(' + field + ') .blank-input__clear button'
+    await resize(320)
+    await tap(field, true)
+    const count = '.blank-input:has(' + field + ') .blank-input__count'
+    const hasCount = size === 'm'
+    const initial = await rect(field)
+    assert.equal(initial.height, (rows + Number(hasCount)) * 24 + 2 * inset, label)
+    assert.equal(await run(find(count) + ' !== null'), hasCount)
+    if (hasCount) {
+      assert.equal(await run(find(count) + '.textContent'), '19 / 240')
+      const suffixInset = await run(`(() => {
+        const input = document.querySelector('input[aria-label="Distance"]');
+        const suffix = input.nextElementSibling.querySelector('.blank-input__affix');
+        const text = document.createRange();
+        text.selectNodeContents(suffix);
+        return input.getBoundingClientRect().right - text.getBoundingClientRect().right;
+      })()`)
+      assert.equal(suffixInset, 16)
+      assert.equal(initial.right - (await rect(count)).right, suffixInset)
+      assert.equal(initial.bottom - (await rect(count)).bottom, inset)
+    }
+    assert.equal(await run(find(field) + '.closest(".blank-input").dataset.size'), size)
+    if (size === 'l') assert.equal(await run(find(field) + '.getAttribute("aria-invalid")'), 'true')
+    await page('Input.insertText', { text: '\nOne\nTwo\nThree\nFour' })
+    await delay(90)
+    const grown = await rect(field)
+    const action = await rect(clear)
+    assert.ok(grown.height > initial.height, label + ' grows with newlines')
+    assert.equal(action.top - grown.top, inset, label)
+    assert.equal(grown.right - action.right, inset, label)
+    if (hasCount) {
+      assert.equal(await run(find(count) + '.textContent'), '38 / 240')
+      assert.equal(grown.bottom - (await rect(count)).bottom, inset)
+    }
+    if (size === 'l') assert.equal(await run(find(field) + '.hasAttribute("aria-invalid")'), false)
+    await tap(clear)
+    assert.equal(await run(find(field) + '.value'), '', label)
+    assert.equal(await run(find(field) + ' === document.activeElement'), true, label)
+    assert.equal((await rect(field)).height, initial.height, label + ' shrinks on Clear')
+    if (hasCount) assert.equal(await run(find(count) + '.textContent'), '0 / 240')
+    await page('Input.insertText', { text: 'Wrapped text '.repeat(32) })
+    await delay(90)
+    assert.ok((await rect(field)).height > grown.height, label + ' grows with wrapping')
+    if (hasCount) {
+      assert.equal(await run(find(field) + '.value.length'), 240)
+      assert.equal(await run(find(count) + '.textContent'), '240 / 240')
+    }
+    await tap(clear)
+  }
+  console.log('Input regressions passed: Clear visibility and focus, 44 px target, affix select targets, spinner priority, tag wrapping, and Textarea growth, Clear alignment, and character counting at 320–430 px.')
 } finally {
   clearTimeout(watchdog)
   chrome.kill()

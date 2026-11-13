@@ -2,7 +2,7 @@
 
 [Input in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=257-5753)
 
-The native input or select spans the entire surface and owns its background
+The native input, textarea, or select spans the entire surface and owns its background
 and focus border. Affixes, icons, and tags overlay it as siblings. Their
 measured widths reserve space for the text. Supply an accessible name with a label or
 `aria-label`. Use the native `disabled` attribute and set `invalid` when the
@@ -65,6 +65,21 @@ The demo clears the error after the first edit. Its tag example adds a
 nonempty tag on Enter and uses the dismissible Badge in size S with
 the inverted tone.
 
+## Textarea
+
+Use `as="textarea"` for multiline text. The `rows` prop sets the minimum
+height in lines. It defaults to 3 and accepts a minimum of 2. The field grows
+with newlines and standard browser wrapping and returns to its minimum height on Clear.
+It shares Input sizes S, M, and L, the invalid state, the optional leading icon,
+and Clear. The icon and Clear align with the corresponding single-line Input
+so they stay beside the first line as the field grows.
+
+Set `maxLength` to show a character count and apply the native editing limit.
+The count follows the native limit's UTF-16 counting. It uses Body S and
+Content Tertiary in a reserved row below the editable text, with the same
+trailing inset as a static suffix in the matching Input size. The `rows` prop
+counts editable rows.
+
 ## Regression check
 
 With Storybook running, use Node 24 and a local Chromium or Chrome executable.
@@ -77,7 +92,8 @@ Pass a Storybook base URL as the first argument to verify a deployment.
 The check exercises the existing Variants story. It covers the initially
 filled Search field, first character and Clear in every editable field,
 focus preservation with and without prior focus, the expanded hit target,
-trailing accessory priority, and tag entry and removal at 320–430 px.
+trailing accessory priority, tag entry and removal, and Textarea growth,
+Clear alignment, and character counting at 320–430 px.
 
 On iPhone Safari, repeat the tap, type, and Clear sequence with the software
 keyboard open. Add enough tags to wrap, then clear the draft and remove a

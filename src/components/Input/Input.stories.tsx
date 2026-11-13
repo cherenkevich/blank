@@ -126,6 +126,34 @@ function PhoneInput() {
   )
 }
 
+function TextareaExamples() {
+  const [invalid, setInvalid] = useState(true)
+
+  return (
+    <section className="input-demo__textarea" aria-labelledby="textarea-examples">
+      <h2 id="textarea-examples">Textarea</h2>
+      <Input as="textarea" size="s" rows={2} aria-label="Notes, S" placeholder="Notes" />
+      <Input
+        as="textarea"
+        aria-label="Description, M"
+        placeholder="Description"
+        maxLength={240}
+        defaultValue="A weekend in Lisbon"
+        leadingIcon={<Icon name="input-form" variant="stroke" />}
+      />
+      <Input
+        as="textarea"
+        size="l"
+        aria-label="Feedback, L"
+        placeholder="Feedback"
+        defaultValue="Add more detail."
+        invalid={invalid}
+        onChange={() => setInvalid(false)}
+      />
+    </section>
+  )
+}
+
 function Examples() {
   return (
     <section className="input-demo__examples" aria-label="Input examples">
@@ -196,5 +224,10 @@ function Examples() {
 }
 
 export const Variants: Story = {
-  render: () => <Examples />,
+  render: () => (
+    <>
+      <TextareaExamples />
+      <Examples />
+    </>
+  ),
 }

@@ -1,5 +1,6 @@
 .blank-input {
   --input-padding: var(--blank-spacing-12);
+  --input-trailing-text-inset: var(--blank-spacing-4);
   --input-leading-inset: var(--blank-spacing-16);
   --input-gap: var(--blank-spacing-8);
   --input-radius: var(--blank-radius-l);
@@ -88,7 +89,7 @@
 
 .blank-input__overlay--end:has(> :not(.blank-input__clear)),
 .blank-input__layout[data-tags] > .blank-input__overlay--end:has(> .blank-input__clear),
-input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:has(> .blank-input__clear) {
+:is(input, textarea)[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:has(> .blank-input__clear) {
   padding-inline-start: var(--input-gap);
 }
 
@@ -194,7 +195,7 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
 }
 
 .blank-input__overlay--end > .blank-input__affix:last-child {
-  padding-inline-end: var(--blank-spacing-4);
+  padding-inline-end: var(--input-trailing-text-inset);
 }
 
 .blank-input__overlay > .blank-select {
@@ -221,7 +222,7 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
 }
 
 .blank-input__overlay--end > .blank-select:first-child,
-input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear:first-child + .blank-select {
+:is(input, textarea)[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear:first-child + .blank-select {
   --input-select-start-extension: var(--input-gap);
 }
 
@@ -268,6 +269,41 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
   background: var(--input-background);
 }
 
+.blank-input textarea[data-input-control] {
+  field-sizing: content;
+  text-wrap-style: auto;
+  block-size: auto;
+  min-block-size: calc(var(--input-rows) * var(--input-line-height) + 2 * var(--input-padding));
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+}
+
+.blank-input__layout[data-count] > textarea[data-input-control] {
+  min-block-size: calc((var(--input-rows) + 1) * var(--input-line-height) + 2 * var(--input-padding));
+  padding-block-end: calc(var(--input-padding) + var(--input-line-height));
+}
+
+.blank-input__count {
+  position: absolute;
+  inset-inline-end: calc(var(--input-padding) + var(--input-trailing-text-inset));
+  inset-block-end: var(--input-padding);
+  display: grid;
+  align-items: center;
+  block-size: var(--input-line-height);
+  color: var(--blank-color-content-tertiary);
+  font-family: var(--blank-typography-body-s-font-family);
+  font-size: var(--blank-typography-body-s-font-size);
+  font-weight: var(--blank-typography-body-s-font-weight);
+  line-height: var(--blank-typography-body-s-line-height);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.blank-input__layout:has(> textarea) > .blank-input__overlay {
+  align-items: flex-start;
+}
+
 .blank-input__overlay--start:empty + [data-input-control] {
   padding-inline-start: var(--input-leading-inset);
 }
@@ -300,17 +336,17 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
   appearance: none;
 }
 
-input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
+:is(input, textarea)[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
   opacity: 0;
   visibility: hidden;
   interactivity: inert;
 }
 
-.blank-input__layout:not([data-tags]) > input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
+.blank-input__layout:not([data-tags]) > :is(input, textarea)[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
   display: none;
 }
 
-input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear button {
+:is(input, textarea)[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear button {
   pointer-events: none;
 }
 
@@ -322,14 +358,14 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
       display 100ms allow-discrete;
   }
 
-  input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
+  :is(input, textarea)[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blank-input__clear {
     transition-delay: 0s, 100ms, 0s;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @starting-style {
-    .blank-input__layout:not([data-tags]) > input[data-input-control]:focus:not(:placeholder-shown) + .blank-input__overlay--end > .blank-input__clear {
+    .blank-input__layout:not([data-tags]) > :is(input, textarea)[data-input-control]:focus:not(:placeholder-shown) + .blank-input__overlay--end > .blank-input__clear {
       opacity: 0;
     }
   }
@@ -369,7 +405,7 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
   color: var(--input-placeholder);
 }
 
-.blank-input input::placeholder {
+.blank-input :is(input, textarea)::placeholder {
   color: var(--input-placeholder);
   opacity: 1;
 }
