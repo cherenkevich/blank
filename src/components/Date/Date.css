@@ -14,7 +14,7 @@
   user-select: none;
 }
 
-.blank-date__weekday {
+.blank-date__month {
   margin-block-end: -3px;
   color: var(--blank-color-content-danger-primary);
   font-family: var(--blank-typography-body-xs-font-family);

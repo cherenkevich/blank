@@ -1,14 +1,14 @@
 import './Date.css'
 
 export type DateProps = {
-  weekday: string
+  month: string
   day: number
 }
 
-export function Date({ weekday, day }: DateProps) {
+export function Date({ month, day }: DateProps) {
   return (
     <span className="blank-date">
-      <span className="blank-date__weekday">{weekday}</span>{' '}
+      <span className="blank-date__month">{month}</span>{' '}
       <span className="blank-date__day">{day}</span>
     </span>
   )

@@ -24,7 +24,7 @@ Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use [Image](image.md) in Lead for thumbnails and posters.
-Use [Date](date.md) in Lead for a weekday and day of the month.
+Use [Date](date.md) in Lead for an abbreviated month and day number.
 Use [Bookmark](bookmark.md) in Lead or Trail for an independent save action.
 Use [Ghost Button](ghost-button.md) size M in Trail for an independent text
 action. Set `hasChevron={false}` and use only the optional `leadingIcon` slot.

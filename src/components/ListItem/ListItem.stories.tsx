@@ -32,13 +32,13 @@ const exampleCount = 200
 const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image', 'date'] as const
 const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'ghost-button', 'spinner', 'badge'] as const
 const dates = [
-  { weekday: 'Sat', day: 26 },
-  { weekday: 'Sun', day: 27 },
-  { weekday: 'Mon', day: 28 },
-  { weekday: 'Tue', day: 29 },
-  { weekday: 'Wed', day: 30 },
-  { weekday: 'Thu', day: 1 },
-  { weekday: 'Fri', day: 2 },
+  { month: 'Nov', day: 26 },
+  { month: 'Nov', day: 27 },
+  { month: 'Nov', day: 28 },
+  { month: 'Nov', day: 29 },
+  { month: 'Nov', day: 30 },
+  { month: 'Dec', day: 1 },
+  { month: 'Dec', day: 2 },
 ] as const
 const indicators = [
   { kind: 'dot', size: 'xs', label: 'New' },
