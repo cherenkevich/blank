@@ -54,38 +54,12 @@
   text-align: end;
 }
 
-.blank-list-item[data-action] .blank-list-item__column {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.blank-list-item__column :is(.blank-list-item__primary-text, .blank-list-item__secondary) {
-  pointer-events: auto;
-  -webkit-user-select: text;
-  user-select: text;
-}
-
 .blank-list-item__column--start > .blank-list-item__secondary {
   align-self: start;
 }
 
 .blank-list-item__column--end > .blank-list-item__secondary {
   align-self: end;
-}
-
-/* Safari can tint controls crossed by a text selection, even when they aren't selectable. */
-.blank-list-item :where(
-  .blank-list-item__slot,
-  .blank-list-item__slot *,
-  .blank-indicator,
-  .blank-indicator *,
-  .blank-list-item__chevron,
-  .blank-list-item__chevron *
-)::selection {
-  background-color: transparent;
-  color: currentColor;
 }
 
 .blank-list-item__primary {

@@ -1,5 +1,5 @@
-import { useId, useRef } from 'react'
-import type { MouseEvent, PointerEvent, ReactNode } from 'react'
+import { useId } from 'react'
+import type { PointerEvent, ReactNode } from 'react'
 import { NavigationChevron } from '../Icon/NavigationChevron'
 import { Indicator } from '../Indicator/Indicator'
 import type { IndicatorProps } from '../Indicator/Indicator'
@@ -29,10 +29,9 @@ export type ListItemProps = TextColumn & {
   separator?: boolean | SeparatorVariant
 }
 
-function Column({ primary, indicator, secondary, secondaryFirst, id, end, onClick }: TextColumn & {
+function Column({ primary, indicator, secondary, secondaryFirst, id, end }: TextColumn & {
   id?: string
   end?: boolean
-  onClick?: (event: MouseEvent<HTMLDivElement>) => void
 }) {
   const title = (
     <span className="blank-list-item__primary">
@@ -43,7 +42,7 @@ function Column({ primary, indicator, secondary, secondaryFirst, id, end, onClic
   const detail = secondary && <span className="blank-list-item__secondary">{secondary}</span>
 
   return (
-    <div className={end ? 'blank-list-item__column blank-list-item__column--end' : 'blank-list-item__column blank-list-item__column--start'} onClick={onClick}>
+    <div className={end ? 'blank-list-item__column blank-list-item__column--end' : 'blank-list-item__column blank-list-item__column--start'}>
       {secondaryFirst && detail}
       {title}
       {!secondaryFirst && detail}
@@ -66,26 +65,13 @@ export function ListItem({
   primary, indicator, secondary, secondaryFirst, end, edgeToEdge = false, lead, trail, layout = 'compact', action, separator = false,
 }: ListItemProps) {
   const titleId = useId()
-  const actionSurface = useRef<HTMLElement>(null)
   const surface = {
     className: 'blank-list-item__action',
-    ref: (element: HTMLElement | null) => { actionSurface.current = element },
     onPointerDown: startPress,
     onPointerUp: endPress,
     onPointerCancel: endPress,
     onPointerLeave: endPress,
     onLostPointerCapture: endPress,
-  }
-
-  function activateFromText(event: MouseEvent<HTMLDivElement>) {
-    const target = actionSurface.current
-    if (!target || event.detail > 1) return
-
-    const selection = event.currentTarget.ownerDocument.getSelection()
-    if (selection && !selection.isCollapsed && selection.containsNode(event.currentTarget, true)) return
-
-    event.stopPropagation()
-    target.dispatchEvent(new MouseEvent('click', event.nativeEvent))
   }
 
   return (
@@ -95,8 +81,8 @@ export function ListItem({
       {action?.controlId && <label {...surface} htmlFor={action.controlId} />}
       {Boolean(lead) && <div className="blank-list-item__slot blank-list-item__lead">{lead}</div>}
       <div className="blank-list-item__body">
-        <Column id={titleId} primary={primary} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} onClick={action && activateFromText} />
-        {end && <Column {...end} end onClick={action && activateFromText} />}
+        <Column id={titleId} primary={primary} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} />
+        {end && <Column {...end} end />}
       </div>
       {Boolean(trail) && <div className="blank-list-item__slot blank-list-item__trail">{trail}</div>}
       {(action?.href !== undefined || action?.onClick) && (
