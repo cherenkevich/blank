@@ -12,7 +12,7 @@ List Item Trail.
 
 For four or more people, the third slot shows the number of hidden
 people on an opaque background, such as `+3` for a group of five. The count
-uses normal letter spacing and 10 px type at size L. The visible count caps at 99+
+uses normal letter spacing and 7, 8, or 10 px type at S, M, or L respectively. The visible count caps at 99+
 and the accessible label uses the full count. Pass `label` and
 `formatRemainingLabel` to localize the accessible names. An empty
 group renders nothing.

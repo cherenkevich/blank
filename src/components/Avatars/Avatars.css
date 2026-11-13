@@ -27,6 +27,14 @@
   color: var(--blank-color-content-primary);
 }
 
+.blank-avatars[data-size='s'][data-overflow] > .blank-avatar:last-child {
+  --avatar-initials-size: 7px;
+}
+
+.blank-avatars[data-size='m'][data-overflow] > .blank-avatar:last-child {
+  --avatar-initials-size: 8px;
+}
+
 .blank-avatars[data-size='l'][data-overflow] > .blank-avatar:last-child {
   --avatar-initials-size: 10px;
 }
