@@ -60,11 +60,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .blank-select {
-    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition:
+      opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .blank-select:has(> select:enabled:active) {
     transition-duration: 100ms;
+  }
+
+  .blank-select:has(> select:enabled:active:not(:focus-visible)) {
+    transform: scale(0.97);
   }
 }
 

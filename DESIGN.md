@@ -109,6 +109,8 @@ on the web.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled
   controls and when reduced motion is requested.
+- Ghost Button and Select scale to 97% on pointer press. Use 100 ms to
+  compress and 160 ms to return. Skip the scale with reduced motion.
 - Use a subtle opacity change for press feedback on large interactive rows.
   Keep their size and position steady.
 - Disable text selection in both columns of List Item.

@@ -36,11 +36,9 @@ the inline end as a suffix Select. A text field can also use
 `suffixSelect`. Give each selector its own accessible name. Use `prefix`
 and `suffix` for static affixes in the secondary content color. A static
 suffix at the field edge gets an additional 4 px of inline padding. If both are supplied on one side, the
-selector takes precedence. On pointer press, the selected value and its
-chevron briefly dim to 80% without moving. The browser renders the menu.
-Affix selects extend their tap targets into the surrounding field padding.
-The value and chevron keep their visual positions, and adjacent controls
-keep their own hit areas. A prefix select among tags stays on its own row.
+selector takes precedence. Affix selectors use Select’s press feedback and
+open the browser’s native menu. Their tap targets extend into the surrounding
+field padding, and adjacent controls keep their own hit areas. A prefix select among tags stays on its own row.
 
 Use `leadingIcon` and `trailingIcon` for icons or icon actions, `help`
 for a help action, and `loading` for a spinner. Editable text fields
