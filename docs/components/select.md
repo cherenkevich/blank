@@ -7,7 +7,7 @@ label, `aria-label`, or `aria-labelledby`. Use `value` with `onChange`
 for controlled selection or `defaultValue` for an initial value.
 
 Use `size="xs"`, `size="s"`, or `size="m"` (default). Each size
-shares its typography and icon size with Ghost Button. Use a 4 px gap
+shares its typography and icon size with Ghost Button. Use a 2 px gap
 before the chevron and offset it 4 px toward the inline end for optical alignment.
 
 The browser opens the system menu. The chevron matches the value color,

@@ -77,7 +77,7 @@ on the web.
   14 px type in Button XS and 12 px type in Ghost Button XS. In both
   components, pair 14 px type with 18 px icons in S and 16 px type with
   20 px icons in M. Select shares Ghost Button typography and icon sizing.
-  Use a 4 px gap before the Select chevron and a 4 px optical offset
+  Use a 2 px gap before the Select chevron and a 4 px optical offset
   toward the inline end.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
   Scale the drawing and stroke together. At 16 × 16 px the default

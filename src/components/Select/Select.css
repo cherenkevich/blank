@@ -1,6 +1,6 @@
 .blank-select {
   --select-chevron-inset: calc(-1 * var(--blank-spacing-4));
-  --select-chevron-space: calc(var(--button-icon-size) + var(--blank-spacing-4) + var(--select-chevron-inset));
+  --select-chevron-space: calc(var(--button-icon-size) + var(--blank-spacing-2) + var(--select-chevron-inset));
 
   position: relative;
   display: inline-flex;
