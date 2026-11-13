@@ -138,6 +138,7 @@ on the web.
 - [Bookmark](docs/components/bookmark.md)
 - [Spinner](docs/components/spinner.md)
 - [Indicator](docs/components/indicator.md)
+- [Counter](docs/components/counter.md)
 - [Avatar](docs/components/avatar.md)
 - [Avatars](docs/components/avatars.md)
 - [Badge](docs/components/badge.md)

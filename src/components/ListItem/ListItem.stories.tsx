@@ -8,6 +8,7 @@ import { Badge } from '../Badge/Badge'
 import { Bookmark } from '../Bookmark/Bookmark'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
+import { Counter } from '../Counter/Counter'
 import { Date } from '../Date/Date'
 import { Flag } from '../Flag/Flag'
 import { GhostButton } from '../GhostButton/GhostButton'
@@ -268,6 +269,9 @@ function Examples() {
       />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
+      {['Choose a plan', 'Review your details', 'Confirm subscription'].map((primary, index) => (
+        <ListItem key={primary} primary={primary} lead={<Counter size="m" value={index + 1} />} separator />
+      ))}
       {withoutLead}
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       {smallLead}
