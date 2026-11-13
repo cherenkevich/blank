@@ -60,6 +60,7 @@ on the web.
   leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.
   The icon owns the row's only hit area, with no added padding.
+- Use Select in the List Item trail for an independent choice of value.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
 - Place separators between list rows. Omit the separator on the last row.
@@ -75,7 +76,9 @@ on the web.
 - Share icon sizes between Button and Ghost Button. Pair 16 px icons with
   14 px type in Button XS and 12 px type in Ghost Button XS. In both
   components, pair 14 px type with 18 px icons in S and 16 px type with
-  20 px icons in M.
+  20 px icons in M. Select shares Ghost Button typography and icon sizing.
+  Use a 4 px gap before the Select chevron and a 4 px optical offset
+  toward the inline end.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
   Scale the drawing and stroke together. At 16 × 16 px the default
   stroke renders at about 1.17 px.
@@ -86,8 +89,9 @@ on the web.
 ## Interaction
 
 - Give keyboard users a visible focus indicator.
-- Use at least 16 px text in editable fields and selects to avoid automatic
-  zoom on focus in iOS Safari.
+- Use at least 16 px text in editable fields and full-width Input selects to
+  avoid automatic zoom on focus in iOS Safari. Compact Select follows Ghost
+  Button typography in each size.
 - Put every component `:hover` rule inside `@media (hover: hover)`. The
   query may also require `(pointer: fine)`. Keep press and keyboard focus
   feedback outside the hover query so it works with touch and keyboard input.
@@ -128,5 +132,6 @@ on the web.
 - [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
 - [Input](docs/components/input.md)
+- [Select](docs/components/select.md)
 - [Markdown](docs/components/markdown.md)
 - [Decision log](docs/decisions.md)

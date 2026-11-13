@@ -1,6 +1,10 @@
 .blank-select {
+  --select-chevron-inset: calc(-1 * var(--blank-spacing-4));
+  --select-chevron-space: calc(var(--button-icon-size) + var(--blank-spacing-4) + var(--select-chevron-inset));
+
   position: relative;
   display: inline-flex;
+  align-items: center;
   min-inline-size: 0;
   color: var(--blank-select-color, var(--blank-color-content-action-primary));
 }
@@ -10,16 +14,16 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  block-size: var(--blank-spacing-24);
+  block-size: max(var(--ghost-control-line-height), var(--button-icon-size));
   border: 0;
   padding-block: 0;
-  padding-inline: 0 calc(var(--blank-spacing-24) + var(--blank-spacing-2));
+  padding-inline: 0 var(--select-chevron-space);
   background: transparent;
   color: inherit;
   font-family: var(--blank-typography-body-m-font-family);
-  font-size: max(16px, var(--blank-typography-body-m-font-size));
+  font-size: var(--button-font-size);
   font-weight: var(--blank-typography-body-m-font-weight-emphasis);
-  line-height: var(--blank-typography-body-m-line-height-compact);
+  line-height: var(--ghost-control-line-height);
   text-overflow: ellipsis;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -30,26 +34,21 @@
   outline: none;
 }
 
-.blank-select:has(> select:focus-visible)::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0 calc(var(--blank-spacing-24) + var(--blank-spacing-2));
-  inset-block-end: 0;
-  border-block-end: 1px solid var(--blank-select-focus-color, var(--blank-color-content-action-primary));
-  pointer-events: none;
+.blank-select:has(> select:focus-visible) {
+  color: var(--blank-select-focus-color, var(--blank-color-content-active-action-primary));
 }
 
 .blank-select:has(> select:disabled) {
+  color: var(--blank-color-content-tertiary);
   opacity: var(--blank-select-disabled-opacity, var(--blank-opacity-70));
 }
 
 .blank-select > select:disabled {
-  color: var(--blank-color-content-tertiary);
   cursor: default;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .blank-select > select:enabled:hover {
+  .blank-select:has(> select:enabled:hover) {
     color: var(--blank-select-color, var(--blank-color-content-active-action-primary));
   }
 }
@@ -69,14 +68,13 @@
 }
 
 .blank-select__chevron {
-  --blank-icon-size: var(--blank-spacing-20);
+  --blank-icon-size: var(--button-icon-size);
   position: absolute;
-  inset-inline-end: 0;
+  inset-inline-end: var(--select-chevron-inset);
   display: grid;
   place-items: center;
-  inline-size: var(--blank-spacing-24);
-  block-size: var(--blank-spacing-24);
-  color: var(--blank-color-content-primary);
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
   pointer-events: none;
 }
 
@@ -86,7 +84,11 @@
 }
 
 @media (forced-colors: active) {
-  .blank-select:has(> select:focus-visible)::after {
-    border-color: Highlight;
+  .blank-select:has(> select:focus-visible) {
+    color: Highlight;
+  }
+
+  .blank-select > select:focus-visible {
+    color: Highlight;
   }
 }

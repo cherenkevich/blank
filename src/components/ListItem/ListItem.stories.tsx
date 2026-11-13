@@ -13,6 +13,7 @@ import type { IconName } from '../Icon/Icon'
 import { Image } from '../Image/Image'
 import poster from '../Image/fixtures/poster.png'
 import { Radio } from '../Radio/Radio'
+import { Select } from '../Select/Select'
 import { Spinner } from '../Spinner/Spinner'
 import { Toggle } from '../Toggle/Toggle'
 import { ListItem } from './ListItem'
@@ -205,6 +206,17 @@ function Examples() {
             aria-expanded={showBackupHelp}
             onClick={() => setShowBackupHelp(value => !value)}
           />
+        }
+        separator
+      />
+      <ListItem
+        primary="Currency"
+        trail={
+          <Select aria-label="Currency" defaultValue="EUR">
+            <option value="EUR">EUR</option>
+            <option value="CZK">CZK</option>
+            <option value="USD">USD</option>
+          </Select>
         }
         separator
       />

@@ -1,13 +1,14 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import { Select } from '../Select/Select'
+import type { SelectProps } from '../Select/Select'
 import { Spinner } from '../Spinner/Spinner'
 import './Input.css'
 
 export type InputSize = 's' | 'm' | 'l'
 
-export type InputAffixSelect = Pick<ComponentPropsWithoutRef<'select'>, 'name' | 'value' | 'defaultValue' | 'onChange' | 'disabled'> & {
+export type InputAffixSelect = Pick<SelectProps, 'name' | 'value' | 'defaultValue' | 'onChange' | 'disabled' | 'size'> & {
   'aria-label': string
   children: ReactNode
 }

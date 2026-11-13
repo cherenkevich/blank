@@ -1,17 +1,31 @@
-:is(.blank-button, .blank-ghost-button) {
+:is(.blank-button, .blank-ghost-button, .blank-select) {
   --button-font-size: var(--blank-typography-body-m-font-size);
   --button-icon-size: var(--blank-spacing-20);
 }
 
 .blank-button[data-size='xs'],
-:is(.blank-button, .blank-ghost-button)[data-size='s'] {
+:is(.blank-button, .blank-ghost-button, .blank-select)[data-size='s'] {
   --button-font-size: var(--blank-typography-body-s-font-size);
 }
 
-:is(.blank-button, .blank-ghost-button)[data-size='xs'] {
+:is(.blank-button, .blank-ghost-button, .blank-select)[data-size='xs'] {
   --button-icon-size: var(--blank-spacing-16);
 }
 
-:is(.blank-button, .blank-ghost-button)[data-size='s'] {
+:is(.blank-button, .blank-ghost-button, .blank-select)[data-size='s'] {
   --button-icon-size: var(--blank-typography-body-s-line-height-compact);
+}
+
+:is(.blank-ghost-button, .blank-select) {
+  --ghost-control-line-height: var(--blank-typography-body-m-line-height-compact);
+  --ghost-control-icon-gap: var(--blank-spacing-6);
+}
+
+:is(.blank-ghost-button, .blank-select)[data-size='s'] {
+  --ghost-control-line-height: var(--blank-typography-body-s-line-height-compact);
+}
+
+:is(.blank-ghost-button, .blank-select)[data-size='xs'] {
+  --button-font-size: var(--blank-typography-body-xs-font-size);
+  --ghost-control-line-height: var(--blank-typography-body-xs-line-height);
 }

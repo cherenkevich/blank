@@ -181,15 +181,12 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
   color: var(--blank-color-content-secondary);
 }
 
-.blank-input__overlay > .blank-select {
-  --blank-select-focus-color: var(--input-focus-border);
-}
-
 .blank-input:disabled .blank-input__overlay > .blank-select {
   --blank-select-disabled-opacity: 1;
 }
 
 .blank-input[data-invalid] .blank-input__overlay > .blank-select {
+  --blank-select-focus-color: var(--blank-color-content-danger-secondary);
   --blank-select-color: var(--blank-color-content-danger-primary);
 }
 

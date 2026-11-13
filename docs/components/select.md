@@ -6,6 +6,11 @@ Pass options as children and give the control an accessible name through a
 label, `aria-label`, or `aria-labelledby`. Use `value` with `onChange`
 for controlled selection or `defaultValue` for an initial value.
 
-The browser opens the system menu. The trigger underlines the value on keyboard focus
-and dims on press. Use Select in a List Item trail or in the
-prefix and suffix of Input. Use `Input as="select"` for a full-width field.
+Use `size="xs"`, `size="s"`, or `size="m"` (default). Each size
+shares its typography and icon size with Ghost Button. Use a 4 px gap
+before the chevron and offset it 4 px toward the inline end for optical alignment.
+
+The browser opens the system menu. The chevron matches the value color,
+including Content Tertiary when disabled. Visible focus changes the color of the value and chevron. The trigger dims on press. Use Select in a List Item
+trail or in the prefix and suffix of Input. Use `Input as="select"` for a
+full-width field.

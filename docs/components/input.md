@@ -9,8 +9,8 @@ measured widths reserve space for the text. Supply an accessible name with a lab
 value has an error. CSS applies the field’s focus appearance when the main control receives
 browser focus. Clicking a static affix, decorative icon, or empty part
 of the field focuses that control. Affix selectors and buttons remain in the Tab order.
-The main control displays a focus indicator. Affix selectors underline the value
-when they receive keyboard focus. Pointer press briefly changes the surface
+The main control displays a focus indicator. Affix selectors change the value and chevron color
+when the browser indicates visible focus. Pointer press briefly changes the surface
 opacity, with 100 ms on press and 160 ms on release. Keyboard focus is
 immediate.
 
@@ -20,7 +20,8 @@ immediate.
 | M | 48 px |
 | S | 40 px |
 
-All sizes use at least 16 px text in the editable field and its selectors.
+All Input sizes use at least 16 px text in the main control. Affix selectors
+default to M and accept their own Select size.
 The web component omits Figma’s XS size, which uses 14 px text.
 
 Use `as="select"` with native options for a single-choice field. A text

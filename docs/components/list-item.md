@@ -29,6 +29,9 @@ Use [Bookmark](bookmark.md) in Lead or Trail for an independent save action.
 Use [Ghost Button](ghost-button.md) size M in Trail for an independent text
 action. Set `hasChevron={false}` and use only the optional `leadingIcon` slot.
 
+Use [Select](select.md) in Trail for a choice of value. Give the select an
+accessible name and omit the row action so the select owns the hit area.
+
 Add `separator` to draw a Separator below the row. Its start follows the
 text column, including the rendered Lead width and the gap. Pass a
 [Separator variant](separator.md) to set fixed insets. Omit `separator` on
