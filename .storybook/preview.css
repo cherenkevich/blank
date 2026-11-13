@@ -27,9 +27,9 @@ body.sb-show-main.sb-main-centered > #storybook-root:has(> [data-component-demo]
   padding-inline: 0;
 }
 
-html:has(.blank-bookmark-demo),
-body:has(.blank-bookmark-demo),
-#storybook-root:has(.blank-bookmark-demo) {
+html:has(:is(.blank-bookmark-demo, .blank-date)),
+body:has(:is(.blank-bookmark-demo, .blank-date)),
+#storybook-root:has(:is(.blank-bookmark-demo, .blank-date)) {
   -webkit-tap-highlight-color: transparent;
 }
 

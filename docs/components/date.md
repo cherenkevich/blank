@@ -7,5 +7,8 @@ Date displays an abbreviated month above the day of the month in a
 numeric day of the month in `day`.
 
 The month label and day number cannot be selected as text.
+Date suppresses the browser's tap highlight on the tile.
+Storybook also suppresses the tap highlight on preview containers that
+render Date, including List Item demos with a Date lead.
 
 Pass Date into the List Item `lead` slot for rows with a date.
