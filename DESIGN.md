@@ -64,6 +64,8 @@ on the web.
   Stack later items above earlier ones. Give each item an outline and use
   an opaque background for the overflow count.
 - Use Select in the List Item trail for an independent choice of value.
+- When a Select has a decorative leading image, include it in the selector’s
+  tap target and match its size to the chevron.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
 - Place separators between list rows. Omit the separator on the last row.

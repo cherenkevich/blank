@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../Badge/Badge'
+import { Flag } from '../Flag/Flag'
 import { Icon } from '../Icon/Icon'
 import { Input } from './Input'
 import type { InputProps } from './Input'
@@ -98,6 +99,33 @@ function GeneratedExamples() {
   )
 }
 
+const phoneCountries = [
+  { code: 'cz', callingCode: '+420', name: 'Czechia' },
+  { code: 'nl', callingCode: '+31', name: 'Netherlands' },
+  { code: 'pt', callingCode: '+351', name: 'Portugal' },
+]
+
+function PhoneInput() {
+  const [country, setCountry] = useState(phoneCountries[0])
+
+  return (
+    <Input
+      aria-label="Phone number"
+      type="tel"
+      placeholder="Phone number"
+      prefixSelect={{
+        'aria-label': 'Calling code',
+        leadingIcon: <Flag code={country.code} />,
+        value: country.code,
+        onChange: event => setCountry(phoneCountries[event.currentTarget.selectedIndex]),
+        children: phoneCountries.map(({ code, callingCode, name }) => (
+          <option key={code} value={code} aria-label={`${name} ${callingCode}`}>{callingCode}</option>
+        )),
+      }}
+    />
+  )
+}
+
 function Examples() {
   return (
     <section className="input-demo__examples" aria-label="Input examples">
@@ -127,15 +155,7 @@ function Examples() {
         }}
       />
       <Input aria-label="Website" type="url" prefix="https://" placeholder="example.com" size="s" />
-      <Input
-        aria-label="Phone number"
-        type="tel"
-        placeholder="Phone number"
-        prefixSelect={{
-          'aria-label': 'Calling code',
-          children: <><option>+420</option><option>+31</option><option>+351</option></>,
-        }}
-      />
+      <PhoneInput />
       <Input aria-label="Password" type="password" placeholder="Password" size="l" />
       <Input
         aria-label="Search"

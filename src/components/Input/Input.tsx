@@ -8,7 +8,7 @@ import './Input.css'
 
 export type InputSize = 's' | 'm' | 'l'
 
-export type InputAffixSelect = Pick<SelectProps, 'name' | 'value' | 'defaultValue' | 'onChange' | 'disabled' | 'size'> & {
+export type InputAffixSelect = Pick<SelectProps, 'name' | 'value' | 'defaultValue' | 'onChange' | 'disabled' | 'size' | 'leadingIcon'> & {
   'aria-label': string
   children: ReactNode
 }

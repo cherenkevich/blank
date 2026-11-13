@@ -234,7 +234,9 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
   inline-size: calc(100% + var(--input-select-start-extension) + var(--input-select-end-extension));
   margin-block: calc(-1 * var(--input-select-block-extension));
   margin-inline: calc(-1 * var(--input-select-start-extension)) calc(-1 * var(--input-select-end-extension));
-  padding-inline: var(--input-select-start-extension) calc(var(--select-chevron-space) + var(--input-select-end-extension));
+  padding-inline:
+    calc(var(--input-select-start-extension) + var(--select-leading-space))
+    calc(var(--select-chevron-space) + var(--input-select-end-extension));
 }
 
 .blank-input:disabled .blank-input__overlay > .blank-select {

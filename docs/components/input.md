@@ -58,6 +58,9 @@ the entry after the last tag. Trailing actions reserve space in the
 entry row, leaving the full field width available to preceding tag rows. The caller manages tag entry, removal, and validation.
 Disabling the field also disables the native controls inside these slots.
 
+The phone example places the country flag inside the calling-code selector.
+The flag follows the selected code and shares the selector’s tap target.
+
 The demo clears the error after the first edit. Its tag example adds a
 nonempty tag on Enter and uses the dismissible Badge in size S with
 the inverted tone.

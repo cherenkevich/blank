@@ -4,7 +4,9 @@ Select uses Ghost Button typography and action colors with a vertical
 chevron. The native single-choice HTML select is the interactive trigger.
 Pass options as children and give the control an accessible name through a
 label, `aria-label`, or `aria-labelledby`. Use `value` with `onChange`
-for controlled selection or `defaultValue` for an initial value.
+for controlled selection or `defaultValue` for an initial value. Use
+`leadingIcon` for a decorative image beside the selected value. It shares
+the selector’s tap target and scales with the chevron.
 
 Use `size="xs"`, `size="s"`, or `size="m"` (default). Each size
 shares its typography with Ghost Button. The chevron is 16 × 16 px in XS,
