@@ -94,6 +94,9 @@ on the web.
 
 ## Interaction
 
+- In invalid Input fields, use the danger palette for neutral field content
+  and preserve the opacity hierarchy of text, affixes, and icons.
+
 - Give keyboard users a visible focus indicator.
 - Use at least 16 px text in editable fields and full-width Input selects to
   avoid automatic zoom on focus in iOS Safari. Compact Select follows Ghost

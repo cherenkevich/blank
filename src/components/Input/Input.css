@@ -5,7 +5,9 @@
   --input-radius: var(--blank-radius-l);
   --input-text-inset: 0px;
   --input-line-height: var(--blank-typography-body-m-line-height);
-  --input-placeholder: var(--blank-color-content-secondary);
+  --input-text-color: var(--blank-color-content-primary);
+  --input-affix-color: var(--blank-color-content-secondary);
+  --input-placeholder: var(--input-affix-color);
   --input-icon-color: var(--blank-color-content-tertiary);
   --input-background: var(--blank-color-bg-neutral-secondary);
   --input-focus-border: var(--blank-color-content-action-primary);
@@ -16,7 +18,7 @@
   margin: 0;
   border: 0;
   padding: 0;
-  color: var(--blank-color-content-primary);
+  color: var(--input-text-color);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -104,15 +106,20 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
 
 .blank-input[data-invalid] {
   --input-background: var(--blank-color-bg-danger-secondary);
-  --input-placeholder: var(--blank-color-content-danger-secondary);
-  --input-icon-color: var(--blank-color-content-danger-secondary);
+  --input-text-color: var(--blank-color-content-danger-primary);
+  --input-affix-color: var(--blank-color-content-danger-secondary);
+  --input-icon-color: color-mix(
+    in srgb,
+    var(--blank-color-content-danger-primary) calc(var(--blank-opacity-30) * 100%),
+    transparent
+  );
   --input-focus-border: var(--blank-color-content-danger-secondary);
 }
 
 .blank-input:disabled {
   --input-placeholder: color-mix(
     in srgb,
-    var(--blank-color-content-primary) calc(var(--blank-opacity-80) * 100%),
+    var(--input-text-color) calc(var(--blank-opacity-80) * 100%),
     transparent
   );
   opacity: var(--blank-opacity-70);
@@ -129,7 +136,7 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
   border-radius: var(--input-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   z-index: 2;
-  background: var(--blank-color-content-primary);
+  background: var(--input-text-color);
   opacity: 0;
   pointer-events: none;
 }
@@ -188,7 +195,7 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
 .blank-input__affix {
   flex: none;
   white-space: nowrap;
-  color: var(--blank-color-content-secondary);
+  color: var(--input-affix-color);
 }
 
 .blank-input__overlay--start:has(> .blank-input__icon:first-child) {
@@ -244,8 +251,8 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
 }
 
 .blank-input[data-invalid] .blank-input__overlay > .blank-select {
-  --blank-select-focus-color: var(--blank-color-content-danger-secondary);
-  --blank-select-color: var(--blank-color-content-danger-primary);
+  --blank-select-focus-color: var(--input-affix-color);
+  --blank-select-color: var(--input-text-color);
 }
 
 .blank-input [data-input-control] {
@@ -354,8 +361,12 @@ input[data-input-control]:placeholder-shown + .blank-input__overlay--end > .blan
   pointer-events: none;
 }
 
-.blank-input:is([data-invalid], :disabled) .blank-input__chevron {
+.blank-input:disabled .blank-input__chevron {
   color: var(--input-icon-color);
+}
+
+.blank-input[data-invalid] .blank-input__chevron {
+  color: var(--input-affix-color);
 }
 
 .blank-input select[data-input-control] option {

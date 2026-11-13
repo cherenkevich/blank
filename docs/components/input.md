@@ -7,7 +7,9 @@ and focus border. Affixes, icons, and tags overlay it as siblings. Their
 measured widths reserve space for the text. Supply an accessible name with a label or
 `aria-label`. Use the native `disabled` attribute and set `invalid` when the
 value has an error. CSS applies the field’s focus appearance when the main control receives
-browser focus. Clicking a static affix, decorative icon, or empty part
+browser focus. Invalid fields use the theme’s danger color for entered text,
+50% opacity for placeholders and static affixes, and 30% opacity for
+neutral icons, including Clear and the spinner. Clicking a static affix, decorative icon, or empty part
 of the field focuses that control. Affix selectors and buttons remain in the Tab order.
 The main control displays a focus indicator. Affix selectors change the value and chevron color
 when the browser indicates visible focus. A pointer press on the field
