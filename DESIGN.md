@@ -129,6 +129,7 @@ on the web.
 - [Button](docs/components/button.md)
 - [Ghost Button](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
+- [Flag](docs/components/flag.md)
 - [List Item](docs/components/list-item.md)
 - [Image](docs/components/image.md)
 - [Date](docs/components/date.md)

@@ -12,6 +12,7 @@ const config: StorybookConfig = {
   staticDirs: [
     { from: '../public/icons', to: '/icons' },
     { from: '../public/fonts', to: '/fonts' },
+    { from: '../public/licenses', to: '/licenses' },
   ],
 }
 
