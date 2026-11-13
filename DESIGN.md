@@ -48,7 +48,8 @@ on the web.
   representative combinations in compact matrices or sections. Use the
   shared Dark mode Toggle in the upper-right corner to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
-- Give Storybook component demos 24 px of page padding on each side.
+- Center Storybook component demos horizontally and cap their container at
+  512 px. Give them 24 px of page padding on each side.
   List Item and Separator use their own horizontal spacing and have zero
   page padding on the sides.
 

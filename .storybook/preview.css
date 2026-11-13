@@ -15,6 +15,11 @@ html[data-theme] body.sb-main-padded {
   display: contents;
 }
 
+#storybook-root:has(> [data-component-demo]) {
+  max-inline-size: min(100%, 512px);
+  margin-inline: auto;
+}
+
 body:has(> #storybook-root > [data-component-demo='default']) {
   padding-inline: var(--blank-spacing-24);
 }
