@@ -7,6 +7,8 @@ render secondary text above primary text. The optional `end` column takes
 the same text fields and aligns to the inline end. Pass `indicator` with
 [Indicator props](indicator.md) to place it 6 px after the primary text
 in either column.
+Pass a decorative `primaryIcon` to place it 6 px before the primary text.
+The Icon size follows the primary line height in either layout.
 
 The default `layout="compact"` centers content vertically and uses Compact
 line heights. Use `layout="regular"` for top alignment and regular line

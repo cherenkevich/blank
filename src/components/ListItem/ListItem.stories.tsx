@@ -48,6 +48,13 @@ const indicators = [
   { kind: 'text', size: 's', value: 3, label: '3 unread' },
 ] satisfies NonNullable<ListItemProps['indicator']>[]
 
+const newIndicator = { kind: 'text', size: 's', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
+const verificationBadge = (
+  <span style={{ display: 'inline-flex', color: 'var(--blank-color-content-positive-primary)' }}>
+    <Icon name="subscription-tick-1" variant="fill" />
+  </span>
+)
+
 const icons = [
   'bell', 'bookmark', 'calendar-days', 'checkmark-2-small', 'circle-info', 'clock',
   'cloud-check', 'cloud-download', 'cloud-simple', 'cloud-sync', 'cloud-upload', 'file-text', 'file-lock', 'files',
@@ -91,7 +98,9 @@ function makeExamples() {
   )
   const shuffledTitles = shuffle(titles)
   const rowIndexes = Array.from({ length: exampleCount }, (_, index) => index)
-  const rowsWithIndicator = new Set(shuffle(rowIndexes).slice(0, Math.round(exampleCount / 15)))
+  const indicatorRows = shuffle(rowIndexes).slice(0, Math.round(exampleCount / 15))
+  const rowsWithIndicator = new Set(indicatorRows)
+  const rowsWithVerificationBadge = new Set(indicatorRows.slice(0, Math.floor(indicatorRows.length / 2)))
   const shuffledIcons = shuffle(icons)
   let iconIndex = 0
   const shuffledCombinations = Array.from(
@@ -107,19 +116,29 @@ function makeExamples() {
     secondary: sample([undefined, 'Available on this device', 'Managed in settings']),
     secondaryFirst: Math.random() < 0.3,
     indicator: rowsWithIndicator.has(index) ? sample(indicators) : undefined,
+    hasVerificationBadge: rowsWithVerificationBadge.has(index),
     imageSize: sample(['m', 'l', 'poster'] as const),
     leadIcon: lead === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
-    separator: index < exampleCount - 1,
     opensDetails: !isControl(lead) && !hasTrailAction(trail) && Math.random() < 0.65,
   }))
 }
 
 type Example = ReturnType<typeof makeExamples>[number]
 
-function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: string }) {
+function leadSize({ lead, imageSize }: Example) {
+  switch (lead) {
+    case 'none': return 'none'
+    case 'avatar':
+    case 'date': return 'l'
+    case 'image': return imageSize
+    default: return 'm'
+  }
+}
+
+function ExampleRow({ example, radioGroup, separator }: { example: Example; radioGroup: string; separator: boolean }) {
   const id = useId()
   const [status, setStatus] = useState<string>()
-  const { primary, leadIcon, opensDetails, separator, indicator, secondaryFirst } = example
+  const { primary, leadIcon, opensDetails, indicator, secondaryFirst } = example
   const control = { id, 'aria-label': primary }
   const radio = { ...control, name: radioGroup, value: id }
   const spinner = <Spinner size="m" label="Syncing" />
@@ -165,6 +184,7 @@ function ExampleRow({ example, radioGroup }: { example: Example; radioGroup: str
   return (
     <ListItem
       primary={primary}
+      primaryIcon={example.hasVerificationBadge ? verificationBadge : undefined}
       secondary={status ?? example.secondary}
       secondaryFirst={secondaryFirst}
       indicator={indicator}
@@ -183,10 +203,18 @@ function Examples() {
   const [showActivity, setShowActivity] = useState(false)
   const [showBackupHelp, setShowBackupHelp] = useState(false)
 
+  const leadSizes = ['none', 'm', 'l', 'poster'] as const
+  const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
+  const lastExample = groups.flat().at(-1)
+  const [withoutLead, smallLead, largeLead, posterLead] = groups.map(group =>
+    group.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} separator={example !== lastExample} />),
+  )
+
   return (
     <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
       <ListItem
         primary="Account"
+        primaryIcon={verificationBadge}
         secondary={showAccount ? 'Personal account' : undefined}
         trail={<Badge size="s" label="Verified" />}
         action={{ onClick: () => setShowAccount(value => !value) }}
@@ -194,6 +222,8 @@ function Examples() {
       />
       <ListItem
         primary="Recent activity"
+        primaryIcon={verificationBadge}
+        indicator={newIndicator}
         secondary={showActivity ? 'Synced just now' : undefined}
         trail={<GhostButton label="Details" size="m" hasChevron={false} leadingIcon={<Icon name="clock" variant="stroke" />} aria-expanded={showActivity} onClick={() => setShowActivity(value => !value)} />}
         separator
@@ -236,11 +266,14 @@ function Examples() {
         }
         separator
       />
-      <ListItem primary="Czechia" secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
-      <ListItem primary="Reading list" lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
-      {examples.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} />)}
+      {withoutLead}
+      <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
+      {smallLead}
+      <ListItem primary="Czechia" primaryIcon={verificationBadge} secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
+      {largeLead}
+      {posterLead}
     </div>
   )
 }

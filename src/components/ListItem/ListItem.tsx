@@ -9,6 +9,7 @@ import './ListItem.css'
 
 type TextColumn = {
   primary: string
+  primaryIcon?: ReactNode
   indicator?: IndicatorProps
   secondary?: string
   secondaryFirst?: boolean
@@ -29,12 +30,13 @@ export type ListItemProps = TextColumn & {
   separator?: boolean | SeparatorVariant
 }
 
-function Column({ primary, indicator, secondary, secondaryFirst, id, end }: TextColumn & {
+function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, id, end }: TextColumn & {
   id?: string
   end?: boolean
 }) {
   const title = (
     <span className="blank-list-item__primary">
+      {primaryIcon && <span className="blank-list-item__primary-icon">{primaryIcon}</span>}
       <span id={id} className="blank-list-item__primary-text">{primary}</span>
       {indicator && <Indicator {...indicator} />}
     </span>
@@ -62,7 +64,7 @@ function endPress(event: PointerEvent<HTMLElement>) {
 }
 
 export function ListItem({
-  primary, indicator, secondary, secondaryFirst, end, edgeToEdge = false, lead, trail, layout = 'compact', action, separator = false,
+  primary, primaryIcon, indicator, secondary, secondaryFirst, end, edgeToEdge = false, lead, trail, layout = 'compact', action, separator = false,
 }: ListItemProps) {
   const titleId = useId()
   const surface = {
@@ -81,7 +83,7 @@ export function ListItem({
       {action?.controlId && <label {...surface} htmlFor={action.controlId} />}
       {Boolean(lead) && <div className="blank-list-item__slot blank-list-item__lead">{lead}</div>}
       <div className="blank-list-item__body">
-        <Column id={titleId} primary={primary} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} />
+        <Column id={titleId} primary={primary} primaryIcon={primaryIcon} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} />
         {end && <Column {...end} end />}
       </div>
       {Boolean(trail) && <div className="blank-list-item__slot blank-list-item__trail">{trail}</div>}

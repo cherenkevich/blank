@@ -81,6 +81,13 @@
   min-inline-size: 0;
 }
 
+.blank-list-item__primary-icon {
+  --blank-icon-size: var(--list-item-primary-height);
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+}
+
 .blank-list-item__primary > .blank-indicator {
   flex: none;
 }
