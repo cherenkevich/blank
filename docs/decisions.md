@@ -64,3 +64,10 @@ the icon's internal spacing and optical offset already separate them.
 Use Icon with native button semantics for independent help actions. A
 24 px target fits the trail without adding padding or shifting the artwork.
 The row body stays available for reading and selecting text.
+
+## Compose Avatars from individual Avatar instances
+
+The group owns overlap, stacking, and overflow, so the same preview works
+in the List Item trail and on its own. Reusing Avatar keeps photo fallback,
+shape, and typography consistent. Reserve the third slot for the count when
+the full group exceeds three people so the preview keeps the same width.

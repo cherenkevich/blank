@@ -21,7 +21,8 @@ such as Help, pass [Icon](icon.md) with `onClick` and an accessible name.
 Omit the row's `action` prop. The icon uses the tertiary content color and
 owns a 24 × 24 px hit area with no additional padding.
 Use the 40 px Avatar (`xl`)
-in both Lead and Trail. Use the 24 px Spinner (`m`) in either slot.
+in both Lead and Trail. Use 24 px [Avatars](avatars.md) in Trail for a group of people.
+Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use [Image](image.md) in Lead for thumbnails and posters.
 Use [Date](date.md) in Lead for an abbreviated month and day number.

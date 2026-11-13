@@ -2,6 +2,8 @@ import { useId, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from '../Avatar/Avatar'
 import portrait from '../Avatar/portraits/portrait-01.jpg'
+import portrait2 from '../Avatar/portraits/portrait-02.jpg'
+import { Avatars } from '../Avatars/Avatars'
 import { Badge } from '../Badge/Badge'
 import { Bookmark } from '../Bookmark/Bookmark'
 import { Button } from '../Button/Button'
@@ -217,6 +219,19 @@ function Examples() {
             <option value="CZK">CZK</option>
             <option value="USD">USD</option>
           </Select>
+        }
+        separator
+      />
+      <ListItem
+        primary="Project members"
+        trail={
+          <Avatars size="l" label="Project members" people={[
+            { id: 'alex', name: 'Alex Carter', src: portrait },
+            { id: 'ari', name: 'Ari Patel', src: portrait2 },
+            { id: 'mia', name: 'Mia Chen' },
+            { id: 'nora', name: 'Nora Kim' },
+            { id: 'sam', name: 'Sam Rivera' },
+          ]} />
         }
         separator
       />

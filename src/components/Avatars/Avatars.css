@@ -1,0 +1,32 @@
+.blank-avatars {
+  --avatars-overlap: var(--blank-spacing-12);
+  --avatar-border-color: var(--blank-color-layer-page);
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  isolation: isolate;
+  vertical-align: middle;
+}
+
+.blank-avatars[data-size='s'] { --avatars-overlap: var(--blank-spacing-4); }
+.blank-avatars[data-size='m'] { --avatars-overlap: var(--blank-spacing-6); }
+.blank-avatars[data-size='l'] { --avatars-overlap: var(--blank-spacing-8); }
+
+.blank-avatars > .blank-avatar {
+  position: relative;
+}
+
+.blank-avatars > .blank-avatar + .blank-avatar {
+  margin-inline-start: calc(-1 * var(--avatars-overlap));
+}
+
+.blank-avatars[data-overflow] > .blank-avatar:last-child {
+  --avatar-tracking: 0em;
+  background-color: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), var(--blank-color-layer-page));
+  color: var(--blank-color-content-primary);
+}
+
+.blank-avatars[data-size='l'][data-overflow] > .blank-avatar:last-child {
+  --avatar-initials-size: 10px;
+}

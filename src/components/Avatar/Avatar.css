@@ -39,7 +39,7 @@
 
 .blank-avatar[data-bordered] {
   box-shadow: 0 0 0 var(--blank-stroke-s)
-    var(--blank-color-static-content-white);
+    var(--avatar-border-color, var(--blank-color-static-content-white));
 }
 
 .blank-avatar__initials {

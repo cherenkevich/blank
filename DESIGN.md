@@ -60,6 +60,9 @@ on the web.
   leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.
   The icon owns the row's only hit area, with no added padding.
+- Use 24 px Avatars in the List Item trail to show up to three overlapping items.
+  Stack later items above earlier ones. Give each item an outline and use
+  an opaque background for the overflow count.
 - Use Select in the List Item trail for an independent choice of value.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
@@ -122,6 +125,7 @@ on the web.
 - [Spinner](docs/components/spinner.md)
 - [Indicator](docs/components/indicator.md)
 - [Avatar](docs/components/avatar.md)
+- [Avatars](docs/components/avatars.md)
 - [Badge](docs/components/badge.md)
 - [Segments](docs/components/segments.md)
 - [Button](docs/components/button.md)
