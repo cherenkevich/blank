@@ -6,6 +6,7 @@ Separator is a decorative 0.5 px rule using the Separator border color token.
 The web token increases contrast against the page in both themes. It uses
 80% of Neutral 200 in Light and 80% of Neutral 800 in Dark.
 Its insets follow the inline direction.
+The Storybook demo spans the preview width so each variant shows its own insets.
 
 | Variant | Figma | Start | End |
 | --- | --- | ---: | ---: |

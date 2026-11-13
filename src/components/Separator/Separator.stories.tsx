@@ -20,13 +20,13 @@ const variants = [
 
 export const Variants: Story = {
   render: () => (
-    <div style={{ maxInlineSize: 390 }}>
+    <>
       {variants.map(([variant, label]) => (
         <div key={variant}>
           <div style={{ padding: 'var(--blank-spacing-12) var(--blank-spacing-24)' }}>{label}</div>
           <Separator variant={variant} />
         </div>
       ))}
-    </div>
+    </>
   ),
 }
