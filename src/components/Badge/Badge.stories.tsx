@@ -51,7 +51,7 @@ const rowLayout = { display: 'flex', justifyContent: 'center', alignItems: 'cent
 
 function Examples() {
   const [{ groups, coloredRows }] = useState(() => {
-    const availableIcons = (Object.keys(catalog) as IconName[]).filter(name => name !== 'cross-medium')
+    const availableIcons = (Object.keys(catalog) as IconName[]).filter(name => name !== 'circle-x')
     function pickIcon() {
       return availableIcons.splice(Math.floor(Math.random() * availableIcons.length), 1)[0]
     }

@@ -17,7 +17,9 @@ and an optional dismiss button. An icon-only Badge takes an accessible label
 and becomes a button when given an `onClick` handler. The surrounding feature
 owns removal and other actions. Pass the shared Icon to the center,
 leading, or trailing slot. Icons are 12 px in XS and 16 px in S, M, and L.
-A dismissible Badge uses the catalog's `cross-medium` at 40% opacity.
+A dismissible Badge uses the catalog's filled `circle-x` at 30% opacity.
+The dismiss icon is 18 px in L. In S, the dismiss slot ends 5 px from
+the inline-end edge.
 The cross follows the trailing icon when both are present. A badge with
 only a leading asset and a cross keeps its height and expands to fit both.
 The entire badge is the remove target.

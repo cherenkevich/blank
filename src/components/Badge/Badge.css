@@ -51,7 +51,7 @@
 
 .blank-badge[data-size='s'] {
   --badge-icon-offset: var(--blank-spacing-1);
-  --badge-dismiss-offset: var(--blank-spacing-2);
+  --badge-dismiss-offset: 3px;
   --badge-label-gap: var(--blank-spacing-4);
   --badge-height: var(--blank-spacing-24);
   --badge-padding: var(--blank-spacing-8);
@@ -191,7 +191,11 @@
 .blank-badge__dismiss {
   margin-inline-start: calc(var(--badge-icon-gap) - var(--badge-gap));
   margin-inline-end: calc(-1 * var(--badge-dismiss-offset));
-  opacity: var(--blank-opacity-40);
+  opacity: var(--blank-opacity-30);
+}
+
+.blank-badge[data-size='l'] > .blank-badge__dismiss {
+  --blank-icon-size: 18px;
 }
 
 button.blank-badge,

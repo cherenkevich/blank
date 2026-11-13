@@ -72,7 +72,7 @@ export function Badge(props: BadgeProps) {
       {content}
       {props.dismiss && (
         <span className="blank-badge__icon blank-badge__dismiss" aria-hidden="true">
-          {props.dismiss.icon ?? <Icon name="cross-medium" variant="stroke" />}
+          {props.dismiss.icon ?? <Icon name="circle-x" variant="fill" />}
         </span>
       )}
     </button>
