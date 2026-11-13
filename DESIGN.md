@@ -75,8 +75,8 @@ on the web.
   height pairs with a 24 px icon.
 - Pair 16 px icons with 14 px type in Button XS and 12 px type in
   Ghost Button XS. Both use 18 px icons in S. With Body M, use 20 px
-  icons in Button and 24 px icons in Ghost Button and Select. Select
-  shares Ghost Button typography and icon sizing.
+  icons in Button and Ghost Button and a 24 px chevron in Select. Select
+  shares Ghost Button typography across all sizes.
   Use a 2 px gap before the Select chevron and a 4 px optical offset
   toward the inline end.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.

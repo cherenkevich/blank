@@ -8,7 +8,7 @@ and 20 px. M is the default.
 
 Pass a `label` and optionally `leadingIcon` or `trailingIcon`. Ghost Button
 uses 12 px type with a 16 px icon in XS, 14 px with an 18 px icon in S,
-and 16 px with a 24 px icon in M.
+and 16 px with a 20 px icon in M.
 Use the shared Icon to inherit these dimensions. Each slot has a
 6 px gap from the label. The separate navigation chevron is visible by
 default. Set `hasChevron={false}` for plain text or to show only the

@@ -3,7 +3,7 @@
   --button-icon-size: var(--blank-spacing-20);
 }
 
-:is(.blank-ghost-button, .blank-select) {
+.blank-select {
   --button-icon-size: var(--blank-spacing-24);
 }
 

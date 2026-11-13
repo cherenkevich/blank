@@ -7,8 +7,9 @@ label, `aria-label`, or `aria-labelledby`. Use `value` with `onChange`
 for controlled selection or `defaultValue` for an initial value.
 
 Use `size="xs"`, `size="s"`, or `size="m"` (default). Each size
-shares its typography and icon size with Ghost Button. Use a 2 px gap
-before the chevron and offset it 4 px toward the inline end for optical alignment.
+shares its typography with Ghost Button. The chevron is 16 × 16 px in XS,
+18 × 18 px in S, and 24 × 24 px in M. Use a 2 px gap before the chevron
+and offset it 4 px toward the inline end for optical alignment.
 
 The browser opens the system menu. The chevron matches the value color,
 including Content Tertiary when disabled. Visible focus changes the color of the value and chevron. The trigger dims on press. Use Select in a List Item
