@@ -146,15 +146,6 @@ input[data-input-control]:not(:placeholder-shown) + .blank-input__overlay--end:h
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-input__layout {
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .blank-input:enabled:active:not(:has(:is(button, a[href], .blank-select > select):active)) > .blank-input__layout {
-    transform: scale(0.985);
-    transition-duration: 100ms;
-  }
-
   .blank-input__layout::after {
     transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }

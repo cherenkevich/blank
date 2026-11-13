@@ -13,9 +13,9 @@ neutral icons, including Clear and the spinner. Clicking a static affix, decorat
 of the field focuses that control. Affix selectors and buttons remain in the Tab order.
 The main control displays a focus indicator. Affix selectors change the value and chevron color
 when the browser indicates visible focus. A pointer press on the field
-briefly dims it and scales it to 98.5%, with 100 ms on press and 160 ms
-on release. Nested buttons and affix selects keep their own feedback.
-Reduced motion skips the scale. Keyboard focus is immediate.
+briefly dims it, with 100 ms on press and 160 ms on release. The field keeps
+its size. Nested buttons and affix selects keep their own feedback.
+Keyboard focus is immediate.
 
 | Size | Height |
 | --- | --- |
