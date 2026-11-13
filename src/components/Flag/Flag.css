@@ -1,0 +1,7 @@
+.blank-flag {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+}

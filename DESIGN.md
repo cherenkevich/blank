@@ -55,7 +55,8 @@ on the web.
 - Match Indicator size to the Segments group size and use one size throughout
   the group.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
-  Date and Image leads.
+  Date and Image leads. Use Radius/Full and shared corner smoothing for Flag,
+  matching Icon Button.
 - Use Ghost Button size M in the List Item trail with text and an optional
   leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.

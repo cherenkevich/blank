@@ -9,6 +9,7 @@ import { Bookmark } from '../Bookmark/Bookmark'
 import { Button } from '../Button/Button'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Date } from '../Date/Date'
+import { Flag } from '../Flag/Flag'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
@@ -235,6 +236,7 @@ function Examples() {
         }
         separator
       />
+      <ListItem primary="Czechia" secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       <ListItem primary="Reading list" lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />

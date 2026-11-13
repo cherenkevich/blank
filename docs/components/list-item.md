@@ -24,6 +24,7 @@ Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use 24 px [Avatars](avatars.md) in Trail for a group of people.
 Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
+Use a 40 × 40 px [Flag](flag.md) in Lead when the row identifies a country.
 Use [Image](image.md) in Lead for thumbnails and posters.
 Use [Date](date.md) in Lead for an abbreviated month and day number.
 Use [Bookmark](bookmark.md) in Lead or Trail for an independent save action.
