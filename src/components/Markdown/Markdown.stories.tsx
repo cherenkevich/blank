@@ -12,69 +12,69 @@ type Story = StoryObj<typeof meta>
 
 export const Variants: Story = {
   render: () => (
-    <Markdown lang="ru">
+    <Markdown lang="en">
       <h1>
-        Последний трамвай к реке<br />
-        и прогулка по пустой набережной после дождя
+        The last tram to the river<br />
+        and a walk along the empty embankment after the rain
       </h1>
       <p>
-        В субботу мы сели в трамвай наугад и доехали до конечной. За окном
-        сначала мелькали булочные и аптеки, потом пошли пустые склады, а у
-        самой реки нас встретил синий киоск с закрытыми ставнями.
+        On Saturday we hopped on a tram at random and rode it to the end of the line.
+        Bakeries and pharmacies flashed past the window, then came the empty warehouses.
+        Down by the river we found a blue kiosk with its shutters closed.
       </p>
       <p>
-        Дождь кончился через десять минут. Мы взяли кофе и решили идти вдоль
-        воды до <a href="#old-bridge">старого моста у лодочной мастерской</a>. На обратном пути
-        нашли остановку, которой не было на карте.
+        The rain stopped ten minutes later. We got coffee and followed the water to the
+        {' '}<a href="#old-bridge">old bridge by the boat repair shop</a>. On the way back,
+        we found a tram stop that wasn’t on the map.
       </p>
 
       <h2 id="old-bridge">
-        У старого моста трамвай слышно раньше,<br />
-        чем видно его фары из-за поворота
+        At the old bridge, you hear the tram<br />
+        before its headlights come around the bend
       </h2>
       <p>
-        Мы остановились у перил и услышали, как под мостом перекатывается эхо.
+        We stopped at the railing and listened to the echo roll beneath the bridge.
       </p>
 
       <h3>
-        Что взять с собой на прогулку,<br />
-        если дождь может начаться снова
+        What to bring on the walk<br />
+        if it looks like it might rain again
       </h3>
       <ul>
-        <li>Термос и что-нибудь к чаю.</li>
+        <li>A thermos and something to have with tea.</li>
         <li>
-          Блокнот для заметок.
+          A notebook.
           <ul>
-            <li>Записать название остановки.</li>
-            <li>Зарисовать вывеску киоска.</li>
+            <li>Write down the name of the tram stop.</li>
+            <li>Sketch the sign on the kiosk.</li>
           </ul>
         </li>
-        <li>Пакет для мокрых вещей.</li>
+        <li>A bag for anything that gets wet.</li>
       </ul>
 
       <h4>
-        Как вернуться к трамваю,<br />
-        если вдоль реки уже стемнело
+        How to get back to the tram<br />
+        once it’s dark along the river
       </h4>
       <ol>
-        <li>Перейти мост и спуститься по лестнице.</li>
-        <li>Повернуть у лодочной мастерской.</li>
-        <li>Сесть на трамвай у кирпичной стены.</li>
+        <li>Cross the bridge and take the stairs down.</li>
+        <li>Turn at the boat repair shop.</li>
+        <li>Catch the tram by the brick wall.</li>
       </ol>
 
       <hr />
 
       <h5>
-        Файл маршрута с остановками,<br />
-        временем в пути и заметками о погоде
+        A route file with the tram stops,<br />
+        walking times, and a note about the weather
       </h5>
-      <p>Сохранили остановки и время в <code>river-walk.txt</code>.</p>
-      <pre tabIndex={0} aria-label="Запись маршрута"><code>{'stop = "Кирпичная стена"\nwalk_minutes = 43\nweather = "Облачно, дождь закончился"'}</code></pre>
+      <p>We saved the stops and walking times in <code>river-walk.txt</code>.</p>
+      <pre tabIndex={0} aria-label="Route log"><code>{'stop = "Brick Wall"\nwalk_minutes = 43\nweather = "Cloudy, rain has stopped"'}</code></pre>
       <h6>
-        Пометка на полях о том, зачем прийти пораньше<br />
-        и что купить к кофе в синем киоске
+        A note in the margin about getting there early<br />
+        and what to buy with coffee at the blue kiosk
       </h6>
-      <p>В следующий раз прийти пораньше, пока в киоске ещё есть булочки.</p>
+      <p>Next time, get there earlier while the kiosk still has pastries.</p>
     </Markdown>
   ),
 }
