@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../Badge/Badge'
 import { Icon } from '../Icon/Icon'
 import { Input } from './Input'
+import type { InputProps } from './Input'
 import './Input.stories.css'
 
 const meta = {
@@ -13,13 +14,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-const sizes = ['l', 'm', 's'] as const
-const states = [
-  { label: 'Enabled' },
-  { label: 'Disabled', disabled: true },
-  { label: 'Invalid', invalid: true },
-]
 
 function TagInput() {
   const [tags, setTags] = useState(['Design', 'Product'])
@@ -54,24 +48,60 @@ function TagInput() {
   )
 }
 
-function InvalidInput({ size }: { size: typeof sizes[number] }) {
+function InvalidInput(props: InputProps) {
   const [invalid, setInvalid] = useState(true)
 
-  return (
-    <Input
-      aria-label={`Email address, ${size.toUpperCase()}`}
-      size={size}
-      placeholder="Email address"
-      invalid={invalid}
-      onChange={() => setInvalid(false)}
-      leadingIcon={<Icon name="email-2" variant="stroke" />}
-    />
+  return <Input {...props} invalid={invalid} onChange={() => setInvalid(false)} />
+}
+
+const sampleFields = [
+  { label: 'Flight number', value: 'KL 1352', prefix: '#' },
+  { label: 'Altitude', value: '1800', suffix: 'm', inputMode: 'numeric' },
+  { label: 'Profile handle', value: 'northstudio', prefix: '@' },
+  { label: 'Volume', value: '750', suffix: 'ml', inputMode: 'decimal' },
+  { label: 'Support email', value: 'hello@example.com', type: 'email', trailingIcon: <Icon name="email-2" variant="stroke" /> },
+  { label: 'Article title', value: 'A weekend in Lisbon' },
+  { label: 'Upload limit', value: '25', suffix: 'MB', inputMode: 'numeric' },
+  { label: 'Reference code', value: 'AB-2704', leadingIcon: <Icon name="tag" variant="stroke" /> },
+  { label: 'Exchange rate', value: '1.08', prefix: '≈', suffix: 'USD', inputMode: 'decimal' },
+  { label: 'Team search', value: 'Design', type: 'search', leadingIcon: <Icon name="magnifying-glass" variant="stroke" /> },
+  { label: 'Package width', value: '32', suffix: 'cm', inputMode: 'decimal' },
+  { label: 'Domain', value: 'example.org', prefix: 'https://' },
+  { label: 'Discount', value: '15', suffix: '%', inputMode: 'numeric' },
+] satisfies Array<{ label: string; value: string } & Partial<InputProps>>
+
+const sizes = ['s', 'm', 'l'] as const
+
+function GeneratedExamples() {
+  return [false, true].flatMap((filled, valueIndex) =>
+    sizes.flatMap((_, round) =>
+      sampleFields.map(({ label, value, ...props }, index) => {
+        const size = sizes[(round + index) % sizes.length]
+        const state = (index + round + valueIndex) % 6
+        const Example = state === 1 ? InvalidInput : Input
+        const accessibleLabel = `${label}, ${size.toUpperCase()}, ${filled ? 'filled' : 'empty'}`
+
+        return (
+          <Example
+            {...props}
+            key={accessibleLabel}
+            aria-label={accessibleLabel}
+            placeholder={label}
+            defaultValue={filled ? value : undefined}
+            size={size}
+            disabled={state === 0}
+            loading={state === 2}
+          />
+        )
+      }),
+    ),
   )
 }
 
 function Examples() {
   return (
     <section className="input-demo__examples" aria-label="Input examples">
+      <Input aria-label="Project name" placeholder="Project name" size="l" />
       <Input
         aria-label="Destination"
         as="select"
@@ -83,6 +113,8 @@ function Examples() {
         <option>Prague</option>
         <option>Lisbon</option>
       </Input>
+      <Input aria-label="Workspace" defaultValue="Studio North" disabled size="s" />
+      <InvalidInput aria-label="Postal code" placeholder="Postal code" inputMode="numeric" size="m" />
       <Input aria-label="Distance" inputMode="decimal" placeholder="Distance" suffix="km" />
       <Input
         aria-label="Budget"
@@ -94,6 +126,7 @@ function Examples() {
           children: <><option>USD</option><option>EUR</option><option>CZK</option></>,
         }}
       />
+      <Input aria-label="Website" type="url" prefix="https://" placeholder="example.com" size="s" />
       <Input
         aria-label="Phone number"
         type="tel"
@@ -103,6 +136,7 @@ function Examples() {
           children: <><option>+420</option><option>+31</option><option>+351</option></>,
         }}
       />
+      <Input aria-label="Password" type="password" placeholder="Password" size="l" />
       <Input
         aria-label="Search"
         type="search"
@@ -120,32 +154,27 @@ function Examples() {
         clearAction={{ label: 'Clear email address' }}
         trailingIcon={<Icon name="email-2" variant="stroke" />}
       />
+      <InvalidInput
+        aria-label="Discount code"
+        defaultValue="SUMMER24"
+        size="s"
+        leadingIcon={<Icon name="tag" variant="stroke" />}
+      />
+      <Input aria-label="Temperature" inputMode="decimal" defaultValue="21" suffix="°C" size="s" />
       <Input aria-label="Checking availability" placeholder="Checking availability…" loading />
       <TagInput />
+      <Input aria-label="Invoice number" prefix="#" defaultValue="1048" disabled size="l" />
+      <Input aria-label="Display name" placeholder="Display name" size="s" />
+      <Input aria-label="Username" prefix="@" defaultValue="alex" size="m" />
+      <InvalidInput aria-label="Delivery address" placeholder="Delivery address" size="l" />
+      <Input aria-label="Weight" inputMode="decimal" placeholder="Weight" suffix="kg" disabled />
+      <Input aria-label="Order reference" placeholder="Order reference" size="l" />
+      <Input aria-label="Duration" inputMode="numeric" placeholder="Duration" suffix="min" size="s" />
+      <GeneratedExamples />
     </section>
   )
 }
 
 export const Variants: Story = {
-  render: () => (
-    <div className="input-demo">
-      <div className="input-demo__matrix">
-        {states.map(({ label, disabled, invalid }) => (
-          <section className="input-demo__states" key={label} aria-label={label}>
-            {sizes.map(size => invalid ? <InvalidInput key={size} size={size} /> : (
-              <Input
-                key={size}
-                aria-label={`${label}, ${size.toUpperCase()}`}
-                size={size}
-                placeholder="Email address"
-                disabled={disabled}
-                leadingIcon={<Icon name="email-2" variant="stroke" />}
-              />
-            ))}
-          </section>
-        ))}
-      </div>
-      <Examples />
-    </div>
-  ),
+  render: () => <Examples />,
 }

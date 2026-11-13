@@ -1,23 +1,7 @@
-.input-demo {
-  display: grid;
-  gap: var(--blank-spacing-32);
-  max-inline-size: 1400px;
-}
-
-.input-demo__matrix,
 .input-demo__examples {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: var(--blank-spacing-24);
-  align-items: start;
-}
-
-.input-demo__states {
-  display: grid;
-  gap: var(--blank-spacing-12);
-}
-
-.input-demo__examples {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: var(--blank-spacing-12);
+  align-items: center;
+  max-inline-size: 1400px;
 }

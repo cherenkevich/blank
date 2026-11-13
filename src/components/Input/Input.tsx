@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import type { ComponentPropsWithRef, MouseEvent, PointerEvent, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import { Select } from '../Select/Select'
 import type { SelectProps } from '../Select/Select'
@@ -51,6 +51,55 @@ function renderControl(props: TextInputProps | SelectInputProps, canClear: boole
   return <Text {...nativeProps} placeholder={placeholder || (canClear ? ' ' : undefined)} data-input-control="" />
 }
 
+function useInputLayout(hasTags: boolean) {
+  const layout = useRef<HTMLDivElement>(null)
+  const start = useRef<HTMLDivElement>(null)
+  const end = useRef<HTMLDivElement>(null)
+  const tagEntry = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    const surface = layout.current
+    const leading = start.current
+    const trailing = end.current
+    const entry = tagEntry.current
+    if (!surface || !leading || !trailing) return
+
+    // The native control spans the grid. Reserve text space for the live widths of its overlays.
+    let leadingWidth = leading.getBoundingClientRect().width
+    let trailingWidth = trailing.getBoundingClientRect().width
+
+    const measure = () => {
+      const startInset = entry
+        ? getComputedStyle(surface).direction === 'rtl'
+          ? surface.clientWidth - entry.offsetLeft - entry.offsetWidth
+          : entry.offsetLeft
+        : leadingWidth
+      surface.style.setProperty('--input-start-width', `${startInset}px`)
+      if (entry) {
+        surface.style.setProperty('--input-entry-top', `${entry.offsetTop}px`)
+        surface.style.setProperty('--input-entry-bottom', `${surface.clientHeight - entry.offsetTop - entry.offsetHeight}px`)
+      }
+      surface.style.setProperty('--input-end-width', `${trailingWidth}px`)
+    }
+    measure()
+
+    const observer = new ResizeObserver(entries => {
+      for (const { target, borderBoxSize } of entries) {
+        const width = borderBoxSize[0].inlineSize
+        if (target === leading) leadingWidth = width
+        if (target === trailing) trailingWidth = width
+      }
+      measure()
+    })
+    observer.observe(leading, { box: 'border-box' })
+    observer.observe(trailing, { box: 'border-box' })
+    if (entry) observer.observe(entry)
+    return () => observer.disconnect()
+  }, [hasTags])
+
+  return { layout, start, end, tagEntry }
+}
+
 export function Input({
   size = 'm',
   invalid,
@@ -69,46 +118,48 @@ export function Input({
   'aria-invalid': ariaInvalid = invalid || undefined,
   ...control
 }: InputProps) {
-  const layout = useRef<HTMLDivElement>(null)
-  const start = useRef<HTMLDivElement>(null)
-  const end = useRef<HTMLDivElement>(null)
-  const tagEntry = useRef<HTMLSpanElement>(null)
   const focusedBeforeClear = useRef<HTMLElement | null>(null)
   const hasError = ariaInvalid !== undefined && ariaInvalid !== false && ariaInvalid !== 'false'
   const isSelect = control.as === 'select'
   const hasTags = tags != null
+  const { layout, start, end, tagEntry } = useInputLayout(hasTags)
   const canClear = clearAction !== false && !isSelect && !disabled && !control.readOnly
     && ['text', 'search', 'email', 'tel', 'url', 'password', 'number'].includes(control.type ?? 'text')
 
-  useLayoutEffect(() => {
-    const surface = layout.current
-    const leading = start.current
-    const trailing = end.current
-    const entry = tagEntry.current
-    if (!surface || !leading || !trailing) return
 
-    // The native control spans the grid. Reserve text space for the live widths of its overlays.
-    const measure = () => {
-      const startInset = entry
-        ? getComputedStyle(surface).direction === 'rtl'
-          ? surface.clientWidth - entry.offsetLeft - entry.offsetWidth
-          : entry.offsetLeft
-        : leading.getBoundingClientRect().width
-      surface.style.setProperty('--input-start-width', `${startInset}px`)
-      if (entry) {
-        surface.style.setProperty('--input-entry-top', `${entry.offsetTop}px`)
-        surface.style.setProperty('--input-entry-bottom', `${surface.clientHeight - entry.offsetTop - entry.offsetHeight}px`)
+  function cancelClearPress() {
+    focusedBeforeClear.current = null
+  }
+
+  function preserveFocusOnMouseDown(event: MouseEvent<HTMLSpanElement>) {
+    if (event.button === 0) event.preventDefault()
+  }
+
+  function rememberFocusOnClearPress(event: PointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0 || !event.isPrimary) return
+    focusedBeforeClear.current = layout.current?.querySelector<HTMLInputElement>('input[data-input-control]:focus') ?? null
+    event.preventDefault()
+  }
+
+  function handleClear(event: MouseEvent<HTMLButtonElement>) {
+    const previousFocus = event.detail > 0 ? focusedBeforeClear.current : null
+    cancelClearPress()
+
+    if (clearAction && clearAction.onClear) {
+      clearAction.onClear()
+    } else {
+      const input = layout.current?.querySelector<HTMLInputElement>('input[data-input-control]')
+      if (input) {
+        // Use the native setter so React observes the change when the input event fires.
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, '')
+        input.dispatchEvent(new Event('input', { bubbles: true }))
       }
-      surface.style.setProperty('--input-end-width', `${trailing.getBoundingClientRect().width}px`)
     }
-    measure()
 
-    const observer = new ResizeObserver(measure)
-    observer.observe(leading)
-    observer.observe(trailing)
-    if (entry) observer.observe(entry)
-    return () => observer.disconnect()
-  }, [hasTags])
+    if (previousFocus && !previousFocus.matches(':focus')) {
+      previousFocus.focus({ preventScroll: true })
+    }
+  }
 
   return (
     <fieldset
@@ -133,38 +184,16 @@ export function Input({
           {canClear && (
             <span
               className="blank-input__icon blank-input__clear"
-              onMouseDown={event => {
-                if (event.button === 0) event.preventDefault()
-              }}
-              onPointerCancel={() => { focusedBeforeClear.current = null }}
+              onMouseDown={preserveFocusOnMouseDown}
+              onPointerCancel={cancelClearPress}
             >
               <Icon
                 name="cross-medium"
                 variant="stroke"
                 strokeWidth={1.5}
                 aria-label={clearAction.label}
-                onPointerDown={event => {
-                  if (event.button !== 0 || !event.isPrimary) return
-                  focusedBeforeClear.current = layout.current?.querySelector<HTMLElement>('[data-input-control]:focus') ?? null
-                  event.preventDefault()
-                }}
-                onClick={event => {
-                  const previousFocus = event.detail > 0 ? focusedBeforeClear.current : null
-                  focusedBeforeClear.current = null
-                  if (clearAction.onClear) {
-                    clearAction.onClear()
-                  } else {
-                    const input = layout.current?.querySelector<HTMLInputElement>('input[data-input-control]')
-                    if (input) {
-                      // Bypass React’s value tracker so uncontrolled consumers receive onChange.
-                      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, '')
-                      input.dispatchEvent(new Event('input', { bubbles: true }))
-                    }
-                  }
-                  if (previousFocus && !previousFocus.matches(':focus')) {
-                    previousFocus.focus({ preventScroll: true })
-                  }
-                }}
+                onPointerDown={rememberFocusOnClearPress}
+                onClick={handleClear}
               />
             </span>
           )}

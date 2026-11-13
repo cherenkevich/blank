@@ -51,15 +51,22 @@ try {
   await resize(1280)
   await page('Page.navigate', { url: url.href })
   for (let i = 0; i < 35; i++) {
-    if (await run("document.querySelectorAll('.blank-input').length === 17").catch(() => false)) break
+    if (await run("document.querySelector('input[aria-label=Search]') !== null").catch(() => false)) break
     await delay(300)
   }
-  assert.equal(await run("document.querySelectorAll('.blank-input').length"), 17, 'Input story loaded')
+  assert.ok(await run("document.querySelector('input[aria-label=Search]') !== null"), 'Input story loaded')
+  const exampleLabels = await run("Array.from(document.querySelectorAll('.input-demo__examples [data-input-control]'), field => field.getAttribute('aria-label'))")
+  assert.equal(exampleLabels.length, 100, 'Input demo has 100 examples')
+  assert.equal(new Set(exampleLabels).size, 100, 'Example labels are unique')
+  for (const [label, padding] of [['Display name', '16px'], ['Checking availability', '16px'], ['Project name', '16px'], ['Search', '44px']]) {
+    const selector = `input[aria-label="${label}"]`
+    assert.equal(await run(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).paddingInlineStart`), padding, label)
+  }
   await resize(375)
   await page('Emulation.setTouchEmulationEnabled', {enabled:true,maxTouchPoints:1})
   await page('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]})
   const labels = await run("Array.from(document.querySelectorAll('input[data-input-control]:enabled'), input => input.getAttribute('aria-label'))")
-  assert.equal(labels.length, 13)
+  assert.ok(labels.length > 0, 'Editable examples loaded')
   const find = selector => 'document.querySelector(' + JSON.stringify(selector) + ')'
   async function tap(selector, entry = false) {
     const el = find(selector)
@@ -72,8 +79,9 @@ try {
     const clear = '.blank-input:has(' + field + ') .blank-input__clear'
     const input = find(field)
     const action = find(clear)
-    if (label !== 'Search') assert.equal(await run('getComputedStyle(' + action + ').opacity'), '0')
-    else assert.equal(await run('getComputedStyle(' + action + ').opacity'), '1')
+    const initiallyFilled = await run('Boolean(' + input + '.value)')
+    if (label === 'Search') assert.equal(initiallyFilled, true)
+    assert.equal(await run('getComputedStyle(' + action + ').opacity'), initiallyFilled ? '1' : '0', label)
     await tap(field, true)
     assert.equal(await run(input + ' === document.activeElement'), true, label)
     await page('Input.insertText', {text:'1'})
@@ -104,6 +112,21 @@ try {
   await tap(budget, true)
   await page('Input.insertText', {text:'123'})
   assert.equal(await run("(() => { const select=document.querySelector('select[aria-label=Currency]'); select.scrollIntoView({block:'center'}); const r=select.getBoundingClientRect(); return document.elementFromPoint(r.left+1,r.top+r.height/2)===select })()"), true)
+  for (const [label, edge] of [['Currency', 'right'], ['Calling code', 'left']]) {
+    assert.equal(await run(`(() => {
+      const select = ${find('select[aria-label="' + label + '"]')};
+      select.scrollIntoView({block: 'center'});
+      const field = select.closest('.blank-input').getBoundingClientRect();
+      const control = select.getBoundingClientRect();
+      const x = ${edge === 'right' ? 'field.right - 1' : 'field.left + 1'};
+      const centerX = (control.left + control.right) / 2;
+      return document.elementFromPoint(x, (field.top + field.bottom) / 2) === select
+        && document.elementFromPoint(centerX, field.top + 1) === select
+        && document.elementFromPoint(centerX, field.bottom - 1) === select
+        && document.elementFromPoint((field.left + field.right) / 2, (field.top + field.bottom) / 2)
+          === select.closest('.blank-input').querySelector('input[data-input-control]');
+    })()`), true, label + ' tap target')
+  }
   const loading = 'input[aria-label="Checking availability"]'
   const wrapper = '.blank-input:has(' + loading + ')'
   const spinner = wrapper + ' .blank-spinner'
@@ -139,7 +162,7 @@ try {
     const badge = 'button[aria-label="Remove ' + longTag + '"]'
     await delay(90)
     assert.deepEqual(await rect(tags), await rect(tagField))
-    assert.ok((await rect(badge)).right > (await rect(tags)).right - 15)
+    assert.ok((await rect(badge)).right > (await rect(tags)).right - 19)
     assert.ok((await rect(entry)).top >= (await rect(badge)).bottom)
     await page('Input.insertText', { text: 'Draft' })
     const clearDraft = tagField + ' button[aria-label="Clear text"]'
@@ -150,7 +173,7 @@ try {
     assert.equal(await run(find(badge) + ' === null'), true)
     assert.equal(await run('document.documentElement.scrollWidth'), width)
   }
-  console.log('Input regressions passed: Clear visibility and focus, 44 px target, spinner priority, and tag wrapping at 320–430 px.')
+  console.log('Input regressions passed: Clear visibility and focus, 44 px target, affix select targets, spinner priority, and tag wrapping at 320–430 px.')
 } finally {
   clearTimeout(watchdog)
   chrome.kill()

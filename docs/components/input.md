@@ -10,9 +10,10 @@ value has an error. CSS applies the field’s focus appearance when the main con
 browser focus. Clicking a static affix, decorative icon, or empty part
 of the field focuses that control. Affix selectors and buttons remain in the Tab order.
 The main control displays a focus indicator. Affix selectors change the value and chevron color
-when the browser indicates visible focus. Pointer press briefly changes the surface
-opacity, with 100 ms on press and 160 ms on release. Keyboard focus is
-immediate.
+when the browser indicates visible focus. A pointer press on the field
+briefly dims it and scales it to 98.5%, with 100 ms on press and 160 ms
+on release. Nested buttons and affix selects keep their own feedback.
+Reduced motion skips the scale. Keyboard focus is immediate.
 
 | Size | Height |
 | --- | --- |
@@ -20,16 +21,26 @@ immediate.
 | M | 48 px |
 | S | 40 px |
 
+All sizes use a 16 px leading inset for text, affixes, selectors, and tags.
+A leading icon uses a 12 px inset to account for its internal spacing.
+
 All Input sizes use at least 16 px text in the main control. Affix selectors
 default to M and accept their own Select size.
 The web component omits Figma’s XS size, which uses 14 px text.
 
-Use `as="select"` with native options for a single-choice field. A text
-field can also use [Select](select.md) in `prefixSelect` and
+Use `as="select"` with native options for a single-choice field. Its right
+chevron uses Content Action Primary, with the field’s state color for invalid
+and disabled controls. The chevron uses the same 4 px optical offset toward
+the inline end as a suffix Select. A text field can also use
+[Select](select.md) in `prefixSelect` and
 `suffixSelect`. Give each selector its own accessible name. Use `prefix`
-and `suffix` for static affixes in the secondary content color. If both are supplied on one side, the
+and `suffix` for static affixes in the secondary content color. A static
+suffix at the field edge gets an additional 4 px of inline padding. If both are supplied on one side, the
 selector takes precedence. On pointer press, the selected value and its
 chevron briefly dim to 80% without moving. The browser renders the menu.
+Affix selects extend their tap targets into the surrounding field padding.
+The value and chevron keep their visual positions, and adjacent controls
+keep their own hit areas. A prefix select among tags stays on its own row.
 
 Use `leadingIcon` and `trailingIcon` for icons or icon actions, `help`
 for a help action, and `loading` for a spinner. Editable text fields
