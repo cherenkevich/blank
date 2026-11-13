@@ -56,7 +56,7 @@ export function Button({
       aria-label={props['aria-label'] ?? label}
       aria-describedby={description}
       aria-busy={loading || undefined}
-      disabled={disabled || loading}
+      disabled={disabled}
     >
       <span className="blank-button__content" aria-hidden="true">
         {iconOnly ? <span className="blank-button__icon">{icon}</span> : (

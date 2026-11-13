@@ -99,6 +99,8 @@ on the web.
   and preserve the opacity hierarchy of text, affixes, and icons.
 
 - Give keyboard users a visible focus indicator.
+- Keep loading Button and Icon Button available for pointer and keyboard
+  activation. Use `disabled` when activation needs to be blocked.
 - Use at least 16 px text in editable fields and full-width Input selects to
   avoid automatic zoom on focus in iOS Safari. Compact Select follows Ghost
   Button typography in each size.
