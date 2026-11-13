@@ -29,7 +29,7 @@ on the web.
 - Use native CSS for corner shapes. Use standard rounded corners when CSS
   cannot reproduce the desired contour. Do not use SVG masks.
 - Render Accent in uppercase wherever its tracking is applied.
-- Balance wrapped text by default. Preserve explicit no-wrap and preformatted
+- Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
   whitespace settings.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.
 - Share the generated CSS between the frontend and Storybook. Present colors

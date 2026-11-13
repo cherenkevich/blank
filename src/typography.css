@@ -1,5 +1,5 @@
 :root {
-  text-wrap-style: balance;
+  text-wrap-style: pretty;
 }
 
 :where(a:any-link) {

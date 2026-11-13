@@ -19,7 +19,7 @@ H4–H6 share the Body M size and line height.
 Use more space above a heading than below it to group it with the text it
 introduces.
 
-Markdown inherits the shared balanced wrapping style. Preformatted code preserves
+Markdown inherits the shared `text-wrap-style: pretty`. Preformatted code preserves
 its line breaks and scrolls horizontally when needed.
 
 Inline emphasis inherits the surrounding weight and style. Links use a 0.5 px
