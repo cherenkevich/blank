@@ -20,7 +20,8 @@ fill its container, including during loading. The native button
 blocks activation while loading or disabled. The button defaults to
 `type="button"` and can also be used as a form submit button.
 
-Enabled buttons scale to 97% on press in 100 ms and return in 160 ms.
+Enabled buttons scale to 98.5% in L and 97% in XS through M for gentler
+feedback on the larger surface. They compress in 100 ms and return in 160 ms.
 Reduced motion skips the scale.
 
 Icon slots are 16 px in XS, 18 px in S, 20 px in M, and 24 px in L.

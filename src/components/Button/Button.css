@@ -204,6 +204,10 @@
     --button-press-duration: 100ms;
     transform: scale(0.97);
   }
+
+  .blank-button[data-size='l']:enabled:active {
+    transform: scale(0.985);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
