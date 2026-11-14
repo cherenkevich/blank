@@ -71,7 +71,8 @@ on the web.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
 - Use Snackbar for the shared informational surface. Use Secondary content
-  color for its icons. Toast keeps notifications with an action visible until
+  color for its icons. Reserve the upper-right close button for Snackbars
+  without actions. Toast keeps notifications with an action visible until
   acted on or dismissed.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.

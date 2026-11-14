@@ -32,9 +32,8 @@ export function Toast({ title, description, tone = 'neutral', action, layout = '
       leading={tone !== 'neutral' && (
         <Icon name={statusIcons[tone]} variant="stroke" />
       )}
-      cornerAction={!action && (
-        <Icon name="cross-medium" variant="stroke" className="blank-toast__dismiss blank-touch-target" aria-label="Dismiss notification" onClick={onDismiss} />
-      )}
+      onDismiss={onDismiss}
+      dismissLabel="Dismiss notification"
       actions={action && (
         <GhostButton
           className="blank-touch-target"

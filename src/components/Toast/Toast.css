@@ -53,10 +53,3 @@
 .blank-snackbar.blank-toast[data-layout='vertical'] {
   inline-size: 100%;
 }
-
-.blank-toast .blank-toast__dismiss {
-  color: var(--blank-color-content-secondary);
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}

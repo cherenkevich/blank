@@ -6,12 +6,7 @@ body {
   min-height: 100vh;
   background: var(--blank-color-layer-page);
   color: var(--blank-color-content-primary);
-  color-scheme: light;
   font-family: var(--blank-font-family-body), system-ui, sans-serif;
-}
-
-.token-demo[data-theme='dark'] {
-  color-scheme: dark;
 }
 
 .token-demo__main {
@@ -55,27 +50,6 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.token-demo__theme {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--blank-spacing-12);
-  margin: 0;
-  border: 1px solid var(--blank-color-border-neutral-primary);
-  border-radius: var(--blank-radius-l);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-}
-
-.token-demo__theme label {
-  display: flex;
-  gap: var(--blank-spacing-4);
-  align-items: center;
-  cursor: pointer;
-}
-
-.token-demo__theme input {
-  accent-color: var(--blank-color-bg-action-primary);
 }
 
 .token-demo section {

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
@@ -26,27 +27,48 @@ const combinations = [
 ]
 
 function Examples() {
+  const [dismissed, setDismissed] = useState<string[]>([])
+  const [openDetails, setOpenDetails] = useState<string | null>(null)
+
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
       {layouts.map(layout => (
         <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-12)' }}>
-          {combinations.map(({ icon, action, description }) => {
-            const id = `${layout}-${icon}-${action}-${description}`
+          {combinations.flatMap(({ icon, action, description }) => (action ? [false] : [false, true]).map(dismissible => {
+            const id = `${layout}-${icon}-${action}-${description}-${dismissible}`
+            if (dismissed.includes(id)) return null
             const detail = layout === 'hug'
               ? 'Share feedback as you review.'
               : 'Leave feedback directly on the design. Your team can reply in the same thread.'
+            const expanded = openDetails === id
+            const detailsId = `snackbar-details-${id}`
             return (
               <Snackbar
                 key={id}
                 layout={layout}
                 fit="relaxed"
                 title="Commenting is off"
-                description={description ? detail : undefined}
+                description={description || expanded ? (
+                  <>
+                    {description && detail}
+                    {expanded && <div id={detailsId}>Only project owners can turn commenting back on.</div>}
+                  </>
+                ) : undefined}
                 leading={icon && <Icon name="circle-info" variant="stroke" />}
-                actions={action && <GhostButton className="blank-touch-target" label="View" hasChevron={false} />}
+                onDismiss={dismissible ? () => setDismissed(current => [...current, id]) : undefined}
+                actions={action && (
+                  <GhostButton
+                    className="blank-touch-target"
+                    label={expanded ? 'Hide' : 'View'}
+                    hasChevron={false}
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? detailsId : undefined}
+                    onClick={() => setOpenDetails(current => current === id ? null : id)}
+                  />
+                )}
               />
             )
-          })}
+          }))}
         </section>
       ))}
     </div>

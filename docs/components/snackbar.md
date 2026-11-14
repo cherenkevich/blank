@@ -17,8 +17,15 @@ between the body and actions. The action row uses an
 8 px gap between controls. Use the shared touch-target class on actions that need a 48 px coarse-pointer
 target without enlarging the action row. Accessory icons inherit Secondary content color.
 
+Pass `onDismiss` to show a 24 px close button at the upper-right edge,
+aligned with the first text line. The button inherits Secondary content color
+and uses a 48 px touch target on coarse pointers. Callers can supply an
+accessible `dismissLabel` and control removal through the callback. When
+`actions` is present, Snackbar renders the action area and suppresses Close.
+
 Toast uses the same surface inside Sonner. For a contextual hint, the caller
 owns placement, focus, and accessibility semantics.
 
-The Variants story shows all eight combinations of icon, action, and
-description for each layout at Relaxed fit. The optional Figma pointers are outside this implementation.
+The Variants story shows each combination of icon, description, and
+action, close button, or neither for every layout at Relaxed fit. View reveals details in the example, and
+the close button dismisses its example. The optional Figma pointers are outside this implementation.

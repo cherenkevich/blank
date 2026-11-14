@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icon } from '../Icon/Icon'
 import './Snackbar.css'
 
 export type SnackbarProps = {
@@ -9,12 +10,13 @@ export type SnackbarProps = {
   fit?: 'relaxed' | 'normal' | 'tight'
   leading?: ReactNode
   trailing?: ReactNode
-  cornerAction?: ReactNode
+  onDismiss?: () => void
+  dismissLabel?: string
   actions?: ReactNode
 }
 
 export function Snackbar({
-  className, title, description, layout = 'vertical', fit = 'relaxed', leading, trailing, cornerAction, actions,
+  className, title, description, layout = 'vertical', fit = 'relaxed', leading, trailing, onDismiss, dismissLabel = 'Dismiss', actions,
 }: SnackbarProps) {
   return (
     <div className={className ? `blank-snackbar ${className}` : "blank-snackbar"} data-layout={layout} data-fit={fit}>
@@ -26,7 +28,11 @@ export function Snackbar({
         </div>
         {trailing && <div className="blank-snackbar__accessory">{trailing}</div>}
       </div>
-      {cornerAction && <div className="blank-snackbar__corner-action">{cornerAction}</div>}
+      {!actions && onDismiss && (
+        <div className="blank-snackbar__corner-action">
+          <Icon name="cross-medium" variant="stroke" className="blank-snackbar__dismiss blank-touch-target" aria-label={dismissLabel} onClick={onDismiss} />
+        </div>
+      )}
       {actions && <div className="blank-snackbar__actions">{actions}</div>}
     </div>
   )

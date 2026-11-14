@@ -114,3 +114,10 @@
   inset-inline-end: var(--snackbar-inset);
   display: flex;
 }
+
+.blank-snackbar .blank-snackbar__dismiss {
+  color: var(--blank-color-content-secondary);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
