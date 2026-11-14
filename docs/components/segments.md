@@ -20,7 +20,10 @@ The indicator is optional in every size and is hidden on disabled tabs.
 
 Hug is the default layout. It sizes each tab to its content. Fill divides
 the available width equally and truncates labels and sublines with an
-ellipsis when space is limited. The track hides overflow in both layouts.
+ellipsis when space is limited. A Hug track scrolls horizontally when its tabs
+outgrow the available width. Arrow keys, Home, and End reveal the focused
+tab. Changing the selection reveals the selected tab. In forced colors the
+selected tab has a system Highlight border, with a separate focus outline.
 
 Use `iconOnly` for a Hug group of square tabs in any size. Each item takes
 an `icon` and a `label` for its accessible name. The icon slots are 16, 18,
@@ -46,7 +49,8 @@ at its center before release. At either end of the track, the outer edge
 holds at the track inset while the highlight compresses by up to 16%.
 Releasing selects the enabled tab nearest the drag center. Cancellation
 returns the highlight to the selected tab. Vertical touch scrolling remains
-available outside the track.
+available outside the track. An overflowing Hug track uses native touch
+scrolling across the entire row, including the selected tab.
 
 On enabled, unselected tabs, the label and Indicator fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with

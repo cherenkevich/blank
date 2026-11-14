@@ -55,6 +55,16 @@ function tabCenter(tab: HTMLButtonElement) {
   return tab.offsetLeft + tab.offsetWidth / 2
 }
 
+function revealTab(group: HTMLDivElement, tab: HTMLButtonElement) {
+  if (group.dataset.layout !== 'hug' || group.scrollWidth <= group.clientWidth) return
+  const viewport = group.getBoundingClientRect()
+  const target = tab.getBoundingClientRect()
+  const left = target.left - viewport.left
+  const right = target.right - viewport.right
+  if (left < 0) group.scrollBy(left, 0)
+  else if (right > 0) group.scrollBy(right, 0)
+}
+
 function trackBounds(group: HTMLDivElement, tabs: NodeListOf<HTMLButtonElement>) {
   const inset = parseFloat(getComputedStyle(group).paddingLeft)
   const first = tabs[0]
@@ -114,9 +124,13 @@ export function Segments({
     if (!group || !plate || !items.length) return
 
     drag.current = null
-    if (tab) placeHighlight(plate, tab, shouldAnimate)
+    if (tab) {
+      revealTab(group, tab)
+      placeHighlight(plate, tab, shouldAnimate)
+    }
     const tabs = group.querySelectorAll<HTMLButtonElement>('button[role="tab"]')
     const updateLayout = () => {
+      group.toggleAttribute('data-overflow', layout === 'hug' && group.scrollWidth > group.clientWidth)
       bounds.current = trackBounds(group, tabs)
       if (tab && !drag.current?.start && (plate.offsetLeft !== tab.offsetLeft || plate.offsetTop !== tab.offsetTop ||
           plate.offsetWidth !== tab.offsetWidth || plate.offsetHeight !== tab.offsetHeight)) {
@@ -141,6 +155,7 @@ export function Segments({
     if (!event.isPrimary || event.button !== 0) return
     suppressClick.current = false
     const group = event.currentTarget
+    if (event.pointerType === 'touch' && group.hasAttribute('data-overflow')) return
     const tab = (event.target as Element).closest<HTMLButtonElement>('button[aria-selected="true"]:enabled')
     if (tab?.parentElement !== group) return
     const tabs = enabledTabs(group).sort((a, b) => a.offsetLeft - b.offsetLeft)
@@ -228,7 +243,9 @@ export function Segments({
       default: return
     }
     event.preventDefault()
-    tabs[(next + tabs.length) % tabs.length].focus()
+    const tab = tabs[(next + tabs.length) % tabs.length]
+    tab.focus({ preventScroll: true })
+    revealTab(event.currentTarget, tab)
   }
 
   if (items.length === 0) return null
