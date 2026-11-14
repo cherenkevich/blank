@@ -28,43 +28,43 @@ const combinations = [
 
 function Examples() {
   const [dismissed, setDismissed] = useState<string[]>([])
-  const [openDetails, setOpenDetails] = useState<string | null>(null)
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
+    <div className="blank-snackbar-demo" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
       {layouts.map(layout => (
-        <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-12)' }}>
+        <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', gap: 'var(--blank-spacing-12)' }}>
           {combinations.flatMap(({ icon, action, description }) => (action ? [false] : [false, true]).map(dismissible => {
             const id = `${layout}-${icon}-${action}-${description}-${dismissible}`
             if (dismissed.includes(id)) return null
             const detail = layout === 'hug'
               ? 'Share feedback as you review.'
               : 'Leave feedback directly on the design. Your team can reply in the same thread.'
-            const expanded = openDetails === id
-            const detailsId = `snackbar-details-${id}`
+            const hasActionIcon = icon && description && layout !== 'hug'
             return (
               <Snackbar
                 key={id}
                 layout={layout}
                 fit="relaxed"
                 title="Commenting is off"
-                description={description || expanded ? (
-                  <>
-                    {description && detail}
-                    {expanded && <div id={detailsId}>Only project owners can turn commenting back on.</div>}
-                  </>
-                ) : undefined}
+                description={description ? detail : undefined}
                 leading={icon && <Icon name="circle-info" variant="stroke" />}
                 onDismiss={dismissible ? () => setDismissed(current => [...current, id]) : undefined}
                 actions={action && (
-                  <GhostButton
-                    className="blank-touch-target"
-                    label={expanded ? 'Hide' : 'View'}
-                    hasChevron={false}
-                    aria-expanded={expanded}
-                    aria-controls={expanded ? detailsId : undefined}
-                    onClick={() => setOpenDetails(current => current === id ? null : id)}
-                  />
+                  <>
+                    <GhostButton
+                      className="blank-touch-target"
+                      label="View"
+                      trailingIcon={hasActionIcon && <Icon name="eye-open" variant="stroke" />}
+                      hasChevron={false}
+                    />
+                    {hasActionIcon && layout === 'vertical' && (
+                      <GhostButton
+                        className="blank-touch-target"
+                        label="Dismiss"
+                        hasChevron={false}
+                      />
+                    )}
+                  </>
                 )}
               />
             )

@@ -12,11 +12,11 @@
   border-radius: var(--snackbar-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island);
-  box-shadow: var(--blank-shadow-elevation-m);
   color: var(--blank-color-content-primary);
   font: var(--blank-typography-body-m-font-weight) var(--blank-typography-body-m-font-size) /
     var(--blank-typography-body-m-line-height) var(--blank-font-family-body), system-ui, sans-serif;
   overflow-wrap: anywhere;
+  text-wrap-style: auto;
 }
 
 .blank-snackbar[data-fit='normal'] {
@@ -59,12 +59,19 @@
   padding-inline: var(--blank-spacing-4);
 }
 
+.blank-snackbar__accessory:has(+ .blank-snackbar__text) {
+  margin-inline-end: calc(-1 * var(--blank-spacing-4));
+}
+
+.blank-snackbar__accessory:has(+ .blank-snackbar__text) > .blank-icon {
+  color: var(--blank-color-content-tertiary);
+}
+
 .blank-snackbar__title {
   font-weight: var(--blank-typography-body-m-font-weight-emphasis);
 }
 
 .blank-snackbar__description {
-  margin-block-start: var(--blank-spacing-2);
   color: var(--blank-color-content-secondary);
 }
 
@@ -72,6 +79,11 @@
   display: flex;
   flex: none;
   color: var(--blank-color-content-secondary);
+}
+
+.blank-snackbar .blank-icon {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .blank-snackbar__actions {
@@ -116,7 +128,7 @@
 }
 
 .blank-snackbar .blank-snackbar__dismiss {
-  color: var(--blank-color-content-secondary);
+  color: color-mix(in srgb, var(--blank-color-content-primary) calc(var(--blank-opacity-20) * 100%), transparent);
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;

@@ -30,7 +30,7 @@ on the web.
   cannot reproduce the desired contour. Do not use SVG masks.
 - Render Accent in uppercase wherever its tracking is applied.
 - Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
-  whitespace settings. Textarea uses `text-wrap-style: auto`.
+  whitespace settings. Textarea and Snackbar use `text-wrap-style: auto`.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
@@ -75,9 +75,14 @@ on the web.
   tap target and match its size to the chevron.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
-- Use Snackbar for the shared informational surface. Use Secondary content
-  color for its icons. Reserve the upper-right close button for Snackbars
-  without actions. Toast keeps notifications with an action visible until
+- Use Snackbar for the shared informational surface. Apply elevation in the
+  context that needs it. Toast distinguishes stacked cards with a 0.5 px
+  static white outline at 10% opacity. Use Content Tertiary for
+  leading icons in Snackbar and List Item. Place Ghost Button icons after
+  the action label.
+  Limit horizontal Snackbar to one action. Reserve the close icon for the
+  standalone upper-right button on Snackbars without actions. Use a text
+  label for Dismiss in the action row. Toast keeps notifications with an action visible until
   acted on or dismissed.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.

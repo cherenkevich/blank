@@ -5,6 +5,7 @@ Mount one `ToastViewport` inside the app's theme root. Use `showToast` from
 that can be passed to `dismissToast`.
 
 Toast renders a Snackbar with Relaxed fit and defaults to vertical layout.
+An inset outline uses Stroke XS and Static Content White at 10% opacity.
 It shows either an action or a close button. The 24 px close button aligns
 with the first text line in the upper-right corner. On coarse pointers its
 48 px tap target does not affect card height.
@@ -17,9 +18,9 @@ the toast.
 Sonner places regular toasts at the bottom right and inline toasts at the
 bottom center. It manages timers and gestures and
 announces new notifications in a polite live region. Use Alt+T to focus and
-expand the stack from the keyboard. A collapsed back card shows only its
-surface. The second and third cards use 80% and 60% opacity while collapsed.
-Its handle and controls stay out of the Tab order until expanded.
+expand the stack from the keyboard. A collapsed back card shows its surface
+at Sonner’s default opacity. Its handle and controls stay out of the Tab
+order until expanded.
 Toasts beyond Sonner’s visible limit stay hidden from keyboard navigation.
 
 The Storybook Variants story randomizes the title, description, icon, and

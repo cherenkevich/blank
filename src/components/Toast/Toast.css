@@ -1,3 +1,9 @@
+.blank-toast {
+  outline: var(--blank-stroke-xs) solid
+    color-mix(in srgb, var(--blank-color-static-content-white) calc(var(--blank-opacity-10) * 100%), transparent);
+  outline-offset: calc(-1 * var(--blank-stroke-xs));
+}
+
 .blank-toast-viewport > [data-sonner-toast] {
   width: var(--width);
 }
@@ -16,14 +22,6 @@
 .blank-toast-viewport > [data-sonner-toast][data-visible='true'][data-expanded='false'][data-front='false'] .blank-toast {
   visibility: visible;
   block-size: 100%;
-}
-
-.blank-toast-viewport > [data-sonner-toast][data-mounted='true'][data-removed='false'][data-visible='true'][data-expanded='false'][data-front='false'] {
-  opacity: var(--blank-opacity-80);
-}
-
-.blank-toast-viewport > [data-sonner-toast][data-mounted='true'][data-removed='false'][data-visible='true'][data-expanded='false'][data-index='2'] {
-  opacity: var(--blank-opacity-60);
 }
 
 .blank-toast-viewport > [data-sonner-toast][data-expanded='false'][data-front='false'] .blank-toast > * {

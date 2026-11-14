@@ -30,7 +30,7 @@ export function Snackbar({
       </div>
       {!actions && onDismiss && (
         <div className="blank-snackbar__corner-action">
-          <Icon name="cross-medium" variant="stroke" className="blank-snackbar__dismiss blank-touch-target" aria-label={dismissLabel} onClick={onDismiss} />
+          <Icon name="circle-x" variant="fill" className="blank-snackbar__dismiss blank-touch-target" aria-label={dismissLabel} onClick={onDismiss} />
         </div>
       )}
       {actions && <div className="blank-snackbar__actions">{actions}</div>}
