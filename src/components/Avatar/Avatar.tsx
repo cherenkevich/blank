@@ -30,14 +30,22 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
       className="blank-avatar"
       data-size={size}
       data-initials-tone={initialsTone}
+      data-photo={Boolean(showPhoto) || undefined}
       style={colorStyle}
       data-bordered={hasBorder || undefined}
-      role={decorative ? undefined : 'img'}
-      aria-label={decorative ? undefined : name}
+      role={decorative || showPhoto ? undefined : 'img'}
+      aria-label={decorative || showPhoto ? undefined : name}
       aria-hidden={decorative || undefined}
     >
       {showPhoto ? (
-        <img className="blank-avatar__photo" src={src} alt="" onError={() => setFailedSrc(src)} />
+        <img
+          key={src}
+          className="blank-avatar__photo"
+          src={src}
+          alt={decorative ? '' : name}
+          onLoad={event => { event.currentTarget.dataset.loaded = '' }}
+          onError={() => setFailedSrc(src)}
+        />
       ) : (
         <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
       )}

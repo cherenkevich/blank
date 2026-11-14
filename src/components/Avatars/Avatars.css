@@ -7,34 +7,47 @@
   align-items: center;
   isolation: isolate;
   vertical-align: middle;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .blank-avatars[data-size='s'] { --avatars-overlap: var(--blank-spacing-4); }
 .blank-avatars[data-size='m'] { --avatars-overlap: var(--blank-spacing-6); }
 .blank-avatars[data-size='l'] { --avatars-overlap: var(--blank-spacing-8); }
 
-.blank-avatars > .blank-avatar {
+.blank-avatars__item {
+  display: flex;
   position: relative;
 }
 
-.blank-avatars > .blank-avatar + .blank-avatar {
+.blank-avatars__item + .blank-avatars__item {
   margin-inline-start: calc(-1 * var(--avatars-overlap));
 }
 
-.blank-avatars[data-overflow] > .blank-avatar:last-child {
+.blank-avatars__item--overflow > .blank-avatar {
   --avatar-tracking: 0em;
   background-color: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), var(--blank-color-layer-page));
   color: var(--blank-color-content-primary);
 }
 
-.blank-avatars[data-size='s'][data-overflow] > .blank-avatar:last-child {
+.blank-avatars[data-size='s'] .blank-avatars__item--overflow > .blank-avatar {
   --avatar-initials-size: 7px;
 }
 
-.blank-avatars[data-size='m'][data-overflow] > .blank-avatar:last-child {
+.blank-avatars[data-size='m'] .blank-avatars__item--overflow > .blank-avatar {
   --avatar-initials-size: 8px;
 }
 
-.blank-avatars[data-size='l'][data-overflow] > .blank-avatar:last-child {
+.blank-avatars[data-size='l'] .blank-avatars__item--overflow > .blank-avatar {
   --avatar-initials-size: 10px;
+}
+
+.blank-avatars__remaining-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

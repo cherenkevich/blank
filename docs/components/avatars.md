@@ -16,3 +16,7 @@ uses normal letter spacing and 7, 8, or 10 px type at S, M, or L respectively. T
 and the accessible label uses the full count. Pass `label` and
 `formatRemainingLabel` to localize the accessible names. An empty
 group renders nothing.
+
+The preview uses a native list of visible slots. Keep the explicit list role
+for Safari when hiding list markers. The overflow slot exposes the full
+count as text for assistive technology.

@@ -23,18 +23,18 @@ export function Avatars({
   const remaining = people.length - visiblePeople.length
 
   return (
-    <span className="blank-avatars" data-size={size} data-overflow={remaining > 0 || undefined} role="group" aria-label={label}>
+    <ul className="blank-avatars" data-size={size} role="list" aria-label={label}>
       {visiblePeople.map(({ id, ...person }) => (
-        <Avatar key={id} {...person} size={size} hasBorder />
+        <li className="blank-avatars__item" key={id}>
+          <Avatar {...person} size={size} hasBorder />
+        </li>
       ))}
       {remaining > 0 && (
-        <Avatar
-          name={formatRemainingLabel(remaining)}
-          initials={remaining > 99 ? '99+' : `+${remaining}`}
-          size={size}
-          hasBorder
-        />
+        <li className="blank-avatars__item blank-avatars__item--overflow">
+          <span className="blank-avatars__remaining-label">{formatRemainingLabel(remaining)}</span>
+          <Avatar name="" initials={remaining > 99 ? '99+' : `+${remaining}`} size={size} hasBorder decorative />
+        </li>
       )}
-    </span>
+    </ul>
   )
 }

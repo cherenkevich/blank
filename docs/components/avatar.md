@@ -7,6 +7,14 @@ initials derived from the name. The default initials tone uses the static
 secondary neutral background token at every size. Pass `initials` to override them. Use
 `decorative` when nearby text already identifies the person.
 
+An informative photo uses the person's name as alt text. When initials
+replace the photo, the avatar keeps the same accessible name. The fixed
+size reserves space before the photo loads and shows a light gray background.
+The photo fades in over 160 ms after loading. With reduced motion it appears
+immediately. Changing the image URL starts a new loading state.
+Loading priority follows the
+browser default because the component can appear anywhere on a page.
+
 Photos and initials use the shared superellipse curve at every size.
 
 Set `hasBorder` to draw a 1 px white ring outside the avatar in both themes.
