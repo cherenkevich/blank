@@ -13,6 +13,13 @@ Deploy completed changes to production by default using `scripts/deploy.sh`.
 Verify the release before reporting completion. Skip deployment when the user
 asks to keep the change local.
 
+## Web platform guidance
+
+Use the project’s Modern Web Guidance skill when reviewing existing components
+or choosing HTML, CSS, and browser APIs for new components. Use Baseline
+Widely available as the compatibility reference. Check relevant Safari support
+and verify the component behavior documented in DESIGN.md and its component notes.
+
 ## Input changes
 
 Before changing Input layout, focus, Clear, or tags, read the behavior and
