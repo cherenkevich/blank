@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { PointerEvent, ReactNode } from 'react'
+import type { ComponentProps, PointerEvent, ReactElement, ReactNode } from 'react'
 import { NavigationChevron } from '../Icon/NavigationChevron'
 import { Indicator } from '../Indicator/Indicator'
 import type { IndicatorProps } from '../Indicator/Indicator'
@@ -25,8 +25,10 @@ export type ListItemProps = TextColumn & {
   edgeToEdge?: boolean
   lead?: ReactNode
   trail?: ReactNode
-  layout?: 'compact' | 'regular'
+  layout?: 'default' | 'compact' | 'regular'
   action?: RowAction
+  renderAction?: (button: ReactElement<ComponentProps<'button'>>) => ReactNode
+  hasChevron?: boolean
   separator?: boolean | SeparatorVariant
 }
 
@@ -64,7 +66,10 @@ function endPress(event: PointerEvent<HTMLElement>) {
 }
 
 export function ListItem({
-  primary, primaryIcon, indicator, secondary, secondaryFirst, end, edgeToEdge = false, lead, trail, layout = 'compact', action, separator = false,
+  primary, primaryIcon, indicator, secondary, secondaryFirst, end, edgeToEdge = false,
+  lead, trail, layout = 'compact', action, renderAction,
+  hasChevron = action?.href !== undefined || action?.onClick !== undefined,
+  separator = false,
 }: ListItemProps) {
   const titleId = useId()
   const surface = {
@@ -76,10 +81,14 @@ export function ListItem({
     onLostPointerCapture: endPress,
   }
 
+  const button = action?.onClick && (
+    <button {...surface} aria-labelledby={titleId} type="button" onClick={action.onClick} />
+  )
+
   return (
     <div className="blank-list-item" data-layout={layout} data-edge-to-edge={edgeToEdge || undefined} data-action={action ? true : undefined}>
       {action?.href !== undefined && <a {...surface} aria-labelledby={titleId} href={action.href} />}
-      {action?.onClick && <button {...surface} aria-labelledby={titleId} type="button" onClick={action.onClick} />}
+      {button && (renderAction ? renderAction(button) : button)}
       {action?.controlId && <label {...surface} htmlFor={action.controlId} />}
       {Boolean(lead) && <div className="blank-list-item__slot blank-list-item__lead">{lead}</div>}
       <div className="blank-list-item__body">
@@ -87,7 +96,7 @@ export function ListItem({
         {end && <Column {...end} end />}
       </div>
       {Boolean(trail) && <div className="blank-list-item__slot blank-list-item__trail">{trail}</div>}
-      {(action?.href !== undefined || action?.onClick) && (
+      {hasChevron && (
         <NavigationChevron className="blank-list-item__chevron" />
       )}
       {separator && (

@@ -1,0 +1,31 @@
+.blank-menu-demo {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  min-block-size: 100svh;
+}
+
+.blank-menu-demo > .blank-button {
+  grid-row: 2;
+}
+
+.blank-menu-demo__triggers {
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--blank-spacing-12);
+  padding-block: var(--blank-spacing-24);
+}
+
+.blank-menu-demo__trigger {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -10,9 +10,13 @@ in either column.
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
 
-The default `layout="compact"` centers content vertically and uses Compact
-line heights. Use `layout="regular"` for top alignment and regular line
-heights. Both use regular font weight. Rows can grow when their text wraps.
+The [Figma Body component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=218-5302)
+defines Default and Compact text densities. Both use 16/20 px primary text
+and 14 px secondary text. `layout="default"` uses 2 px of block padding around
+primary text and a 20 px secondary line height. `layout="compact"` uses 1 px
+and 18 px respectively. Row padding, alignment, and accessory sizes stay the
+same. The prop continues to default to `"compact"`. Use `layout="regular"` for
+top alignment and regular line heights. Rows can grow when the text wraps.
 The row action uses a 24 px navigation chevron in the tertiary content
 color, with a 5 px optical offset toward the inline end. When the row has
 a trail, place the chevron slot directly after it. Set
@@ -44,7 +48,9 @@ the last row.
 
 Give the row one action. Pass `action={{ href }}` for navigation or
 `action={{ onClick }}` to open details. Either displays the chevron and
-uses one hit area across the row. Keep Lead and Trail passive in these rows.
+uses one hit area across the row. Set `hasChevron` to control the visual
+chevron independently of the row action. Keep Lead and Trail passive in
+rows with a row action.
 
 For a Checkbox, Radio, or Toggle, pass its input ID as `action={{ controlId }}`.
 The row's label surface activates the same native input. For independent
@@ -56,3 +62,6 @@ Pressing the row action surface immediately reduces opacity to 80%.
 Opacity returns over 160 ms on release or cancellation. With reduced
 motion, opacity returns immediately. Independent controls keep their
 own press feedback.
+
+Use `renderAction` to compose the native action button with a trigger or
+menu item while preserving the row label and pointer handlers.

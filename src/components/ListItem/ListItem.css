@@ -25,6 +25,11 @@
   }
 }
 
+.blank-list-item[data-layout="default"] {
+  --list-item-secondary-height: var(--blank-typography-body-s-line-height);
+  --list-item-primary-padding: var(--blank-spacing-2);
+}
+
 .blank-list-item[data-layout="regular"] {
   --list-item-align: flex-start;
   --list-item-primary-height: var(--blank-typography-body-m-line-height);

@@ -20,7 +20,8 @@ on the web.
   is Light, and `data-theme="dark"` selects Dark.
 - Use the shared opacity tokens for component states.
 - Use the Figma effect styles in `src/tokens/shadows.css` for elevation.
-  Both the frontend and Storybook load these shared shadow tokens.
+  The web tokens keep the Figma geometry and add two percentage points of
+  opacity to each shadow layer. The frontend and Storybook share these tokens.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.
@@ -164,6 +165,7 @@ on the web.
 - [Icon](docs/components/icon.md)
 - [Flag](docs/components/flag.md)
 - [List Item](docs/components/list-item.md)
+- [Menu](docs/components/menu.md)
 - [Image](docs/components/image.md)
 - [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
