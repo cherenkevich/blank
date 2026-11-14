@@ -6,7 +6,7 @@ import './IconView.css'
 
 export type IconViewProps = {
   name: IconName
-  size?: 40 | 56 | 64 | 96
+  size?: 40 | 56 | 72
   color?: 'black' | 'neutral' | PaletteColor
   label?: string
 }

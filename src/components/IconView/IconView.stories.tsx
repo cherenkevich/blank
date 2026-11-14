@@ -32,8 +32,7 @@ function IconViewDemo() {
         <div key={color ?? 'secondary'} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' }}>
           <IconView name={names[index]} size={40} color={color} />
           <IconView name={names[index]} size={56} color={color} />
-          <IconView name={names[index]} size={64} color={color} />
-          <IconView name={names[index]} size={96} color={color} />
+          <IconView name={names[index]} size={72} color={color} />
         </div>
       ))}
     </div>

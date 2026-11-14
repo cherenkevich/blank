@@ -3,7 +3,8 @@
 Pass an Icon catalog `name`. IconView centers a filled Icon on a circle
 with Radius/Full and shared corner smoothing. Like Icon Button S and L,
 size 40 uses an 18 × 18 px Icon and size 56 uses a 24 × 24 px Icon.
-Sizes 64 and 96 use 28 × 28 px and 42 × 42 px Icons respectively.
+Size 72 matches the dimensions of the
+[Image poster](image.md) and uses a 32 × 32 px Icon.
 The surface disables text selection.
 
 The default uses Background Neutral Secondary and Content Primary, which
