@@ -34,6 +34,7 @@ Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use a 40 × 40 px [Flag](flag.md) in Lead when the row identifies a country.
 Use [Image](image.md) in Lead for thumbnails and posters.
+Use [IconView](icon-view.md) in either leading slot for a category or place.
 Use size M [Counter](counter.md) in `lead` for numbered rows. Use
 `secondLead` for a companion element such as Avatar.
 Use [Date](date.md) in Lead for an abbreviated month and day number.

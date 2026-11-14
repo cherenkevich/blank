@@ -64,6 +64,8 @@ on the web.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
   Date and Image leads. Use Radius/Full and shared corner smoothing for Flag,
   matching Icon Button.
+- Use IconView for a filled pictogram on a circular surface with Radius/Full
+  and shared corner smoothing.
 - Use Ghost Button size M in the List Item trail with text and an optional
   leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.
@@ -165,6 +167,7 @@ on the web.
 - [Button](docs/components/button.md)
 - [Ghost Button](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
+- [IconView](docs/components/icon-view.md)
 - [Flag](docs/components/flag.md)
 - [List Item](docs/components/list-item.md)
 - [Menu](docs/components/menu.md)

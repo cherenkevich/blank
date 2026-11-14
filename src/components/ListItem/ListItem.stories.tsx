@@ -15,6 +15,7 @@ import { Flag } from '../Flag/Flag'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
+import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
 import poster from '../Image/fixtures/poster.png'
 import { Radio } from '../Radio/Radio'
@@ -271,6 +272,9 @@ function Examples() {
       />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
+      <ListItem primary="Home" secondary="Saved address" lead={<IconView name="home" color="blue" />} separator />
+      <ListItem primary="Nearby places" lead={<IconView name="map-pin" />} separator />
+      <ListItem primary="Work" secondary="Saved address" lead={<IconView name="suitcase-work" size={56} color="black" />} separator />
       {[
         { name: 'Alex Carter', username: '@alexcarter', src: portrait },
         { name: 'Ari Patel', username: '@aripatel', src: portrait2 },

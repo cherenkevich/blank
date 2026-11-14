@@ -1,0 +1,37 @@
+.blank-icon-view {
+  --icon-view-size: var(--blank-spacing-40);
+  --blank-icon-size: var(--blank-typography-body-s-line-height-compact);
+
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--icon-view-size);
+  block-size: var(--icon-view-size);
+  border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background-color: var(--blank-color-bg-neutral-secondary);
+  color: var(--blank-color-content-primary);
+  vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.blank-icon-view[data-size='56'] {
+  --icon-view-size: var(--blank-spacing-56);
+  --blank-icon-size: var(--blank-typography-body-l-line-height);
+}
+
+.blank-icon-view[data-size='64'] {
+  --icon-view-size: var(--blank-spacing-64);
+  --blank-icon-size: 28px;
+}
+
+.blank-icon-view[data-size='96'] {
+  --icon-view-size: var(--blank-spacing-96);
+  --blank-icon-size: 42px;
+}
+
+.blank-icon-view[data-color] {
+  background-color: var(--icon-view-background, var(--blank-color-static-content-black));
+  color: var(--blank-color-static-content-white);
+}
