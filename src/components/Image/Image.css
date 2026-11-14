@@ -1,8 +1,27 @@
 .blank-image {
-  display: block;
+  position: relative;
+  display: grid;
+  inline-size: fit-content;
   flex: none;
   border-radius: var(--blank-radius-s);
   corner-shape: superellipse(var(--blank-corner-smoothing));
+}
+
+.blank-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--blank-color-static-bg-neutral-secondary);
+  pointer-events: none;
+}
+
+.blank-image__photo {
+  position: relative;
+  display: block;
+  border-radius: inherit;
+  corner-shape: inherit;
   object-fit: cover;
 }
 
@@ -11,6 +30,26 @@
   border-radius: var(--blank-radius-l);
 }
 
-.blank-image[data-fit="scale-down"] {
+.blank-image__photo[data-fit="scale-down"] {
   object-fit: scale-down;
+}
+
+.blank-image__photo:not([data-loaded], [data-failed]),
+.blank-image:has(> [data-loaded], > [data-failed])::before {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-image:has(> [data-loaded])::before {
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-image__photo[data-loaded] {
+    animation: blank-image-photo-enter 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@keyframes blank-image-photo-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

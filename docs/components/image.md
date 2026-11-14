@@ -18,4 +18,8 @@ artwork at its intrinsic size or shrink it to fit. Supply `alt` if the
 image carries information and use an empty string when the text already
 describes it.
 
+While loading, a light gray placeholder fills the image footprint and follows
+its corner shape. The image fades in over 160 ms after loading and appears
+immediately with reduced motion. A new URL starts a new loading state.
+
 [Lead variants in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=209-3338)

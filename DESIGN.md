@@ -42,6 +42,11 @@ on the web.
 - Keep the React component, its CSS, and its stories together under
   `src/components/`. Use a native HTML control where it provides the required
   semantics and keyboard behavior.
+- Name informative images with text that serves the same purpose. Use empty
+  alt text when a photo repeats the nearby name or serves as decoration.
+- Reserve the image footprint during loading. Avatar and Image use the
+  static neutral secondary background and reveal loaded images with a
+  160 ms opacity fade. Reveal immediately when reduced motion is requested.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - Give each component one Storybook story named Variants. Group its sizes, states, and

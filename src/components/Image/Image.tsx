@@ -15,15 +15,19 @@ export function Image({ src, alt, size = 'm', fit = 'cover', style }: ImageProps
   const pixels = imageSizes[size]
 
   return (
-    <img
-      className="blank-image"
-      data-size={size}
-      data-fit={fit}
-      src={src}
-      alt={alt}
-      width={pixels}
-      height={pixels}
-      style={style}
-    />
+    <span className="blank-image" data-size={size}>
+      <img
+        key={src}
+        className="blank-image__photo"
+        data-fit={fit}
+        src={src}
+        alt={alt}
+        width={pixels}
+        height={pixels}
+        style={style}
+        onLoad={event => { event.currentTarget.dataset.loaded = '' }}
+        onError={event => { event.currentTarget.dataset.failed = '' }}
+      />
+    </span>
   )
 }
