@@ -76,6 +76,8 @@ on the web.
   tap target and match its size to the chevron.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
+- List Item supports two optional leading slots before the text. Use a
+  12 px gap after each occupied slot.
 - Use Snackbar for the shared informational surface. Apply elevation in the
   context that needs it. Toast distinguishes stacked cards with a 0.5 px
   static white outline at 10% opacity. Use Content Tertiary for

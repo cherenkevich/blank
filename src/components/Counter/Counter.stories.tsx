@@ -5,8 +5,8 @@ const meta = {
   title: 'Blank/Components/Counter',
   component: Counter,
   parameters: { layout: 'centered' },
-  args: { value: 1 },
-  argTypes: { size: { control: false } },
+  args: { value: 4 },
+  argTypes: { size: { control: false }, variant: { control: false } },
 } satisfies Meta<typeof Counter>
 
 export default meta
@@ -17,6 +17,8 @@ export const Variants: Story = {
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--blank-spacing-16)' }}>
       <Counter value={value} size="m" />
       <Counter value={value} size="l" />
+      <Counter value={value} size="m" variant="text" />
+      <Counter value={value} size="l" variant="text" />
     </div>
   ),
 }

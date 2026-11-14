@@ -22,7 +22,9 @@ color, with a 5 px optical offset toward the inline end. When the row has
 a trail, place the chevron slot directly after it. Set
 `edgeToEdge` to remove the default 24 px side padding and optical offset.
 
-Pass existing components to `lead` and `trail`. For a standalone gray action
+Pass existing components to `lead`, `secondLead`, and `trail`. Both leading
+slots are optional and appear in that order before the text. Each occupied
+slot adds a 12 px gap before the next element. For a standalone gray action
 such as Help, pass [Icon](icon.md) with `onClick` and an accessible name.
 Omit the row's `action` prop. The icon uses the tertiary content color and
 owns a 24 × 24 px hit area with no additional padding.
@@ -32,7 +34,8 @@ Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use a 40 × 40 px [Flag](flag.md) in Lead when the row identifies a country.
 Use [Image](image.md) in Lead for thumbnails and posters.
-Use [Counter](counter.md) size M in Lead for numbered rows.
+Use size M [Counter](counter.md) in `lead` for numbered rows. Use
+`secondLead` for a companion element such as Avatar.
 Use [Date](date.md) in Lead for an abbreviated month and day number.
 Use [Bookmark](bookmark.md) in Lead or Trail for an independent save action.
 Use [Ghost Button](ghost-button.md) size M in Trail for an independent text
@@ -42,14 +45,14 @@ Use [Select](select.md) in Trail for a choice of value. Give the select an
 accessible name and omit the row action so the select owns the hit area.
 
 Add `separator` to draw a Separator below the row. Its start follows the
-text column, including the rendered Lead width and the gap. Pass a
+text column, after the occupied leading slots and their gaps. Pass a
 [Separator variant](separator.md) to set fixed insets. Omit `separator` on
 the last row.
 
 Give the row one action. Pass `action={{ href }}` for navigation or
 `action={{ onClick }}` to open details. Either displays the chevron and
 uses one hit area across the row. Set `hasChevron` to control the visual
-chevron independently of the row action. Keep Lead and Trail passive in
+chevron independently of the row action. Keep the leading slots and Trail passive in
 rows with a row action.
 
 For a Checkbox, Radio, or Toggle, pass its input ID as `action={{ controlId }}`.

@@ -24,6 +24,7 @@ export type ListItemProps = TextColumn & {
   end?: TextColumn
   edgeToEdge?: boolean
   lead?: ReactNode
+  secondLead?: ReactNode
   trail?: ReactNode
   layout?: 'default' | 'compact' | 'regular'
   action?: RowAction
@@ -67,7 +68,7 @@ function endPress(event: PointerEvent<HTMLElement>) {
 
 export function ListItem({
   primary, primaryIcon, indicator, secondary, secondaryFirst, end, edgeToEdge = false,
-  lead, trail, layout = 'compact', action, renderAction,
+  lead, secondLead, trail, layout = 'compact', action, renderAction,
   hasChevron = action?.href !== undefined || action?.onClick !== undefined,
   separator = false,
 }: ListItemProps) {
@@ -91,6 +92,7 @@ export function ListItem({
       {button && (renderAction ? renderAction(button) : button)}
       {action?.controlId && <label {...surface} htmlFor={action.controlId} />}
       {Boolean(lead) && <div className="blank-list-item__slot blank-list-item__lead">{lead}</div>}
+      {Boolean(secondLead) && <div className="blank-list-item__slot blank-list-item__second-lead">{secondLead}</div>}
       <div className="blank-list-item__body">
         <Column id={titleId} primary={primary} primaryIcon={primaryIcon} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} />
         {end && <Column {...end} end />}

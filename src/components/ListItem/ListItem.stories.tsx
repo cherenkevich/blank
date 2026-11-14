@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from '../Avatar/Avatar'
 import portrait from '../Avatar/portraits/portrait-01.jpg'
 import portrait2 from '../Avatar/portraits/portrait-02.jpg'
+import portrait3 from '../Avatar/portraits/portrait-03.jpg'
 import { Avatars } from '../Avatars/Avatars'
 import { Badge } from '../Badge/Badge'
 import { Bookmark } from '../Bookmark/Bookmark'
@@ -200,6 +201,7 @@ function ExampleRow({ example, radioGroup, separator }: { example: Example; radi
 function Examples() {
   const radioGroup = useId()
   const [examples] = useState(makeExamples)
+  const [counterVariant] = useState(() => sample(['filled', 'text'] as const))
   const [showAccount, setShowAccount] = useState(false)
   const [showActivity, setShowActivity] = useState(false)
   const [showBackupHelp, setShowBackupHelp] = useState(false)
@@ -269,8 +271,19 @@ function Examples() {
       />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
-      {['Choose a plan', 'Review your details', 'Confirm subscription'].map((primary, index) => (
-        <ListItem key={primary} primary={primary} lead={<Counter size="m" value={index + 1} />} separator />
+      {[
+        { name: 'Alex Carter', username: '@alexcarter', src: portrait },
+        { name: 'Ari Patel', username: '@aripatel', src: portrait2 },
+        { name: 'Mia Chen', username: '@miachen', src: portrait3 },
+      ].map(({ name, username, src }, index) => (
+        <ListItem
+          key={name}
+          primary={name}
+          secondary={username}
+          lead={<Counter value={index + 1} variant={counterVariant} />}
+          secondLead={<Avatar name={name} size="xl" src={src} decorative />}
+          separator
+        />
       ))}
       {withoutLead}
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />

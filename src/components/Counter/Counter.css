@@ -4,19 +4,28 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: var(--counter-size);
   block-size: var(--counter-size);
-  overflow: clip;
-  border-radius: var(--blank-radius-full);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-bg-neutral-primary);
-  color: var(--blank-color-content-inverted-primary);
   font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-xs-font-size);
   font-weight: var(--blank-typography-body-xs-font-weight-emphasis);
   line-height: var(--blank-typography-body-xs-line-height);
   letter-spacing: var(--blank-typography-body-xs-letter-spacing);
   vertical-align: middle;
+}
+
+.blank-counter[data-variant='filled'] {
+  inline-size: var(--counter-size);
+  overflow: clip;
+  border-radius: var(--blank-radius-full);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background: var(--blank-color-bg-neutral-primary);
+  color: var(--blank-color-content-inverted-primary);
+}
+
+.blank-counter[data-variant='text'] {
+  min-inline-size: var(--counter-size);
+  color: var(--blank-color-content-tertiary);
+  white-space: nowrap;
 }
 
 .blank-counter[data-size='l'] {
