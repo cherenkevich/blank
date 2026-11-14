@@ -36,6 +36,21 @@ body.sb-show-main.sb-main-centered > #storybook-root:has(> [data-component-demo]
   padding-inline: 0;
 }
 
+#storybook-root:has(> [data-component-demo] > .blank-tabs-demo) {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.blank-tabs-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--blank-spacing-16);
+}
+
+.blank-tabs-demo .blank-tabs__list {
+  margin-inline: auto;
+}
+
 html:has(:is(.blank-bookmark-demo, .blank-date)),
 body:has(:is(.blank-bookmark-demo, .blank-date)),
 #storybook-root:has(:is(.blank-bookmark-demo, .blank-date)) {

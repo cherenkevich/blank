@@ -57,10 +57,13 @@ on the web.
 - Center Storybook component demos horizontally and cap their container at
   512 px. Give them 24 px of page padding on each side.
   List Item and Separator use their own horizontal spacing and have zero
-  page padding on the sides.
+  page padding on the sides. The Tabs demo uses the full preview width
+  for horizontal scrolling.
 
-- Match Indicator size to the Segments group size and use one size throughout
+- Match Indicator size to the Segments or Tabs group size and use one size throughout
   the group.
+- Match Tabs typography to its size with Body S or M Emphasis. A single pill follows the active tab on
+  a transparent track.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
   Date and Image leads. Use Radius/Full and shared corner smoothing for Flag,
   matching Icon Button.
@@ -164,6 +167,7 @@ on the web.
 - [Avatars](docs/components/avatars.md)
 - [Badge](docs/components/badge.md)
 - [Segments](docs/components/segments.md)
+- [Tabs](docs/components/tabs.md)
 - [Button](docs/components/button.md)
 - [Ghost Button](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
