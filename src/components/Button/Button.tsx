@@ -29,12 +29,13 @@ export type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> &
   size?: ButtonSize
   loading?: boolean
   fullWidth?: boolean
+  indicatorPlacement?: 'corner' | 'inline'
   indicator?: ButtonIndicator
 }
 
 export function Button({
   label, icon, leadingIcon, trailingIcon, size = 'm', variant = 'primary',
-  loading = false, fullWidth = false, disabled = false, type = 'button', className, indicator, ...props
+  loading = false, fullWidth = false, disabled = false, type = 'button', className, indicator, indicatorPlacement = 'corner', ...props
 }: ButtonProps) {
   const iconOnly = label === undefined
   const indicatorId = useId()
@@ -42,6 +43,8 @@ export function Button({
   const description = indicatorLabel
     ? [props['aria-describedby'], indicatorId].filter(Boolean).join(' ')
     : props['aria-describedby']
+
+  const inlineIndicator = indicatorPlacement === 'inline' && !iconOnly
 
   return (
     <button
@@ -63,6 +66,7 @@ export function Button({
           <>
             {leadingIcon && <span className="blank-button__icon blank-button__icon--leading">{leadingIcon}</span>}
             <span className="blank-button__label">{label}</span>
+            {indicator && inlineIndicator && <Indicator {...indicator} size={indicatorSizes[size]} />}
             {trailingIcon && <span className="blank-button__icon blank-button__icon--trailing">{trailingIcon}</span>}
           </>
         )}
@@ -72,7 +76,7 @@ export function Button({
           <Spinner size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'} tone="inherit" decorative />
         </span>
       )}
-      {indicator && (
+      {indicator && !inlineIndicator && (
         <span className="blank-button__indicator" aria-hidden="true">
           <Indicator {...indicator} size={indicatorSizes[size]} tone="attention" hasBorder />
         </span>

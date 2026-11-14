@@ -4,7 +4,7 @@ import { Button } from '../Button/Button'
 import { Badge } from '../Badge/Badge'
 import { ListItem } from '../ListItem/ListItem'
 import { fn } from 'storybook/test'
-import { MenuItem, MenuPopup, MenuRoot, MenuSeparator, MenuTrigger } from './Menu'
+import { MenuToolbar, MenuItem, MenuPopup, MenuRoot, MenuSeparator, MenuTrigger } from './Menu'
 import './Menu.stories.css'
 
 const meta = {
@@ -22,6 +22,7 @@ const examples = [
   <>
     <MenuItem label="Aleksey Cherenkevich" secondary="@cherenkevich" avatar={{}} onClick={selectItem} />
     <MenuSeparator />
+    <MenuItem label="Inbox" indicator={{ kind: 'text', size: 's', value: 3, label: '3 unread messages' }} onClick={selectItem} />
     <MenuItem label="Switch account" icon="user" onClick={selectItem} />
   </>,
   <>
@@ -74,6 +75,29 @@ const examples = [
   </>,
 ]
 
+const toolbarActions = [
+  { label: 'When', icon: 'calendar-days', indicator: { kind: 'dot', label: 'New scheduling options' }, onClick: selectItem },
+  { label: 'Move', icon: 'arrow-right', indicator: { kind: 'text', value: 3, label: '3 destinations' }, onClick: selectItem },
+  { label: 'Delete', icon: 'trash-rounded', onClick: selectItem },
+] as const
+
+function HorizontalExample() {
+  return (
+    <MenuRoot orientation="horizontal" modal={false}>
+      <MenuTrigger render={<Button label="Show toolbar" variant="secondary" />} />
+      <MenuPopup horizontal>
+        <MenuToolbar
+          actions={toolbarActions}
+          more={[
+            { label: 'Duplicate', onClick: selectItem },
+            { label: 'Archive', onClick: selectItem },
+          ]}
+        />
+      </MenuPopup>
+    </MenuRoot>
+  )
+}
+
 function Demo() {
   const [example, setExample] = useState(-1)
 
@@ -93,6 +117,7 @@ function Demo() {
             action={{ onClick: selectItem }}
             renderAction={button => <MenuTrigger render={button} />}
           />
+          <HorizontalExample />
         </div>
       </div>
       <MenuPopup>{examples[Math.max(0, example)]}</MenuPopup>
