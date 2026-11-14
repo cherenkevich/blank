@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { NavigationChevron } from '../Icon/NavigationChevron'
 import '../Button/button-sizing.css'
 import './GhostButton.css'
+import '../touch-target.css'
 
 export type GhostButtonSize = 'xs' | 's' | 'm'
 

@@ -3,13 +3,13 @@
 
   display: inline-flex;
   align-items: center;
-  padding: 0;
+  padding: var(--blank-ghost-button-padding, 0);
   border: 0;
   background: transparent;
   color: var(--blank-color-content-action-primary);
   font: var(--blank-typography-body-m-font-weight-emphasis) var(--button-font-size) / var(--ghost-control-line-height) var(--blank-typography-body-m-font-family);
   text-align: start;
-  white-space: nowrap;
+  white-space: var(--blank-ghost-button-white-space, nowrap);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -22,6 +22,11 @@
   display: flex;
   flex: none;
   align-items: center;
+}
+
+.blank-ghost-button__content {
+  max-inline-size: 100%;
+  pointer-events: none;
 }
 
 .blank-ghost-button__leading {

@@ -70,6 +70,9 @@ on the web.
   tap target and match its size to the chevron.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
+- Use Snackbar for the shared informational surface. Use Secondary content
+  color for its icons. Toast keeps notifications with an action visible until
+  acted on or dismissed.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
@@ -104,6 +107,8 @@ on the web.
   as a static Input suffix.
 
 - Give keyboard users a visible focus indicator.
+- Use the shared touch-target class when a control needs a 48 px target on
+  coarse pointers and its visible bounds must stay compact.
 - Keep loading Button and Icon Button available for pointer and keyboard
   activation. Use `disabled` when activation needs to be blocked.
 - Use at least 16 px text in editable fields and full-width Input selects to
@@ -154,4 +159,6 @@ on the web.
 - [Input](docs/components/input.md)
 - [Select](docs/components/select.md)
 - [Markdown](docs/components/markdown.md)
+- [Snackbar](docs/components/snackbar.md)
+- [Toast](docs/components/toast.md)
 - [Decision log](docs/decisions.md)

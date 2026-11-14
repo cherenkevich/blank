@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ToastViewport } from './components/Toast/Toast'
 import TokenCatalog from './TokenCatalog'
 import './App.css'
 
@@ -30,6 +31,7 @@ export default function App({ previewTheme }: { previewTheme?: 'light' | 'dark' 
 
         <TokenCatalog theme={theme} />
       </main>
+      <ToastViewport />
     </div>
   )
 }

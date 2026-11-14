@@ -1,0 +1,68 @@
+import { Toaster } from 'sonner'
+import { GhostButton } from '../GhostButton/GhostButton'
+import { Icon } from '../Icon/Icon'
+import type { IconName } from '../Icon/Icon'
+import { Snackbar } from '../Snackbar/Snackbar'
+import './Toast.css'
+
+const statusIcons = {
+  info: 'circle-info',
+  success: 'check-circle-2',
+  warning: 'exclamation-triangle',
+  error: 'exclamation-circle',
+} satisfies Record<string, IconName>
+
+export type ToastOptions = {
+  title: string
+  description?: string
+  tone?: 'neutral' | keyof typeof statusIcons
+  action?: { label: string; onClick: () => void }
+  duration?: number
+  layout?: 'vertical' | 'hug'
+}
+
+export function Toast({ title, description, tone = 'neutral', action, layout = 'vertical', onDismiss }: Omit<ToastOptions, 'duration'> & { onDismiss: () => void }) {
+  return (
+    <Snackbar
+      className="blank-toast"
+      fit="relaxed"
+      layout={layout}
+      title={title}
+      description={description}
+      leading={tone !== 'neutral' && (
+        <Icon name={statusIcons[tone]} variant="stroke" />
+      )}
+      cornerAction={!action && (
+        <Icon name="cross-medium" variant="stroke" className="blank-toast__dismiss blank-touch-target" aria-label="Dismiss notification" onClick={onDismiss} />
+      )}
+      actions={action && (
+        <GhostButton
+          className="blank-touch-target"
+          label={action.label}
+          hasChevron={false}
+          onClick={() => {
+            action.onClick()
+            onDismiss()
+          }}
+        />
+      )}
+    />
+  )
+}
+
+export function ToastViewport() {
+  return (
+    <div data-theme="dark">
+      <Toaster
+        className="blank-toast-viewport"
+        position="bottom-right"
+        offset="var(--blank-spacing-24)"
+        mobileOffset={{
+          left: 'var(--blank-spacing-16)',
+          right: 'var(--blank-spacing-16)',
+          bottom: 'calc(var(--blank-spacing-16) + env(safe-area-inset-bottom, 0px))',
+        }}
+      />
+    </div>
+  )
+}

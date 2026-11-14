@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef, MouseEventHandler } from 'react'
 import type catalog from './catalog.json'
 import { defaultIconStrokeWidth, getIconUrl, loadStrokeSource } from './iconAssets'
 import './Icon.css'
+import '../touch-target.css'
 
 export type IconName = keyof typeof catalog
 export type IconVariant = 'fill' | 'stroke'
@@ -10,13 +11,14 @@ export type IconVariant = 'fill' | 'stroke'
 type IconAction = Pick<ComponentPropsWithoutRef<'button'>, 'aria-expanded' | 'aria-controls' | 'disabled' | 'onPointerDown'> & {
   onClick: MouseEventHandler<HTMLButtonElement>
   'aria-label': string
+  className?: string
 }
 
 export type IconProps = {
   name: IconName
   variant: IconVariant
   strokeWidth?: number
-} & (IconAction | { onClick?: never })
+} & (IconAction | { onClick?: never; className?: never })
 
 export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth, ...action }: IconProps) {
   const url = getIconUrl({ name, variant })
@@ -40,7 +42,8 @@ export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth, ...a
   }, [source, strokeWidth, url])
 
   const artwork = <span className="blank-icon" aria-hidden="true" style={{ maskImage: `url("${maskUrl}")` }} />
-  return action.onClick
-    ? <button {...action} type="button" className="blank-icon-action">{artwork}</button>
+  const { className, ...buttonProps } = action
+  return buttonProps.onClick
+    ? <button {...buttonProps} type="button" className={className ? `blank-icon-action ${className}` : 'blank-icon-action'}>{artwork}</button>
     : artwork
 }

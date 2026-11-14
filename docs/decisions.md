@@ -71,3 +71,16 @@ The group owns overlap, stacking, and overflow, so the same preview works
 in the List Item trail and on its own. Reusing Avatar keeps photo fallback,
 shape, and typography consistent. Reserve the third slot for the count when
 the full group exceeds three people so the preview keeps the same width.
+
+## Use Sonner for Toast behavior
+
+Use Sonner's custom rendering API for transient notifications. Sonner handles
+the stack, timers, swipe dismissal, and announcements. Blank owns the card
+markup through Snackbar. A contextual hint can use the same surface, with
+placement and interaction handled by its caller.
+
+## Keep Snackbar action placement consistent
+
+Hug keeps actions after the body and sizes the card to its content.
+All layouts use the same Ghost Button insets. Horizontal and Hug reserve space
+between the body and actions so the button stays clear of the text. Vertical uses a fixed gap above the action row.

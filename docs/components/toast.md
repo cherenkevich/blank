@@ -1,0 +1,28 @@
+# Toast
+
+Mount one `ToastViewport` inside the app's theme root. Use `showToast` from
+`src/components/Toast/notifications` to show a transient notification. It returns an ID
+that can be passed to `dismissToast`.
+
+Toast renders a Snackbar with Relaxed fit and defaults to vertical layout.
+It shows either an action or a close button. The 24 px close button aligns
+with the first text line in the upper-right corner. On coarse pointers its
+48 px tap target does not affect card height.
+Toast uses Blank’s Dark palette in both page themes. Info, success, warning, and error use
+different icons with the same Secondary content color. Give each notification a title that conveys
+its status in text. An optional description provides context. Toasts with an
+action stay open by default. Activating the action or the close button dismisses
+the toast.
+
+Sonner places regular toasts at the bottom right and inline toasts at the
+bottom center. It manages timers and gestures and
+announces new notifications in a polite live region. Use Alt+T to focus and
+expand the stack from the keyboard. A collapsed back card shows only its
+surface. The second and third cards use 80% and 60% opacity while collapsed.
+Its handle and controls stay out of the Tab order until expanded.
+Toasts beyond Sonner’s visible limit stay hidden from keyboard navigation.
+
+The Storybook Variants story randomizes the title, description, icon, and
+choice of action or close button for either trigger. Show an inline toast uses the Hug
+layout with content-sized width and a viewport limit.
+Toggle Dark mode while a toast is open to compare the stack against both page backgrounds.

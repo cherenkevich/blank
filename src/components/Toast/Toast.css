@@ -1,0 +1,62 @@
+.blank-toast-viewport > [data-sonner-toast] {
+  width: var(--width);
+}
+
+.blank-toast-viewport > [data-sonner-toast]:focus-visible {
+  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline-offset: var(--blank-spacing-2);
+}
+
+/* Sonner keeps every toast mounted, including those outside the visible stack. */
+.blank-toast-viewport > [data-sonner-toast]:is([data-visible='false'], [data-expanded='false'][data-front='false']) {
+  visibility: hidden;
+}
+
+/* Paint the back cards without exposing their handles or contents to Tab. */
+.blank-toast-viewport > [data-sonner-toast][data-visible='true'][data-expanded='false'][data-front='false'] .blank-toast {
+  visibility: visible;
+  block-size: 100%;
+}
+
+.blank-toast-viewport > [data-sonner-toast][data-mounted='true'][data-removed='false'][data-visible='true'][data-expanded='false'][data-front='false'] {
+  opacity: var(--blank-opacity-80);
+}
+
+.blank-toast-viewport > [data-sonner-toast][data-mounted='true'][data-removed='false'][data-visible='true'][data-expanded='false'][data-index='2'] {
+  opacity: var(--blank-opacity-60);
+}
+
+.blank-toast-viewport > [data-sonner-toast][data-expanded='false'][data-front='false'] .blank-toast > * {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .blank-toast-viewport[data-sonner-toaster]:is([data-x-position='right'], [data-x-position='center']) {
+    left: var(--mobile-offset-left);
+    right: var(--mobile-offset-right);
+    bottom: var(--mobile-offset-bottom);
+    width: auto;
+  }
+
+  .blank-toast-viewport[data-sonner-toaster] > [data-sonner-toast] {
+    width: 100%;
+  }
+}
+
+.blank-toast-viewport > [data-sonner-toast]:has(.blank-toast[data-layout='hug']) {
+  width: fit-content;
+  max-width: 100%;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.blank-snackbar.blank-toast[data-layout='vertical'] {
+  inline-size: 100%;
+}
+
+.blank-toast .blank-toast__dismiss {
+  color: var(--blank-color-content-secondary);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

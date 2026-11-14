@@ -24,6 +24,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.blank-icon-action > .blank-icon {
+  pointer-events: none;
+}
+
 .blank-icon-action:enabled:active > .blank-icon,
 .blank-icon-action:disabled > .blank-icon {
   opacity: var(--blank-opacity-60);
