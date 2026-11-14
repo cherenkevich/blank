@@ -3,6 +3,8 @@
 Checkbox controls an independent choice. For partial group selection, use
 `indeterminate` and derive it from the child values. The parent owns the
 selection logic. The component applies the native indeterminate state.
+In Storybook, activating the Mixed example selects it. Subsequent
+activations toggle between checked and unchecked.
 
 The visible square is 20 px inside a 24 px control area. Its corners use
 Radius/XS (6 px) and the shared superellipse curve. The unchecked outline
