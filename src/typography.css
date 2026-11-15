@@ -3,7 +3,12 @@
 }
 
 :where(a:any-link) {
+  -webkit-tap-highlight-color: transparent;
   text-decoration-line: underline;
   text-decoration-thickness: 0.5px;
   text-underline-offset: 0.25em;
+}
+
+:where(a:any-link:active) {
+  opacity: var(--blank-opacity-70);
 }

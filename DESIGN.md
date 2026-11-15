@@ -36,6 +36,7 @@ on the web.
 - Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
   whitespace settings. Textarea and Snackbar use `text-wrap-style: auto`.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.
+  Disable their native tap highlight and use 70% opacity while pressed.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
   details available for inspection.
