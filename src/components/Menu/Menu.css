@@ -54,7 +54,7 @@
 }
 
 .blank-menu:has(> .blank-list-item > .blank-list-item__lead) > .blank-list-item {
-  grid-template-columns: calc(var(--menu-lead-size, var(--blank-spacing-24)) + var(--blank-spacing-12)) minmax(0, 1fr) auto auto;
+  --list-item-lead-width: calc(var(--menu-lead-size, var(--blank-spacing-24)) + var(--blank-spacing-12));
 }
 
 .blank-menu:has(> .blank-list-item > .blank-list-item__lead > .blank-avatar) {

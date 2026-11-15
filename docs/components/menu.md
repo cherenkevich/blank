@@ -9,7 +9,9 @@ Body M Emphasis in both layouts.
 Compose it with Menu Item and Menu Separator. Menu Item uses [List Item](list-item.md)
 with Default text density, the existing vertical row padding, and a 16 px inline inset. It accepts
 a label, optional secondary text, and either a leading icon or a 40 px Avatar. Use either a shortcut in the end
-column or a chevron shifted 8 px toward the inline end. The widest leading asset sets the leading column width for all rows in the menu. Menu Separator uses
+column or a chevron shifted 8 px toward the inline end. The widest leading
+asset sets the first List Item grid column for all rows, including rows
+without a leading asset. Menu Separator uses
 [Separator](separator.md) across the full width of the menu, centered in an 8 px band between groups.
 Adjacent items within a group have a 4 px gap.
 Menu applies 50% opacity to the separator.

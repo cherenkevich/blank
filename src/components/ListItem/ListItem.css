@@ -7,7 +7,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-columns: var(--list-item-lead-width, auto) auto minmax(0, 1fr) auto auto;
   grid-template-areas: "lead second-lead body trail chevron";
   align-items: var(--list-item-align);
   padding: var(--blank-spacing-12) var(--list-item-inline-padding);
