@@ -93,6 +93,8 @@ on the web.
   leading icon. Use 0 px below top slot text and 2 px below a top badge or
   indicator. Use 6 px above bottom slot text or a Ghost Button and 8 px
   above a bottom badge or indicator.
+- In List Item secondary and bottom slot text, match the leading icon
+  to the text color and center it on the first line.
 - Use Snackbar for the shared informational surface. Apply elevation in the
   context that needs it. Toast distinguishes stacked cards with a 0.5 px
   static white outline at 10% opacity. Use Content Tertiary for
@@ -109,6 +111,8 @@ on the web.
 
 - Use 24 × 24 px as the base size for interface icons. Use 48 × 48 px when
   an icon serves as an illustration, such as in an empty state.
+- Pair Body S text with a 16 × 16 px icon by default. Use the documented
+  icon size for controls with their own sizing rules.
 - Next to text, use the line height as the starting size for the icon.
   Keep the icon within that height. A 16 px text style with a 24 px line
   height pairs with a 24 px icon.

@@ -9,6 +9,8 @@ the same text fields and aligns to the inline end. Pass `indicator` with
 in either column.
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
+Pass a decorative `secondaryIcon` to place it before secondary text in
+either column. It measures 16 × 16 px and inherits the text color.
 
 Choose at most one slot for the main text column. `topSlot` appears above the
 primary and secondary text and accepts an Accent eyebrow as a string, a
@@ -16,7 +18,8 @@ primary and secondary text and accepts an Accent eyebrow as a string, a
 uses 1 px letter spacing.
 `bottomSlot` appears below both text lines and accepts Body S text, a
 Badge, an Indicator, or a [Ghost Button](ghost-button.md). Pass a decorative
-`bottomSlotIcon` to place it before plain text. For a bottom Ghost Button,
+`bottomSlotIcon` to place a 16 × 16 px icon before plain text in the text
+color. For a bottom Ghost Button,
 use size M, set `hasChevron={false}`, and pass an optional `leadingIcon`.
 The bottom button owns its hit area, including when a row action is present.
 Use Badge L (32 px) with the default tone or Indicator M (20 px) with

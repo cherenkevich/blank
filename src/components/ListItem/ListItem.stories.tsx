@@ -263,6 +263,21 @@ function Examples() {
         separator
       />
       <ListItem
+        primary="Cloud backup"
+        secondary="Backups run automatically"
+        lead={<IconView name="cloud-check" color="blue" />}
+        bottomSlot="Synced just now"
+        bottomSlotIcon={<Icon name="clock" variant="stroke" />}
+        separator
+      />
+      <ListItem
+        primary="Shared folder"
+        secondary="Updated just now"
+        secondaryIcon={<Icon name="clock" variant="stroke" />}
+        lead={<IconView name="folder-1" color="blue" />}
+        separator
+      />
+      <ListItem
         primary="Account"
         primaryIcon={verificationBadge}
         secondary={showAccount ? 'Personal account' : undefined}

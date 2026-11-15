@@ -12,6 +12,7 @@ type TextColumn = {
   primaryIcon?: ReactNode
   indicator?: IndicatorProps
   secondary?: string
+  secondaryIcon?: ReactNode
   secondaryFirst?: boolean
 }
 
@@ -37,7 +38,16 @@ export type ListItemProps = TextColumn & BodySlots & {
   separator?: boolean | SeparatorVariant
 }
 
-function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, topSlot, bottomSlot, bottomSlotIcon, id, end }: TextColumn & BodySlots & {
+function SupportingText({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
+  return (
+    <span className="blank-list-item__secondary">
+      {icon && <span className="blank-list-item__secondary-icon" aria-hidden="true">{icon}</span>}
+      {children}
+    </span>
+  )
+}
+
+function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, topSlot, bottomSlot, bottomSlotIcon, id, end }: TextColumn & BodySlots & {
   id?: string
   end?: boolean
 }) {
@@ -48,7 +58,7 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, to
       {indicator && <Indicator {...indicator} />}
     </span>
   )
-  const detail = secondary && <span className="blank-list-item__secondary">{secondary}</span>
+  const detail = secondary && <SupportingText icon={secondaryIcon}>{secondary}</SupportingText>
   const hasTopSlot = Boolean(topSlot) || topSlot === 0
   const hasTopText = typeof topSlot === 'string' || typeof topSlot === 'number'
   const hasBottomText = typeof bottomSlot === 'string' || typeof bottomSlot === 'number'
@@ -65,10 +75,7 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, to
       {!secondaryFirst && detail}
       {!hasTopSlot && (bottomSlot || bottomSlot === 0) && (
         <div className="blank-list-item__slot blank-list-item__bottom">
-          {hasBottomText && bottomSlotIcon && (
-            <span className="blank-list-item__bottom-icon" aria-hidden="true">{bottomSlotIcon}</span>
-          )}
-          {hasBottomText ? <span className="blank-list-item__secondary">{bottomSlot}</span> : bottomSlot}
+          {hasBottomText ? <SupportingText icon={bottomSlotIcon}>{bottomSlot}</SupportingText> : bottomSlot}
         </div>
       )}
     </div>
@@ -87,7 +94,7 @@ function endPress(event: PointerEvent<HTMLElement>) {
 }
 
 export function ListItem({
-  primary, primaryIcon, indicator, secondary, secondaryFirst, end, edgeToEdge = false,
+  primary, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, end, edgeToEdge = false,
   lead, secondLead, trail, layout = 'compact', action, renderAction,
   hasChevron = action?.href !== undefined || action?.onClick !== undefined,
   separator = false,
@@ -121,6 +128,7 @@ export function ListItem({
           primaryIcon={primaryIcon}
           indicator={indicator}
           secondary={secondary}
+          secondaryIcon={secondaryIcon}
           secondaryFirst={secondaryFirst}
           {...slots}
         />
