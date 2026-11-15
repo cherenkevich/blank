@@ -8,7 +8,6 @@ import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import catalog from '../Icon/catalog.json'
 import photo from '../Avatar/portraits/portrait-01.jpg'
-import photoXS from './fixtures/xs-photo.png'
 
 const meta = {
   title: 'Blank/Components/Badge',
@@ -121,7 +120,7 @@ function Examples() {
           {rows.map(({ size, contentIconName }) => {
             const contentIcon = contentIconName && <Icon name={contentIconName} variant="stroke" />
             const avatar = tone === 'light'
-              ? { name: 'Alex Carter', src: size === 'xs' ? photoXS : photo, decorative: true }
+              ? { name: 'Alex Carter', src: photo, decorative: true }
               : undefined
             return (
               <div key={size} style={rowLayout}>
