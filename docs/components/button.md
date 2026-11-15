@@ -32,8 +32,9 @@ Text buttons offset each icon toward the outside edge by 1 px in XS,
 Pass `indicator={{ kind: 'dot', label: 'New updates' }}` for a red status dot
 or `indicator={{ kind: 'count', value: 3, label: '3 unread' }}` for a count.
 The red Attention indicator sits on the upper trailing corner of either
-button form. Status dots default to XS (6 px). Pass `size: 'xs-large'`
-for a 12 px status dot. Counts render as 6 px dots in Button XS and S,
+button form. Text buttons use a 6 px dot in XS and a 12 px dot in S, M, and L.
+Icon-only buttons default to a 6 px status dot. Set the dot's
+`size` explicitly to override the default. Counts render as 6 px dots in Button XS and S,
 as 18 px text markers in M, and as 20 px text markers in L.
 The button announces the count through its accessible description.
 

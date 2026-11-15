@@ -46,7 +46,7 @@ function Examples() {
 
   return (
     <>
-      <div style={{ display: 'grid', justifyItems: 'center', gap: 'var(--blank-spacing-8)' }}>
+      <div style={{ display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-8)' }}>
         <Button size="s" variant="secondary" label="Show a toast" onClick={() => notify('vertical')} />
         <Button size="s" variant="secondary" label="Show an inline toast" onClick={() => notify('hug')} />
       </div>

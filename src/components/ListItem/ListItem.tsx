@@ -1,10 +1,11 @@
 import { useId } from 'react'
-import type { ComponentProps, PointerEvent, ReactElement, ReactNode } from 'react'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { NavigationChevron } from '../Icon/NavigationChevron'
 import { Badge } from '../Badge/Badge'
 import type { BadgeMarkerProps } from '../Badge/Badge'
 import { Separator } from '../Separator/Separator'
 import type { SeparatorVariant } from '../Separator/Separator'
+import { pressFeedback } from '../press-feedback'
 import './ListItem.css'
 
 type TextColumn = {
@@ -33,6 +34,8 @@ export type ListItemProps = TextColumn & BodySlots & {
   trail?: ReactNode
   layout?: 'default' | 'compact' | 'regular'
   action?: RowAction
+  className?: string
+  render?: (element: ReactElement<ComponentProps<'div'>>) => ReactNode
   renderAction?: (button: ReactElement<ComponentProps<'button'>>) => ReactNode
   hasChevron?: boolean
   separator?: boolean | SeparatorVariant
@@ -82,20 +85,9 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, sec
   )
 }
 
-function startPress(event: PointerEvent<HTMLElement>) {
-  if (!event.isPrimary || event.button !== 0) return
-  const surface = event.currentTarget
-  if (surface instanceof HTMLLabelElement && surface.control?.matches(':disabled')) return
-  surface.dataset.pressed = 'true'
-}
-
-function endPress(event: PointerEvent<HTMLElement>) {
-  if (event.isPrimary) delete event.currentTarget.dataset.pressed
-}
-
 export function ListItem({
   primary, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, end, edgeToEdge = false,
-  lead, secondLead, trail, layout = 'compact', action, renderAction,
+  lead, secondLead, trail, layout = 'compact', action, className, render, renderAction,
   hasChevron = action?.href !== undefined || action?.onClick !== undefined,
   separator = false,
   ...slots
@@ -103,19 +95,15 @@ export function ListItem({
   const titleId = useId()
   const surface = {
     className: 'blank-list-item__action',
-    onPointerDown: startPress,
-    onPointerUp: endPress,
-    onPointerCancel: endPress,
-    onPointerLeave: endPress,
-    onLostPointerCapture: endPress,
+    ...pressFeedback,
   }
 
   const button = action?.onClick && (
     <button {...surface} aria-labelledby={titleId} type="button" onClick={action.onClick} />
   )
 
-  return (
-    <div className="blank-list-item" data-layout={layout} data-edge-to-edge={edgeToEdge || undefined} data-action={action ? true : undefined}>
+  const row = (
+    <div className={className ? `blank-list-item ${className}` : 'blank-list-item'} data-layout={layout} data-edge-to-edge={edgeToEdge || undefined} data-action={action ? true : undefined}>
       {action?.href !== undefined && <a {...surface} aria-labelledby={titleId} href={action.href} />}
       {button && (renderAction ? renderAction(button) : button)}
       {action?.controlId && <label {...surface} htmlFor={action.controlId} />}
@@ -146,4 +134,6 @@ export function ListItem({
       )}
     </div>
   )
+
+  return render ? render(row) : row
 }

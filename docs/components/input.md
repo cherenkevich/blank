@@ -80,6 +80,14 @@ Content Tertiary in a reserved row below the editable text, with the same
 trailing inset as a static suffix in the matching Input size. The `rows` prop
 counts editable rows.
 
+## Suggestions
+
+The city search example composes Input with [Menu](menu.md). Base UI
+Combobox supplies the listbox, filtering, and selection. Clicking or typing
+opens the list and arrows move the highlight without moving focus out of
+Input. Enter or a tap applies the highlighted or tapped city, and Escape
+dismisses the list. Use MenuItem's end column for supporting details.
+
 ## Regression check
 
 With Storybook running, use Node 24 and a local Chromium or Chrome executable.

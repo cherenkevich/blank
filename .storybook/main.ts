@@ -7,6 +7,7 @@ const legacyStoryRedirect = `<script>
     const aliases = new Map([
       ['blank-components-list-subheading--variants', 'blank-components-section-header--variants'],
       ['blank-components-indicator--variants', 'blank-components-badge--variants'],
+      ['blank-components-suggest--variants', 'blank-components-input--variants'],
     ])
     const storyPath = url.searchParams.get('path')
     const pathAlias = storyPath?.startsWith('/story/') && aliases.get(storyPath.slice(7))

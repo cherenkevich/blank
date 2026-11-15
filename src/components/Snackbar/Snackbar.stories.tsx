@@ -32,7 +32,7 @@ function Examples() {
   return (
     <div className="blank-snackbar-demo" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
       {layouts.map(layout => (
-        <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', gap: 'var(--blank-spacing-12)' }}>
+        <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: 'var(--blank-spacing-12)' }}>
           {combinations.flatMap(({ icon, action, description }) => (action ? [false] : [false, true]).map(dismissible => {
             const id = `${layout}-${icon}-${action}-${description}-${dismissible}`
             if (dismissed.includes(id)) return null

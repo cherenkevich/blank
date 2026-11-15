@@ -1,14 +1,9 @@
 .blank-flag-catalog {
-  display: grid;
-  gap: var(--blank-spacing-24);
-  max-inline-size: 72rem;
-  margin-inline: auto;
-  padding-block: var(--blank-spacing-64) var(--blank-spacing-24);
+  padding-block-end: var(--blank-spacing-24);
 }
 
-.blank-flag-catalog h2 {
-  margin: 0 0 var(--blank-spacing-12);
-  font-size: var(--blank-typography-body-m-font-size);
+.blank-flag-catalog .blank-section-header {
+  padding-inline: 0;
 }
 
 .blank-flag-catalog__grid {

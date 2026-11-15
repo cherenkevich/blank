@@ -8,7 +8,8 @@ Tabs default to size M with Body M Emphasis, a 40 px minimum height, and
 16 px inline padding. Size S uses Body S Emphasis, a 32 px minimum height,
 and 12 px inline padding. Both scroll in a single row without a visible
 scrollbar, with 24 px of padding at each end of the row. The Storybook
-scroll area reaches both edges of the preview.
+scroll area reaches both edges of the preview. Both demo sizes start
+at the same inset as the Page Header title.
 Neighboring tabs
 overlap by 4 px in S and 6 px in M. The active pill uses Active Neutral
 Secondary. Tabs and the active pill use Radius/Full with shared corner

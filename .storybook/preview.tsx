@@ -5,7 +5,8 @@ import '../src/tokens/shadows.css'
 import '../src/typography.css'
 import type { Preview } from '@storybook/react-vite'
 import { useGlobals } from 'storybook/preview-api'
-import { ThemeToggle } from './ThemeToggle'
+import { ComponentPageHeader } from './ComponentPageHeader'
+import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
 
 const preview: Preview = {
@@ -16,18 +17,29 @@ const preview: Preview = {
   decorators: [
     (Story, { title, parameters }) => {
       const [globals, updateGlobals] = useGlobals()
+      const dark = globals.blankTheme === 'dark'
+      const onThemeChange = (next: boolean) => updateGlobals({ blankTheme: next ? 'dark' : 'light' })
+      const componentPrefix = 'Blank/Components/'
+      const componentName = title.startsWith(componentPrefix) ? title.slice(componentPrefix.length) : undefined
+
       return (
-        <>
-          <ThemeToggle
-            dark={globals.blankTheme === 'dark'}
-            onChange={dark => updateGlobals({ blankTheme: dark ? 'dark' : 'light' })}
-          />
-          {title.startsWith('Blank/Components/') ? (
-            <div data-component-demo={parameters.componentDemoPadding ?? 'default'}>
+        <PreviewTheme dark={dark}>
+          {componentName ? (
+            <>
+              <ComponentPageHeader name={componentName} dark={dark} onThemeChange={onThemeChange} />
+              <main data-component-demo={parameters.componentDemoPadding ?? 'default'}>
+                <Story />
+              </main>
+            </>
+          ) : (
+            <>
+              <div className="blank-preview-theme">
+                <ThemeButton dark={dark} onChange={onThemeChange} />
+              </div>
               <Story />
-            </div>
-          ) : <Story />}
-        </>
+            </>
+          )}
+        </PreviewTheme>
       )
     },
   ],

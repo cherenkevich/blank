@@ -53,14 +53,14 @@ on the web.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - Give each component one Storybook story named Variants. Group its sizes, states, and
-  representative combinations in compact matrices or sections. Use the
-  shared Dark mode Toggle in the upper-right corner to check both themes.
+  representative combinations in compact matrices or sections. Use the theme
+  button in the Page Header toolbar to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
-- Center Storybook component demos horizontally and cap their container at
-  512 px. Give them 24 px of page padding on each side.
-  List Item and Separator use their own horizontal spacing and have zero
-  page padding on the sides. The Tabs demo uses the full preview width
-  for horizontal scrolling.
+- Introduce each component demo with a Page Header that names and describes
+  the component and links back to Welcome. Stack the example beneath it.
+  Center the demo column, cap its content at 512 px, and align examples to
+  the column's start. Use 24 px side insets. List Item and Separator use their
+  own horizontal spacing. Tabs and Image may use the full preview width.
 
 - Use the 6 px XS Badge dot for compact status across components. Choose
   XS Large (12 px) explicitly where the status needs more prominence.
@@ -83,11 +83,21 @@ on the web.
 - Use 24 px Avatars in the List Item trail to show up to three overlapping items.
   Stack later items above earlier ones. Give each item an outline and use
   an opaque background for the overflow count.
+- Compose Input with Menu for searchable choices. Keep focus in Input
+  while arrow keys move through the listbox. Apply a choice on Enter or touch.
 - Use Select in the List Item trail for an independent choice of value.
 - When a Select has a decorative leading image, include it in the selector’s
   tap target and match its size to the chevron.
 - Use a 24 px navigation chevron for List Item row actions. Place the
   chevron slot directly after the trail when both are present.
+- Give Menu rows 8 px of block padding and 12 px of inline padding.
+- In a Menu with leading assets, reserve an icon-sized lead for rows with
+  or without an icon. Give avatar rows a lead sized to the avatar.
+- Align Menu popups to the trigger's inline-start edge when there is room.
+  Use the inline-end edges when the start alignment would overflow.
+  Use the dark theme on Menu surfaces. Prefer opening a horizontal Toolbar
+  above its trigger and its overflow menu above the Toolbar. Align the
+  overflow menu to the Toolbar's outer inline-end edge.
 - List Item supports two optional leading slots before the text. Use a
   12 px gap after each occupied slot.
 - Use at most one of the top and bottom slots in a List Item.
@@ -114,8 +124,15 @@ on the web.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
+- Use Page Header for the primary title of a screen. Default to a native
+  `h1` and choose the visual heading size independently. Place optional
+  navigation and actions above the title and optional description below.
+  Use a background-bearing Button for toolbar controls. Place end actions
+  only when there is a start action. Keep the static Badge inline at the end
+  of the title and use Badge XL alongside Heading L.
 - Use Section Header to introduce a section of content. In lists, align its
-  text and divider to the baseline list inset. Place optional static accessories 8 px
+  text and divider to the baseline list inset. Omit the divider when the
+  content beneath already forms a distinct group. Place optional static accessories 8 px
   from the heading label and align them to the first line. Use at most one
   Icon and one full label Badge per heading. Place an optional action at the inline end,
   outside the heading element and aligned to its first line.
@@ -203,6 +220,7 @@ on the web.
 - [IconView](docs/components/icon-view.md)
 - [Flag](docs/components/flag.md)
 - [List Item](docs/components/list-item.md)
+- [Page Header](docs/components/page-header.md)
 - [Section Header](docs/components/section-header.md)
 - [Menu](docs/components/menu.md)
 - [Image](docs/components/image.md)

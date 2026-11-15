@@ -44,19 +44,20 @@ function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeLabel
   )
 }
 
-const sizes = ['l', 'm', 's', 'xs'] as const
+const sizes = ['xl', 'l', 'm', 's', 'xs'] as const
 const tones = ['default', 'light', 'inverted', 'always-inverted'] as const
 const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
-const rowLayout = { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
+const rowLayout = { display: 'flex', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
 const markerTones = ['attention', 'action-primary', 'neutral-primary', 'positive'] as const
 const dotSizes = ['m', 's', 'xs-large', 'xs'] as const
 const markerGrid = {
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-  placeItems: 'center',
+  alignItems: 'center',
+  justifyItems: 'start',
   gap: 'var(--blank-spacing-12) var(--blank-spacing-8)',
-  padding: 'var(--blank-spacing-12)',
+  paddingBlock: 'var(--blank-spacing-12)',
 } as const
 
 function MarkerExamples() {

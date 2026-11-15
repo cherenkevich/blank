@@ -16,6 +16,7 @@
   --badge-ink: var(--blank-color-content-primary);
   --badge-font-size: var(--blank-typography-body-s-font-size);
   --badge-line-height: var(--blank-typography-body-s-line-height);
+  --badge-weight: var(--blank-typography-body-s-font-weight-emphasis);
   --blank-badge-marker-backing: var(--badge-surface);
 
   box-sizing: border-box;
@@ -32,12 +33,12 @@
   color: var(--badge-ink);
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--badge-font-size);
-  font-weight: var(--blank-typography-body-s-font-weight-emphasis);
+  font-weight: var(--badge-weight);
   line-height: var(--badge-line-height);
   vertical-align: middle;
 }
 
-.blank-badge[data-size='l'] {
+.blank-badge:is([data-size='l'], [data-size='xl']) {
   --badge-label-extra-gap: var(--blank-spacing-1);
   --badge-icon-gap: var(--blank-spacing-4);
   --badge-label-gap: var(--blank-spacing-6);
@@ -47,6 +48,19 @@
   --badge-padding: var(--blank-spacing-12);
   --badge-font-size: var(--blank-typography-body-m-font-size);
   --badge-line-height: var(--blank-typography-body-m-line-height);
+}
+
+.blank-badge[data-size='xl'] {
+  --badge-height: calc(var(--blank-spacing-32) + var(--blank-spacing-4));
+  --badge-avatar-size: var(--blank-spacing-24);
+  --badge-icon-size: var(--blank-spacing-20);
+  --badge-padding: calc(var(--blank-spacing-12) + var(--blank-spacing-2));
+  --badge-font-size: var(--blank-typography-body-l-font-size);
+  --badge-line-height: var(--blank-typography-body-l-line-height);
+  --badge-weight: var(--blank-typography-body-l-font-weight-emphasis);
+
+  min-block-size: var(--badge-height);
+  block-size: auto;
 }
 
 .blank-badge[data-size='s'] {
@@ -113,7 +127,7 @@
 }
 
 .blank-badge:is([data-size='m'], [data-size='s']):has(> .blank-badge__marker:last-child),
-.blank-badge[data-size='l']:has(> .blank-badge__marker:last-child > [data-kind='text']) {
+.blank-badge:is([data-size='l'], [data-size='xl']):has(> .blank-badge__marker:last-child > [data-kind='text']) {
   padding-inline-end: calc((var(--badge-height) - var(--badge-marker-size)) / 2 + var(--blank-spacing-1));
 }
 
@@ -132,8 +146,13 @@
   --avatar-initials-size: 3.6px;
 }
 
-.blank-badge:has(> .blank-badge__marker > [data-size='s'][data-kind='text']) {
+.blank-badge:not([data-size='s']):has(> .blank-badge__marker > [data-size='s'][data-kind='text']) {
   --badge-marker-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
+}
+
+.blank-badge[data-size='s'] > .blank-badge__marker > .blank-badge-marker[data-size='s'][data-kind='text'] {
+  padding-block: 0;
+  padding-inline: var(--blank-spacing-4);
 }
 
 .blank-badge:has(> .blank-badge__marker > [data-size='m']) {

@@ -1,6 +1,6 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { cloneElement, createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
+import type { ComponentPropsWithRef, ReactNode, RefObject } from 'react'
 import { Avatar } from '../Avatar/Avatar'
 import { Button } from '../Button/Button'
 import type { ButtonProps } from '../Button/Button'
@@ -8,10 +8,12 @@ import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import type { BadgeMarkerProps } from '../Badge/Badge'
 import { ListItem } from '../ListItem/ListItem'
+import type { ListItemProps } from '../ListItem/ListItem'
+import { pressFeedback } from '../press-feedback'
 import { Separator } from '../Separator/Separator'
 import './Menu.css'
 
-const PopupContext = createContext(false)
+const PopupContext = createContext<RefObject<HTMLDivElement | null> | null>(null)
 
 export type MenuProps = {
   children: ReactNode
@@ -21,31 +23,48 @@ export type MenuItemProps = {
   label: string
   secondary?: string
   indicator?: BadgeMarkerProps
-  onClick?: () => void
 } & (
+  | { onClick?: () => void; render?: never }
+  | { onClick?: never; render: NonNullable<ListItemProps['render']> }
+) & (
   | { avatar: { src?: string }; icon?: never }
   | { avatar?: never; icon?: IconName }
 ) & (
-  | { shortcut: string; hasChevron?: false }
-  | { shortcut?: never; hasChevron?: boolean }
+  | { shortcut: string; shortcutIcon?: IconName; hasChevron?: false }
+  | { shortcut?: never; shortcutIcon?: never; hasChevron?: boolean }
 )
 
-export function Menu({ children }: MenuProps) {
-  return <div className="blank-menu">{children}</div>
+type MenuSurfaceProps = ComponentPropsWithRef<'div'> & {
+  popup?: boolean
+  scrollable?: boolean
 }
 
-export function MenuPopup({ children, side = 'bottom', horizontal = false }: MenuProps & { side?: BaseMenu.Positioner.Props['side']; horizontal?: boolean }) {
+export function Menu({ children, className, popup = false, scrollable = false, ...props }: MenuSurfaceProps) {
+  const classes = ['blank-menu', popup && 'blank-menu--popup', scrollable && 'blank-menu--scrollable', className]
+  return (
+    <div {...props} className={classes.filter(Boolean).join(' ')} data-theme="dark">
+      {scrollable ? <div className="blank-menu__scroller">{children}</div> : children}
+    </div>
+  )
+}
+
+export function MenuPopup({
+  children, horizontal = false, side = horizontal ? 'top' : 'bottom', align = 'start', anchor,
+}: MenuProps & Pick<BaseMenu.Positioner.Props, 'side' | 'align' | 'anchor'> & { horizontal?: boolean }) {
+  const popup = useRef<HTMLDivElement>(null)
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner
         className="blank-menu-positioner"
+        anchor={anchor}
         side={side}
+        align={align}
         sideOffset={8}
         collisionPadding={8}
-        collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: horizontal ? 'none' : 'end' }}
+        collisionAvoidance={{ side: 'flip', align: 'flip', fallbackAxisSide: 'none' }}
       >
-        <BaseMenu.Popup className="blank-menu blank-menu--popup">
-          <PopupContext.Provider value>{children}</PopupContext.Provider>
+        <BaseMenu.Popup render={<Menu popup scrollable={!horizontal} ref={popup} />}>
+          <PopupContext.Provider value={popup}>{children}</PopupContext.Provider>
         </BaseMenu.Popup>
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -55,11 +74,12 @@ export function MenuPopup({ children, side = 'bottom', horizontal = false }: Men
 export const MenuRoot = BaseMenu.Root
 export const MenuTrigger = BaseMenu.Trigger
 
-export function MenuItem({ label, secondary, indicator, avatar, icon, shortcut, hasChevron = false, onClick }: MenuItemProps) {
+export function MenuItem({ label, secondary, indicator, avatar, icon, shortcut, shortcutIcon, hasChevron = false, onClick, render }: MenuItemProps) {
   const inPopup = useContext(PopupContext)
 
   return (
     <ListItem
+      className="blank-menu__item"
       layout="default"
       primary={label}
       secondary={secondary}
@@ -67,9 +87,13 @@ export function MenuItem({ label, secondary, indicator, avatar, icon, shortcut, 
       lead={avatar
         ? <Avatar name={label} src={avatar.src} size="xl" decorative />
         : icon && <Icon name={icon} variant="stroke" />}
-      end={shortcut ? { primary: shortcut } : undefined}
+      end={shortcut ? {
+        primary: shortcut,
+        primaryIcon: shortcutIcon && <Icon name={shortcutIcon} variant="stroke" />,
+      } : undefined}
       hasChevron={hasChevron && !shortcut}
       action={onClick ? { onClick } : undefined}
+      render={render && (row => render(cloneElement(row, pressFeedback)))}
       renderAction={inPopup ? button => (
         <BaseMenu.Item label={label} aria-description={indicator?.label} nativeButton render={button} />
       ) : undefined}
@@ -97,6 +121,7 @@ function ToolbarButton({ icon, ...props }: ToolbarAction) {
 }
 
 export function MenuToolbar({ actions, more }: { actions: readonly ToolbarAction[]; more: readonly ToolbarAction[] }) {
+  const toolbarPopup = useContext(PopupContext)
   const measure = useRef<HTMLDivElement>(null)
   const available = useRef<HTMLSpanElement>(null)
   const [visibleCount, setVisibleCount] = useState(0)
@@ -148,7 +173,7 @@ export function MenuToolbar({ actions, more }: { actions: readonly ToolbarAction
       ))}
       <BaseMenu.SubmenuRoot orientation="vertical">
         <BaseMenu.SubmenuTrigger nativeButton openOnHover={false} render={moreButton} />
-        <MenuPopup side="bottom">
+        <MenuPopup side="top" align="end" anchor={toolbarPopup ?? undefined}>
           {[...actions.slice(visibleCount), ...more].map(action => (
             <MenuItem
               key={action.label}

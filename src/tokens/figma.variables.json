@@ -4558,7 +4558,7 @@
           ],
           "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 48
+            "407:1": 44
           }
         },
         {
@@ -4621,7 +4621,7 @@
           ],
           "description": "Font size in px. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 32
+            "407:1": 30
           }
         },
         {
@@ -4633,7 +4633,7 @@
           ],
           "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 40
+            "407:1": 36
           }
         },
         {

@@ -40,7 +40,8 @@ export function Button({
 }: ButtonProps) {
   const iconOnly = label === undefined
   const indicatorId = useId()
-  const indicatorSize = indicator && indicator.kind !== 'dot' ? indicatorSizes[size] : indicator?.size ?? 'xs'
+  const dotSize = iconOnly || size === 'xs' ? 'xs' : 'xs-large'
+  const indicatorSize = indicator?.size ?? (indicator?.kind === 'dot' ? dotSize : indicatorSizes[size])
   const indicatorLabel = indicator?.label ?? (indicator && indicator.kind !== 'dot' ? String(indicator.value) : undefined)
   const description = indicatorLabel
     ? [props['aria-describedby'], indicatorId].filter(Boolean).join(' ')

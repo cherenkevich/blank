@@ -18,7 +18,9 @@ export const Variants: Story = {
     <div style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(2, auto)',
-      placeItems: 'center',
+      justifyContent: 'start',
+      alignItems: 'center',
+      justifyItems: 'start',
       gap: 'var(--blank-spacing-16)',
     }}>
       {(Object.keys(spinnerSizes) as SpinnerSize[]).flatMap(size => [

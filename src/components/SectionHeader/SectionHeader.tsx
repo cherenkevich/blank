@@ -22,6 +22,7 @@ export type SectionHeaderProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'
   as?: HeadingTag
   children: string
   action?: ReactNode
+  hasSeparator?: boolean
 } & SectionHeaderAccessories
 
 function SectionHeaderAccessory({ item }: { item: Accessory }) {
@@ -32,7 +33,9 @@ function SectionHeaderAccessory({ item }: { item: Accessory }) {
   )
 }
 
-export function SectionHeader({ as: Heading = 'h2', children, className, lead, trail, action, ...props }: SectionHeaderProps) {
+export function SectionHeader({
+  as: Heading = 'h2', children, className, lead, trail, action, hasSeparator = true, ...props
+}: SectionHeaderProps) {
   return (
     <div className="blank-section-header">
       <Heading {...props} className={className ? `blank-section-header__text ${className}` : 'blank-section-header__text'}>
@@ -41,7 +44,7 @@ export function SectionHeader({ as: Heading = 'h2', children, className, lead, t
         {trail && <SectionHeaderAccessory item={trail} />}
       </Heading>
       {action && <div className="blank-section-header__action">{action}</div>}
-      <Separator />
+      {hasSeparator && <Separator />}
     </div>
   )
 }

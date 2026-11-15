@@ -45,7 +45,8 @@ const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const matrixStyle = {
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(var(--blank-spacing-40), 1fr))',
-  placeItems: 'center',
+  alignItems: 'center',
+  justifyItems: 'start',
   gap: 'var(--blank-spacing-16)',
 } satisfies CSSProperties
 

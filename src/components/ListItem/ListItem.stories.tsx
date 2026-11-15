@@ -216,7 +216,7 @@ function Examples() {
   )
 
   return (
-    <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
+    <div>
       <SectionHeader>Featured examples</SectionHeader>
       <ListItem
         primary="Release notes"

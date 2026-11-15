@@ -10,7 +10,7 @@ import './Badge.css'
 export type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
 
 type BadgeAppearance = {
-  size?: 'xs' | 's' | 'm' | 'l'
+  size?: 'xs' | 's' | 'm' | 'l' | 'xl'
 } & (
   | { tone?: 'default' | 'light' | 'inverted' | 'always-inverted'; color?: never }
   | { tone: 'colored'; color: PaletteColor }
@@ -48,7 +48,7 @@ export function Badge(props: BadgeProps) {
   }
 }
 
-const markerSizes = { xs: 'xs', s: 's', m: 's', l: 'm' } as const
+const markerSizes = { xs: 'xs', s: 's', m: 's', l: 'm', xl: 'm' } as const
 
 function LabelBadge(props: BadgeLabelProps) {
   const size = props.size ?? 'm'
@@ -68,7 +68,7 @@ function LabelBadge(props: BadgeLabelProps) {
 
   const avatar = props.avatar && (
     <span className="blank-badge__avatar">
-      <Avatar {...props.avatar} size={size === 'l' ? 'm' : 's'} />
+      <Avatar {...props.avatar} size={size === 'l' || size === 'xl' ? 'm' : 's'} />
     </span>
   )
 

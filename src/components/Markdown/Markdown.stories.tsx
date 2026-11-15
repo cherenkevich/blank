@@ -29,7 +29,7 @@ export const Variants: Story = {
       </p>
 
       <h2 id="old-bridge">
-        At the old bridge, you hear the tram<br />
+        At the old bridge, you hear the tram
         before its headlights come around the bend
       </h2>
       <p>

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../Badge/Badge'
 import { Button } from '../Button/Button'
+import { Input } from '../Input/Input'
 import { Segments } from '../Segments/Segments'
 import type { Segment } from '../Segments/Segments'
 import { Icon } from './Icon'
@@ -98,10 +99,14 @@ function IconCatalog() {
           </label>
         ))}
       </div>
-      <div className="blank-icon-catalog__filters">
-        <input
+      <search className="blank-icon-catalog__filters" aria-label="Icon filters">
+        <Input
           aria-label="Search icons"
           type="search"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          leadingIcon={<Icon name="magnifying-glass" variant="stroke" />}
           placeholder={`Search ${formatCount.format(categoryMatches.length)} icons`}
           value={query}
           onChange={event => {
@@ -116,7 +121,7 @@ function IconCatalog() {
           layout="fill"
           onValueChange={value => setVariant(value === 'fill' ? 'fill' : 'stroke')}
         />
-      </div>
+      </search>
       <p className="blank-icon-catalog__status" role="status">{matches.length} icons</p>
       <ul className="blank-icon-catalog__grid">
         {matches.slice(page * pageSize, (page + 1) * pageSize).map(({ name, tooltip }) => (

@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Combobox } from '@base-ui/react/combobox'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../Badge/Badge'
 import { Flag } from '../Flag/Flag'
 import { Icon } from '../Icon/Icon'
+import { Menu, MenuItem } from '../Menu/Menu'
 import { Input } from './Input'
 import type { InputProps } from './Input'
 import './Input.stories.css'
@@ -126,12 +128,63 @@ function PhoneInput() {
   )
 }
 
+const cities = [
+  { value: 'prague', label: 'Prague', country: 'Czechia', distance: '0 km' },
+  { value: 'brno', label: 'Brno', country: 'Czechia', distance: '186 km' },
+  { value: 'bratislava', label: 'Bratislava', country: 'Slovakia', distance: '290 km' },
+  { value: 'vienna', label: 'Vienna', country: 'Austria', distance: '252 km' },
+  { value: 'paris', label: 'Paris', country: 'France', distance: '882 km' },
+  { value: 'prato', label: 'Prato', country: 'Italy', distance: '732 km' },
+  { value: 'lisbon', label: 'Lisbon', country: 'Portugal', distance: '2,244 km' },
+  { value: 'porto', label: 'Porto', country: 'Portugal', distance: '2,035 km' },
+]
+
+function CitySuggestions() {
+  return (
+    <Combobox.Root items={cities}>
+      <Combobox.InputGroup className="input-demo__city">
+        <Combobox.Input
+          aria-label="Destination city"
+          placeholder="Search cities"
+          render={<Input />}
+        />
+      </Combobox.InputGroup>
+      <Combobox.Portal>
+        <Combobox.Positioner
+          className="blank-menu-positioner"
+          side="bottom"
+          align="start"
+          sideOffset={8}
+          collisionPadding={8}
+          collisionAvoidance={{ side: 'flip', align: 'flip', fallbackAxisSide: 'none' }}
+        >
+          <Combobox.Popup render={<Menu popup scrollable className="input-demo__suggestions" />}>
+            <Combobox.Empty className="input-demo__suggestions-empty">No suggestions</Combobox.Empty>
+            <Combobox.List>
+              {(city: typeof cities[number], index) => (
+                <MenuItem
+                  key={city.value}
+                  label={city.label}
+                  secondary={city.country}
+                  icon="map-pin"
+                  shortcut={city.distance}
+                  shortcutIcon="compass-pointer"
+                  render={row => <Combobox.Item value={city} index={index} render={row} />}
+                />
+              )}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+    </Combobox.Root>
+  )
+}
+
 function TextareaExamples() {
   const [invalid, setInvalid] = useState(true)
 
   return (
-    <section className="input-demo__textarea" aria-labelledby="textarea-examples">
-      <h2 id="textarea-examples">Textarea</h2>
+    <section className="input-demo__textarea" aria-label="Textarea examples">
       <Input as="textarea" size="s" rows={2} aria-label="Notes, S" placeholder="Notes" />
       <Input
         as="textarea"
@@ -226,6 +279,7 @@ function Examples() {
 export const Variants: Story = {
   render: () => (
     <>
+      <CitySuggestions />
       <TextareaExamples />
       <Examples />
     </>

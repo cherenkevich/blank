@@ -1,7 +1,7 @@
 # Badge
 
 Badge uses the [Chip in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=232%3A1013)
-as its reference. It supports XS (20 px), S (24 px), M (28 px), and L (32 px),
+as its reference. It supports XS (20 px), S (24 px), M (28 px), L (32 px), and XL (36 px),
 with Default, Light, Inverted, Always Inverted, and Colored palettes. Light uses a
 transparent surface and a 0.5 px separator outline in both themes. Always
 Inverted has an outer 0.5 px white outline at 30% opacity in Light and
@@ -11,6 +11,9 @@ Set `tone="colored"` and pass a `color` from the shared Avatar palette.
 Colored badges use shade 500 with white content in both themes. The
 Storybook example picks a different color for each size on mount and
 shares it between each full and compact pair.
+
+XL uses Body L Emphasis at 18/24 px, 14 px side padding, a 24 px avatar,
+20 px icons, and the M marker.
 
 A label-only Badge XS has 6 px of horizontal padding on each side,
 matching compact text and count Badges in S.
@@ -28,7 +31,9 @@ only a leading asset and a cross keeps its height and expands to fit both.
 The entire badge is the remove target.
 
 Avatar is 20 px in L, 16 px in M and S, and 12 px in XS. L uses
-Avatar M for more presence. Badge L uses a marker in M. Badge M and S use S, and XS uses XS.
+Avatar M for more presence. Badge L uses a marker in M. Badge M and S use S,
+and XS uses XS. Inside a Badge S, a count measures 16 px high with 4 px
+of inline padding per side.
 When Avatar leads or a marker ends the row, its outer inset equals half the
 difference between Badge height and that element's height. The gap from Avatar to the label is 7, 7, 6, and 5 px from L through XS.
 The gap from the label to the marker is 7, 8, 7, and 6 px. A trailing

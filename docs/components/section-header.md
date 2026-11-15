@@ -5,6 +5,7 @@ native heading level with `as` to fit the page outline. It defaults to `h2`.
 
 Use Body M Emphasis in Content Secondary, with 24 px above and on each side,
 and 12 px below. The shared full-width Separator sits at the bottom with 24 px insets.
+Pass `hasSeparator={false}` to use a heading without the bottom line.
 In lists, omit the row separator at the end of each group.
 
 Use `lead` and `trail` for optional compact, static content before and after

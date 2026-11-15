@@ -89,8 +89,8 @@ function HorizontalExample() {
         <MenuToolbar
           actions={toolbarActions}
           more={[
-            { label: 'Duplicate', onClick: selectItem },
-            { label: 'Archive', onClick: selectItem },
+            { label: 'Duplicate', icon: 'files', onClick: selectItem },
+            { label: 'Archive', icon: 'archive', onClick: selectItem },
           ]}
         />
       </MenuPopup>
@@ -107,18 +107,17 @@ function Demo() {
     }}>
       <div className="blank-menu-demo">
         <MenuTrigger render={<Button label="Show menu" />} />
-        <div className="blank-menu-demo__triggers">
-          <MenuTrigger className="blank-menu-demo__trigger">More actions</MenuTrigger>
-          <MenuTrigger className="blank-menu-demo__trigger" render={<button type="button" />}>
-            <Badge label="Options" />
-          </MenuTrigger>
-          <ListItem
-            primary="Account options"
-            action={{ onClick: selectItem }}
-            renderAction={button => <MenuTrigger render={button} />}
-          />
-          <HorizontalExample />
-        </div>
+        <MenuTrigger className="blank-menu-demo__trigger">More actions</MenuTrigger>
+        <MenuTrigger className="blank-menu-demo__trigger" render={<button type="button" />}>
+          <Badge label="Options" />
+        </MenuTrigger>
+        <ListItem
+          primary="Account options"
+          edgeToEdge
+          action={{ onClick: selectItem }}
+          renderAction={button => <MenuTrigger render={button} />}
+        />
+        <HorizontalExample />
       </div>
       <MenuPopup>{examples[Math.max(0, example)]}</MenuPopup>
     </MenuRoot>

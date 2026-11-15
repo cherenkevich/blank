@@ -27,9 +27,9 @@ function IconViewDemo() {
   })
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 'var(--blank-spacing-16)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--blank-spacing-16)' }}>
       {colors.map((color, index) => (
-        <div key={color ?? 'secondary'} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' }}>
+        <div key={color ?? 'secondary'} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' }}>
           <IconView name={names[index]} size={40} color={color} />
           <IconView name={names[index]} size={56} color={color} />
           <IconView name={names[index]} size={72} color={color} />

@@ -17,10 +17,10 @@ export const Variants: Story = {
       display: 'grid',
       gridTemplateColumns: 'repeat(2, auto)',
       gap: 'var(--blank-spacing-12)',
-      padding: 'var(--blank-spacing-16)',
+      justifyContent: 'start',
     }}>
       {(['m', 's'] as const).map(size => (
-        <div key={size} style={{ display: 'grid', gap: 'var(--blank-spacing-8)' }}>
+        <div key={size} style={{ display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-8)' }}>
           <Toggle size={size} aria-label={`Unlabeled toggle ${size}`} />
           <Toggle size={size} label="Off" />
           <Toggle size={size} label="On" defaultChecked />

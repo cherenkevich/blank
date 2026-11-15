@@ -17,9 +17,9 @@ const plus = <Icon name="circle-plus" variant="stroke" />
 
 function Demo({ label }: { label: string }) {
   return (
-    <div style={{ display: 'grid', gap: 'var(--blank-spacing-32)', inlineSize: 'min(400px, calc(100vw - 2rem))' }}>
+    <div style={{ display: 'grid', gap: 'var(--blank-spacing-32)', inlineSize: 'min(400px, 100%)' }}>
       {sizes.map(size => (
-        <div key={size} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-16)' }}>
+        <div key={size} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-16)' }}>
           <GhostButton label={label} size={size} />
           <GhostButton label="Edit" size={size} hasChevron={false} />
           <GhostButton label="Add" size={size} leadingIcon={plus} hasChevron={false} />

@@ -5,29 +5,43 @@
   max-inline-size: 100%;
   padding: var(--menu-padding);
   background: var(--blank-color-layer-island);
+  color: var(--blank-color-content-primary);
+  color-scheme: dark;
   border-radius: var(--blank-radius-xl);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  box-shadow: var(--blank-shadow-elevation-m);
+  box-shadow: var(--blank-shadow-elevation-l);
 }
 
-.blank-menu > .blank-list-item {
-  --list-item-inline-padding: var(--blank-spacing-16);
+.blank-menu__item {
+  --list-item-block-padding: var(--blank-spacing-8);
+  --list-item-inline-padding: var(--blank-spacing-12);
   --blank-icon-size: var(--blank-spacing-24);
   border-radius: var(--blank-radius-l);
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
-.blank-menu > .blank-list-item + .blank-list-item {
+.blank-menu__item[role='option'] {
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .blank-menu__item:is([data-highlighted], [data-pressed]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+.blank-menu__item + .blank-menu__item {
   margin-block-start: var(--blank-spacing-4);
 }
 
-.blank-menu > .blank-list-item[data-action]::before {
+.blank-menu__item:is([data-action], [role='option'])::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   corner-shape: inherit;
-  background: var(--blank-color-bg-active-action-secondary);
+  background: var(--blank-color-bg-active-neutral-secondary);
   content: '';
   opacity: 0;
   pointer-events: none;
@@ -38,34 +52,35 @@
   corner-shape: inherit;
 }
 
-.blank-menu > .blank-list-item:has(> button.blank-list-item__action:is([data-pressed], :active)) {
+.blank-menu__item:has(> button.blank-list-item__action:is([data-pressed], :active)) {
   opacity: 1;
 }
 
-.blank-menu > .blank-list-item:has(> button.blank-list-item__action:is([data-pressed], :active))::before {
+.blank-menu__item:is([data-highlighted], [data-pressed])::before,
+.blank-menu__item:has(> button.blank-list-item__action:is([data-pressed], :active))::before {
   opacity: 1;
   transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-menu > .blank-list-item[data-action]::before {
+  .blank-menu__item:is([data-action], [role='option'])::before {
     transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 
-.blank-menu:has(> .blank-list-item > .blank-list-item__lead) > .blank-list-item {
-  --list-item-lead-width: calc(var(--menu-lead-size, var(--blank-spacing-24)) + var(--blank-spacing-12));
+.blank-menu:has(.blank-menu__item > .blank-list-item__lead) .blank-menu__item {
+  --list-item-lead-width: calc(var(--blank-spacing-24) + var(--blank-spacing-12));
 }
 
-.blank-menu:has(> .blank-list-item > .blank-list-item__lead > .blank-avatar) {
-  --menu-lead-size: var(--blank-spacing-40);
+.blank-menu .blank-menu__item:has(> .blank-list-item__lead > .blank-avatar) {
+  --list-item-lead-width: auto;
 }
 
 .blank-menu .blank-list-item__lead > .blank-icon {
   color: var(--blank-color-content-primary);
 }
 
-.blank-menu > .blank-list-item .blank-list-item__column--start > .blank-list-item__primary,
+.blank-menu__item .blank-list-item__column--start > .blank-list-item__primary,
 .blank-menu .blank-menu__action .blank-button__label {
   font-weight: var(--blank-typography-body-m-font-weight-emphasis);
 }
@@ -101,6 +116,21 @@
   transform-origin: var(--transform-origin);
 }
 
+.blank-menu--scrollable {
+  padding: 0;
+  overflow: visible;
+}
+
+.blank-menu__scroller {
+  box-sizing: border-box;
+  max-block-size: min(var(--available-height), var(--menu-scroll-limit, var(--available-height)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--menu-padding);
+  border-radius: inherit;
+  corner-shape: inherit;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .blank-menu--popup {
     transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -121,6 +151,7 @@
 }
 
 .blank-menu .blank-menu__action {
+  --button-active: var(--blank-color-bg-active-neutral-secondary);
   --button-ink: var(--blank-color-content-primary);
   --button-active-ink: var(--blank-color-content-primary);
   flex: none;

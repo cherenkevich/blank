@@ -1,0 +1,74 @@
+.blank-page-header {
+  --page-header-font-family: var(--blank-typography-heading-l-font-family);
+  --page-header-font-size: var(--blank-typography-heading-l-font-size);
+  --page-header-line-height: var(--blank-typography-heading-l-line-height);
+  --page-header-letter-spacing: var(--blank-typography-heading-l-letter-spacing);
+  --page-header-font-weight: var(--blank-typography-heading-l-font-weight-emphasis);
+
+  padding: var(--blank-spacing-24);
+  color: var(--blank-color-content-primary);
+}
+
+.blank-page-header[data-size='m'] {
+  --page-header-font-family: var(--blank-typography-heading-m-font-family);
+  --page-header-font-size: var(--blank-typography-heading-m-font-size);
+  --page-header-line-height: var(--blank-typography-heading-m-line-height);
+  --page-header-letter-spacing: var(--blank-typography-heading-m-letter-spacing);
+  --page-header-font-weight: var(--blank-typography-heading-m-font-weight-emphasis);
+}
+
+.blank-page-header[data-size='s'] {
+  --page-header-font-family: var(--blank-typography-heading-s-font-family);
+  --page-header-font-size: var(--blank-typography-heading-s-font-size);
+  --page-header-line-height: var(--blank-typography-heading-s-line-height);
+  --page-header-letter-spacing: var(--blank-typography-heading-s-letter-spacing);
+  --page-header-font-weight: var(--blank-typography-heading-s-font-weight-emphasis);
+}
+
+.blank-page-header__toolbar,
+.blank-page-header__toolbar-start,
+.blank-page-header__toolbar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--blank-spacing-8);
+  min-block-size: var(--blank-spacing-48);
+}
+
+.blank-page-header__toolbar {
+  margin-block-end: var(--blank-spacing-16);
+}
+
+.blank-page-header__toolbar-end {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+
+.blank-page-header__title {
+  margin: 0;
+  font: var(--page-header-font-weight) var(--page-header-font-size) / var(--page-header-line-height)
+    var(--page-header-font-family), system-ui, sans-serif;
+  letter-spacing: var(--page-header-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.blank-page-header__badge {
+  display: inline-block;
+  margin-inline-start: var(--blank-spacing-2);
+  vertical-align: middle;
+  line-height: 0;
+  letter-spacing: normal;
+}
+
+.blank-page-header[data-size='s'] .blank-page-header__badge {
+  margin-inline-start: var(--blank-spacing-4);
+}
+
+.blank-page-header__description {
+  margin: var(--blank-spacing-8) 0 0;
+  color: var(--blank-color-content-secondary);
+  font: var(--blank-typography-body-m-font-weight) var(--blank-typography-body-m-font-size) /
+    var(--blank-typography-body-m-line-height) var(--blank-typography-body-m-font-family), system-ui, sans-serif;
+  letter-spacing: var(--blank-typography-body-m-letter-spacing);
+  overflow-wrap: anywhere;
+}
