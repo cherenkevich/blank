@@ -3,14 +3,14 @@ import type { ComponentPropsWithoutRef } from 'react'
 import { Icon } from '../Icon/Icon'
 import './Checkbox.css'
 
-export type CheckboxProps = { indeterminate?: boolean } & Pick<ComponentPropsWithoutRef<'input'>,
-  'id' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'disabled' | 'required' | 'onChange' | 'aria-describedby'
+export type CheckboxProps = { indeterminate?: boolean; invalid?: boolean } & Pick<ComponentPropsWithoutRef<'input'>,
+  'id' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'disabled' | 'required' | 'onChange' | 'aria-describedby' | 'aria-invalid'
 > & (
   | { label: string; 'aria-label'?: never }
   | { label?: never; 'aria-label': string }
 )
 
-export function Checkbox({ label, indeterminate = false, onChange, ...inputProps }: CheckboxProps) {
+export function Checkbox({ label, indeterminate = false, invalid, 'aria-invalid': ariaInvalid = invalid || undefined, onChange, ...inputProps }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
   useLayoutEffect(() => {
@@ -25,6 +25,7 @@ export function Checkbox({ label, indeterminate = false, onChange, ...inputProps
           ref={inputRef}
           className="blank-checkbox__input"
           type="checkbox"
+          aria-invalid={ariaInvalid}
           onChange={event => {
             event.currentTarget.indeterminate = indeterminate
             onChange?.(event)

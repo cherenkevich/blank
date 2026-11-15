@@ -11,3 +11,10 @@ The outline and dot are circles. The dot sits out of flow so selection keeps
 the row's alignment stable. Supply a visible label or an accessible name.
 
 The unchecked outline uses a 1.75 px inset stroke and the tertiary content color.
+
+Pass `invalid` when validation identifies an error. The native input receives
+`aria-invalid`, which also drives the visual state. Pass `aria-describedby`
+to connect the control to a visible error message. The label, empty outline,
+selected fill, and keyboard focus use danger tokens. Disabled controls keep
+their neutral appearance.
+The empty indicator has a transparent background.

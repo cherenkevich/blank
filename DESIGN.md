@@ -144,6 +144,9 @@ on the web.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
+- Use the danger palette for invalid Checkbox and Radio. Use a danger outline
+  on an empty indicator and a solid danger fill for selected or mixed states.
+  Keep disabled controls neutral.
 
 - Grow multiline fields with their content. Align their leading icon and Clear
   with the first line, using the insets of the matching Input size. Place the

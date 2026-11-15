@@ -12,6 +12,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.blank-checkbox:has(.blank-checkbox__input:enabled[aria-invalid]:not([aria-invalid='false'])) {
+  --control-default-stroke: var(--blank-color-border-danger-primary);
+  --control-active-stroke: var(--blank-color-border-active-danger-primary);
+  --control-checked-background: var(--blank-color-bg-danger-primary);
+  --control-active-checked-background: var(--blank-color-bg-active-danger-primary);
+  --control-focus-color: var(--blank-color-content-danger-secondary);
+
+  color: var(--blank-color-content-danger-primary);
+}
+
 .blank-checkbox__control {
   position: relative;
   display: grid;
@@ -39,7 +49,7 @@
   box-sizing: border-box;
   inline-size: var(--blank-spacing-20);
   block-size: var(--blank-spacing-20);
-  box-shadow: inset 0 0 0 1.75px var(--control-stroke-color, var(--blank-color-content-tertiary));
+  box-shadow: inset 0 0 0 1.75px var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
   border-radius: var(--blank-radius-xs);
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
@@ -55,12 +65,12 @@
 }
 
 .blank-checkbox__input:focus-visible + .blank-checkbox__indicator {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline: var(--blank-stroke-l) solid var(--control-focus-color, var(--blank-color-border-action-primary));
   outline-offset: var(--blank-spacing-2);
 }
 
 .blank-checkbox:active .blank-checkbox__input:enabled + .blank-checkbox__indicator {
-  --control-stroke-color: var(--blank-color-border-active-neutral-primary);
+  --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -76,7 +86,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blank-checkbox:hover .blank-checkbox__input:enabled + .blank-checkbox__indicator {
-    --control-stroke-color: var(--blank-color-border-active-neutral-primary);
+    --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
   }
 }
 
@@ -92,7 +102,7 @@
 
 .blank-checkbox .blank-checkbox__input:is(:checked, :indeterminate) + .blank-checkbox__indicator {
   --control-stroke-color: transparent;
-  background: var(--blank-color-bg-action-primary);
+  background: var(--control-checked-background, var(--blank-color-bg-action-primary));
 }
 
 .blank-checkbox .blank-checkbox__input:is(:checked, :indeterminate):disabled + .blank-checkbox__indicator {
@@ -128,12 +138,12 @@
 
 .blank-checkbox:active .blank-checkbox__input:is(:checked, :indeterminate):enabled + .blank-checkbox__indicator {
   --control-stroke-color: transparent;
-  background: var(--blank-color-bg-active-action-primary);
+  background: var(--control-active-checked-background, var(--blank-color-bg-active-action-primary));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .blank-checkbox:hover .blank-checkbox__input:is(:checked, :indeterminate):enabled + .blank-checkbox__indicator {
     --control-stroke-color: transparent;
-    background: var(--blank-color-bg-active-action-primary);
+    background: var(--control-active-checked-background, var(--blank-color-bg-active-action-primary));
   }
 }

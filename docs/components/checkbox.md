@@ -17,3 +17,10 @@ accessible name.
 The marks fade in and out over 100 ms as the native state changes. The
 square's fill updates immediately. Reduced motion switches the marks
 immediately.
+
+Pass `invalid` when validation identifies an error. The native input receives
+`aria-invalid`, which also drives the visual state. Pass `aria-describedby`
+to connect the control to a visible error message. The label, empty outline,
+selected fill, and keyboard focus use danger tokens. Disabled controls keep
+their neutral appearance.
+The empty indicator has a transparent background.

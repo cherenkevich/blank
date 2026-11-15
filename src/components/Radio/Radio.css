@@ -12,6 +12,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.blank-radio:has(.blank-radio__input:enabled[aria-invalid]:not([aria-invalid='false'])) {
+  --control-default-stroke: var(--blank-color-border-danger-primary);
+  --control-active-stroke: var(--blank-color-border-active-danger-primary);
+  --control-checked-background: var(--blank-color-bg-danger-primary);
+  --control-active-checked-background: var(--blank-color-bg-active-danger-primary);
+  --control-focus-color: var(--blank-color-content-danger-secondary);
+
+  color: var(--blank-color-content-danger-primary);
+}
+
 .blank-radio__control {
   position: relative;
   display: grid;
@@ -39,7 +49,7 @@
   box-sizing: border-box;
   inline-size: var(--blank-spacing-20);
   block-size: var(--blank-spacing-20);
-  box-shadow: inset 0 0 0 1.75px var(--control-stroke-color, var(--blank-color-content-tertiary));
+  box-shadow: inset 0 0 0 1.75px var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
   border-radius: var(--blank-radius-full);
 }
 
@@ -54,12 +64,12 @@
 }
 
 .blank-radio__input:focus-visible + .blank-radio__indicator {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline: var(--blank-stroke-l) solid var(--control-focus-color, var(--blank-color-border-action-primary));
   outline-offset: var(--blank-spacing-2);
 }
 
 .blank-radio:active .blank-radio__input:enabled + .blank-radio__indicator {
-  --control-stroke-color: var(--blank-color-border-active-neutral-primary);
+  --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -75,7 +85,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blank-radio:hover .blank-radio__input:enabled + .blank-radio__indicator {
-    --control-stroke-color: var(--blank-color-border-active-neutral-primary);
+    --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
   }
 }
 
@@ -91,7 +101,7 @@
 
 .blank-radio .blank-radio__input:checked + .blank-radio__indicator {
   box-shadow: none;
-  background: var(--blank-color-bg-action-primary);
+  background: var(--control-checked-background, var(--blank-color-bg-action-primary));
 }
 
 .blank-radio__input:checked + .blank-radio__indicator::after {
@@ -114,11 +124,11 @@
 }
 
 .blank-radio:active .blank-radio__input:checked:enabled + .blank-radio__indicator {
-  background: var(--blank-color-bg-active-action-primary);
+  background: var(--control-active-checked-background, var(--blank-color-bg-active-action-primary));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .blank-radio:hover .blank-radio__input:checked:enabled + .blank-radio__indicator {
-    background: var(--blank-color-bg-active-action-primary);
+    background: var(--control-active-checked-background, var(--blank-color-bg-active-action-primary));
   }
 }
