@@ -19,6 +19,7 @@ import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
 import poster from '../Image/fixtures/poster.png'
 import { Indicator } from '../Indicator/Indicator'
+import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
 import { Spinner } from '../Spinner/Spinner'
@@ -211,13 +212,13 @@ function Examples() {
 
   const leadSizes = ['none', 'm', 'l', 'poster'] as const
   const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
-  const lastExample = groups.flat().at(-1)
   const [withoutLead, smallLead, largeLead, posterLead] = groups.map(group =>
-    group.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} separator={example !== lastExample} />),
+    group.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} separator={example !== group.at(-1)} />),
   )
 
   return (
     <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
+      <SectionHeader>Featured examples</SectionHeader>
       <ListItem
         primary="Release notes"
         secondary="What’s new in version 2.4"
@@ -347,14 +348,18 @@ function Examples() {
           secondary={username}
           lead={<Counter value={index + 1} variant={counterVariant} />}
           secondLead={<Avatar name={name} size="xl" src={src} decorative />}
-          separator
+          separator={index < 2}
         />
       ))}
+      <SectionHeader>Without leading content</SectionHeader>
       {withoutLead}
+      <SectionHeader>Compact leading content</SectionHeader>
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       {smallLead}
+      <SectionHeader>Large leading content</SectionHeader>
       <ListItem primary="Czechia" primaryIcon={verificationBadge} secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
       {largeLead}
+      <SectionHeader>Poster leading content</SectionHeader>
       {posterLead}
     </div>
   )

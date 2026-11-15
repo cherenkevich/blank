@@ -110,6 +110,12 @@ on the web.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
+- Use Section Header to introduce a section of content. In lists, align its
+  text and divider to the baseline list inset. Place optional static accessories 8 px
+  from the heading label and align them to the first line. Use at most one
+  Icon and one Badge per heading. Place an optional action at the inline end,
+  outside the heading element and aligned to its first line.
+
 ## Icon sizing
 
 - Use 24 × 24 px as the base size for interface icons. Use 48 × 48 px when
@@ -191,6 +197,7 @@ on the web.
 - [IconView](docs/components/icon-view.md)
 - [Flag](docs/components/flag.md)
 - [List Item](docs/components/list-item.md)
+- [Section Header](docs/components/section-header.md)
 - [Menu](docs/components/menu.md)
 - [Image](docs/components/image.md)
 - [Date](docs/components/date.md)
