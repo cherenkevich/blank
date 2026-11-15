@@ -87,6 +87,7 @@ on the web.
 - List Item supports two optional leading slots before the text. Use a
   12 px gap after each occupied slot.
 - Use at most one of the top and bottom slots in a List Item.
+- Use Indicator S for text indicators alongside List Item primary text.
 - Use Accent with 1 px letter spacing for an eyebrow above List Item text
   and Body S for plain text below it. Use neutral Badge L or Indicator M in
   either slot. Use Ghost Button size M for a bottom action, with an optional

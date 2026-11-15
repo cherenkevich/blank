@@ -49,10 +49,10 @@ const dates = [
 ] as const
 const indicators = [
   { kind: 'hidden', label: 'New' },
-  { kind: 'text', size: 'm', value: 3, label: '3 unread' },
+  { kind: 'text', value: 3, label: '3 unread' },
 ] satisfies NonNullable<ListItemProps['indicator']>[]
 
-const newIndicator = { kind: 'text', size: 'm', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
+const newIndicator = { kind: 'text', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
 const verificationBadge = (
   <span style={{ display: 'inline-flex', color: 'var(--blank-color-content-positive-primary)' }}>
     <Icon name="subscription-tick-1" variant="fill" />

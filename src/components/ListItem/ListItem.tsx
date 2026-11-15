@@ -55,7 +55,7 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, sec
     <span className="blank-list-item__primary">
       {primaryIcon && <span className="blank-list-item__primary-icon">{primaryIcon}</span>}
       <span id={id} className="blank-list-item__primary-text">{primary}</span>
-      {indicator && <Indicator {...indicator} />}
+      {indicator && <Indicator {...indicator} size={indicator.kind === 'text' ? 's' : indicator.size} />}
     </span>
   )
   const detail = secondary && <SupportingText icon={secondaryIcon}>{secondary}</SupportingText>
