@@ -8,12 +8,15 @@ with sizes XS, XS Large, S, and M and tones Attention, Action Primary, and Neutr
 Use `kind="text"` with a string or number, such as `New` or `7`. The
 component displays the supplied value in S and M. Format counts at the
 call site when the context calls for a cap such as `99+`.
+Text Indicator S has 6 px of horizontal padding on each side, matching a
+label-only Badge XS.
 
 Use `kind="dot"` for a status signal. At XS (6 px) and XS Large (12 px),
 both text and dot indicators render as a solid dot. Text indicators
 retain their supplied value as an accessible label at these sizes.
-Use `kind="hidden"` to show only the compact dot, mapping M to XS Large
-and S to XS. All variants use the shared superellipse curve. Dot and text
+Use `kind="hidden"` for a solid XS (6 px) dot. Pass `size="xs-large"`
+explicitly for the 12 px version, including inside Badge, Button, Segments,
+and Tabs. All variants use the shared superellipse curve. Dot and text
 share a content color token. An Always Inverted
 Badge sets the inner dot to static white in both themes.
 

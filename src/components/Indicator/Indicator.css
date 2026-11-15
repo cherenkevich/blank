@@ -22,7 +22,6 @@
 
 .blank-indicator[data-size='s'] {
   --indicator-size: var(--blank-spacing-16);
-  --indicator-padding: var(--blank-spacing-4);
 }
 
 .blank-indicator[data-tone='action-primary'] {

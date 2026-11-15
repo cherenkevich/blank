@@ -57,7 +57,7 @@ function IndicatorMatrices() {
             (['text', 'dot'] as const).flatMap(kind => sizes.map((size, column) => {
               const content = kind === 'text'
                 ? { kind, value: counts[matrix][index][column] }
-                : { kind }
+                : { kind: size === 'xs' || size === 'xs-large' ? 'hidden' as const : kind }
               return (
                 <Indicator
                   key={`${tone}-${kind}-${size}`}

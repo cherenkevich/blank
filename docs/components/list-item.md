@@ -10,6 +10,21 @@ in either column.
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
 
+Choose at most one slot for the main text column. `topSlot` appears above the
+primary and secondary text and accepts an Accent eyebrow as a string, a
+[Badge](badge.md), or an [Indicator](indicator.md) such as New. The eyebrow
+uses 1 px letter spacing.
+`bottomSlot` appears below both text lines and accepts Body S text, a
+Badge, an Indicator, or a [Ghost Button](ghost-button.md). Pass a decorative
+`bottomSlotIcon` to place it before plain text. For a bottom Ghost Button,
+use size M, set `hasChevron={false}`, and pass an optional `leadingIcon`.
+The bottom button owns its hit area, including when a row action is present.
+Use Badge L (32 px) with the default tone or Indicator M (20 px) with
+`tone="neutral-primary"` in either slot.
+Leave 0 px below top slot text, including an eyebrow, and 2 px below a
+top Badge or Indicator. Leave 6 px above bottom slot text or a Ghost Button
+and 8 px above a bottom Badge or Indicator.
+
 The [Figma Body component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=218-5302)
 defines Default and Compact text densities. Both use 16/20 px primary text
 and 14 px secondary text. `layout="default"` uses 2 px of block padding around

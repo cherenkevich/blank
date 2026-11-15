@@ -38,10 +38,10 @@ const exampleGrid = { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }
 function randomizeExamples(hug: readonly Segment[]) {
   const slots = sizes.length * (hug.length + fillItems.length)
   const indicators: Segment['indicator'][] = [
-    { kind: 'dot', label: 'New updates' },
-    { kind: 'dot', label: 'New updates' },
-    { kind: 'dot', label: 'New updates' },
-    { kind: 'dot', label: 'New updates' },
+    { kind: 'hidden', label: 'New updates' },
+    { kind: 'hidden', label: 'New updates' },
+    { kind: 'hidden', label: 'New updates' },
+    { kind: 'hidden', label: 'New updates' },
     { kind: 'text', value: Math.floor(Math.random() * 9) + 1 },
     { kind: 'text', value: Math.floor(Math.random() * 90) + 10 },
     { kind: 'text', value: '99+' },

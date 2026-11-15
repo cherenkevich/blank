@@ -20,7 +20,11 @@ type RowAction =
   | { href?: never; onClick: () => void; controlId?: never }
   | { href?: never; onClick?: never; controlId: string }
 
-export type ListItemProps = TextColumn & {
+type BodySlots =
+  | { topSlot?: ReactNode; bottomSlot?: never; bottomSlotIcon?: never }
+  | { topSlot?: never; bottomSlot?: ReactNode; bottomSlotIcon?: ReactNode }
+
+export type ListItemProps = TextColumn & BodySlots & {
   end?: TextColumn
   edgeToEdge?: boolean
   lead?: ReactNode
@@ -33,7 +37,7 @@ export type ListItemProps = TextColumn & {
   separator?: boolean | SeparatorVariant
 }
 
-function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, id, end }: TextColumn & {
+function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, topSlot, bottomSlot, bottomSlotIcon, id, end }: TextColumn & BodySlots & {
   id?: string
   end?: boolean
 }) {
@@ -45,12 +49,28 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryFirst, id
     </span>
   )
   const detail = secondary && <span className="blank-list-item__secondary">{secondary}</span>
+  const hasTopSlot = Boolean(topSlot) || topSlot === 0
+  const hasTopText = typeof topSlot === 'string' || typeof topSlot === 'number'
+  const hasBottomText = typeof bottomSlot === 'string' || typeof bottomSlot === 'number'
 
   return (
     <div className={end ? 'blank-list-item__column blank-list-item__column--end' : 'blank-list-item__column blank-list-item__column--start'}>
+      {hasTopSlot && (
+        <div className="blank-list-item__slot blank-list-item__top">
+          {hasTopText ? <span className="blank-list-item__eyebrow">{topSlot}</span> : topSlot}
+        </div>
+      )}
       {secondaryFirst && detail}
       {title}
       {!secondaryFirst && detail}
+      {!hasTopSlot && (bottomSlot || bottomSlot === 0) && (
+        <div className="blank-list-item__slot blank-list-item__bottom">
+          {hasBottomText && bottomSlotIcon && (
+            <span className="blank-list-item__bottom-icon" aria-hidden="true">{bottomSlotIcon}</span>
+          )}
+          {hasBottomText ? <span className="blank-list-item__secondary">{bottomSlot}</span> : bottomSlot}
+        </div>
+      )}
     </div>
   )
 }
@@ -71,6 +91,7 @@ export function ListItem({
   lead, secondLead, trail, layout = 'compact', action, renderAction,
   hasChevron = action?.href !== undefined || action?.onClick !== undefined,
   separator = false,
+  ...slots
 }: ListItemProps) {
   const titleId = useId()
   const surface = {
@@ -94,7 +115,15 @@ export function ListItem({
       {Boolean(lead) && <div className="blank-list-item__slot blank-list-item__lead">{lead}</div>}
       {Boolean(secondLead) && <div className="blank-list-item__slot blank-list-item__second-lead">{secondLead}</div>}
       <div className="blank-list-item__body">
-        <Column id={titleId} primary={primary} primaryIcon={primaryIcon} indicator={indicator} secondary={secondary} secondaryFirst={secondaryFirst} />
+        <Column
+          id={titleId}
+          primary={primary}
+          primaryIcon={primaryIcon}
+          indicator={indicator}
+          secondary={secondary}
+          secondaryFirst={secondaryFirst}
+          {...slots}
+        />
         {end && <Column {...end} end />}
       </div>
       {Boolean(trail) && <div className="blank-list-item__slot blank-list-item__trail">{trail}</div>}

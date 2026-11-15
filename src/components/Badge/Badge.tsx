@@ -4,7 +4,7 @@ import { Avatar } from '../Avatar/Avatar'
 import type { AvatarProps } from '../Avatar/Avatar'
 import { Icon } from '../Icon/Icon'
 import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import type { EmbeddedIndicatorProps } from '../Indicator/Indicator'
 import './Badge.css'
 
 type BadgeAppearance = {
@@ -24,7 +24,7 @@ export type BadgeProps = BadgeAppearance & BadgeAction & ({
   avatar?: Omit<AvatarProps, 'size'>
   leadingIcon?: ReactNode
   trailingIcon?: ReactNode
-  indicator?: IndicatorProps & { size?: never }
+  indicator?: EmbeddedIndicatorProps
 } | {
   label?: never
   accessibleLabel: string
@@ -62,7 +62,7 @@ export function Badge(props: BadgeProps) {
       {avatar}
       {props.leadingIcon && <span className="blank-badge__icon blank-badge__icon--leading" aria-hidden="true">{props.leadingIcon}</span>}
       <span className="blank-badge__label">{props.label}</span>
-      {props.indicator && <span className="blank-badge__indicator"><Indicator {...props.indicator} size={size === 'l' ? 'm' : size === 'xs' ? 'xs' : 's'} /></span>}
+      {props.indicator && <span className="blank-badge__indicator"><Indicator {...props.indicator} size={props.indicator.size ?? (size === 'l' ? 'm' : size === 'xs' ? 'xs' : 's')} /></span>}
       {props.trailingIcon && <span className="blank-badge__icon blank-badge__icon--trailing" aria-hidden="true">{props.trailingIcon}</span>}
     </>
   )

@@ -18,6 +18,7 @@ import type { IconName } from '../Icon/Icon'
 import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
 import poster from '../Image/fixtures/poster.png'
+import { Indicator } from '../Indicator/Indicator'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
 import { Spinner } from '../Spinner/Spinner'
@@ -47,11 +48,11 @@ const dates = [
   { month: 'Dec', day: 2 },
 ] as const
 const indicators = [
-  { kind: 'dot', size: 'xs', label: 'New' },
-  { kind: 'text', size: 's', value: 3, label: '3 unread' },
+  { kind: 'hidden', label: 'New' },
+  { kind: 'text', size: 'm', value: 3, label: '3 unread' },
 ] satisfies NonNullable<ListItemProps['indicator']>[]
 
-const newIndicator = { kind: 'text', size: 's', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
+const newIndicator = { kind: 'text', size: 'm', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
 const verificationBadge = (
   <span style={{ display: 'inline-flex', color: 'var(--blank-color-content-positive-primary)' }}>
     <Icon name="subscription-tick-1" variant="fill" />
@@ -206,6 +207,7 @@ function Examples() {
   const [showAccount, setShowAccount] = useState(false)
   const [showActivity, setShowActivity] = useState(false)
   const [showBackupHelp, setShowBackupHelp] = useState(false)
+  const [showSlotActivity, setShowSlotActivity] = useState(false)
 
   const leadSizes = ['none', 'm', 'l', 'poster'] as const
   const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
@@ -216,6 +218,50 @@ function Examples() {
 
   return (
     <div style={{ paddingBlockStart: 'var(--blank-spacing-64)' }}>
+      <ListItem
+        primary="Release notes"
+        secondary="What’s new in version 2.4"
+        lead={<IconView name="file-text" color="blue" />}
+        topSlot={<Indicator kind="text" size="m" tone="neutral-primary" value="New" />}
+        separator
+      />
+      <ListItem
+        primary="Reading list"
+        secondary="Shared by Alex Carter"
+        lead={<Avatar name="Alex Carter" size="xl" src={portrait} decorative />}
+        bottomSlot={<Indicator kind="text" size="m" tone="neutral-primary" value="New" />}
+        separator
+      />
+      <ListItem
+        primary="Activity log"
+        secondary={showSlotActivity ? 'Synced just now' : 'Recent changes to your account'}
+        lead={<IconView name="clock" />}
+        bottomSlot={
+          <GhostButton
+            label={showSlotActivity ? 'Hide activity' : 'Show activity'}
+            size="m"
+            hasChevron={false}
+            leadingIcon={<Icon name="clock" variant="stroke" />}
+            aria-expanded={showSlotActivity}
+            onClick={() => setShowSlotActivity(value => !value)}
+          />
+        }
+        separator
+      />
+      <ListItem
+        primary="Weekly digest"
+        secondary="A summary of your recent activity"
+        lead={<IconView name="calendar-days" color="blue" />}
+        topSlot={<span className="blank-list-item__secondary">Every Monday</span>}
+        separator
+      />
+      <ListItem
+        primary="Access your saved documents even without an internet connection"
+        secondary="Available on this device"
+        lead={<IconView name="cloud-download" color="blue" />}
+        topSlot="Availability"
+        separator
+      />
       <ListItem
         primary="Account"
         primaryIcon={verificationBadge}

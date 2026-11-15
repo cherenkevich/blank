@@ -60,8 +60,11 @@ on the web.
   page padding on the sides. The Tabs demo uses the full preview width
   for horizontal scrolling.
 
-- Match Indicator size to the Segments or Tabs group size and use one size throughout
-  the group.
+- Use the 6 px XS dot for Hidden Indicators across components. Choose
+  XS Large (12 px) explicitly where the status needs more prominence.
+- Match other Indicator variants to the Segments or Tabs group size.
+- Use 6 px of horizontal padding on each side for label-only Badge XS
+  and text Indicator S so their text insets match across components.
 - Match Tabs typography to its size with Body S or M Emphasis. A single pill follows the active tab on
   a transparent track.
 - Use the same Radius/L and shared corner smoothing for the 40 × 40 px
@@ -83,6 +86,13 @@ on the web.
   chevron slot directly after the trail when both are present.
 - List Item supports two optional leading slots before the text. Use a
   12 px gap after each occupied slot.
+- Use at most one of the top and bottom slots in a List Item.
+- Use Accent with 1 px letter spacing for an eyebrow above List Item text
+  and Body S for plain text below it. Use neutral Badge L or Indicator M in
+  either slot. Use Ghost Button size M for a bottom action, with an optional
+  leading icon. Use 0 px below top slot text and 2 px below a top badge or
+  indicator. Use 6 px above bottom slot text or a Ghost Button and 8 px
+  above a bottom badge or indicator.
 - Use Snackbar for the shared informational surface. Apply elevation in the
   context that needs it. Toast distinguishes stacked cards with a 0.5 px
   static white outline at 10% opacity. Use Content Tertiary for

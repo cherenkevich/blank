@@ -1,7 +1,7 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import type { ReactNode } from 'react'
 import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import type { EmbeddedIndicatorProps } from '../Indicator/Indicator'
 import './Tabs.css'
 
 type Tab = {
@@ -9,7 +9,7 @@ type Tab = {
   label: string
   content: ReactNode
   disabled?: boolean
-  indicator?: IndicatorProps & { size?: never }
+  indicator?: EmbeddedIndicatorProps
 }
 
 export type TabsProps = {
@@ -27,7 +27,7 @@ export function Tabs({ items, label, size = 'm', ...selection }: TabsProps) {
           {items.map(item => (
             <BaseTabs.Tab key={item.value} className="blank-tabs__tab" value={item.value} disabled={item.disabled}>
               {item.label}
-              {item.indicator && <Indicator {...item.indicator} size={size} />}
+              {item.indicator && <Indicator {...item.indicator} size={item.indicator.size ?? size} />}
             </BaseTabs.Tab>
           ))}
         </BaseTabs.List>

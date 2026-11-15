@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import type { EmbeddedIndicatorProps, IndicatorProps } from '../Indicator/Indicator'
 import { dragCompression } from '../drag-compression'
 import './Segments.css'
 
@@ -10,7 +10,7 @@ export type Segment = {
   label: string
   subline?: string
   panel: ReactNode
-  indicator?: IndicatorProps & { size?: never }
+  indicator?: EmbeddedIndicatorProps
   disabled?: boolean
 }
 
@@ -281,14 +281,12 @@ export function Segments({
         <span ref={highlight} className="blank-segments__highlight" aria-hidden="true" hidden={selectedValue === undefined} />
         {items.map((item, index) => {
           const subline = size === 'l' ? item.subline : undefined
-          const indicator = item.indicator?.kind === 'hidden'
-            ? { ...item.indicator, kind: 'dot' as const }
-            : item.indicator
+          const { indicator } = item
           const labelContent = (
             <>
               <span className="blank-segments__label">{item.label}</span>
               {!item.disabled && indicator && (
-                <Indicator {...indicator} size={indicatorSizes[size]} />
+                <Indicator {...indicator} size={indicator.size ?? indicatorSizes[size]} />
               )}
             </>
           )

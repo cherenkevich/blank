@@ -12,6 +12,9 @@ Colored badges use shade 500 with white content in both themes. The
 Storybook example picks a different color for each size on mount and
 shares it between each full and compact pair.
 
+A label-only Badge XS has 6 px of horizontal padding on each side,
+matching text Indicator S.
+
 The text layout accepts an Avatar, leading and trailing icons, an Indicator,
 and an optional dismiss button. An icon-only Badge takes an accessible label
 and becomes a button when given an `onClick` handler. The surrounding feature

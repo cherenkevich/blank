@@ -76,7 +76,7 @@ const examples = [
 ]
 
 const toolbarActions = [
-  { label: 'When', icon: 'calendar-days', indicator: { kind: 'dot', label: 'New scheduling options' }, onClick: selectItem },
+  { label: 'When', icon: 'calendar-days', indicator: { kind: 'hidden', label: 'New scheduling options' }, onClick: selectItem },
   { label: 'Move', icon: 'arrow-right', indicator: { kind: 'text', value: 3, label: '3 destinations' }, onClick: selectItem },
   { label: 'Delete', icon: 'trash-rounded', onClick: selectItem },
 ] as const

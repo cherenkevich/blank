@@ -14,12 +14,12 @@ type ButtonContent =
   | { label?: never; icon: ReactNode; 'aria-label': string; leadingIcon?: never; trailingIcon?: never }
 
 type ButtonIndicator =
-  | { kind: 'dot'; label?: string }
+  | { kind: 'dot' | 'hidden'; size?: 'xs' | 'xs-large'; label?: string }
   | { kind: 'text'; value: string | number; label?: string }
 
 const indicatorSizes = {
   xs: 'xs',
-  s: 'xs-large',
+  s: 'xs',
   m: 's',
   l: 'm',
 } satisfies Record<ButtonSize, IndicatorProps['size']>
@@ -39,6 +39,7 @@ export function Button({
 }: ButtonProps) {
   const iconOnly = label === undefined
   const indicatorId = useId()
+  const indicatorSize = indicator?.kind === 'text' ? indicatorSizes[size] : indicator?.size ?? 'xs'
   const indicatorLabel = indicator?.label ?? (indicator?.kind === 'text' ? String(indicator.value) : undefined)
   const description = indicatorLabel
     ? [props['aria-describedby'], indicatorId].filter(Boolean).join(' ')
@@ -66,7 +67,7 @@ export function Button({
           <>
             {leadingIcon && <span className="blank-button__icon blank-button__icon--leading">{leadingIcon}</span>}
             <span className="blank-button__label">{label}</span>
-            {indicator && inlineIndicator && <Indicator {...indicator} size={indicatorSizes[size]} />}
+            {indicator && inlineIndicator && <Indicator {...indicator} size={indicatorSize} />}
             {trailingIcon && <span className="blank-button__icon blank-button__icon--trailing">{trailingIcon}</span>}
           </>
         )}
@@ -78,7 +79,7 @@ export function Button({
       )}
       {indicator && !inlineIndicator && (
         <span className="blank-button__indicator" aria-hidden="true">
-          <Indicator {...indicator} size={indicatorSizes[size]} tone="attention" hasBorder />
+          <Indicator {...indicator} size={indicatorSize} tone="attention" hasBorder />
         </span>
       )}
       {indicatorLabel && <span id={indicatorId} hidden>{indicatorLabel}</span>}

@@ -10,10 +10,15 @@ export type IndicatorProps = {
   | { kind: 'dot' | 'hidden'; value?: never }
 )
 
+export type EmbeddedIndicatorProps = IndicatorProps & (
+  | { kind: 'hidden'; size?: 'xs' | 'xs-large' }
+  | { kind: 'text' | 'dot'; size?: never }
+)
+
 export function Indicator({ kind, value, size = 'm', tone = 'attention', hasBorder = false, label }: IndicatorProps) {
   const isText = kind === 'text'
-  const visualSize = kind === 'hidden' && (size === 'm' || size === 's')
-    ? (size === 'm' ? 'xs-large' : 'xs')
+  const visualSize = kind === 'hidden' && size !== 'xs-large'
+    ? 'xs'
     : size
   const isCompact = visualSize === 'xs' || visualSize === 'xs-large'
   const accessibleLabel = label ?? (isCompact && isText ? String(value) : undefined)
