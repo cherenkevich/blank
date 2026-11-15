@@ -17,7 +17,7 @@ const hugItems: Segment[] = [
 
 const sublineItems: Segment[] = [
   { ...hugItems[0], subline: 'Summary' },
-  { ...hugItems[1], subline: 'Last 7 days', indicator: { kind: 'text', value: 3, label: '3 updates' } },
+  { ...hugItems[1], subline: 'Last 7 days', indicator: { kind: 'count', value: 3, label: '3 updates' } },
   { ...hugItems[2], subline: 'Preferences' },
 ]
 const sublineFillItems = [sublineItems[0], sublineItems[2]]
@@ -38,13 +38,13 @@ const exampleGrid = { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' }
 function randomizeExamples(hug: readonly Segment[]) {
   const slots = sizes.length * (hug.length + fillItems.length)
   const indicators: Segment['indicator'][] = [
-    { kind: 'hidden', label: 'New updates' },
-    { kind: 'hidden', label: 'New updates' },
-    { kind: 'hidden', label: 'New updates' },
-    { kind: 'hidden', label: 'New updates' },
-    { kind: 'text', value: Math.floor(Math.random() * 9) + 1 },
-    { kind: 'text', value: Math.floor(Math.random() * 90) + 10 },
-    { kind: 'text', value: '99+' },
+    { kind: 'dot', size: 'xs', label: 'New updates' },
+    { kind: 'dot', size: 'xs', label: 'New updates' },
+    { kind: 'dot', size: 'xs', label: 'New updates' },
+    { kind: 'dot', size: 'xs', label: 'New updates' },
+    { kind: 'count', value: Math.floor(Math.random() * 9) + 1 },
+    { kind: 'count', value: Math.floor(Math.random() * 90) + 10 },
+    { kind: 'count', value: '99+' },
   ]
   while (indicators.length < slots) indicators.push(undefined)
 

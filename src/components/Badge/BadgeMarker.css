@@ -1,4 +1,4 @@
-.blank-indicator {
+.blank-badge-marker {
   --indicator-size: var(--blank-spacing-20);
   --indicator-padding: var(--blank-spacing-6);
   --indicator-background: var(--blank-color-bg-danger-primary);
@@ -20,24 +20,24 @@
   white-space: nowrap;
 }
 
-.blank-indicator[data-size='s'] {
+.blank-badge-marker[data-size='s'] {
   --indicator-size: var(--blank-spacing-16);
 }
 
-.blank-indicator[data-tone='action-primary'] {
+.blank-badge-marker[data-tone='action-primary'] {
   --indicator-background: var(--blank-color-bg-action-primary);
 }
 
-.blank-indicator[data-tone='positive'] {
+.blank-badge-marker[data-tone='positive'] {
   --indicator-background: var(--blank-color-bg-positive-primary);
 }
 
-.blank-indicator[data-tone='neutral-primary'] {
+.blank-badge-marker[data-tone='neutral-primary'] {
   --indicator-background: var(--blank-color-bg-neutral-secondary);
   --indicator-ink: var(--blank-color-content-primary);
 }
 
-.blank-indicator[data-kind='dot']:is([data-size='s'], [data-size='m'])::before {
+.blank-badge-marker[data-kind='dot']:is([data-size='s'], [data-size='m'])::before {
   content: '';
   inline-size: var(--blank-spacing-4);
   block-size: var(--blank-spacing-4);
@@ -46,7 +46,7 @@
   background: currentColor;
 }
 
-.blank-indicator[data-kind='text']:is([data-size='s'], [data-size='m']) {
+.blank-badge-marker[data-kind='text']:is([data-size='s'], [data-size='m']) {
   padding-inline: var(--indicator-padding);
   font-family: var(--blank-typography-body-xs-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-xs-font-size);
@@ -55,20 +55,20 @@
   letter-spacing: var(--blank-typography-body-xs-letter-spacing);
 }
 
-.blank-indicator[data-kind='text'][data-size='s'] {
+.blank-badge-marker[data-kind='text'][data-size='s'] {
   block-size: auto;
   padding-block: var(--blank-spacing-1);
 }
 
-.blank-indicator[data-size='xs-large'] {
+.blank-badge-marker[data-size='xs-large'] {
   --indicator-size: var(--blank-spacing-12);
 }
 
-.blank-indicator[data-size='xs'] {
+.blank-badge-marker[data-size='xs'] {
   --indicator-size: var(--blank-spacing-6);
 }
 
-.blank-indicator[data-bordered] {
+.blank-badge-marker[data-bordered] {
   box-shadow: 0 0 0 var(--blank-stroke-s)
-    var(--blank-indicator-backing, var(--blank-color-static-content-white));
+    var(--blank-badge-marker-backing, var(--blank-color-static-content-white));
 }

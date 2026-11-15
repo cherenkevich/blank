@@ -17,6 +17,6 @@ focus and reduced motion move it immediately. Arrow keys move focus and
 select the panel.
 
 Pass an optional `indicator` on a tab. It follows the label, with a 4 px
-gap in S and a 6 px gap in M. Text and dot Indicators follow the group size.
-A Hidden Indicator defaults to 6 px. Choose `size: 'xs-large'` for a
+gap in S and a 6 px gap in M. Badge markers follow the group size by default.
+Choose `size: 'xs'` for a 6 px dot. Choose `size: 'xs-large'` for a
 12 px dot. Give status dots a `label` when the status should be announced.

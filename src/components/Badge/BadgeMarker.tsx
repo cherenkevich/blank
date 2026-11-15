@@ -1,31 +1,26 @@
-import './Indicator.css'
+import './BadgeMarker.css'
 
-export type IndicatorProps = {
+export type BadgeMarkerProps = {
   size?: 'xs' | 'xs-large' | 's' | 'm'
   tone?: 'attention' | 'action-primary' | 'neutral-primary' | 'positive'
   hasBorder?: boolean
   label?: string
 } & (
-  | { kind: 'text'; value: string | number }
-  | { kind: 'dot' | 'hidden'; value?: never }
+  | { kind: 'count'; value: string | number }
+  | { kind: 'compact-label'; value: string }
+  | { kind: 'dot'; value?: never }
 )
 
-export type EmbeddedIndicatorProps = IndicatorProps & (
-  | { kind: 'hidden'; size?: 'xs' | 'xs-large' }
-  | { kind: 'text' | 'dot'; size?: never }
-)
+export type EmbeddedBadgeMarkerProps = BadgeMarkerProps & { size?: 'xs' | 'xs-large' }
 
-export function Indicator({ kind, value, size = 'm', tone = 'attention', hasBorder = false, label }: IndicatorProps) {
-  const isText = kind === 'text'
-  const visualSize = kind === 'hidden' && size !== 'xs-large'
-    ? 'xs'
-    : size
+export function BadgeMarker({ kind, value, size: visualSize = 'm', tone = 'attention', hasBorder = false, label }: BadgeMarkerProps) {
+  const isText = kind !== 'dot'
   const isCompact = visualSize === 'xs' || visualSize === 'xs-large'
   const accessibleLabel = label ?? (isCompact && isText ? String(value) : undefined)
 
   return (
     <span
-      className="blank-indicator"
+      className="blank-badge-marker"
       data-size={visualSize}
       data-tone={tone}
       data-kind={isText ? 'text' : 'dot'}

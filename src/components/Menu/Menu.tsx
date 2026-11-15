@@ -6,7 +6,7 @@ import { Button } from '../Button/Button'
 import type { ButtonProps } from '../Button/Button'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import type { BadgeMarkerProps } from '../Badge/Badge'
 import { ListItem } from '../ListItem/ListItem'
 import { Separator } from '../Separator/Separator'
 import './Menu.css'
@@ -20,7 +20,7 @@ export type MenuProps = {
 export type MenuItemProps = {
   label: string
   secondary?: string
-  indicator?: IndicatorProps
+  indicator?: BadgeMarkerProps
   onClick?: () => void
 } & (
   | { avatar: { src?: string }; icon?: never }
@@ -153,7 +153,7 @@ export function MenuToolbar({ actions, more }: { actions: readonly ToolbarAction
             <MenuItem
               key={action.label}
               {...action}
-              indicator={action.indicator && { ...action.indicator, size: 's' }}
+              indicator={action.indicator && { ...action.indicator, size: action.indicator.size ?? 's' }}
             />
           ))}
         </MenuPopup>

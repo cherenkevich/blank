@@ -33,6 +33,15 @@ The web component originally called List Subheading can introduce any section
 of content. Section Header describes where the component belongs and helps
 people find it in Storybook when designing sections without list rows.
 
+## Use Badge for labels, counts, and status dots
+
+Badge exposes full labels, compact labels, counts, and dots through one
+component. Indicator is still a separate Figma reference so its instances can
+be nested in Chip. Web label badges use the same internal marker renderer as
+standalone counts and dots. The nested slot accepts static counts or dots
+and derives its size from the outer Badge, which keeps interactive badge
+content out of the slot.
+
 ## Keep Radio and Checkbox self-contained
 
 Each control owns its input props and CSS in its component folder. The

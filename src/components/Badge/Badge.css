@@ -6,9 +6,9 @@
   --badge-icon-gap: 3px;
   --badge-icon-offset: var(--blank-spacing-2);
   --badge-dismiss-offset: var(--badge-icon-gap);
-  --badge-indicator-size: var(--blank-spacing-16);
+  --badge-marker-size: var(--blank-spacing-16);
   --badge-label-gap: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
-  --badge-indicator-gap: calc(var(--badge-label-gap) + var(--blank-spacing-1));
+  --badge-marker-gap: calc(var(--badge-label-gap) + var(--blank-spacing-1));
   --badge-avatar-inset: calc((var(--badge-height) - var(--badge-avatar-size)) / 2);
   --badge-gap: var(--blank-spacing-4);
   --badge-label-extra-gap: var(--blank-spacing-2);
@@ -16,7 +16,7 @@
   --badge-ink: var(--blank-color-content-primary);
   --badge-font-size: var(--blank-typography-body-s-font-size);
   --badge-line-height: var(--blank-typography-body-s-line-height);
-  --blank-indicator-backing: var(--badge-surface);
+  --blank-badge-marker-backing: var(--badge-surface);
 
   box-sizing: border-box;
   display: inline-flex;
@@ -41,7 +41,7 @@
   --badge-label-extra-gap: var(--blank-spacing-1);
   --badge-icon-gap: var(--blank-spacing-4);
   --badge-label-gap: var(--blank-spacing-6);
-  --badge-indicator-gap: var(--badge-label-gap);
+  --badge-marker-gap: var(--badge-label-gap);
   --badge-height: var(--blank-spacing-32);
   --badge-avatar-size: var(--blank-spacing-20);
   --badge-padding: var(--blank-spacing-12);
@@ -108,17 +108,17 @@
   padding-inline-start: var(--badge-avatar-inset);
 }
 
-.blank-badge:has(> .blank-badge__indicator:last-child) {
-  padding-inline-end: calc((var(--badge-height) - var(--badge-indicator-size)) / 2);
+.blank-badge:has(> .blank-badge__marker:last-child) {
+  padding-inline-end: calc((var(--badge-height) - var(--badge-marker-size)) / 2);
 }
 
-.blank-badge:is([data-size='m'], [data-size='s']):has(> .blank-badge__indicator:last-child),
-.blank-badge[data-size='l']:has(> .blank-badge__indicator:last-child > [data-kind='text']) {
-  padding-inline-end: calc((var(--badge-height) - var(--badge-indicator-size)) / 2 + var(--blank-spacing-1));
+.blank-badge:is([data-size='m'], [data-size='s']):has(> .blank-badge__marker:last-child),
+.blank-badge[data-size='l']:has(> .blank-badge__marker:last-child > [data-kind='text']) {
+  padding-inline-end: calc((var(--badge-height) - var(--badge-marker-size)) / 2 + var(--blank-spacing-1));
 }
 
 .blank-badge__avatar,
-.blank-badge__indicator {
+.blank-badge__marker {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -132,28 +132,28 @@
   --avatar-initials-size: 3.6px;
 }
 
-.blank-badge:has(> .blank-badge__indicator > [data-size='s'][data-kind='text']) {
-  --badge-indicator-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
+.blank-badge:has(> .blank-badge__marker > [data-size='s'][data-kind='text']) {
+  --badge-marker-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
 }
 
-.blank-badge:has(> .blank-badge__indicator > [data-size='m']) {
-  --badge-indicator-size: var(--blank-spacing-20);
+.blank-badge:has(> .blank-badge__marker > [data-size='m']) {
+  --badge-marker-size: var(--blank-spacing-20);
 }
 
-.blank-badge:has(> .blank-badge__indicator > [data-size='xs-large']) {
-  --badge-indicator-size: var(--blank-spacing-12);
+.blank-badge:has(> .blank-badge__marker > [data-size='xs-large']) {
+  --badge-marker-size: var(--blank-spacing-12);
 }
 
-.blank-badge:has(> .blank-badge__indicator > [data-size='xs']) {
-  --badge-indicator-size: var(--blank-spacing-6);
+.blank-badge:has(> .blank-badge__marker > [data-size='xs']) {
+  --badge-marker-size: var(--blank-spacing-6);
 }
 
 .blank-badge__avatar:has(+ .blank-badge__label) {
   margin-inline-end: calc(var(--badge-label-gap) - var(--badge-gap));
 }
 
-.blank-badge__label + .blank-badge__indicator {
-  margin-inline-start: calc(var(--badge-indicator-gap) - var(--badge-gap));
+.blank-badge__label + .blank-badge__marker {
+  margin-inline-start: calc(var(--badge-marker-gap) - var(--badge-gap));
 }
 
 .blank-badge__label {
@@ -235,6 +235,6 @@ button.blank-badge:focus-visible {
   }
 }
 
-.blank-badge[data-tone='always-inverted'] > .blank-badge__indicator > .blank-indicator[data-kind='dot'] {
+.blank-badge[data-tone='always-inverted'] > .blank-badge__marker > .blank-badge-marker[data-kind='dot'] {
   --indicator-ink: var(--blank-color-static-content-white);
 }

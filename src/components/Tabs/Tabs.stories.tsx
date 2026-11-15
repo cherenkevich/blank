@@ -10,9 +10,9 @@ const meta = {
     defaultValue: 'Want',
     items: [
       { value: 'Want', label: 'Want', content: null },
-      { value: 'Watched', label: 'Watched', content: null, indicator: { kind: 'text', value: 12, tone: 'neutral-primary' } },
-      { value: 'Series', label: 'Series', content: null, indicator: { kind: 'hidden', label: 'New episodes' } },
-      { value: 'YouTube', label: 'YouTube', content: null, indicator: { kind: 'text', value: 'New', tone: 'action-primary' } },
+      { value: 'Watched', label: 'Watched', content: null, indicator: { kind: 'count', value: 12, tone: 'neutral-primary' } },
+      { value: 'Series', label: 'Series', content: null, indicator: { kind: 'dot', size: 'xs', label: 'New episodes' } },
+      { value: 'YouTube', label: 'YouTube', content: null, indicator: { kind: 'compact-label', value: 'New', tone: 'action-primary' } },
     ],
   },
 } satisfies Meta<typeof Tabs>

@@ -16,7 +16,7 @@ without a leading asset. Menu Separator uses
 Adjacent items within a group have a 4 px gap.
 Menu applies 50% opacity to the separator.
 
-Pass `indicator` to show an Indicator next to the label. Its accessible label
+Pass `indicator` to show a Badge marker next to the label. Its accessible label
 also describes the popup action.
 
 Pass `onClick` to make an item a button. Pressing it shows the Figma

@@ -40,7 +40,7 @@ const options: readonly Segment[] = [
     label: 'Stroke',
     panel: null,
     indicator: {
-      kind: 'text',
+      kind: 'count',
       value: defaultIconStrokeWidth,
       tone: 'neutral-primary',
       label: `Default width ${defaultIconStrokeWidth}`,

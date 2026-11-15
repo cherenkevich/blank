@@ -10,7 +10,7 @@
   right: 0;
   bottom: 0;
   display: grid;
-  --blank-indicator-backing: var(--blank-avatar-status-backing, var(--blank-color-layer-page));
+  --blank-badge-marker-backing: var(--blank-avatar-status-backing, var(--blank-color-layer-page));
 }
 
 .blank-avatar[data-size='xl'] + .blank-avatar__status {

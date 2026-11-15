@@ -22,7 +22,7 @@ const examples = [
   <>
     <MenuItem label="Aleksey Cherenkevich" secondary="@cherenkevich" avatar={{}} onClick={selectItem} />
     <MenuSeparator />
-    <MenuItem label="Inbox" indicator={{ kind: 'text', size: 's', value: 3, label: '3 unread messages' }} onClick={selectItem} />
+    <MenuItem label="Inbox" indicator={{ kind: 'count', size: 's', value: 3, label: '3 unread messages' }} onClick={selectItem} />
     <MenuItem label="Switch account" icon="user" onClick={selectItem} />
   </>,
   <>
@@ -76,8 +76,8 @@ const examples = [
 ]
 
 const toolbarActions = [
-  { label: 'When', icon: 'calendar-days', indicator: { kind: 'hidden', label: 'New scheduling options' }, onClick: selectItem },
-  { label: 'Move', icon: 'arrow-right', indicator: { kind: 'text', value: 3, label: '3 destinations' }, onClick: selectItem },
+  { label: 'When', icon: 'calendar-days', indicator: { kind: 'dot', size: 'xs', label: 'New scheduling options' }, onClick: selectItem },
+  { label: 'Move', icon: 'arrow-right', indicator: { kind: 'count', value: 3, label: '3 destinations' }, onClick: selectItem },
   { label: 'Delete', icon: 'trash-rounded', onClick: selectItem },
 ] as const
 

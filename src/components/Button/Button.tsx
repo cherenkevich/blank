@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import { Badge } from '../Badge/Badge'
+import type { BadgeMarkerProps } from '../Badge/Badge'
 import { Spinner } from '../Spinner/Spinner'
 import './button-sizing.css'
 import './Button.css'
@@ -14,15 +14,16 @@ type ButtonContent =
   | { label?: never; icon: ReactNode; 'aria-label': string; leadingIcon?: never; trailingIcon?: never }
 
 type ButtonIndicator =
-  | { kind: 'dot' | 'hidden'; size?: 'xs' | 'xs-large'; label?: string }
-  | { kind: 'text'; value: string | number; label?: string }
+  | { kind: 'dot'; size?: 'xs' | 'xs-large'; label?: string }
+  | { kind: 'count'; value: string | number; size?: never; label?: string }
+  | { kind: 'compact-label'; value: string; size?: never; label?: string }
 
 const indicatorSizes = {
   xs: 'xs',
   s: 'xs',
   m: 's',
   l: 'm',
-} satisfies Record<ButtonSize, IndicatorProps['size']>
+} satisfies Record<ButtonSize, BadgeMarkerProps['size']>
 
 export type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> & ButtonContent & {
   variant?: ButtonVariant
@@ -39,8 +40,8 @@ export function Button({
 }: ButtonProps) {
   const iconOnly = label === undefined
   const indicatorId = useId()
-  const indicatorSize = indicator?.kind === 'text' ? indicatorSizes[size] : indicator?.size ?? 'xs'
-  const indicatorLabel = indicator?.label ?? (indicator?.kind === 'text' ? String(indicator.value) : undefined)
+  const indicatorSize = indicator && indicator.kind !== 'dot' ? indicatorSizes[size] : indicator?.size ?? 'xs'
+  const indicatorLabel = indicator?.label ?? (indicator && indicator.kind !== 'dot' ? String(indicator.value) : undefined)
   const description = indicatorLabel
     ? [props['aria-describedby'], indicatorId].filter(Boolean).join(' ')
     : props['aria-describedby']
@@ -67,7 +68,7 @@ export function Button({
           <>
             {leadingIcon && <span className="blank-button__icon blank-button__icon--leading">{leadingIcon}</span>}
             <span className="blank-button__label">{label}</span>
-            {indicator && inlineIndicator && <Indicator {...indicator} size={indicatorSize} />}
+            {indicator && inlineIndicator && <Badge {...indicator} size={indicatorSize} />}
             {trailingIcon && <span className="blank-button__icon blank-button__icon--trailing">{trailingIcon}</span>}
           </>
         )}
@@ -79,7 +80,7 @@ export function Button({
       )}
       {indicator && !inlineIndicator && (
         <span className="blank-button__indicator" aria-hidden="true">
-          <Indicator {...indicator} size={indicatorSize} tone="attention" hasBorder />
+          <Badge {...indicator} size={indicatorSize} tone="attention" hasBorder />
         </span>
       )}
       {indicatorLabel && <span id={indicatorId} hidden>{indicatorLabel}</span>}

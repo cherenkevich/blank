@@ -1,4 +1,0 @@
-.blank-indicator-story__group {
-  border-radius: var(--blank-radius-s);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-}

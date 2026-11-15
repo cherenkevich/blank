@@ -1,24 +1,22 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
-import type { BadgeProps } from '../Badge/Badge'
+import type { BadgeLabelProps, BadgeMarkerProps } from '../Badge/Badge'
 import { Icon } from '../Icon/Icon'
 import type { IconProps } from '../Icon/Icon'
-import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
 import { Separator } from '../Separator/Separator'
 import './SectionHeader.css'
 
 type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 
 type IconAccessory = { kind: 'icon'; props: Pick<IconProps, 'name' | 'variant' | 'strokeWidth'> }
-type BadgeAccessory = { kind: 'badge'; props: BadgeProps & { onClick?: never; dismiss?: never } }
-type IndicatorAccessory = { kind: 'indicator'; props: IndicatorProps }
-type Accessory = IconAccessory | BadgeAccessory | IndicatorAccessory
+type BadgeAccessory = { kind: 'badge'; props: BadgeLabelProps & { onClick?: never; dismiss?: never } }
+type MarkerAccessory = { kind: 'marker'; props: BadgeMarkerProps }
+type Accessory = IconAccessory | BadgeAccessory | MarkerAccessory
 
 export type SectionHeaderAccessories =
-  | { lead?: IndicatorAccessory; trail?: Accessory }
-  | { lead: IconAccessory; trail?: BadgeAccessory | IndicatorAccessory }
-  | { lead: BadgeAccessory; trail?: IconAccessory | IndicatorAccessory }
+  | { lead?: MarkerAccessory; trail?: Accessory }
+  | { lead: IconAccessory; trail?: BadgeAccessory | MarkerAccessory }
+  | { lead: BadgeAccessory; trail?: IconAccessory | MarkerAccessory }
 
 export type SectionHeaderProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'> & {
   as?: HeadingTag
@@ -29,9 +27,7 @@ export type SectionHeaderProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'
 function SectionHeaderAccessory({ item }: { item: Accessory }) {
   return (
     <span className="blank-section-header__accessory">
-      {item.kind === 'icon' && <Icon {...item.props} />}
-      {item.kind === 'badge' && <Badge {...item.props} />}
-      {item.kind === 'indicator' && <Indicator {...item.props} />}
+      {item.kind === 'icon' ? <Icon {...item.props} /> : <Badge {...item.props} />}
     </span>
   )
 }

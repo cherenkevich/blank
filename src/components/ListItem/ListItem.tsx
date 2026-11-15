@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import type { ComponentProps, PointerEvent, ReactElement, ReactNode } from 'react'
 import { NavigationChevron } from '../Icon/NavigationChevron'
-import { Indicator } from '../Indicator/Indicator'
-import type { IndicatorProps } from '../Indicator/Indicator'
+import { Badge } from '../Badge/Badge'
+import type { BadgeMarkerProps } from '../Badge/Badge'
 import { Separator } from '../Separator/Separator'
 import type { SeparatorVariant } from '../Separator/Separator'
 import './ListItem.css'
@@ -10,7 +10,7 @@ import './ListItem.css'
 type TextColumn = {
   primary: string
   primaryIcon?: ReactNode
-  indicator?: IndicatorProps
+  indicator?: BadgeMarkerProps
   secondary?: string
   secondaryIcon?: ReactNode
   secondaryFirst?: boolean
@@ -55,7 +55,7 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, sec
     <span className="blank-list-item__primary">
       {primaryIcon && <span className="blank-list-item__primary-icon">{primaryIcon}</span>}
       <span id={id} className="blank-list-item__primary-text">{primary}</span>
-      {indicator && <Indicator {...indicator} size={indicator.kind === 'text' ? 's' : indicator.size} />}
+      {indicator && <Badge {...indicator} size={indicator.kind !== 'dot' ? 's' : indicator.size} />}
     </span>
   )
   const detail = secondary && <SupportingText icon={secondaryIcon}>{secondary}</SupportingText>

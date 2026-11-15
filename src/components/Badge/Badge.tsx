@@ -3,9 +3,11 @@ import type { PaletteColor } from '../../tokens/paletteColors'
 import { Avatar } from '../Avatar/Avatar'
 import type { AvatarProps } from '../Avatar/Avatar'
 import { Icon } from '../Icon/Icon'
-import { Indicator } from '../Indicator/Indicator'
-import type { EmbeddedIndicatorProps } from '../Indicator/Indicator'
+import { BadgeMarker } from './BadgeMarker'
+import type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
 import './Badge.css'
+
+export type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
 
 type BadgeAppearance = {
   size?: 'xs' | 's' | 'm' | 'l'
@@ -18,13 +20,13 @@ type BadgeAction =
   | { onClick?: () => void; dismiss?: never }
   | { onClick?: never; dismiss: { label: string; icon?: ReactNode; onDismiss: () => void } }
 
-export type BadgeProps = BadgeAppearance & BadgeAction & ({
+export type BadgeLabelProps = BadgeAppearance & BadgeAction & { kind?: 'label' } & ({
   label: string
   icon?: never
   avatar?: Omit<AvatarProps, 'size'>
   leadingIcon?: ReactNode
   trailingIcon?: ReactNode
-  indicator?: EmbeddedIndicatorProps
+  marker?: EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }
 } | {
   label?: never
   accessibleLabel: string
@@ -33,7 +35,22 @@ export type BadgeProps = BadgeAppearance & BadgeAction & ({
   | { icon?: never; avatar: Omit<AvatarProps, 'size'> }
 ))
 
+export type BadgeProps = BadgeLabelProps | BadgeMarkerProps
+
 export function Badge(props: BadgeProps) {
+  switch (props.kind) {
+    case 'count':
+    case 'compact-label':
+    case 'dot':
+      return <BadgeMarker {...props} />
+    default:
+      return <LabelBadge {...props} />
+  }
+}
+
+const markerSizes = { xs: 'xs', s: 's', m: 's', l: 'm' } as const
+
+function LabelBadge(props: BadgeLabelProps) {
   const size = props.size ?? 'm'
   const iconOnly = 'accessibleLabel' in props
   const action = props.dismiss?.onDismiss ?? props.onClick
@@ -62,7 +79,11 @@ export function Badge(props: BadgeProps) {
       {avatar}
       {props.leadingIcon && <span className="blank-badge__icon blank-badge__icon--leading" aria-hidden="true">{props.leadingIcon}</span>}
       <span className="blank-badge__label">{props.label}</span>
-      {props.indicator && <span className="blank-badge__indicator"><Indicator {...props.indicator} size={props.indicator.size ?? (size === 'l' ? 'm' : size === 'xs' ? 'xs' : 's')} /></span>}
+      {props.marker && (
+        <span className="blank-badge__marker">
+          <BadgeMarker {...props.marker} size={props.marker.size ?? markerSizes[size]} />
+        </span>
+      )}
       {props.trailingIcon && <span className="blank-badge__icon blank-badge__icon--trailing" aria-hidden="true">{props.trailingIcon}</span>}
     </>
   )

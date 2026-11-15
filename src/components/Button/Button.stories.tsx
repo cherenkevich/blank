@@ -51,7 +51,7 @@ function Examples() {
               variant="secondary"
               icon={<Icon name="bell" variant="stroke" />}
               aria-label="Notifications"
-              indicator={{ kind: 'text', value: 3, label: '3 unread' }}
+              indicator={{ kind: 'count', value: 3, label: '3 unread' }}
             />
           ))}
         </div>

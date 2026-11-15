@@ -18,7 +18,6 @@ import type { IconName } from '../Icon/Icon'
 import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
 import poster from '../Image/fixtures/poster.png'
-import { Indicator } from '../Indicator/Indicator'
 import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
@@ -49,11 +48,11 @@ const dates = [
   { month: 'Dec', day: 2 },
 ] as const
 const indicators = [
-  { kind: 'hidden', label: 'New' },
-  { kind: 'text', value: 3, label: '3 unread' },
+  { kind: 'dot', size: 'xs', label: 'New' },
+  { kind: 'count', value: 3, label: '3 unread' },
 ] satisfies NonNullable<ListItemProps['indicator']>[]
 
-const newIndicator = { kind: 'text', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
+const newIndicator = { kind: 'compact-label', value: 'New' } satisfies NonNullable<ListItemProps['indicator']>
 const verificationBadge = (
   <span style={{ display: 'inline-flex', color: 'var(--blank-color-content-positive-primary)' }}>
     <Icon name="subscription-tick-1" variant="fill" />
@@ -223,14 +222,14 @@ function Examples() {
         primary="Release notes"
         secondary="What’s new in version 2.4"
         lead={<IconView name="file-text" color="blue" />}
-        topSlot={<Indicator kind="text" size="m" tone="neutral-primary" value="New" />}
+        topSlot={<Badge kind="compact-label" size="m" tone="neutral-primary" value="New" />}
         separator
       />
       <ListItem
         primary="Reading list"
         secondary="Shared by Alex Carter"
         lead={<Avatar name="Alex Carter" size="xl" src={portrait} decorative />}
-        bottomSlot={<Indicator kind="text" size="m" tone="neutral-primary" value="New" />}
+        bottomSlot={<Badge kind="compact-label" size="m" tone="neutral-primary" value="New" />}
         separator
       />
       <ListItem

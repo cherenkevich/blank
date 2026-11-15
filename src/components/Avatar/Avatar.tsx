@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { getAvatarColor } from './avatarColors'
 import type { PaletteColor } from '../../tokens/paletteColors'
-import { Indicator } from '../Indicator/Indicator'
+import { BadgeMarker } from '../Badge/BadgeMarker'
 import './Avatar.css'
 
 export type AvatarProps = {
@@ -60,7 +60,7 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
     <span className="blank-avatar-with-status">
       {avatar}
       <span className="blank-avatar__status">
-        <Indicator kind="dot" size="xs" tone={status.tone} label={status.label} hasBorder />
+        <BadgeMarker kind="dot" size="xs" tone={status.tone} label={status.label} hasBorder />
       </span>
     </span>
   )

@@ -94,7 +94,7 @@
   align-self: flex-start;
 }
 
-.blank-list-item__primary > .blank-indicator {
+.blank-list-item__primary > .blank-badge-marker {
   flex: none;
 }
 

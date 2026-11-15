@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
-import { Indicator } from '../Indicator/Indicator'
-import type { EmbeddedIndicatorProps, IndicatorProps } from '../Indicator/Indicator'
+import { Badge } from '../Badge/Badge'
+import type { EmbeddedBadgeMarkerProps, BadgeMarkerProps } from '../Badge/Badge'
 import { dragCompression } from '../drag-compression'
 import './Segments.css'
 
@@ -10,7 +10,7 @@ export type Segment = {
   label: string
   subline?: string
   panel: ReactNode
-  indicator?: EmbeddedIndicatorProps
+  indicator?: EmbeddedBadgeMarkerProps
   disabled?: boolean
 }
 
@@ -36,7 +36,7 @@ const indicatorSizes = {
   s: 's',
   m: 'm',
   l: 'm',
-} satisfies Record<NonNullable<SegmentsProps['size']>, IndicatorProps['size']>
+} satisfies Record<NonNullable<SegmentsProps['size']>, BadgeMarkerProps['size']>
 
 type Drag = {
   pointerId: number
@@ -286,7 +286,7 @@ export function Segments({
             <>
               <span className="blank-segments__label">{item.label}</span>
               {!item.disabled && indicator && (
-                <Indicator {...indicator} size={indicator.size ?? indicatorSizes[size]} />
+                <Badge {...indicator} size={indicator.size ?? indicatorSizes[size]} />
               )}
             </>
           )

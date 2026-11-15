@@ -13,9 +13,9 @@ Storybook example picks a different color for each size on mount and
 shares it between each full and compact pair.
 
 A label-only Badge XS has 6 px of horizontal padding on each side,
-matching text Indicator S.
+matching compact text and count Badges in S.
 
-The text layout accepts an Avatar, leading and trailing icons, an Indicator,
+The text layout accepts an Avatar, leading and trailing icons, a `marker`,
 and an optional dismiss button. An icon-only Badge takes an accessible label
 and becomes a button when given an `onClick` handler. The surrounding feature
 owns removal and other actions. Pass the shared Icon to the center,
@@ -28,14 +28,12 @@ only a leading asset and a cross keeps its height and expands to fit both.
 The entire badge is the remove target.
 
 Avatar is 20 px in L, 16 px in M and S, and 12 px in XS. L uses
-Avatar M for more presence. Badge L uses Indicator M. Badge M, S, and XS
-use Indicator S. Indicator keeps the dimensions for its text, inner dot,
-or solid signal variant. When Avatar
-leads or Indicator ends the row, its outer inset equals half the
+Avatar M for more presence. Badge L uses a marker in M. Badge M and S use S, and XS uses XS.
+When Avatar leads or a marker ends the row, its outer inset equals half the
 difference between Badge height and that element's height. The gap from Avatar to the label is 7, 7, 6, and 5 px from L through XS.
-The gap from the label to Indicator is 7, 8, 7, and 6 px. A trailing
-Indicator gets 1 px of extra outer inset in M and S. In L, the extra
-inset applies to text Indicators.
+The gap from the label to the marker is 7, 8, 7, and 6 px. A trailing
+marker gets 1 px of extra outer inset in M and S. In L, the extra inset
+applies to text markers.
 
 Use the leading asset from the text badge in its compact form.
 Pass the same `avatar` or pass the leading Icon as `icon`. The Badge
@@ -50,3 +48,27 @@ the scale. Use `dismiss` to make the entire badge one remove button, or
 When a Badge is the visible label for a native radio or checkbox, place
 it directly inside the input's wrapping label. The badge scales on press
 while the label remains the activation area.
+
+
+## Counts, compact labels, and dots
+
+These variants use the [Indicator in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=61%3A1637)
+as their visual reference. Use `kind="count"` with a number or a formatted
+value such as `99+`, `kind="compact-label"` with short text such as `New`,
+or `kind="dot"` for a status signal. All three use the Attention, Action
+Primary, Neutral Primary, and Positive tones.
+
+Marker sizes differ from those of the full label badge. M is 20 px, S
+is 18 px for text and 16 px for a dot, XS Large is 12 px, and XS is 6 px.
+At XS and XS Large, text reduces to a solid dot and stays available to
+assistive technology. At S and M, a dot has a contrasting center. An
+Always Inverted label renders its nested dot in static white.
+
+Pass `marker={{ kind: 'count', value: 3 }}` or
+`marker={{ kind: 'dot', size: 'xs', label: 'New activity' }}` to render a
+static marker inside a label badge. A dot can explicitly choose either
+compact size. Pass `hasBorder` for a 1 px separating ring and set
+`--blank-badge-marker-backing` on the parent to match the surface. Add a
+`label` when the dot conveys information or when a count needs context.
+
+[Storybook demo](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-badge--variants)

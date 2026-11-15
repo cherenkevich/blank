@@ -22,8 +22,8 @@ function icon(name: IconName) {
   return { kind: 'icon', props: { name, variant: 'stroke' } } as const
 }
 
-const dot = { kind: 'indicator', props: { kind: 'hidden', label: 'New' } } as const
-const count = { kind: 'indicator', props: { kind: 'text', size: 's', value: 3, label: '3 updates' } } as const
+const dot = { kind: 'marker', props: { kind: 'dot', size: 'xs', label: 'New' } } as const
+const count = { kind: 'marker', props: { kind: 'count', size: 's', value: 3, label: '3 updates' } } as const
 const pinned = { kind: 'badge', props: { size: 's', label: 'Pinned' } } as const
 const shared = { kind: 'badge', props: { size: 's', label: 'Shared' } } as const
 

@@ -29,12 +29,12 @@ The shared Icon inherits the slot size in both button forms.
 Text buttons offset each icon toward the outside edge by 1 px in XS,
 2 px in S, 3 px in M, and 4 px in L. The gap to the label is 5 px in XS, 7 px in S, and 8 px in M and L.
 
-Pass `indicator={{ kind: 'hidden', label: 'New updates' }}` for a red status dot
-or `indicator={{ kind: 'text', value: 3, label: '3 unread' }}` for a count.
+Pass `indicator={{ kind: 'dot', label: 'New updates' }}` for a red status dot
+or `indicator={{ kind: 'count', value: 3, label: '3 unread' }}` for a count.
 The red Attention indicator sits on the upper trailing corner of either
 button form. Status dots default to XS (6 px). Pass `size: 'xs-large'`
 for a 12 px status dot. Counts render as 6 px dots in Button XS and S,
-as 18 px text Indicators in M, and as 20 px text Indicators in L.
+as 18 px text markers in M, and as 20 px text markers in L.
 The button announces the count through its accessible description.
 
 The Storybook demo shows sizes from L to XS. Text buttons in size L fill

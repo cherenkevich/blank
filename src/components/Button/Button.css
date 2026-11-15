@@ -182,7 +182,7 @@
 }
 
 .blank-button__indicator {
-  --blank-indicator-backing: var(--blank-color-layer-page);
+  --blank-badge-marker-backing: var(--blank-color-layer-page);
 
   position: absolute;
   display: grid;

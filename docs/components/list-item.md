@@ -5,8 +5,8 @@
 Pass primary text and optionally secondary text. Set `secondaryFirst` to
 render secondary text above primary text. The optional `end` column takes
 the same text fields and aligns to the inline end. Pass `indicator` with
-[Indicator props](indicator.md) to place it 6 px after the primary text
-in either column. Text indicators in this position use size S (18 px).
+[Badge marker props](badge.md#counts-compact-labels-and-dots) to place it 6 px after the primary text
+in either column. Counts and compact labels in this position use size S (18 px).
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
 Pass a decorative `secondaryIcon` to place it before secondary text in
@@ -14,19 +14,19 @@ either column. It measures 16 × 16 px and inherits the text color.
 
 Choose at most one slot for the main text column. `topSlot` appears above the
 primary and secondary text and accepts an Accent eyebrow as a string, a
-[Badge](badge.md), or an [Indicator](indicator.md) such as New. The eyebrow
+[Badge](badge.md) such as New. The eyebrow
 uses 1 px letter spacing.
 `bottomSlot` appears below both text lines and accepts Body S text, a
-Badge, an Indicator, or a [Ghost Button](ghost-button.md). Pass a decorative
+Badge or a [Ghost Button](ghost-button.md). Pass a decorative
 `bottomSlotIcon` to place a 16 × 16 px icon before plain text in the text
 color. For a bottom Ghost Button,
 use size M, set `hasChevron={false}`, and pass an optional `leadingIcon`.
 The bottom button owns its hit area, including when a row action is present.
-Use Badge L (32 px) with the default tone or Indicator M (20 px) with
+Use a full Badge in L (32 px) with the default tone or a marker in M (20 px) with
 `tone="neutral-primary"` in either slot.
 Leave 0 px below top slot text, including an eyebrow, and 2 px below a
-top Badge or Indicator. Leave 8 px above bottom slot text or a Ghost Button
-and 10 px above a bottom Badge or Indicator.
+top Badge. Leave 8 px above bottom slot text or a Ghost Button
+and 10 px above a bottom Badge.
 
 The [Figma Body component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=218-5302)
 defines Default and Compact text densities. Both use 16/20 px primary text

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { paletteColors } from '../../tokens/paletteColors'
 import { Badge } from './Badge'
-import type { BadgeProps } from './Badge'
+import type { BadgeLabelProps } from './Badge'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import catalog from '../Icon/catalog.json'
@@ -20,7 +20,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeProps, 'size'> & {
+function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeLabelProps, 'size'> & {
   leadingIcon: ReactNode
   compactLabel?: string
 }) {
@@ -49,6 +49,47 @@ const tones = ['default', 'light', 'inverted', 'always-inverted'] as const
 const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
 const rowLayout = { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
+const markerTones = ['attention', 'action-primary', 'neutral-primary', 'positive'] as const
+const dotSizes = ['m', 's', 'xs-large', 'xs'] as const
+const markerGrid = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+  placeItems: 'center',
+  gap: 'var(--blank-spacing-12) var(--blank-spacing-8)',
+  padding: 'var(--blank-spacing-12)',
+} as const
+
+function MarkerExamples() {
+  return (
+    <>
+      {[false, true].map(hasBorder => (
+        <div
+          key={String(hasBorder)}
+          role="group"
+          aria-label={hasBorder ? 'Badge markers with a ring' : 'Badge markers without a ring'}
+          style={markerGrid}
+        >
+          {markerTones.map(tone => (
+            <div key={tone} style={{ display: 'contents' }}>
+              <Badge kind="count" value={3} size="m" tone={tone} hasBorder={hasBorder} />
+              <Badge kind="count" value="99+" size="s" tone={tone} hasBorder={hasBorder} />
+              <Badge kind="compact-label" value="New" size="m" tone={tone} hasBorder={hasBorder} />
+              <Badge kind="compact-label" value="New" size="s" tone={tone} hasBorder={hasBorder} />
+              {dotSizes.map(size => (
+                <Badge key={size} kind="dot" size={size} tone={tone} hasBorder={hasBorder} label="New activity" />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+      <div style={rowLayout}>
+        <Badge label="Inbox" marker={{ kind: 'count', value: 3, label: '3 unread' }} />
+        <Badge label="Activity" marker={{ kind: 'dot', size: 'xs', label: 'New activity' }} />
+      </div>
+    </>
+  )
+}
+
 function Examples() {
   const [{ groups, coloredRows }] = useState(() => {
     const availableIcons = (Object.keys(catalog) as IconName[]).filter(name => name !== 'circle-x')
@@ -73,6 +114,7 @@ function Examples() {
 
   return (
     <div style={{ display: 'grid', gap: 'var(--blank-spacing-16)' }}>
+      <MarkerExamples />
       {groups.map(({ tone, rows }) => (
         <div key={tone} role="group" aria-label={tone} style={groupLayout}>
           {rows.map(({ size, contentIconName }) => {
@@ -97,7 +139,7 @@ function Examples() {
                     tone={tone}
                     avatar={avatar}
                     leadingIcon={contentIcon}
-                    indicator={{ kind: 'text', value: 1 }}
+                    marker={{ kind: 'count', value: 1 }}
                   />
                 )}
                 {avatar && <Badge size={size} tone={tone} avatar={avatar} accessibleLabel={avatar.name} />}

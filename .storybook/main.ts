@@ -1,15 +1,20 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 
-// Keep bookmarks working after the Section Header story was renamed.
+// Keep bookmarks working after stories move or change names.
 const legacyStoryRedirect = `<script>
   (() => {
     const url = new URL(window.location.href)
-    const previous = 'blank-components-list-subheading--variants'
-    const current = 'blank-components-section-header--variants'
-    if (url.searchParams.get('path') === '/story/' + previous) {
-      url.searchParams.set('path', '/story/' + current)
-    } else if (url.searchParams.get('id') === previous) {
-      url.searchParams.set('id', current)
+    const aliases = new Map([
+      ['blank-components-list-subheading--variants', 'blank-components-section-header--variants'],
+      ['blank-components-indicator--variants', 'blank-components-badge--variants'],
+    ])
+    const storyPath = url.searchParams.get('path')
+    const pathAlias = storyPath?.startsWith('/story/') && aliases.get(storyPath.slice(7))
+    const idAlias = aliases.get(url.searchParams.get('id'))
+    if (pathAlias) {
+      url.searchParams.set('path', '/story/' + pathAlias)
+    } else if (idAlias) {
+      url.searchParams.set('id', idAlias)
     } else {
       return
     }
