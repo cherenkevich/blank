@@ -25,8 +25,8 @@ The bottom button owns its hit area, including when a row action is present.
 Use Badge L (32 px) with the default tone or Indicator M (20 px) with
 `tone="neutral-primary"` in either slot.
 Leave 0 px below top slot text, including an eyebrow, and 2 px below a
-top Badge or Indicator. Leave 6 px above bottom slot text or a Ghost Button
-and 8 px above a bottom Badge or Indicator.
+top Badge or Indicator. Leave 8 px above bottom slot text or a Ghost Button
+and 10 px above a bottom Badge or Indicator.
 
 The [Figma Body component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=218-5302)
 defines Default and Compact text densities. Both use 16/20 px primary text

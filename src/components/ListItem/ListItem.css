@@ -134,11 +134,11 @@
 }
 
 .blank-list-item__bottom {
-  margin-block-start: var(--blank-spacing-8);
+  margin-block-start: var(--blank-spacing-10);
 }
 
 .blank-list-item__bottom:has(> :is(.blank-list-item__secondary, .blank-ghost-button)) {
-  margin-block-start: var(--blank-spacing-6);
+  margin-block-start: var(--blank-spacing-8);
 }
 
 .blank-list-item__eyebrow {

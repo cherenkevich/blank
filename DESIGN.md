@@ -92,7 +92,7 @@ on the web.
   and Body S for plain text below it. Use neutral Badge L or Indicator M in
   either slot. Use Ghost Button size M for a bottom action, with an optional
   leading icon. Use 0 px below top slot text and 2 px below a top badge or
-  indicator. Use 6 px above bottom slot text or a Ghost Button and 8 px
+  indicator. Use 8 px above bottom slot text or a Ghost Button and 10 px
   above a bottom badge or indicator.
 - In List Item secondary and bottom slot text, match the leading icon
   to the text color and center it on the first line.
