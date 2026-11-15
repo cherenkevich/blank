@@ -10,4 +10,5 @@ Emphasis. L (`l`) is 40 × 40 px and uses Body S Emphasis.
   the same corner smoothing as Icon Button.
 - Text (`variant="text"`) shows centered Content Tertiary numerals without
   a background. It keeps the height and minimum width of the selected size
-  and grows horizontally to fit longer numbers.
+  and grows horizontally to fit longer numbers. Its inline-start margin
+  is −16 px.
