@@ -6,7 +6,7 @@ Pass primary text and optionally secondary text. Set `secondaryFirst` to
 render secondary text above primary text. The optional `end` column takes
 the same text fields and aligns to the inline end. Pass `indicator` with
 [Indicator props](indicator.md) to place it 6 px after the primary text
-in either column. Text indicators in this position use size S (16 px).
+in either column. Text indicators in this position use size S (18 px).
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
 Pass a decorative `secondaryIcon` to place it before secondary text in

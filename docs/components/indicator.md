@@ -8,8 +8,8 @@ with sizes XS, XS Large, S, and M and tones Attention, Action Primary, and Neutr
 Use `kind="text"` with a string or number, such as `New` or `7`. The
 component displays the supplied value in S and M. Format counts at the
 call site when the context calls for a cap such as `99+`.
-Text Indicator S has 6 px of horizontal padding on each side, matching a
-label-only Badge XS.
+Text Indicator S measures 18 px high with 1 px of padding above and below
+the text. Its 6 px horizontal padding matches a label-only Badge XS.
 
 Use `kind="dot"` for a status signal. At XS (6 px) and XS Large (12 px),
 both text and dot indicators render as a solid dot. Text indicators

@@ -132,6 +132,10 @@
   --avatar-initials-size: 3.6px;
 }
 
+.blank-badge:has(> .blank-badge__indicator > [data-size='s'][data-kind='text']) {
+  --badge-indicator-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
+}
+
 .blank-badge:has(> .blank-badge__indicator > [data-size='m']) {
   --badge-indicator-size: var(--blank-spacing-20);
 }

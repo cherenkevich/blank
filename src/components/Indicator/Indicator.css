@@ -51,6 +51,11 @@
   letter-spacing: var(--blank-typography-body-xs-letter-spacing);
 }
 
+.blank-indicator[data-kind='text'][data-size='s'] {
+  block-size: auto;
+  padding-block: var(--blank-spacing-1);
+}
+
 .blank-indicator[data-size='xs-large'] {
   --indicator-size: var(--blank-spacing-12);
 }
