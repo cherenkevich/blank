@@ -48,9 +48,11 @@ The Variants story cycles through examples on each open.
 
 The [horizontal example in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=351-27740)
 is named Toolbar. For the popup, set `orientation="horizontal"` on MenuRoot
-and compose a horizontal MenuPopup with MenuToolbar. Actions use size M tertiary buttons
-and keep their labels on one line. Actions with a leading icon use the standard
-20 px Button M icon and 16 px start padding. All actions use Radius/L and
+and compose a horizontal MenuPopup with MenuToolbar. Actions and the ellipsis
+use 40 px tall tertiary buttons with Button M typography. Labels stay on one
+line. Labeled actions use 16 px of inline
+padding. Actions with a leading icon use the standard 20 px Button M icon
+and 12 px of start padding. All actions use Radius/L and
 Bg Active/Neutral Secondary for their highlight. The trailing ellipsis opens a vertical submenu with
 secondary actions and any actions that do not fit in the horizontal row.
 It opens above the Toolbar when space allows and flips below when needed.

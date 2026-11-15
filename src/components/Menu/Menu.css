@@ -151,6 +151,7 @@
 }
 
 .blank-menu .blank-menu__action {
+  --button-height: var(--blank-spacing-40);
   --button-active: var(--blank-color-bg-active-neutral-secondary);
   --button-ink: var(--blank-color-content-primary);
   --button-active-ink: var(--blank-color-content-primary);
@@ -158,8 +159,12 @@
   border-radius: var(--blank-radius-l);
 }
 
+.blank-menu .blank-menu__action:not([data-icon-only]) {
+  --button-padding: var(--blank-spacing-16);
+}
+
 .blank-menu__action:has(.blank-button__icon--leading) {
-  padding-inline-start: var(--blank-spacing-16);
+  padding-inline-start: var(--blank-spacing-12);
 }
 
 .blank-menu .blank-menu__action:enabled:active {
