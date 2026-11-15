@@ -9,14 +9,16 @@ defined as a base color plus opacity keep both parts in the generated CSS.
 The current snapshot covers Primitives, Themes, and Sizes. Figma text, paint,
 and effect styles are a separate layer to import as needed.
 
-## Publish the frontend and Storybook in one release
+## Sync frontend and Storybook to a fixed production directory
 
-The deployment script builds both outputs and serves Storybook under
-`/storybook/`. It verifies the frontend and the Storybook entry points over
-HTTPS and restores the previous release if the checks fail. The production
-Apache configuration requires revalidation for Storybook's entry pages and
-story index so browsers are less likely to combine files from different
-releases.
+Apache serves the frontend and `/storybook/` from `current`, a symlink to
+`live`. The deploy script synchronizes both builds together under the server's
+deployment lock. It compares file contents so regenerated build timestamps
+leave identical files untouched, stages changed files during transfer, and
+removes obsolete files from the managed document root. This bounds disk use
+without accumulating release snapshots. The script verifies the entry points
+over HTTPS. To roll back, deploy the previous source revision. Apache requires
+revalidation for Storybook's entry pages and story index.
 
 ## Match component names to Figma
 
@@ -24,6 +26,12 @@ The first component was initially called Switcher in code. We renamed it
 Toggle to match Figma and use the same name in React and Storybook. Its
 [component notes](components/toggle.md) record the behavior we refined on
 mobile.
+
+## Name the section heading Section Header
+
+The web component originally called List Subheading can introduce any section
+of content. Section Header describes where the component belongs and helps
+people find it in Storybook when designing sections without list rows.
 
 ## Keep Radio and Checkbox self-contained
 

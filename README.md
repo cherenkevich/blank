@@ -17,8 +17,10 @@ Keep component source and its stories together in `src/`. Storybook configuratio
 ## Deploy
 
 Run `./scripts/deploy.sh` with SSH access to the production droplet.
-The script builds and uploads the frontend and Storybook in one release.
-It switches the live release and checks both over HTTPS.
+The script builds the frontend and Storybook, then uses rsync to update the
+same production directory. It compares file contents, removes obsolete build
+output, and verifies both sites over HTTPS. To roll back, deploy the desired
+previous source revision.
 
 - Frontend at https://blank.cherenkevich.com/
 - Storybook at https://blank.cherenkevich.com/storybook/
