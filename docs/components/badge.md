@@ -13,7 +13,7 @@ shade 600, or 700 for yellow, to keep the white icon legible. The
 Storybook example picks a different color for each size on mount and
 shares it between each full and compact pair.
 
-XL uses Body L Emphasis at 18/24 px, 14 px side padding, a 24 px avatar,
+XL uses Body L Emphasis at 18/24 px, 14 px side padding, Avatar L (24 px),
 20 px icons, and the M marker.
 
 A label-only Badge XS has 6 px of horizontal padding on each side,

@@ -52,6 +52,7 @@ const markerSizes = { xs: 'xs', s: 's', m: 's', l: 'm', xl: 'm' } as const
 
 function LabelBadge(props: BadgeLabelProps) {
   const size = props.size ?? 'm'
+  const avatarSize = size === 'xl' ? 'l' : size === 'l' ? 'm' : 's'
   const iconOnly = 'accessibleLabel' in props
   const action = props.dismiss?.onDismiss ?? props.onClick
   const accessibleLabel = props.dismiss?.label ?? (iconOnly ? props.accessibleLabel : undefined)
@@ -68,7 +69,7 @@ function LabelBadge(props: BadgeLabelProps) {
 
   const avatar = props.avatar && (
     <span className="blank-badge__avatar">
-      <Avatar {...props.avatar} size={size === 'l' || size === 'xl' ? 'm' : 's'} />
+      <Avatar {...props.avatar} size={avatarSize} />
     </span>
   )
 
