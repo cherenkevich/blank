@@ -48,6 +48,8 @@ on the web.
 - Reserve the image footprint during loading. Avatar and Image use the
   static neutral secondary background and reveal loaded images with a
   160 ms opacity fade. Reveal immediately when reduced motion is requested.
+- Use Radius/XL and a configurable width-to-height ratio for full-width
+  Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - Give each component one Storybook story named Variants. Group its sizes, states, and

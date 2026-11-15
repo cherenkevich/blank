@@ -36,7 +36,7 @@ body.sb-show-main.sb-main-centered > #storybook-root:has(> [data-component-demo]
   padding-inline: 0;
 }
 
-#storybook-root:has(> [data-component-demo] > .blank-tabs-demo) {
+#storybook-root:has(> [data-component-demo] > :is(.blank-tabs-demo, .blank-image-demo)) {
   inline-size: 100%;
   max-inline-size: none;
 }
