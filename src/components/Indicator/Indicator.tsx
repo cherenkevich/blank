@@ -2,7 +2,7 @@ import './Indicator.css'
 
 export type IndicatorProps = {
   size?: 'xs' | 'xs-large' | 's' | 'm'
-  tone?: 'attention' | 'action-primary' | 'neutral-primary'
+  tone?: 'attention' | 'action-primary' | 'neutral-primary' | 'positive'
   hasBorder?: boolean
   label?: string
 } & (

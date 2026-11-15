@@ -4,6 +4,7 @@ Indicator presents a count, short text, or a status signal beside another
 element. It follows the
 [Indicator in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=61%3A1637)
 with sizes XS, XS Large, S, and M and tones Attention, Action Primary, and Neutral Primary.
+The Positive tone uses the positive background token, including for Avatar status.
 
 Use `kind="text"` with a string or number, such as `New` or `7`. The
 component displays the supplied value in S and M. Format counts at the

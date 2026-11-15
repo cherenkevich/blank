@@ -28,6 +28,10 @@
   --indicator-background: var(--blank-color-bg-action-primary);
 }
 
+.blank-indicator[data-tone='positive'] {
+  --indicator-background: var(--blank-color-bg-positive-primary);
+}
+
 .blank-indicator[data-tone='neutral-primary'] {
   --indicator-background: var(--blank-color-bg-neutral-secondary);
   --indicator-ink: var(--blank-color-content-primary);

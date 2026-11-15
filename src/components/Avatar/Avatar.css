@@ -1,3 +1,27 @@
+.blank-avatar-with-status {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+}
+
+.blank-avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  --blank-indicator-backing: var(--blank-avatar-status-backing, var(--blank-color-layer-page));
+}
+
+.blank-avatar[data-size='xl'] + .blank-avatar__status {
+  right: var(--blank-spacing-2);
+  bottom: var(--blank-spacing-2);
+}
+
+.blank-avatar__status > [data-tone='neutral-primary'] {
+  --indicator-background: var(--blank-color-neutral-500);
+}
+
 .blank-avatar {
   --avatar-size: var(--blank-spacing-40);
   --avatar-initials-size: var(--blank-typography-body-s-font-size);

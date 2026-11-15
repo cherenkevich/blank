@@ -23,6 +23,14 @@ letter spacing to keep the letters centered. In Storybook, the Portrait control 
 picks one at random when the story opens. The photo rows share that choice
 so the sizes and border can be compared on the same image.
 
+Pass `status` with a `tone` and a localized `label` to show a status dot on
+either a photo or initials, at any size. The available tones are `positive`
+(green), `neutral-primary` (opaque Neutral 500), and `attention` (red). The label is
+accessible even when the avatar is decorative. Set
+`--blank-avatar-status-backing` when the surrounding surface differs from
+the page background. On XL (40 px), inset the dot 2 px from the right and
+bottom edges.
+
 Initials use 14 px in XL and Avatar-specific font sizes in smaller variants. Set `tone="always-inverted"` for
 white initials on black, or pass a palette color such as `tone="blue"` for
 white initials on its 500 shade. The tone applies when initials are shown.

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 import type { AvatarProps } from './Avatar'
@@ -35,7 +36,18 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const sizes = ['xl', 'l', 'm', 's'] as const
+const statuses = [
+  { tone: 'positive', label: 'Online' },
+  { tone: 'neutral-primary', label: 'Offline' },
+  { tone: 'attention', label: 'Do not disturb' },
+] satisfies NonNullable<AvatarProps['status']>[]
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+const matrixStyle = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, minmax(var(--blank-spacing-40), 1fr))',
+  placeItems: 'center',
+  gap: 'var(--blank-spacing-16)',
+} satisfies CSSProperties
 
 function randomInitials() {
   const length = Math.random() < 0.5 ? 1 : 2
@@ -55,10 +67,20 @@ function AvatarMatrix({ name, src }: AvatarProps) {
   ] as const
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', placeItems: 'center', gap: 'var(--blank-spacing-16)' }}>
-      {rows.flatMap((props, row) => sizes.map(size => (
-        <Avatar key={`${row}-${size}`} name={name} size={size} {...props} />
-      )))}
+    <div style={{ display: 'grid', gap: 'var(--blank-spacing-24)' }}>
+      <div style={matrixStyle}>
+        {rows.flatMap((props, row) => sizes.map(size => (
+          <Avatar key={`${row}-${size}`} name={name} size={size} {...props} />
+        )))}
+      </div>
+      <div style={matrixStyle}>
+        {statuses.flatMap(status => sizes.map(size => (
+          <Avatar key={`${status.tone}-${size}`} name={name} src={portrait} size={size} status={status} />
+        )))}
+        {sizes.map(size => (
+          <Avatar key={size} name={name} size={size} status={statuses[0]} />
+        ))}
+      </div>
     </div>
   )
 }

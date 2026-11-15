@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { getAvatarColor } from './avatarColors'
 import type { PaletteColor } from '../../tokens/paletteColors'
+import { Indicator } from '../Indicator/Indicator'
 import './Avatar.css'
 
 export type AvatarProps = {
@@ -12,9 +13,10 @@ export type AvatarProps = {
   tone?: 'auto' | 'default' | 'always-inverted' | PaletteColor
   decorative?: boolean
   hasBorder?: boolean
+  status?: { tone: 'positive' | 'neutral-primary' | 'attention'; label: string }
 }
 
-export function Avatar({ name, src, initials, size = 'xl', tone = 'default', decorative = false, hasBorder = false }: AvatarProps) {
+export function Avatar({ name, src, initials, size = 'xl', tone = 'default', decorative = false, hasBorder = false, status }: AvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string>()
   const showPhoto = src && src !== failedSrc
   const words = name.trim().split(/\s+/u)
@@ -25,7 +27,7 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
     ? { '--avatar-initials-background': `var(--blank-color-${initialsTone}-500)` } as CSSProperties
     : undefined
 
-  return (
+  const avatar = (
     <span
       className="blank-avatar"
       data-size={size}
@@ -49,6 +51,17 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
       ) : (
         <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
       )}
+    </span>
+  )
+
+  if (!status) return avatar
+
+  return (
+    <span className="blank-avatar-with-status">
+      {avatar}
+      <span className="blank-avatar__status">
+        <Indicator kind="dot" size="xs" tone={status.tone} label={status.label} hasBorder />
+      </span>
     </span>
   )
 }

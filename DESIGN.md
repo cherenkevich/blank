@@ -62,6 +62,8 @@ on the web.
 
 - Use the 6 px XS dot for Hidden Indicators across components. Choose
   XS Large (12 px) explicitly where the status needs more prominence.
+- Use a 6 px Indicator dot with a 1 px surface-colored ring for Avatar
+  status. Place it over the lower-right corner and give the status a text label.
 - Match other Indicator variants to the Segments or Tabs group size.
 - Use 6 px of horizontal padding on each side for label-only Badge XS
   and text Indicator S so their text insets match across components.
