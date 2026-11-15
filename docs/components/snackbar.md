@@ -7,6 +7,8 @@ uses Emphasis, and the description uses Regular. Ghost Button M uses its
 standard 16/20 px text style.
 The description follows the title with zero extra spacing.
 Text uses the browser’s default line wrapping.
+Pass `titleBadge` for an optional static Badge XS. It sits 8 px after the
+title and aligns with the first line if the title wraps.
 
 Vertical places actions below the body. Horizontal puts them beside the body
 at a standard width of 390 px and supports at most one action button. Hug

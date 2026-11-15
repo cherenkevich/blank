@@ -46,6 +46,9 @@ function Examples() {
                 layout={layout}
                 fit="relaxed"
                 title="Commenting is off"
+                titleBadge={(icon && action && description) || (!icon && !description && dismissible)
+                  ? { label: 'Beta' }
+                  : undefined}
                 description={description ? detail : undefined}
                 leading={icon && <Icon name="circle-info" variant="stroke" />}
                 onDismiss={dismissible ? () => setDismissed(current => [...current, id]) : undefined}

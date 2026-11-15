@@ -103,6 +103,8 @@ on the web.
   static white outline at 10% opacity. Use Content Tertiary for
   leading icons in Snackbar and List Item. Place Ghost Button icons after
   the action label.
+  Place an optional static Badge XS 8 px after the Snackbar title, aligned
+  with its first line.
   Limit horizontal Snackbar to one action. Reserve the close icon for the
   standalone upper-right button on Snackbars without actions. Use a text
   label for Dismiss in the action row. Toast keeps notifications with an action visible until

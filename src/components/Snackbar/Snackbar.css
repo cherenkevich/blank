@@ -71,6 +71,23 @@
   font-weight: var(--blank-typography-body-m-font-weight-emphasis);
 }
 
+.blank-snackbar__title:has(> .blank-snackbar__title-badge) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--blank-spacing-8);
+}
+
+.blank-snackbar__title-text {
+  min-inline-size: 0;
+}
+
+.blank-snackbar__title-badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--blank-typography-body-m-line-height);
+}
+
 .blank-snackbar__description {
   color: var(--blank-color-content-secondary);
 }
