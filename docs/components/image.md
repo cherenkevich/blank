@@ -1,23 +1,23 @@
 # Image
 
-Pass `Image` into the List Item `lead` slot for a square image.
+Pass `Image` into the List Item `lead` slot for a square or portrait thumbnail.
 
 | Size | Dimensions | Corner radius | Figma Lead |
 | --- | --- | --- | --- |
-| `m` | 24 × 24 px | 8 px | Brand M |
-| `l` | 40 × 40 px | 12 px | Brand L |
-| `poster` | 72 × 72 px | 12 px | Poster |
+| `s` (default) | 24 × 24 px | 8 px | Brand M |
+| `m` | 40 px wide, square by default | 12 px | Brand L (square) |
+| `l` | 72 px wide, square by default | 12 px | Poster (square) |
 | `full-width` | Container width × ratio-derived height | 16 px | |
 
-Image uses the nearest radius token to each Figma value. Brand M uses
-Radius/S. Brand L and Poster use Radius/L. All sizes use the same
-shared CSS corner curve as Button. The 40 × 40 px Brand L image uses the
-same radius and curve as [Date](date.md).
+Size S uses Radius/S. Sizes M and L use Radius/L. All sizes use the same
+shared CSS corner curve as Button. Size M uses the same radius and curve
+as [Date](date.md).
 
-Use `size="full-width"` as a standalone image that fills its container.
-`ratio` is width divided by height and defaults to `1`. For example,
-pass `ratio={2 / 3}` for a portrait. The frame reserves its height before
-the image loads and uses Radius/XL.
+Use `ratio` with `size="m"` for a 40 px wide portrait thumbnail or
+`size="l"` for a 72 px wide portrait thumbnail.
+Use `size="full-width"` for a standalone image that fills its container and
+uses Radius/XL. In these sizes, `ratio` is width divided by height and defaults
+to `1`. The frame reserves its height before the image loads.
 
 The default crop fills the frame. Use `fit="scale-down"` to center logo
 artwork at its intrinsic size or shrink it to fit. Supply `alt` if the

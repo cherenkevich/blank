@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import './Image.css'
 
-const imageSizes = { m: 24, l: 40, poster: 72 } as const
+const imageSizes = { s: 24, m: 40, l: 72 } as const
 
 export type ImageProps = {
   src: string
@@ -9,25 +9,31 @@ export type ImageProps = {
   fit?: 'cover' | 'scale-down'
   style?: CSSProperties
 } & (
-  | { size?: keyof typeof imageSizes; ratio?: never }
-  | { size: 'full-width'; ratio?: number }
+  | { size?: 's'; ratio?: never }
+  | { size: 'm' | 'l' | 'full-width'; ratio?: number }
 )
 
-export function Image({ src, alt, size = 'm', ratio = 1, fit = 'cover', style }: ImageProps) {
-  const fullWidth = size === 'full-width'
-  const pixels = fullWidth ? undefined : imageSizes[size]
-  const aspectRatio = Number.isFinite(ratio) && ratio > 0 ? ratio : 1
+export function Image({ src, alt, size = 's', ratio, fit = 'cover', style }: ImageProps) {
+  const pixels = size === 'full-width' ? undefined : imageSizes[size]
+  const framed = size === 'full-width' || ratio !== undefined
+  const aspectRatio = ratio && Number.isFinite(ratio) && ratio > 0 ? ratio : 1
+  const squareSize = framed ? undefined : pixels
 
   return (
-    <span className="blank-image" data-size={size} style={fullWidth ? { aspectRatio } : undefined}>
+    <span
+      className="blank-image"
+      data-size={size}
+      data-framed={framed || undefined}
+      style={framed ? { inlineSize: pixels, aspectRatio } : undefined}
+    >
       <img
         key={src}
         className="blank-image__photo"
         data-fit={fit}
         src={src}
         alt={alt}
-        width={pixels}
-        height={pixels}
+        width={squareSize}
+        height={squareSize}
         style={style}
         onLoad={event => { event.currentTarget.dataset.loaded = '' }}
         onError={event => { event.currentTarget.dataset.failed = '' }}

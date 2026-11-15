@@ -48,6 +48,7 @@ on the web.
 - Reserve the image footprint during loading. Avatar and Image use the
   static neutral secondary background and reveal loaded images with a
   160 ms opacity fade. Reveal immediately when reduced motion is requested.
+- Use S (24 px), M (40 px), and L (72 px) for fixed-width images.
 - Use Radius/XL and a configurable width-to-height ratio for full-width
   Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
@@ -71,8 +72,10 @@ on the web.
   and S text markers so their text insets match across components.
 - Match Tabs typography to its size with Body S or M Emphasis. A single pill follows the active tab on
   a transparent track.
-- Use the same Radius/L and shared corner smoothing for the 40 × 40 px
-  Date and Image leads. Use Radius/Full and shared corner smoothing for Flag,
+- Use the same Radius/L and shared corner smoothing for 40 px wide
+  Date and Image leads. Keep the same Image width within a List Item group
+  so text and separators share an alignment across square and portrait rows.
+  Use Radius/Full and shared corner smoothing for Flag,
   matching Icon Button.
 - Use IconView for a filled pictogram on a circular surface with Radius/Full
   and shared corner smoothing.

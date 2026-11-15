@@ -17,7 +17,7 @@ import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
-import poster from '../Image/fixtures/poster.png'
+import stillLife from '../Image/fixtures/poster.png'
 import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
@@ -121,7 +121,7 @@ function makeExamples() {
     secondaryFirst: Math.random() < 0.3,
     indicator: rowsWithIndicator.has(index) ? sample(indicators) : undefined,
     hasVerificationBadge: rowsWithVerificationBadge.has(index),
-    imageSize: sample(['m', 'l', 'poster'] as const),
+    imageSize: sample(['s', 'm', 'l'] as const),
     leadIcon: lead === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
     opensDetails: !isControl(lead) && !hasTrailAction(trail) && Math.random() < 0.65,
   }))
@@ -133,9 +133,9 @@ function leadSize({ lead, imageSize }: Example) {
   switch (lead) {
     case 'none': return 'none'
     case 'avatar':
-    case 'date': return 'l'
+    case 'date': return 'm'
     case 'image': return imageSize
-    default: return 'm'
+    default: return 's'
   }
 }
 
@@ -154,7 +154,7 @@ function ExampleRow({ example, radioGroup, separator }: { example: Example; radi
     radio: <Radio {...radio} />,
     spinner,
     date: <Date {...dates[example.id % dates.length]} />,
-    image: <Image src={example.imageSize === 'poster' ? poster : portrait} alt="" size={example.imageSize} />,
+    image: <Image src={example.imageSize === 'l' ? stillLife : portrait} alt="" size={example.imageSize} />,
   }[example.lead]
   const trail = {
     none: undefined,
@@ -209,9 +209,9 @@ function Examples() {
   const [showBackupHelp, setShowBackupHelp] = useState(false)
   const [showSlotActivity, setShowSlotActivity] = useState(false)
 
-  const leadSizes = ['none', 'm', 'l', 'poster'] as const
+  const leadSizes = ['none', 's', 'm', 'l'] as const
   const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
-  const [withoutLead, smallLead, largeLead, posterLead] = groups.map(group =>
+  const [withoutLead, smallLead, mediumLead, largeLead] = groups.map(group =>
     group.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} separator={example !== group.at(-1)} />),
   )
 
@@ -352,14 +352,20 @@ function Examples() {
       ))}
       <SectionHeader>Without leading content</SectionHeader>
       {withoutLead}
-      <SectionHeader>Compact leading content</SectionHeader>
+      <SectionHeader>Small leading content</SectionHeader>
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       {smallLead}
-      <SectionHeader>Large leading content</SectionHeader>
+      <SectionHeader>Medium leading content</SectionHeader>
       <ListItem primary="Czechia" primaryIcon={verificationBadge} secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
+      <ListItem primary="Square thumbnail" secondary="1:1 · 40 × 40 px" lead={<Image src={stillLife} alt="" size="m" />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="3:4 · 40 × 53⅓ px" lead={<Image src={stillLife} alt="" size="m" ratio={3 / 4} />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="2:3 · 40 × 60 px" lead={<Image src={stillLife} alt="" size="m" ratio={2 / 3} />} separator />
+      {mediumLead}
+      <SectionHeader>Large leading content</SectionHeader>
+      <ListItem primary="Square thumbnail" secondary="1:1 · 72 × 72 px" lead={<Image src={stillLife} alt="" size="l" />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="3:4 · 72 × 96 px" lead={<Image src={stillLife} alt="" size="l" ratio={3 / 4} />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="2:3 · 72 × 108 px" lead={<Image src={stillLife} alt="" size="l" ratio={2 / 3} />} separator={largeLead.length > 0} />
       {largeLead}
-      <SectionHeader>Poster leading content</SectionHeader>
-      {posterLead}
     </div>
   )
 }

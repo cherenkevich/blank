@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ListItem } from '../ListItem/ListItem'
 import { Image } from './Image'
-import poster from './fixtures/poster.png'
+import stillLife from './fixtures/poster.png'
 import uberM from './fixtures/uber-m.svg'
 import uberL from './fixtures/uber-l.svg'
 
@@ -19,7 +19,7 @@ const brandStyle = { backgroundColor: '#060606' }
 
 export const Sizes: Story = {
   name: 'Variants',
-  args: { src: poster, alt: 'Flowers against a dark background', size: 'full-width', ratio: 1 },
+  args: { src: stillLife, alt: 'Flowers against a dark background', size: 'full-width', ratio: 1 },
   render: args => (
     <div className="blank-image-demo">
       <div style={{ padding: 'var(--blank-spacing-24)' }}>
@@ -27,20 +27,20 @@ export const Sizes: Story = {
       </div>
       <ListItem
         primary="Uber"
-        secondary="24 × 24"
-        lead={<Image src={uberM} alt="" size="m" fit="scale-down" style={brandStyle} />}
+        secondary="S · 24 × 24 px"
+        lead={<Image src={uberM} alt="" size="s" fit="scale-down" style={brandStyle} />}
         separator
       />
       <ListItem
         primary="Uber"
-        secondary="40 × 40"
-        lead={<Image src={uberL} alt="" size="l" fit="scale-down" style={brandStyle} />}
+        secondary="M · 40 × 40 px"
+        lead={<Image src={uberL} alt="" size="m" fit="scale-down" style={brandStyle} />}
         separator
       />
       <ListItem
         primary="Still life"
-        secondary="72 × 72"
-        lead={<Image src={poster} alt="Flowers against a dark background" size="poster" />}
+        secondary="L · 72 × 72 px"
+        lead={<Image src={stillLife} alt="Flowers against a dark background" size="l" />}
       />
     </div>
   ),
