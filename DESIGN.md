@@ -31,7 +31,8 @@ on the web.
   cannot reproduce the desired contour. Do not use SVG masks.
 - Render Accent in uppercase wherever its tracking is applied.
 - Use the shared Heading L–XS scale of 30/36, 25/32, 20/28, and 16/24 px
-  (font size / line height). In Markdown, map H1–H4 to L–XS in order.
+  (font size / line height), with letter spacing of −0.4, −0.3, −0.1, and 0 px
+  respectively. In Markdown, map H1–H4 to L–XS in order.
 - Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
   whitespace settings. Textarea and Snackbar use `text-wrap-style: auto`.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.

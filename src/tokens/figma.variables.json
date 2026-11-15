@@ -4570,7 +4570,7 @@
           ],
           "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
           "valuesByMode": {
-            "407:1": -0.5
+            "407:1": -0.4
           }
         },
         {
@@ -4645,7 +4645,7 @@
           ],
           "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
           "valuesByMode": {
-            "407:1": -0.4000000059604645
+            "407:1": -0.3
           }
         },
         {
@@ -4720,7 +4720,7 @@
           ],
           "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
           "valuesByMode": {
-            "407:1": -0.30000001192092896
+            "407:1": -0.1
           }
         },
         {
@@ -4795,7 +4795,7 @@
           ],
           "description": "Letter spacing in pixels. Figma text-style variable binding resolves this property in px. Starting value 0px; edit directly for this role.",
           "valuesByMode": {
-            "407:1": -0.20000000298023224
+            "407:1": 0
           }
         },
         {
