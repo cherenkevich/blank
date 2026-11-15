@@ -48,6 +48,8 @@ Omit the row's `action` prop. The icon uses the tertiary content color and
 owns a 24 × 24 px hit area with no additional padding.
 Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use 24 px [Avatars](avatars.md) in Trail for a group of people.
+For an XL Avatar with an icon status in Lead, use the
+[Avatar status API](avatar.md).
 Use the 24 px Spinner (`m`) in either slot.
 Use the large Toggle (`m`) by default in List Item.
 Use a 40 × 40 px [Flag](flag.md) in Lead when the row identifies a country.

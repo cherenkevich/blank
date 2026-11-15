@@ -13,9 +13,26 @@
   --blank-badge-marker-backing: var(--blank-avatar-status-backing, var(--blank-color-layer-page));
 }
 
-.blank-avatar[data-size='xl'] + .blank-avatar__status {
-  right: var(--blank-spacing-2);
-  bottom: var(--blank-spacing-2);
+.blank-avatar[data-size='xl'] + .blank-avatar__status:not(.blank-avatar__status--icon) {
+  right: calc(-1 * var(--blank-spacing-2));
+}
+
+.blank-avatar__status--icon {
+  right: calc(-1 * var(--blank-spacing-4));
+  pointer-events: none;
+}
+
+.blank-avatar__status--icon > .blank-badge {
+  box-shadow: 0 0 0 var(--blank-stroke-s) var(--blank-avatar-status-backing, var(--blank-color-layer-page));
+}
+
+@media (forced-colors: active) {
+  .blank-avatar__status--icon > .blank-badge {
+    forced-color-adjust: none;
+    background: CanvasText;
+    color: Canvas;
+    box-shadow: 0 0 0 var(--blank-stroke-s) Canvas;
+  }
 }
 
 .blank-avatar__status > [data-tone='neutral-primary'] {

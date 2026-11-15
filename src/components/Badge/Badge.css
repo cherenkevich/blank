@@ -85,6 +85,11 @@
   --badge-padding: var(--blank-spacing-6);
 }
 
+.blank-badge[data-size='xxs'] {
+  --badge-height: var(--blank-spacing-16);
+  --badge-icon-size: var(--blank-spacing-10);
+}
+
 .blank-badge[data-tone='light'] {
   --badge-surface: transparent;
   box-shadow: inset 0 0 0 var(--blank-stroke-xs) var(--blank-color-border-separator);

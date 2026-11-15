@@ -1,20 +1,18 @@
 import type { CSSProperties, ReactNode } from 'react'
-import type { PaletteColor } from '../../tokens/paletteColors'
 import { Avatar } from '../Avatar/Avatar'
 import type { AvatarProps } from '../Avatar/Avatar'
 import { Icon } from '../Icon/Icon'
 import { BadgeMarker } from './BadgeMarker'
 import type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
+import { BadgeXXS } from './BadgeXXS'
+import type { BadgeTone, BadgeXXSProps } from './BadgeXXS'
 import './Badge.css'
 
 export type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
 
-type BadgeAppearance = {
+type BadgeAppearance = BadgeTone & {
   size?: 'xs' | 's' | 'm' | 'l' | 'xl'
-} & (
-  | { tone?: 'default' | 'light' | 'inverted' | 'always-inverted'; color?: never }
-  | { tone: 'colored'; color: PaletteColor }
-)
+}
 
 type BadgeAction =
   | { onClick?: () => void; dismiss?: never }
@@ -35,9 +33,11 @@ export type BadgeLabelProps = BadgeAppearance & BadgeAction & { kind?: 'label' }
   | { icon?: never; avatar: Omit<AvatarProps, 'size'> }
 ))
 
-export type BadgeProps = BadgeLabelProps | BadgeMarkerProps
+export type BadgeProps = BadgeLabelProps | BadgeMarkerProps | BadgeXXSProps
 
 export function Badge(props: BadgeProps) {
+  if (props.size === 'xxs') return <BadgeXXS {...props} />
+
   switch (props.kind) {
     case 'count':
     case 'compact-label':

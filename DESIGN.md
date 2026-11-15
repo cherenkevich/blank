@@ -65,8 +65,15 @@ on the web.
 
 - Use the 6 px XS Badge dot for compact status across components. Choose
   XS Large (12 px) explicitly where the status needs more prominence.
-- Use a 6 px Badge dot with a 1 px surface-colored ring for Avatar
-  status. Place it over the lower-right corner and give the status a text label.
+- Use a 12 px XS Large dot on Avatar XL and a 6 px XS dot on smaller
+  avatars. Place the dot over the lower-right corner with a 1 px
+  surface-colored ring and give the status a text label. On XL, extend
+  the dot 2 px past the right edge and align it with the bottom edge.
+  For an icon status on Avatar XL, anchor a colored XXS Badge to the
+  lower-right corner, extending it 4 px past the right edge, and use a
+  1 px surface-colored ring.
+- Use the 16 px XXS Badge for a static icon with a 10 px glyph and an
+  accessible label.
 - Match other Badge marker sizes to the Segments or Tabs group size.
 - Use 6 px of horizontal padding on each side for label-only Badge XS
   and S text markers so their text insets match across components.

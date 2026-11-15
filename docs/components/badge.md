@@ -1,14 +1,15 @@
 # Badge
 
 Badge uses the [Chip in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=232%3A1013)
-as its reference. It supports XS (20 px), S (24 px), M (28 px), L (32 px), and XL (36 px),
+as its reference. It supports XXS (16 px), XS (20 px), S (24 px), M (28 px), L (32 px), and XL (36 px),
 with Default, Light, Inverted, Always Inverted, and Colored palettes. Light uses a
 transparent surface and a 0.5 px separator outline in both themes. Always
 Inverted has an outer 0.5 px white outline at 30% opacity in Light and
 12.5% in Dark, where it matches the separator over the page background.
 
 Set `tone="colored"` and pass a `color` from the shared Avatar palette.
-Colored badges use shade 500 with white content in both themes. The
+Colored badges use shade 500 with white content in both themes. XXS uses
+shade 600, or 700 for yellow, to keep the white icon legible. The
 Storybook example picks a different color for each size on mount and
 shares it between each full and compact pair.
 
@@ -17,6 +18,10 @@ XL uses Body L Emphasis at 18/24 px, 14 px side padding, a 24 px avatar,
 
 A label-only Badge XS has 6 px of horizontal padding on each side,
 matching compact text and count Badges in S.
+
+XXS is a static icon badge. Pass `size="xxs"`, an `icon` element and an
+`accessibleLabel`. The icon is 10 px. The accessible label is read by
+assistive technology. The badge accepts a single icon as its content.
 
 The text layout accepts an Avatar, leading and trailing icons, a `marker`,
 and an optional dismiss button. An icon-only Badge takes an accessible label

@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from '../Avatar/Avatar'
+import type { AvatarProps } from '../Avatar/Avatar'
 import portrait from '../Avatar/portraits/portrait-01.jpg'
 import portrait2 from '../Avatar/portraits/portrait-02.jpg'
 import portrait3 from '../Avatar/portraits/portrait-03.jpg'
@@ -36,6 +37,11 @@ export default meta
 type Story = StoryObj<typeof ListItem>
 
 const exampleCount = 200
+const avatarActivity = [
+  { name: 'Alex Carter', src: portrait, status: { kind: 'icon', icon: 'user', color: 'purple', label: 'New follower' } },
+  { name: 'Ari Patel', src: portrait2, status: { kind: 'icon', icon: 'arrow-share-left', color: 'cyan', label: 'Replied to your comment' } },
+  { name: 'Mia Chen', src: portrait3, status: { kind: 'icon', icon: 'heart', color: 'pink', label: 'Liked your post' } },
+] satisfies AvatarProps[]
 const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image', 'date'] as const
 const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'ghost-button', 'spinner', 'badge'] as const
 const dates = [
@@ -356,6 +362,14 @@ function Examples() {
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       {smallLead}
       <SectionHeader>Medium leading content</SectionHeader>
+      {avatarActivity.map(({ name, src, status }) => (
+        <ListItem
+          key={name}
+          primary={name}
+          lead={<Avatar name={name} src={src} decorative status={status} />}
+          separator
+        />
+      ))}
       <ListItem primary="Czechia" primaryIcon={verificationBadge} secondary="Shipping destination" lead={<Flag code="cz" size={40} />} separator />
       <ListItem primary="Square thumbnail" secondary="1:1 · 40 × 40 px" lead={<Image src={stillLife} alt="" size="m" />} separator />
       <ListItem primary="Portrait thumbnail" secondary="3:4 · 40 × 53⅓ px" lead={<Image src={stillLife} alt="" size="m" ratio={3 / 4} />} separator />

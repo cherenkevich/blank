@@ -28,8 +28,16 @@ either a photo or initials, at any size. The available tones are `positive`
 (green), `neutral-primary` (opaque Neutral 500), and `attention` (red). The label is
 accessible even when the avatar is decorative. Set
 `--blank-avatar-status-backing` when the surrounding surface differs from
-the page background. On XL (40 px), inset the dot 2 px from the right and
-bottom edges.
+the page background. XL (40 px) uses a 12 px XS Large dot that extends
+2 px past the right edge and aligns with the bottom edge. Smaller avatars
+use a 6 px XS dot.
+
+For an icon badge on XL, pass `status={{ kind: 'icon', icon: 'heart',
+color: 'pink', label: 'Liked' }}`. Use a filled catalog icon and a localized
+status label. The [XXS Badge](badge.md) sits in the lower-right corner
+and extends 4 px past the avatar's right edge. Its 1 px ring uses the
+same backing color as the dot.
+Smaller avatars render icon statuses without a badge.
 
 Initials use 14 px in XL and Avatar-specific font sizes in smaller variants. Set `tone="always-inverted"` for
 white initials on black, or pass a palette color such as `tone="blue"` for

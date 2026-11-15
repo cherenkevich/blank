@@ -3,7 +3,15 @@ import type { CSSProperties } from 'react'
 import { getAvatarColor } from './avatarColors'
 import type { PaletteColor } from '../../tokens/paletteColors'
 import { BadgeMarker } from '../Badge/BadgeMarker'
+import { BadgeXXS } from '../Badge/BadgeXXS'
+import { Icon } from '../Icon/Icon'
+import type { IconName } from '../Icon/Icon'
 import './Avatar.css'
+
+type AvatarStatus = { label: string } & (
+  | { kind?: 'dot'; tone: 'positive' | 'neutral-primary' | 'attention' }
+  | { kind: 'icon'; icon: IconName; color: PaletteColor }
+)
 
 export type AvatarProps = {
   name: string
@@ -13,7 +21,7 @@ export type AvatarProps = {
   tone?: 'auto' | 'default' | 'always-inverted' | PaletteColor
   decorative?: boolean
   hasBorder?: boolean
-  status?: { tone: 'positive' | 'neutral-primary' | 'attention'; label: string }
+  status?: AvatarStatus
 }
 
 export function Avatar({ name, src, initials, size = 'xl', tone = 'default', decorative = false, hasBorder = false, status }: AvatarProps) {
@@ -54,14 +62,26 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
     </span>
   )
 
-  if (!status) return avatar
+  if (!status || (status.kind === 'icon' && size !== 'xl')) return avatar
 
   return (
     <span className="blank-avatar-with-status">
       {avatar}
-      <span className="blank-avatar__status">
-        <BadgeMarker kind="dot" size="xs" tone={status.tone} label={status.label} hasBorder />
-      </span>
+      {status.kind === 'icon' ? (
+        <span className="blank-avatar__status blank-avatar__status--icon">
+          <BadgeXXS
+            size="xxs"
+            tone="colored"
+            color={status.color}
+            icon={<Icon name={status.icon} variant="fill" />}
+            accessibleLabel={status.label}
+          />
+        </span>
+      ) : (
+        <span className="blank-avatar__status">
+          <BadgeMarker kind="dot" size={size === 'xl' ? 'xs-large' : 'xs'} tone={status.tone} label={status.label} hasBorder />
+        </span>
+      )}
     </span>
   )
 }

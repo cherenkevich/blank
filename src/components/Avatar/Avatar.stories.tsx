@@ -41,6 +41,11 @@ const statuses = [
   { tone: 'neutral-primary', label: 'Offline' },
   { tone: 'attention', label: 'Do not disturb' },
 ] satisfies NonNullable<AvatarProps['status']>[]
+const iconStatuses = [
+  { kind: 'icon', icon: 'user', color: 'purple', label: 'New follower' },
+  { kind: 'icon', icon: 'arrow-share-left', color: 'cyan', label: 'Replied' },
+  { kind: 'icon', icon: 'heart', color: 'pink', label: 'Liked' },
+] satisfies NonNullable<AvatarProps['status']>[]
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const matrixStyle = {
   display: 'grid',
@@ -81,6 +86,12 @@ function AvatarMatrix({ name, src }: AvatarProps) {
         {sizes.map(size => (
           <Avatar key={size} name={name} size={size} status={statuses[0]} />
         ))}
+      </div>
+      <div style={matrixStyle}>
+        {iconStatuses.map(status => (
+          <Avatar key={status.icon} name={name} src={portrait} status={status} />
+        ))}
+        <Avatar name={name} status={iconStatuses[0]} />
       </div>
     </div>
   )
