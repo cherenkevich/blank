@@ -3,7 +3,7 @@ import { Icon } from '../src/components/Icon/Icon'
 import { PageHeader } from '../src/components/PageHeader/PageHeader'
 import { ThemeButton } from './ThemeButton'
 
-const componentInfo: Record<string, { description: string; badge?: string }> = {
+const componentInfo: Record<string, { title?: string; description: string; badge?: string }> = {
   Avatar: { description: 'Identify a person with a photo or initials. Add a status dot when availability matters.' },
   Avatars: { description: 'Show who belongs to a group in a compact stack. Use the overflow count when more people are involved.' },
   Badge: { description: 'Label an item, show a count, or signal a status. A label can include a count or a dot of its own.', badge: 'Status' },
@@ -19,7 +19,10 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
   Image: { description: 'Show logos and thumbnails in list rows or use a standalone image that fills its container.', badge: 'Media' },
   Input: { description: 'Collect text, selections, or tags in a form. Add help or validation feedback where people enter a value.', badge: 'Form' },
   'List Item': { description: 'Present a record or setting in a row. Add supporting text, media, controls, or a separate action as needed.' },
-  Markdown: { description: 'Format longer content with headings, paragraphs, lists, links, and code using Blank typography.' },
+  Markdown: {
+    title: 'Markdown for long-form content',
+    description: 'Format longer content with headings, paragraphs, lists, links, and code using Blank typography.',
+  },
   Menu: { description: 'Group actions behind a trigger. Use a menu for choices that do not need to stay visible on the page.' },
   'Page Header': { description: 'Introduce a screen with its main title and a short description. Add navigation and related actions above the title.', badge: 'Layout' },
   Radio: { description: 'Let people select one option from a group. Use clear labels so the choices can be compared at a glance.', badge: 'Form' },
@@ -51,7 +54,7 @@ export function ComponentPageHeader({
   return (
     <div className="blank-component-page-header">
       <PageHeader
-        title={name}
+        title={info?.title ?? name}
         description={info?.description}
         badge={badge ? { label: badge } : undefined}
         toolbarStart={

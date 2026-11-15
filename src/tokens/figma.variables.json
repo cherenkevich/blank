@@ -4546,7 +4546,7 @@
           ],
           "description": "Font size in px. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 40
+            "407:1": 30
           }
         },
         {
@@ -4558,7 +4558,7 @@
           ],
           "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 44
+            "407:1": 36
           }
         },
         {
@@ -4621,7 +4621,7 @@
           ],
           "description": "Font size in px. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 30
+            "407:1": 25
           }
         },
         {
@@ -4633,7 +4633,7 @@
           ],
           "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 36
+            "407:1": 32
           }
         },
         {
@@ -4696,7 +4696,7 @@
           ],
           "description": "Font size in px. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 24
+            "407:1": 20
           }
         },
         {
@@ -4708,7 +4708,7 @@
           ],
           "description": "Line height in px; use pixel units when binding. Starter value; edit directly for this role.",
           "valuesByMode": {
-            "407:1": 32
+            "407:1": 28
           }
         },
         {
@@ -4771,7 +4771,7 @@
           ],
           "description": "Value in pixels, from supplied Bolt reference.",
           "valuesByMode": {
-            "407:1": 20
+            "407:1": 16
           }
         },
         {
@@ -4783,7 +4783,7 @@
           ],
           "description": "Value in pixels, from supplied Bolt reference.",
           "valuesByMode": {
-            "407:1": 25
+            "407:1": 24
           }
         },
         {

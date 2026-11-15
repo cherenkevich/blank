@@ -13,10 +13,6 @@ type Story = StoryObj<typeof meta>
 export const Variants: Story = {
   render: () => (
     <Markdown lang="en">
-      <h1>
-        The last tram to the river<br />
-        and a walk along the empty embankment after the rain
-      </h1>
       <p>
         On Saturday we hopped on a tram at random and rode it to the end of the line.
         Bakeries and pharmacies flashed past the window, then came the empty warehouses.
@@ -37,8 +33,7 @@ export const Variants: Story = {
       </p>
 
       <h3>
-        What to bring on the walk<br />
-        if it looks like it might rain again
+        What to bring on the walk if it looks like it might rain again
       </h3>
       <ul>
         <li>A thermos and something to have with tea.</li>
@@ -53,8 +48,7 @@ export const Variants: Story = {
       </ul>
 
       <h4>
-        How to get back to the tram<br />
-        once it’s dark along the river
+        How to get back to the tram once it’s dark along the river
       </h4>
       <ol>
         <li>Cross the bridge and take the stairs down.</li>
@@ -64,16 +58,8 @@ export const Variants: Story = {
 
       <hr />
 
-      <h5>
-        A route file with the tram stops,<br />
-        walking times, and a note about the weather
-      </h5>
       <p>We saved the stops and walking times in <code>river-walk.txt</code>.</p>
       <pre tabIndex={0} aria-label="Route log"><code>{'stop = "Brick Wall"\nwalk_minutes = 43\nweather = "Cloudy, rain has stopped"'}</code></pre>
-      <h6>
-        A note in the margin about getting there early<br />
-        and what to buy with coffee at the blue kiosk
-      </h6>
       <p>Next time, get there earlier while the kiosk still has pastries.</p>
     </Markdown>
   ),

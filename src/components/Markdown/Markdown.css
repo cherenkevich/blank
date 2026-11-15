@@ -34,28 +34,30 @@
 }
 
 .blank-markdown h1 {
-  --markdown-heading-size: var(--blank-typography-heading-m-font-size);
-  --markdown-heading-leading: 36px;
+  --markdown-heading-size: var(--blank-typography-heading-l-font-size);
+  --markdown-heading-leading: var(--blank-typography-heading-l-line-height);
   --markdown-heading-tracking: var(--blank-typography-heading-l-letter-spacing);
 }
 
 .blank-markdown h2 {
-  --markdown-heading-size: 26px;
-  --markdown-heading-leading: 32px;
+  --markdown-heading-size: var(--blank-typography-heading-m-font-size);
+  --markdown-heading-leading: var(--blank-typography-heading-m-line-height);
   --markdown-heading-tracking: var(--blank-typography-heading-m-letter-spacing);
 }
 
 .blank-markdown h3 {
-  --markdown-heading-size: 22px;
-  --markdown-heading-leading: 28px;
+  --markdown-heading-size: var(--blank-typography-heading-s-font-size);
+  --markdown-heading-leading: var(--blank-typography-heading-s-line-height);
   --markdown-heading-tracking: var(--blank-typography-heading-s-letter-spacing);
 }
 
 .blank-markdown h4 {
+  --markdown-heading-size: var(--blank-typography-heading-xs-font-size);
+  --markdown-heading-leading: var(--blank-typography-heading-xs-line-height);
   --markdown-heading-tracking: var(--blank-typography-heading-xs-letter-spacing);
 }
 
-.blank-markdown :where(h4, h5, h6) {
+.blank-markdown :where(h5, h6) {
   --markdown-heading-size: var(--blank-typography-body-m-font-size);
   --markdown-heading-leading: var(--blank-typography-body-m-line-height);
 }
