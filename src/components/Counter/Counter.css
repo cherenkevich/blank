@@ -23,7 +23,7 @@
 }
 
 .blank-counter[data-variant='text'] {
-  margin-inline-start: calc(-1 * var(--blank-spacing-16));
+  margin-inline: calc(-1 * var(--blank-spacing-8)) calc(-1 * var(--blank-spacing-4));
   min-inline-size: var(--counter-size);
   color: var(--blank-color-content-tertiary);
   white-space: nowrap;
