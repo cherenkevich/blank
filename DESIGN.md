@@ -69,6 +69,8 @@ on the web.
   the column's start. Use 24 px side insets. List Item and Separator use their
   own horizontal spacing. Tabs and Image may use the full preview width.
 
+- Use a transparent surface and an outer 1 px separator outline for the
+  default Badge so labels are visually distinct from filled buttons.
 - Use the 6 px XS Badge dot for compact status across components. Choose
   XS Large (12 px) explicitly where the status needs more prominence.
 - Use a 12 px XS Large dot on Avatar XL and a 6 px XS dot on smaller

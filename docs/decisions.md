@@ -42,6 +42,10 @@ standalone counts and dots. The nested slot accepts static counts or dots
 and derives its size from the outer Badge, which keeps interactive badge
 content out of the slot.
 
+Full Badge variants use an outline by default so a label reads as distinct
+from a compact filled button. Use the Filled tone when the label needs a
+neutral background.
+
 ## Keep Radio and Checkbox self-contained
 
 Each control owns its input props and CSS in its component folder. The

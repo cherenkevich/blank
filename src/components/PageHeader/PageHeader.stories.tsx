@@ -118,7 +118,7 @@ export const Variants: StoryObj<typeof meta> = {
         badge={{ label: 'Team' }}
       />
       <PageHeader as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
-      <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft', tone: 'light' }} />
+      <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
     </div>
   ),
 }

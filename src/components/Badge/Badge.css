@@ -90,9 +90,9 @@
   --badge-icon-size: var(--blank-spacing-10);
 }
 
-.blank-badge[data-tone='light'] {
+.blank-badge:is([data-tone='default'], [data-tone='light']) {
   --badge-surface: transparent;
-  box-shadow: inset 0 0 0 var(--blank-stroke-xs) var(--blank-color-border-separator);
+  box-shadow: 0 0 0 var(--blank-stroke-s) var(--blank-color-border-separator);
 }
 
 .blank-badge[data-tone='inverted'] {

@@ -2,8 +2,10 @@
 
 Badge uses the [Chip in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=232%3A1013)
 as its reference. It supports XXS (16 px), XS (20 px), S (24 px), M (28 px), L (32 px), and XL (36 px),
-with Default, Light, Inverted, Always Inverted, and Colored palettes. Light uses a
-transparent surface and a 0.5 px separator outline in both themes. Always
+with Default, Filled, Inverted, Always Inverted, and Colored palettes. Default
+uses a transparent surface and an outer 1 px separator outline in both themes.
+`tone="light"` is an alias for Default. Set `tone="filled"` for the gray
+surface. Always
 Inverted has an outer 0.5 px white outline at 30% opacity in Light and
 12.5% in Dark, where it matches the separator over the page background.
 

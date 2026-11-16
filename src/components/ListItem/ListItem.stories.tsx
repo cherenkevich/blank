@@ -186,7 +186,9 @@ function ExampleRow({ example, radioGroup, separator }: { example: Example; radi
     'icon-button': <Button icon={<Icon name="cross-medium" variant="stroke" />} aria-label={`Dismiss ${primary}`} size="xs" variant="secondary" onClick={() => setStatus('Dismissed')} />,
     'ghost-button': <GhostButton label="Details" size="m" hasChevron={false} aria-label={`Details for ${primary}`} onClick={() => setStatus(current => current ? undefined : 'Details opened')} />,
     spinner,
-    badge: <Badge size="s" label="Verified" />,
+    badge: example.id % 2 === 0
+      ? <Badge size="s" label="Review needed" tone="colored" color="red" />
+      : <Badge size="s" label="Verified" />,
   }[example.trail]
   const action = isControl(example.lead) || isControl(example.trail)
     ? { controlId: id }
@@ -229,7 +231,7 @@ function Examples() {
         primary="Release notes"
         secondary="What’s new in version 2.4"
         lead={<IconView name="file-text" color="blue" />}
-        topSlot={<Badge kind="compact-label" size="m" tone="neutral-primary" value="New" />}
+        topSlot={<Badge kind="compact-label" size="m" tone="attention" value="New" />}
         separator
       />
       <ListItem

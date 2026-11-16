@@ -44,7 +44,7 @@ function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeLabel
 }
 
 const sizes = ['xl', 'l', 'm', 's', 'xs'] as const
-const tones = ['default', 'light', 'inverted', 'always-inverted'] as const
+const tones = ['default', 'filled', 'inverted', 'always-inverted'] as const
 const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
 const rowLayout = { display: 'flex', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
@@ -100,7 +100,7 @@ function Examples() {
       tone,
       rows: sizes.map(size => ({
         size,
-        contentIconName: tone === 'light' ? undefined : pickIcon(),
+        contentIconName: tone === 'filled' ? undefined : pickIcon(),
       })),
     }))
     const colors = [...paletteColors]
@@ -119,7 +119,7 @@ function Examples() {
         <div key={tone} role="group" aria-label={tone} style={groupLayout}>
           {rows.map(({ size, contentIconName }) => {
             const contentIcon = contentIconName && <Icon name={contentIconName} variant="stroke" />
-            const avatar = tone === 'light'
+            const avatar = tone === 'filled'
               ? { name: 'Alex Carter', src: photo, decorative: true }
               : undefined
             return (
