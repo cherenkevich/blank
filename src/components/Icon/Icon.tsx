@@ -12,13 +12,14 @@ type IconAction = Pick<ComponentPropsWithoutRef<'button'>, 'aria-expanded' | 'ar
   onClick: MouseEventHandler<HTMLButtonElement>
   'aria-label': string
   className?: string
+  tone?: 'danger'
 }
 
 export type IconProps = {
   name: IconName
   variant: IconVariant
   strokeWidth?: number
-} & (IconAction | { onClick?: never; className?: never })
+} & (IconAction | { onClick?: never; className?: never; tone?: never })
 
 export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth, ...action }: IconProps) {
   const url = getIconUrl({ name, variant })
@@ -42,8 +43,8 @@ export function Icon({ name, variant, strokeWidth = defaultIconStrokeWidth, ...a
   }, [source, strokeWidth, url])
 
   const artwork = <span className="blank-icon" aria-hidden="true" style={{ maskImage: `url("${maskUrl}")` }} />
-  const { className, ...buttonProps } = action
+  const { className, tone, ...buttonProps } = action
   return buttonProps.onClick
-    ? <button {...buttonProps} type="button" className={className ? `blank-icon-action ${className}` : 'blank-icon-action'}>{artwork}</button>
+    ? <button {...buttonProps} type="button" data-tone={tone} className={className ? `blank-icon-action ${className}` : 'blank-icon-action'}>{artwork}</button>
     : artwork
 }

@@ -100,6 +100,8 @@ on the web.
   leading icon. Disable its chevron and omit its trailing icon.
 - Use a 24 px tertiary-color Icon for a standalone List Item trail action.
   The icon owns the row's only hit area, with no added padding.
+- Use a danger Icon action with the white `minus-small` glyph for a List
+  Item remove lead. Center its 20 px red circle in the 24 px action.
 - Use 24 px Avatars in the List Item trail to show up to three overlapping items.
   Stack later items above earlier ones. Give each item an outline and use
   an opaque background for the overflow count.

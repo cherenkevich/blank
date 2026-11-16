@@ -46,6 +46,9 @@ slot adds a 12 px gap before the next element. For a standalone gray action
 such as Help, pass [Icon](icon.md) with `onClick` and an accessible name.
 Omit the row's `action` prop. The icon uses the tertiary content color and
 owns a 24 × 24 px hit area with no additional padding.
+For a remove lead, pass `<Icon name="minus-small" variant="stroke" tone="danger" />`
+with `onClick` and an `aria-label` that names the item to remove. Omit the row
+action when removal is the row's sole action.
 Use the 40 px Avatar (`xl`)
 in both Lead and Trail. Use 24 px [Avatars](avatars.md) in Trail for a group of people.
 For an XL Avatar with an icon status in Lead, use the

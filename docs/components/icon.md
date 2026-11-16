@@ -11,6 +11,9 @@ Pass `onClick` and `aria-label` for a standalone icon action. It uses native
 button semantics, the tertiary content color, and a 24 × 24 px hit area.
 Its opacity drops to 60% while pressed.
 
+Set `tone="danger"` for a white glyph on a 20 px red circle inside the
+24 × 24 px button. The circle darkens on press.
+
 The `public/icons/fill/` and `public/icons/stroke/` folders contain the original SVG markup extracted
 from the corresponding HTML exports. Their filenames use the same lowercase
 kebab-case names. `catalog.json` maps those names to the source names,

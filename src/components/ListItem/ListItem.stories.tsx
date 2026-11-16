@@ -217,6 +217,7 @@ function Examples() {
   const [showActivity, setShowActivity] = useState(false)
   const [showBackupHelp, setShowBackupHelp] = useState(false)
   const [showSlotActivity, setShowSlotActivity] = useState(false)
+  const [showDownloadedReport, setShowDownloadedReport] = useState(true)
 
   const leadSizes = ['none', 's', 'm', 'l', 'xl'] as const
   const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
@@ -227,6 +228,22 @@ function Examples() {
   return (
     <div>
       <SectionHeader>Featured examples</SectionHeader>
+      {showDownloadedReport && (
+        <ListItem
+          primary="Downloaded report"
+          secondary="Available offline"
+          lead={
+            <Icon
+              name="minus-small"
+              variant="stroke"
+              tone="danger"
+              aria-label="Remove downloaded report"
+              onClick={() => setShowDownloadedReport(false)}
+            />
+          }
+          separator
+        />
+      )}
       <ListItem
         primary="Release notes"
         secondary="What’s new in version 2.4"
