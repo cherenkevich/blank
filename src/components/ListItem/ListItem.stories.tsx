@@ -19,6 +19,7 @@ import type { IconName } from '../Icon/Icon'
 import { IconView } from '../IconView/IconView'
 import { Image } from '../Image/Image'
 import stillLife from '../Image/fixtures/poster.png'
+import { Payment, paymentNames } from '../Payment/Payment'
 import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
@@ -354,6 +355,20 @@ function Examples() {
           lead={<Counter value={index + 1} variant={counterVariant} />}
           secondLead={<Avatar name={name} size="xl" src={src} decorative />}
           separator={index < 2}
+        />
+      ))}
+      <SectionHeader>Payment methods</SectionHeader>
+      {([
+        ['ApplePay', 'lead'],
+        ['GooglePay', 'lead'],
+        ['Visa', 'trail'],
+        ['MasterCard', 'trail'],
+      ] as const).map(([method, slot], index, methods) => (
+        <ListItem
+          key={method}
+          primary={paymentNames[method]}
+          {...{ [slot]: <Payment method={method} alt="" /> }}
+          separator={index < methods.length - 1}
         />
       ))}
       <SectionHeader>Without leading content</SectionHeader>

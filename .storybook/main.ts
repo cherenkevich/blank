@@ -36,6 +36,7 @@ const config: StorybookConfig = {
     <link rel="preload" href="./fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />`,
   staticDirs: [
     { from: '../public/icons', to: '/icons' },
+    { from: '../public/payment', to: '/payment' },
     { from: '../public/fonts', to: '/fonts' },
     { from: '../public/licenses', to: '/licenses' },
   ],

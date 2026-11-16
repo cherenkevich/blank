@@ -1,0 +1,20 @@
+.blank-payment-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  gap: var(--blank-spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blank-payment-catalog li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--blank-spacing-8);
+  padding: var(--blank-spacing-12) var(--blank-spacing-8);
+  border-radius: var(--blank-radius-s);
+  background: var(--blank-color-bg-neutral-secondary);
+  font-size: var(--blank-typography-body-xs-font-size);
+  text-align: center;
+}

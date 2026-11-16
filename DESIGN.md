@@ -53,6 +53,8 @@ on the web.
   static neutral secondary background and reveal loaded images with a
   160 ms opacity fade. Reveal immediately when reduced motion is requested.
 - Use S (24 px), M (40 px), L (56 px), and XL (72 px) for fixed-width images.
+- Use Payment for payment logos at their original 36 × 24 px size in the List Item
+  lead or trail. The SVG defines the logo's background and shape.
 - Use Radius/XL and a configurable width-to-height ratio for full-width
   Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
@@ -235,6 +237,7 @@ on the web.
 - [Icon](docs/components/icon.md)
 - [IconView](docs/components/icon-view.md)
 - [Flag](docs/components/flag.md)
+- [Payment](docs/components/payment.md)
 - [List Item](docs/components/list-item.md)
 - [Page Header](docs/components/page-header.md)
 - [Section Header](docs/components/section-header.md)
