@@ -1,0 +1,21 @@
+.blank-tooltip-demo {
+  display: grid;
+  gap: var(--blank-spacing-128);
+  padding-block: var(--blank-spacing-24);
+}
+
+.blank-tooltip-demo__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--blank-spacing-4);
+}
+
+.blank-tooltip-demo__row > button {
+  min-inline-size: 0;
+  text-transform: capitalize;
+}
+
+body:has(.blank-tooltip-demo):has(.blank-tooltip[data-open]) .blank-tooltip[data-ending-style] {
+  transition-duration: 0ms;
+}

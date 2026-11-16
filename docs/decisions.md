@@ -111,3 +111,9 @@ placement and interaction handled by its caller.
 Hug keeps actions after the body and sizes the card to its content.
 All layouts use the same Ghost Button insets. Horizontal and Hug reserve space
 between the body and actions so the button stays clear of the text. Vertical uses a fixed gap above the action row.
+## Use Tooltip for anchored Snackbar content
+
+The design system calls the visual component Tooltip. Its content can
+include buttons, so the web component uses a click-open nonmodal popover
+with focus management. It composes Snackbar to share its layouts and
+chooses the SVG pointer from the resolved placement after collision handling.

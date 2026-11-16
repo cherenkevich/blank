@@ -40,8 +40,10 @@ Align the popup and trigger at the inline-start edge (left in LTR). When
 that alignment would overflow, try their inline-end edges (right in LTR).
 When neither alignment fits, the popup shifts within the viewport.
 Long menus scroll inside the surface so the outer shadow stays visible.
+Both layouts use the [shared floating panel transition](../../DESIGN.md#interaction).
+The motion follows the resolved side and scales around the anchor.
 For Input suggestions, render the same Menu and MenuItem through the
-combobox popup and option render slots. The popup fades and scales
+combobox popup and option render slots. The suggestions fade and scale
 from the anchor over 160 ms, with immediate changes in reduced-motion mode.
 Base UI handles keyboard navigation, dismissal, and focus restoration.
 The Variants story cycles through examples on each open.

@@ -12,6 +12,7 @@ import type { ListItemProps } from '../ListItem/ListItem'
 import { pressFeedback } from '../press-feedback'
 import { Separator } from '../Separator/Separator'
 import './Menu.css'
+import '../floating-panel.css'
 
 const PopupContext = createContext<RefObject<HTMLDivElement | null> | null>(null)
 
@@ -63,7 +64,7 @@ export function MenuPopup({
         collisionPadding={8}
         collisionAvoidance={{ side: 'flip', align: 'flip', fallbackAxisSide: 'none' }}
       >
-        <BaseMenu.Popup render={<Menu popup scrollable={!horizontal} ref={popup} />}>
+        <BaseMenu.Popup className="blank-floating-panel" render={<Menu popup scrollable={!horizontal} ref={popup} />}>
           <PopupContext.Provider value={popup}>{children}</PopupContext.Provider>
         </BaseMenu.Popup>
       </BaseMenu.Positioner>

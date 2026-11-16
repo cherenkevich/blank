@@ -39,8 +39,8 @@ coarse pointers. Callers can supply an
 accessible `dismissLabel` and control removal through the callback. When
 `actions` is present, Snackbar renders the action area and suppresses Close.
 
-Toast uses the same surface with a thin outline inside Sonner. For a contextual hint, the caller
-owns placement, focus, and accessibility semantics.
+Toast uses the same surface with a thin outline inside Sonner.
+[Tooltip](tooltip.md) anchors the surface to a trigger and adds a pointer.
 
 The Variants story aligns each card at the start of the demo column. In Light mode it uses
 a gray page background. It shows each combination of icon, description, and
@@ -48,4 +48,3 @@ action, close button, or neither for every layout at Relaxed fit. The close
 button removes its card. The action buttons illustrate the layouts.
 Vertical shows View with a trailing icon alongside a
 text-only Dismiss. Horizontal shows a single View action with a trailing icon.
-The optional Figma pointers are outside this implementation.

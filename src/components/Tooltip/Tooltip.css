@@ -1,0 +1,153 @@
+.blank-tooltip-positioner {
+  z-index: 10;
+  max-inline-size: calc(100vw - 2 * var(--blank-spacing-40));
+}
+
+.blank-tooltip-positioner[data-anchor-hidden] {
+  visibility: hidden;
+}
+
+.blank-tooltip-positioner:is([data-side='left'], [data-side='right']) {
+  max-inline-size: min(calc(100vw - 2 * var(--blank-spacing-40)), var(--available-width, 100vw));
+}
+
+.blank-tooltip {
+  --tooltip-tail-outset: 5px;
+  --tooltip-tail-center: url('./tails/top-center.svg');
+  --tooltip-origin-x: 50%;
+  --tooltip-origin-y: calc(-1 * var(--tooltip-tail-outset));
+  position: relative;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 10%));
+  transform-origin: var(--tooltip-origin-x) var(--tooltip-origin-y);
+}
+
+.blank-tooltip > .blank-snackbar {
+  color-scheme: dark;
+}
+
+.blank-tooltip__surface-dismiss {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--blank-radius-l);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-tooltip__surface-dismiss:focus-visible {
+  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline-offset: var(--blank-spacing-2);
+}
+
+.blank-tooltip:has(> .blank-snackbar :is(
+  a[href], button, input, select, textarea, summary, [tabindex], [contenteditable='true'],
+  [role='button'], [role='link']
+)) > .blank-tooltip__surface-dismiss {
+  display: none;
+}
+
+.blank-tooltip[data-side='bottom'] {
+  --tooltip-tail-left: url('./tails/top-left.svg');
+  --tooltip-tail-right: url('./tails/top-right.svg');
+}
+
+.blank-tooltip[data-side='top'] {
+  --tooltip-origin-y: calc(100% + var(--tooltip-tail-outset));
+  --tooltip-tail-left: url('./tails/bottom-left.svg');
+  --tooltip-tail-center: url('./tails/bottom-center.svg');
+  --tooltip-tail-right: url('./tails/bottom-right.svg');
+}
+
+.blank-tooltip[data-align='center'] {
+  --tooltip-tail-outset: 7.5px;
+}
+
+.blank-tooltip[data-align='start'],
+.blank-tooltip[data-align='end']:dir(rtl) {
+  --tooltip-origin-x: 0%;
+}
+
+.blank-tooltip[data-align='end'],
+.blank-tooltip[data-align='start']:dir(rtl) {
+  --tooltip-origin-x: 100%;
+}
+
+.blank-tooltip::before {
+  --tooltip-tail-height: 13.1075px;
+  content: '';
+  position: absolute;
+  inline-size: var(--blank-spacing-24);
+  block-size: var(--tooltip-tail-height);
+  pointer-events: none;
+  background: var(--blank-color-layer-island);
+  mask: var(--tooltip-tail-center) center / 390px var(--tooltip-tail-height) no-repeat;
+  /* The SVG exports are vertically mirrored relative to the Figma canvas. */
+  transform: scaleY(-1);
+}
+
+.blank-tooltip[data-side='bottom']::before {
+  inset-block-start: calc(-1 * var(--tooltip-tail-outset));
+}
+
+.blank-tooltip[data-side='top']::before {
+  inset-block-end: calc(-1 * var(--tooltip-tail-outset));
+}
+
+.blank-tooltip[data-align='center']::before {
+  --tooltip-tail-height: var(--blank-spacing-8);
+}
+
+.blank-tooltip:is([data-side='top'], [data-side='bottom'])[data-align='center']::before {
+  inset-inline-start: calc(50% - var(--blank-spacing-12));
+}
+
+.blank-tooltip[data-align='start']::before {
+  inset-inline-start: 0;
+  mask-image: var(--tooltip-tail-left);
+  mask-position: left center;
+}
+
+.blank-tooltip[data-align='end']::before {
+  inset-inline-end: 0;
+  mask-image: var(--tooltip-tail-right);
+  mask-position: right center;
+}
+
+.blank-tooltip[data-align='start']:dir(rtl)::before {
+  mask-image: var(--tooltip-tail-right);
+  mask-position: right center;
+}
+
+.blank-tooltip[data-align='end']:dir(rtl)::before {
+  mask-image: var(--tooltip-tail-left);
+  mask-position: left center;
+}
+
+.blank-tooltip:is([data-side='left'], [data-side='right']) {
+  --tooltip-origin-y: 50%;
+}
+
+.blank-tooltip[data-side='right'] {
+  --tooltip-origin-x: calc(-1 * var(--tooltip-tail-outset));
+}
+
+.blank-tooltip[data-side='left'] {
+  --tooltip-origin-x: calc(100% + var(--tooltip-tail-outset));
+}
+
+.blank-tooltip:is([data-side='left'], [data-side='right'])::before {
+  inset-block-start: calc(50% - var(--blank-spacing-4));
+}
+
+.blank-tooltip[data-side='right']::before {
+  left: calc(-1 * (var(--tooltip-tail-outset) + var(--blank-spacing-8)));
+  transform: rotate(90deg);
+}
+
+.blank-tooltip[data-side='left']::before {
+  right: calc(-1 * (var(--tooltip-tail-outset) + var(--blank-spacing-8)));
+  transform: rotate(-90deg);
+}

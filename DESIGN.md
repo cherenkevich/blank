@@ -147,6 +147,12 @@ on the web.
   standalone upper-right button on Snackbars without actions. Use a text
   label for Dismiss in the action row. Toast keeps notifications with an action visible until
   acted on or dismissed.
+- Use Tooltip for a click-open Snackbar anchored to a control. Choose a
+  top or bottom SVG pointer at the start, center, or end of the surface.
+  Use a centered pointer on the left or right side for horizontal placement.
+  Use the dark theme for the floating surface and match the pointer to it.
+  Move the pointer to the opposite edge
+  if the panel flips to fit the viewport.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
@@ -212,6 +218,10 @@ on the web.
 - Let motion communicate the change in state. Use short, interruptible
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
+- Use the shared floating panel transition for Tooltip and both Menu layouts.
+  On pointer open, move 10 px away from the anchor and scale from 90% over
+  160 ms. On dismissal, fade in place over 60 ms with linear easing.
+  Keyboard activation and Escape are instant. Reduced motion uses opacity alone.
 - On Toggle and Segments drags, hold the moving surface at the track inset
   and compress it horizontally past the edge using the shared resistance curve.
 - Radio, Checkbox, and Bookmark scale their visible control to 95% on press.
@@ -257,5 +267,6 @@ on the web.
 - [Select](docs/components/select.md)
 - [Markdown](docs/components/markdown.md)
 - [Snackbar](docs/components/snackbar.md)
+- [Tooltip](docs/components/tooltip.md)
 - [Toast](docs/components/toast.md)
 - [Decision log](docs/decisions.md)

@@ -35,6 +35,7 @@ const componentInfo: Record<string, { title?: string; description: string; badge
   Spinner: { description: 'Show that an operation is still in progress. Match the spinner size to the surrounding content or control.' },
   Tabs: { description: 'Navigate between related views on the same screen. Each tab opens its own panel.' },
   Toast: { description: 'Show temporary feedback about an action. Include a follow-up action when there is something the user can do next.', badge: 'Feedback' },
+  Tooltip: { description: 'Click a button to see a contextual message with the corresponding pointer.' },
   Toggle: { description: 'Turn a setting on or off. The switch shows the current state and applies the change immediately.', badge: 'Form' },
 }
 
