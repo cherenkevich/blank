@@ -2,6 +2,8 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
+import { Image } from '../Image/Image'
+import cover from '../Image/fixtures/poster.png'
 import { Snackbar } from './Snackbar'
 
 const meta = {
@@ -33,6 +35,12 @@ function Examples() {
     <div className="blank-snackbar-demo" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
       {layouts.map(layout => (
         <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: 'var(--blank-spacing-12)' }}>
+          <Snackbar
+            layout={layout}
+            title="Cover updated"
+            description="Your new cover is live."
+            leading={<Image src={cover} alt="" size={48} />}
+          />
           {combinations.flatMap(({ icon, action, description }) => (action ? [false] : [false, true]).map(dismissible => {
             const id = `${layout}-${icon}-${action}-${description}-${dismissible}`
             if (dismissed.includes(id)) return null

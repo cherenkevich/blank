@@ -28,6 +28,9 @@ between the body and actions. The action row uses an
 target without enlarging the action row. The leading Icon uses Content
 Tertiary, matching the List Item Lead. The trailing accessory uses Content
 Secondary.
+Pass an [Image](image.md) with `size={48}` to `leading` for a square
+48 × 48 px thumbnail. It matches the combined height of a one-line title
+and one-line description.
 
 Pass `onDismiss` to show a 24 px close button at the upper-right edge,
 aligned with the first text line. It uses the filled `circle-x` icon in

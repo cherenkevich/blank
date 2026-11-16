@@ -25,9 +25,7 @@
   object-fit: cover;
 }
 
-.blank-image[data-size="m"],
-.blank-image[data-size="l"],
-.blank-image[data-size="xl"] {
+.blank-image:not([data-size="s"], [data-size="full-width"]) {
   border-radius: var(--blank-radius-l);
 }
 

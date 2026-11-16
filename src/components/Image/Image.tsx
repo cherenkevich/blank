@@ -10,19 +10,22 @@ export type ImageProps = {
   style?: CSSProperties
 } & (
   | { size?: 's'; ratio?: never }
-  | { size: Exclude<keyof typeof imageSizes, 's'> | 'full-width'; ratio?: number }
+  | { size: Exclude<keyof typeof imageSizes, 's'> | 'full-width' | number; ratio?: number }
 )
 
 export function Image({ src, alt, size = 's', ratio, fit = 'cover', style }: ImageProps) {
-  const pixels = size === 'full-width' ? undefined : imageSizes[size]
-  const framed = size === 'full-width' || ratio !== undefined
+  const resolvedSize = typeof size === 'number' && (!Number.isSafeInteger(size) || size <= 0) ? 's' : size
+  const pixels = typeof resolvedSize === 'number'
+    ? resolvedSize
+    : resolvedSize === 'full-width' ? undefined : imageSizes[resolvedSize]
+  const framed = resolvedSize === 'full-width' || ratio !== undefined
   const aspectRatio = ratio && Number.isFinite(ratio) && ratio > 0 ? ratio : 1
   const squareSize = framed ? undefined : pixels
 
   return (
     <span
       className="blank-image"
-      data-size={size}
+      data-size={resolvedSize}
       data-framed={framed || undefined}
       style={framed ? { inlineSize: pixels, aspectRatio } : undefined}
     >

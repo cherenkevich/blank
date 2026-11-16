@@ -14,7 +14,9 @@ Size S uses Radius/S. Sizes M, L, and XL use Radius/L. All sizes use the same
 shared CSS corner curve as Button. Size M uses the same radius and curve
 as [Date](date.md).
 
-Use `ratio` with sizes M, L, and XL for portrait thumbnails.
+Pass a positive whole number to `size` for a custom width in pixels, such as
+`size={48}`. Numeric sizes use Radius/L and are square by default.
+Use `ratio` with sizes M, L, XL, and numeric widths for portrait thumbnails.
 Use `size="full-width"` for a standalone image that fills its container and
 uses Radius/XL. In these sizes, `ratio` is width divided by height and defaults
 to `1`. The frame reserves its height before the image loads.

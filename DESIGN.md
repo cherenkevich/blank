@@ -53,6 +53,8 @@ on the web.
   static neutral secondary background and reveal loaded images with a
   160 ms opacity fade. Reveal immediately when reduced motion is requested.
 - Use S (24 px), M (40 px), L (56 px), and XL (72 px) for fixed-width images.
+  Pass a numeric width in pixels when a component needs a size outside
+  those presets.
 - Use Payment for payment logos at their original 36 × 24 px size in the List Item
   lead or trail. The SVG defines the logo's background and shape.
 - Use Radius/XL and a configurable width-to-height ratio for full-width
@@ -137,6 +139,8 @@ on the web.
   static white outline at 10% opacity. Use Content Tertiary for
   leading icons in Snackbar and List Item. Place Ghost Button icons after
   the action label.
+  Use a 48 × 48 px Image for a square Snackbar lead thumbnail to match
+  the height of a one-line title and one-line description.
   Place an optional static Badge XS 8 px after the Snackbar title, aligned
   with its first line.
   Limit horizontal Snackbar to one action. Reserve the close icon for the
