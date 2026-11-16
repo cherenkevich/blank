@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Icon } from '../Icon/Icon'
+import { IconView } from '../IconView/IconView'
+import { ListItem } from '../ListItem/ListItem'
+import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Separator } from './Separator'
-import type { SeparatorVariant } from './Separator'
 
 const meta = {
   title: 'Blank/Components/Separator',
@@ -11,21 +14,20 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof Separator>
 
-const variants = [
-  ['no-bleed', 'No bleed'],
-  ['full-width', 'Full-width'],
-  ['left-20', 'Left: 20px'],
-  ['left-36', 'Left: 36px'],
-] satisfies [SeparatorVariant, string][]
-
 export const Variants: Story = {
   render: () => (
     <>
-      {variants.map(([variant, label]) => (
-        <div key={variant}>
-          <div style={{ padding: 'var(--blank-spacing-12) var(--blank-spacing-24)' }}>{label}</div>
-          <Separator variant={variant} />
-        </div>
+      <SectionHeader>List Item insets</SectionHeader>
+      <ListItem primary="No lead" secondary="24 px from the start" separator />
+      <ListItem primary="24 px lead" secondary="60 px from the start" lead={<Icon name="home" variant="stroke" />} separator />
+      {([[40, 76], [56, 92], [72, 108]] as const).map(([size, inset]) => (
+        <ListItem
+          key={size}
+          primary={`${size} px lead`}
+          secondary={`${inset} px from the start`}
+          lead={<IconView name="home" size={size} />}
+          separator
+        />
       ))}
     </>
   ),

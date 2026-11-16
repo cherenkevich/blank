@@ -127,7 +127,7 @@ function makeExamples() {
     secondaryFirst: Math.random() < 0.3,
     indicator: rowsWithIndicator.has(index) ? sample(indicators) : undefined,
     hasVerificationBadge: rowsWithVerificationBadge.has(index),
-    imageSize: sample(['s', 'm', 'l'] as const),
+    imageSize: sample(['s', 'm', 'l', 'xl'] as const),
     leadIcon: lead === 'icon' ? shuffledIcons[iconIndex++ % shuffledIcons.length] : undefined,
     opensDetails: !isControl(lead) && !hasTrailAction(trail) && Math.random() < 0.65,
   }))
@@ -160,7 +160,7 @@ function ExampleRow({ example, radioGroup, separator }: { example: Example; radi
     radio: <Radio {...radio} />,
     spinner,
     date: <Date {...dates[example.id % dates.length]} />,
-    image: <Image src={example.imageSize === 'l' ? stillLife : portrait} alt="" size={example.imageSize} />,
+    image: <Image src={example.imageSize === 'l' || example.imageSize === 'xl' ? stillLife : portrait} alt="" size={example.imageSize} />,
   }[example.lead]
   const trail = {
     none: undefined,
@@ -215,9 +215,9 @@ function Examples() {
   const [showBackupHelp, setShowBackupHelp] = useState(false)
   const [showSlotActivity, setShowSlotActivity] = useState(false)
 
-  const leadSizes = ['none', 's', 'm', 'l'] as const
+  const leadSizes = ['none', 's', 'm', 'l', 'xl'] as const
   const groups = leadSizes.map(size => examples.filter(example => leadSize(example) === size))
-  const [withoutLead, smallLead, mediumLead, largeLead] = groups.map(group =>
+  const [withoutLead, smallLead, mediumLead, largeLead, extraLargeLead] = groups.map(group =>
     group.map(example => <ExampleRow key={example.id} example={example} radioGroup={radioGroup} separator={example !== group.at(-1)} />),
   )
 
@@ -376,10 +376,13 @@ function Examples() {
       <ListItem primary="Portrait thumbnail" secondary="2:3 · 40 × 60 px" lead={<Image src={stillLife} alt="" size="m" ratio={2 / 3} />} separator />
       {mediumLead}
       <SectionHeader>Large leading content</SectionHeader>
-      <ListItem primary="Square thumbnail" secondary="1:1 · 72 × 72 px" lead={<Image src={stillLife} alt="" size="l" />} separator />
-      <ListItem primary="Portrait thumbnail" secondary="3:4 · 72 × 96 px" lead={<Image src={stillLife} alt="" size="l" ratio={3 / 4} />} separator />
-      <ListItem primary="Portrait thumbnail" secondary="2:3 · 72 × 108 px" lead={<Image src={stillLife} alt="" size="l" ratio={2 / 3} />} separator={largeLead.length > 0} />
+      <ListItem primary="Square thumbnail" secondary="1:1 · 56 × 56 px" lead={<Image src={stillLife} alt="" size="l" />} separator={largeLead.length > 0} />
       {largeLead}
+      <SectionHeader>Extra-large leading content</SectionHeader>
+      <ListItem primary="Square thumbnail" secondary="1:1 · 72 × 72 px" lead={<Image src={stillLife} alt="" size="xl" />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="3:4 · 72 × 96 px" lead={<Image src={stillLife} alt="" size="xl" ratio={3 / 4} />} separator />
+      <ListItem primary="Portrait thumbnail" secondary="2:3 · 72 × 108 px" lead={<Image src={stillLife} alt="" size="xl" ratio={2 / 3} />} separator={extraLargeLead.length > 0} />
+      {extraLargeLead}
     </div>
   )
 }

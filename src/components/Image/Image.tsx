@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import './Image.css'
 
-const imageSizes = { s: 24, m: 40, l: 72 } as const
+const imageSizes = { s: 24, m: 40, l: 56, xl: 72 } as const
 
 export type ImageProps = {
   src: string
@@ -10,7 +10,7 @@ export type ImageProps = {
   style?: CSSProperties
 } & (
   | { size?: 's'; ratio?: never }
-  | { size: 'm' | 'l' | 'full-width'; ratio?: number }
+  | { size: Exclude<keyof typeof imageSizes, 's'> | 'full-width'; ratio?: number }
 )
 
 export function Image({ src, alt, size = 's', ratio, fit = 'cover', style }: ImageProps) {

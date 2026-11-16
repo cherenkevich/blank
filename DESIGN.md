@@ -52,7 +52,7 @@ on the web.
 - Reserve the image footprint during loading. Avatar and Image use the
   static neutral secondary background and reveal loaded images with a
   160 ms opacity fade. Reveal immediately when reduced motion is requested.
-- Use S (24 px), M (40 px), and L (72 px) for fixed-width images.
+- Use S (24 px), M (40 px), L (56 px), and XL (72 px) for fixed-width images.
 - Use Radius/XL and a configurable width-to-height ratio for full-width
   Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.

@@ -39,8 +39,14 @@ export const Sizes: Story = {
       />
       <ListItem
         primary="Still life"
-        secondary="L · 72 × 72 px"
+        secondary="L · 56 × 56 px"
         lead={<Image src={stillLife} alt="Flowers against a dark background" size="l" />}
+        separator
+      />
+      <ListItem
+        primary="Still life"
+        secondary="XL · 72 × 72 px"
+        lead={<Image src={stillLife} alt="Flowers against a dark background" size="xl" />}
       />
     </div>
   ),

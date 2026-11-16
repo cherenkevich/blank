@@ -18,3 +18,7 @@ The Storybook demo spans the preview width so each variant shows its own insets.
 The named left variants accommodate leading assets of 24 px and 40 px
 with a 12 px gap. Use [List Item's separator prop](list-item.md) to follow
 the width of the actual Lead.
+
+With the default row padding, the line starts 24 px from the edge without
+a Lead. Leads of 24, 40, 56, and 72 px move that start to 60, 76, 92, and
+108 px respectively. The Storybook demo shows these List Item insets.
