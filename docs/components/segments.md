@@ -10,7 +10,7 @@ sets the group heights for XS, S, M, and L to 32, 40, 48, and 56 px respectively
 In size L, an item can include a `subline` below its label. It uses
 Body XS Compact Regular and the secondary content color. The indicator
 stays beside the main label. The track remains 56 px high, and each line
-truncates independently in Fill layouts.
+truncates independently when space is limited.
 
 The group size sets the size for text and dot markers. XS uses 6 px.
 S uses 18 px for text and 16 px for dots, and M and L use 20 px.
@@ -20,11 +20,10 @@ for a 12 px dot. In XS,
 numeric values also render as dots and retain their accessible labels.
 The indicator is optional in every size and is hidden on disabled tabs.
 
-Hug is the default layout. It sizes each tab to its content. Fill divides
-the available width equally and truncates labels and sublines with an
-ellipsis when space is limited. A Hug track scrolls horizontally when its tabs
-outgrow the available width. Arrow keys, Home, and End reveal the focused
-tab. Changing the selection reveals the selected tab. In forced colors the
+Hug is the default layout. Tabs hug their content and shrink when the track
+runs out of space. Fill divides the available width equally. In either
+layout, labels and sublines truncate with an ellipsis while the indicator
+keeps its size. In forced colors the
 selected tab has a system Highlight border, with a separate focus outline.
 
 Use `iconOnly` for a Hug group of square tabs in any size. Each item takes
@@ -51,8 +50,8 @@ at its center before release. At either end of the track, the outer edge
 holds at the track inset while the highlight compresses by up to 16%.
 Releasing selects the enabled tab nearest the drag center. Cancellation
 returns the highlight to the selected tab. Vertical touch scrolling remains
-available outside the track. An overflowing Hug track uses native touch
-scrolling across the entire row, including the selected tab.
+available outside the track. Dragging the selected tab moves the highlight
+in both Hug and Fill layouts.
 
 On enabled, unselected tabs, the label and marker fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with

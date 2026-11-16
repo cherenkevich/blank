@@ -79,6 +79,8 @@ on the web.
 - Use the 16 px XXS Badge for a static icon with a 10 px glyph and an
   accessible label.
 - Match other Badge marker sizes to the Segments or Tabs group size.
+- Keep all Segments tabs within the available width. Truncate overflowing
+  labels and sublines independently with an ellipsis.
 - Use 6 px of horizontal padding on each side for label-only Badge XS
   and S text markers so their text insets match across components.
 - Match Tabs typography to its size with Body S or M Emphasis. A single pill follows the active tab on
