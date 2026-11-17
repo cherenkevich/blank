@@ -1,6 +1,6 @@
 # Image
 
-Pass `Image` into the List Item `lead` slot for a square or portrait thumbnail.
+Pass `Image` into the ListItem `lead` slot for a square or portrait thumbnail.
 
 | Size | Dimensions | Corner radius | Figma Lead |
 | --- | --- | --- | --- |

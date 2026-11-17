@@ -11,6 +11,7 @@ import './SectionHeader.stories.css'
 
 const meta = {
   title: 'Blank/Components/Section Header',
+  id: 'blank-components-section-header',
   component: SectionHeader,
   parameters: { layout: 'padded', componentDemoPadding: 'none', controls: { disable: true } },
 } satisfies Meta<typeof SectionHeader>

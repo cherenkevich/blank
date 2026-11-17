@@ -1,6 +1,6 @@
-# Page Header
+# PageHeader
 
-Use Page Header at the top of a screen. It defaults to a native `h1`.
+Use PageHeader at the top of a screen. It defaults to a native `h1`.
 Use `as` to choose the heading level from the page outline and `size`
 to choose Heading L, M, or S independently.
 

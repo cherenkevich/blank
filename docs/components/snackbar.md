@@ -3,7 +3,7 @@
 Snackbar renders an informational surface with a title, optional description,
 accessories, and actions. It uses the Island color. The caller supplies
 elevation when the context requires it. The title and description use Body M at 16/24 px. The title
-uses Emphasis, and the description uses Regular. Ghost Button M uses its
+uses Emphasis, and the description uses Regular. GhostButton M uses its
 standard 16/20 px text style.
 The description follows the title with zero extra spacing.
 Text uses the browser’s default line wrapping.
@@ -18,7 +18,7 @@ Relaxed, Normal, and Tight use 16, 12, and 8 px insets and the matching corner
 radii from the Figma variants. The text block always adds 4 px on each inline
 side. The gap between a leading accessory and the text block is 4 px smaller
 than the base body gap.
-Ghost Button adds 4 px inline and 2 px block padding in every layout.
+GhostButton adds 4 px inline and 2 px block padding in every layout.
 Place action icons after the label using `trailingIcon`.
 Use a text-only Dismiss action. The close icon belongs to the standalone
 upper-right button.
@@ -26,7 +26,7 @@ Vertical uses a 12 px row gap. Horizontal and Hug reserve a 12 px gap
 between the body and actions. The action row uses an
 8 px gap between controls. Use the shared touch-target class on actions that need a 48 px coarse-pointer
 target without enlarging the action row. The leading Icon uses Content
-Tertiary, matching the List Item Lead. The trailing accessory uses Content
+Tertiary, matching the ListItem Lead. The trailing accessory uses Content
 Secondary.
 Pass an [Image](image.md) with `size={48}` to `leading` for a square
 48 × 48 px thumbnail. It matches the combined height of a one-line title

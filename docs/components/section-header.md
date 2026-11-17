@@ -1,6 +1,6 @@
-# Section Header
+# SectionHeader
 
-Section Header introduces a section of content. Choose the
+SectionHeader introduces a section of content. Choose the
 native heading level with `as` to fit the page outline. It defaults to `h2`.
 
 Use Body M Emphasis in Content Secondary, with 24 px above and on each side,
@@ -17,7 +17,7 @@ first line if the title wraps. Give markers that convey status an accessible
 label.
 
 Use `action` for one control at the inline end of the row, outside the
-heading. Use Ghost Button M with an optional chevron, or a compact icon button
+heading. Use GhostButton M with an optional chevron, or a compact icon button
 with an accessible name. Give the control a 48 px touch target. Leave 12 px
 between the heading and action and align the action with the first line. When
 using an icon-only action, omit the inline Icon.

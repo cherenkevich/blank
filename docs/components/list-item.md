@@ -1,4 +1,4 @@
-# List Item
+# ListItem
 
 [Source in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=209-4712)
 
@@ -17,15 +17,15 @@ primary and secondary text and accepts an Accent eyebrow as a string, a
 [Badge](badge.md) such as New. The eyebrow
 uses 1 px letter spacing.
 `bottomSlot` appears below both text lines and accepts Body S text, a
-Badge or a [Ghost Button](ghost-button.md). Pass a decorative
+Badge or a [GhostButton](ghost-button.md). Pass a decorative
 `bottomSlotIcon` to place a 16 × 16 px icon before plain text in the text
-color. For a bottom Ghost Button,
+color. For a bottom GhostButton,
 use size M, set `hasChevron={false}`, and pass an optional `leadingIcon`.
 The bottom button owns its hit area, including when a row action is present.
 Use a full Badge in L (32 px) with the default tone or a marker in M (20 px) with
 `tone="neutral-primary"` in either slot.
 Leave 0 px below top slot text, including an eyebrow, and 2 px below a
-top Badge. Leave 8 px above bottom slot text or a Ghost Button
+top Badge. Leave 8 px above bottom slot text or a GhostButton
 and 10 px above a bottom Badge.
 
 The [Figma Body component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=218-5302)
@@ -54,7 +54,7 @@ in both Lead and Trail. Use 24 px [Avatars](avatars.md) in Trail for a group of 
 For an XL Avatar with an icon status in Lead, use the
 [Avatar status API](avatar.md).
 Use the 24 px Spinner (`m`) in either slot.
-Use the large Toggle (`m`) by default in List Item.
+Use the large Toggle (`m`) by default in ListItem.
 Use a 40 × 40 px [Flag](flag.md) in Lead when the row identifies a country.
 Use [Image](image.md) in Lead for thumbnails and posters.
 Use [Payment](payment.md) in Lead or Trail for a 36 × 24 px payment logo.
@@ -68,7 +68,7 @@ Use size M [Counter](counter.md) in `lead` for numbered rows. Use
 `secondLead` for a companion element such as Avatar.
 Use [Date](date.md) in Lead for an abbreviated month and day number.
 Use [Bookmark](bookmark.md) in Lead or Trail for an independent save action.
-Use [Ghost Button](ghost-button.md) size M in Trail for an independent text
+Use [GhostButton](ghost-button.md) size M in Trail for an independent text
 action. Set `hasChevron={false}` and use only the optional `leadingIcon` slot.
 
 Use [Select](select.md) in Trail for a choice of value. Give the select an

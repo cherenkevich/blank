@@ -5,7 +5,8 @@ import type { IconName } from '../Icon/Icon'
 import { IconView } from './IconView'
 
 const meta = {
-  title: 'Blank/Components/IconView',
+  title: 'Blank/Components/Icon View',
+  id: 'blank-components-iconview',
   component: IconView,
   parameters: { layout: 'centered', controls: { disable: true } },
   args: { name: 'home' },

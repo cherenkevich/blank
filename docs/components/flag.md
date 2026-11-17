@@ -9,7 +9,7 @@ Use the Square Flags asset code, including the prefix for subfolders
 the upstream `xx` image.
 
 Flag applies the shared superellipse with CSS `corner-shape`, `border-radius`,
-and `overflow: hidden`. All sizes use Radius/Full, matching Icon Button.
+and `overflow: hidden`. All sizes use Radius/Full, matching IconButton.
 
 Storybook's Variants matrix shows all codes in the pinned Square Flags
 package. Vite serves the square SVGs from the build.

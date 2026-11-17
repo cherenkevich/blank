@@ -7,7 +7,7 @@ Emphasis. L (`l`) is 40 × 40 px and uses Body S Emphasis.
 
 - Filled (`variant="filled"`) is the default. It uses fixed dimensions, the
   neutral primary background, inverted primary text, and Radius/Full with
-  the same corner smoothing as Icon Button.
+  the same corner smoothing as IconButton.
 - Text (`variant="text"`) shows centered Content Tertiary numerals without
   a background. It keeps the height and minimum width of the selected size
   and grows horizontally to fit longer numbers. Its inline margins are

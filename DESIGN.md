@@ -43,7 +43,10 @@ on the web.
 
 ## Components
 
-- Use the name from Figma for the component and its Storybook group.
+- Use PascalCase for React component names, such as `ListItem` and
+  `IconView`. In Storybook, show display names with spaces between words,
+  such as List Item and Icon View. Preserve existing Storybook URLs when
+  changing a display name.
 - Keep the React component, its CSS, and its stories together under
   `src/components/`. Use a native HTML control where it provides the required
   semantics and keyboard behavior.
@@ -55,7 +58,7 @@ on the web.
 - Use S (24 px), M (40 px), L (56 px), and XL (72 px) for fixed-width images.
   Pass a numeric width in pixels when a component needs a size outside
   those presets.
-- Use Payment for payment logos at their original 36 × 24 px size in the List Item
+- Use Payment for payment logos at their original 36 × 24 px size in the ListItem
   lead or trail. The SVG defines the logo's background and shape.
 - Use Radius/XL and a configurable width-to-height ratio for full-width
   Image. Use a square when no ratio is supplied.
@@ -63,12 +66,12 @@ on the web.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - Give each component one Storybook story named Variants. Group its sizes, states, and
   representative combinations in compact matrices or sections. Use the theme
-  button in the Page Header toolbar to check both themes.
+  button in the PageHeader toolbar to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
-- Introduce each component demo with a Page Header that names and describes
+- Introduce each component demo with a PageHeader that names and describes
   the component and links back to Welcome. Stack the example beneath it.
   Center the demo column, cap its content at 512 px, and align examples to
-  the column's start. Use 24 px side insets. List Item and Separator use their
+  the column's start. Use 24 px side insets. ListItem and Separator use their
   own horizontal spacing. Tabs and Image may use the full preview width.
 
 - Use a transparent surface and an outer 1 px separator outline for the
@@ -92,27 +95,26 @@ on the web.
 - Match Tabs typography to its size with Body S or M Emphasis. A single pill follows the active tab on
   a transparent track.
 - Use the same Radius/L and shared corner smoothing for 40 px wide
-  Date and Image leads. Keep the same Image width within a List Item group
+  Date and Image leads. Keep the same Image width within a ListItem group
   so text and separators share an alignment across square and portrait rows.
   Use Radius/Full and shared corner smoothing for Flag,
-  matching Icon Button.
+  matching IconButton.
 - Use IconView for a filled pictogram on a circular surface with Radius/Full
   and shared corner smoothing.
-- Use Ghost Button size M in the List Item trail with text and an optional
+- Use GhostButton size M in the ListItem trail with text and an optional
   leading icon. Disable its chevron and omit its trailing icon.
-- Use a 24 px tertiary-color Icon for a standalone List Item trail action.
+- Use a 24 px tertiary-color Icon for a standalone ListItem trail action.
   The icon owns the row's only hit area, with no added padding.
-- Use a danger Icon action with the white `minus-small` glyph for a List
-  Item remove lead. Center its 20 px red circle in the 24 px action.
-- Use 24 px Avatars in the List Item trail to show up to three overlapping items.
+- Use a danger Icon action with the white `minus-small` glyph for a ListItem remove lead. Center its 20 px red circle in the 24 px action.
+- Use 24 px Avatars in the ListItem trail to show up to three overlapping items.
   Stack later items above earlier ones. Give each item an outline and use
   an opaque background for the overflow count.
 - Compose Input with Menu for searchable choices. Keep focus in Input
   while arrow keys move through the listbox. Apply a choice on Enter or touch.
-- Use Select in the List Item trail for an independent choice of value.
+- Use Select in the ListItem trail for an independent choice of value.
 - When a Select has a decorative leading image, include it in the selector’s
   tap target and match its size to the chevron.
-- Use a 24 px navigation chevron for List Item row actions. Place the
+- Use a 24 px navigation chevron for ListItem row actions. Place the
   chevron slot directly after the trail when both are present.
 - Give Menu rows 8 px of block padding and 12 px of inline padding.
 - In a Menu with leading assets, reserve an icon-sized lead for rows with
@@ -122,22 +124,22 @@ on the web.
   Use the dark theme on Menu surfaces. Prefer opening a horizontal Toolbar
   above its trigger and its overflow menu above the Toolbar. Align the
   overflow menu to the Toolbar's outer inline-end edge.
-- List Item supports two optional leading slots before the text. Use a
+- ListItem supports two optional leading slots before the text. Use a
   12 px gap after each occupied slot.
-- Use at most one of the top and bottom slots in a List Item.
-- Use a Badge marker in S for counts and compact labels alongside List Item primary text.
-- Use Accent with 1 px letter spacing for an eyebrow above List Item text
+- Use at most one of the top and bottom slots in a ListItem.
+- Use a Badge marker in S for counts and compact labels alongside ListItem primary text.
+- Use Accent with 1 px letter spacing for an eyebrow above ListItem text
   and Body S for plain text below it. Use neutral Badge L or a Badge marker in M in
-  either slot. Use Ghost Button size M for a bottom action, with an optional
+  either slot. Use GhostButton size M for a bottom action, with an optional
   leading icon. Use 0 px below top slot text and 2 px below a top badge or
-  indicator. Use 8 px above bottom slot text or a Ghost Button and 10 px
+  indicator. Use 8 px above bottom slot text or a GhostButton and 10 px
   above a bottom badge or indicator.
-- In List Item secondary and bottom slot text, match the leading icon
+- In ListItem secondary and bottom slot text, match the leading icon
   to the text color and center it on the first line.
 - Use Snackbar for the shared informational surface. Apply elevation in the
   context that needs it. Toast distinguishes stacked cards with a 0.5 px
   static white outline at 10% opacity. Use Content Tertiary for
-  leading icons in Snackbar and List Item. Place Ghost Button icons after
+  leading icons in Snackbar and ListItem. Place GhostButton icons after
   the action label.
   Use a 48 × 48 px Image for a square Snackbar lead thumbnail to match
   the height of a one-line title and one-line description.
@@ -156,13 +158,13 @@ on the web.
 - Place separators between list rows. Omit the separator on the last row.
   When the leading asset varies in width, align the separator to the text column.
 
-- Use Page Header for the primary title of a screen. Default to a native
+- Use PageHeader for the primary title of a screen. Default to a native
   `h1` and choose the visual heading size independently. Place optional
   navigation and actions above the title and optional description below.
   Use a background-bearing Button for toolbar controls. Place end actions
   only when there is a start action. Keep the static Badge inline at the end
   of the title and use Badge XL alongside Heading L.
-- Use Section Header to introduce a section of content. In lists, align its
+- Use SectionHeader to introduce a section of content. In lists, align its
   text and divider to the baseline list inset. Omit the divider when the
   content beneath already forms a distinct group. Place optional static accessories 8 px
   from the heading label and align them to the first line. Use at most one
@@ -179,9 +181,9 @@ on the web.
   Keep the icon within that height. A 16 px text style with a 24 px line
   height pairs with a 24 px icon.
 - Pair 16 px icons with 14 px type in Button XS and 12 px type in
-  Ghost Button XS. Both use 18 px icons in S. With Body M, use 20 px
-  icons in Button and Ghost Button and a 24 px chevron in Select. Select
-  shares Ghost Button typography across all sizes.
+  GhostButton XS. Both use 18 px icons in S. With Body M, use 20 px
+  icons in Button and GhostButton and a 24 px chevron in Select. Select
+  shares GhostButton typography across all sizes.
   Use a 2 px gap before the Select chevron and a 4 px optical offset
   toward the inline end.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
@@ -207,11 +209,10 @@ on the web.
 - Give keyboard users a visible focus indicator.
 - Use the shared touch-target class when a control needs a 48 px target on
   coarse pointers and its visible bounds must stay compact.
-- Keep loading Button and Icon Button available for pointer and keyboard
+- Keep loading Button and IconButton available for pointer and keyboard
   activation. Use `disabled` when activation needs to be blocked.
 - Use at least 16 px text in editable fields and full-width Input selects to
-  avoid automatic zoom on focus in iOS Safari. Compact Select follows Ghost
-  Button typography in each size.
+  avoid automatic zoom on focus in iOS Safari. Compact Select follows GhostButton typography in each size.
 - Put every component `:hover` rule inside `@media (hover: hover)`. The
   query may also require `(pointer: fine)`. Keep press and keyboard focus
   feedback outside the hover query so it works with touch and keyboard input.
@@ -228,11 +229,11 @@ on the web.
   Keep the label and input hit area steady. Use 100 ms to compress and
   160 ms to return, with a quick ease-out. Skip the scale for disabled
   controls and when reduced motion is requested.
-- Ghost Button and Select scale to 97% on pointer press. Use 100 ms to
+- GhostButton and Select scale to 97% on pointer press. Use 100 ms to
   compress and 160 ms to return. Skip the scale with reduced motion.
 - Use a subtle opacity change for press feedback on large interactive rows.
   Keep their size and position steady.
-- Disable text selection in both columns of List Item.
+- Disable text selection in both columns of ListItem.
 - Disable the browser's native tap highlight on design-system controls.
   Scope selection restrictions to the interactive surface so users can
   still copy adjacent text.
@@ -251,14 +252,14 @@ on the web.
 - [Segments](docs/components/segments.md)
 - [Tabs](docs/components/tabs.md)
 - [Button](docs/components/button.md)
-- [Ghost Button](docs/components/ghost-button.md)
+- [GhostButton](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
 - [IconView](docs/components/icon-view.md)
 - [Flag](docs/components/flag.md)
 - [Payment](docs/components/payment.md)
-- [List Item](docs/components/list-item.md)
-- [Page Header](docs/components/page-header.md)
-- [Section Header](docs/components/section-header.md)
+- [ListItem](docs/components/list-item.md)
+- [PageHeader](docs/components/page-header.md)
+- [SectionHeader](docs/components/section-header.md)
 - [Menu](docs/components/menu.md)
 - [Image](docs/components/image.md)
 - [Date](docs/components/date.md)

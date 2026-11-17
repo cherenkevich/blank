@@ -27,10 +27,10 @@ Toggle to match Figma and use the same name in React and Storybook. Its
 [component notes](components/toggle.md) record the behavior we refined on
 mobile.
 
-## Name the section heading Section Header
+## Name the section heading SectionHeader
 
 The web component originally called List Subheading can introduce any section
-of content. Section Header describes where the component belongs and helps
+of content. SectionHeader describes where the component belongs and helps
 people find it in Storybook when designing sections without list rows.
 
 ## Use Badge for labels, counts, and status dots
@@ -59,28 +59,28 @@ they use the same layout. Callers format counts such as `99+` where the
 meaning of the count is known. An explicit kind keeps text such as `dot`
 available as content alongside the dot and hidden variants.
 
-## Give List Item one explicit row action
+## Give ListItem one explicit row action
 
 A link or opening action displays a chevron and spans the row. A selection
 row uses a label associated with one native input, preserving its keyboard
 and form behavior. Keep independent Trail buttons on rows whose action
 belongs to the buttons so the row has a clear activation target.
 
-## Align List Item separators with the text column
+## Align ListItem separators with the text column
 
 The four Figma Separator variants retain fixed insets for standalone use
-and explicit row overrides. The default inset for an enabled List Item
+and explicit row overrides. The default inset for an enabled ListItem
 separator follows the row's grid so its alignment updates with the
 rendered Lead width, including custom assets.
 
-## Reserve the List Item chevron for row actions
+## Reserve the ListItem chevron for row actions
 
-Use a 24 px chevron to signal that the whole List Item is interactive.
-An independent Ghost Button in the trail uses text and an optional leading
+Use a 24 px chevron to signal that the whole ListItem is interactive.
+An independent GhostButton in the trail uses text and an optional leading
 icon. The chevron slot sits directly after passive trail content because
 the icon's internal spacing and optical offset already separate them.
 
-## Keep List Item trail icon actions compact
+## Keep ListItem trail icon actions compact
 
 Use Icon with native button semantics for independent help actions. A
 24 px target fits the trail without adding padding or shifting the artwork.
@@ -89,7 +89,7 @@ The row body stays available for reading and selecting text.
 ## Compose Avatars from individual Avatar instances
 
 The group owns overlap, stacking, and overflow, so the same preview works
-in the List Item trail and on its own. Reusing Avatar keeps photo fallback,
+in the ListItem trail and on its own. Reusing Avatar keeps photo fallback,
 shape, and typography consistent. Reserve the third slot for the count when
 the full group exceeds three people so the preview keeps the same width.
 
@@ -109,7 +109,7 @@ placement and interaction handled by its caller.
 ## Keep Snackbar action placement consistent
 
 Hug keeps actions after the body and sizes the card to its content.
-All layouts use the same Ghost Button insets. Horizontal and Hug reserve space
+All layouts use the same GhostButton insets. Horizontal and Hug reserve space
 between the body and actions so the button stays clear of the text. Vertical uses a fixed gap above the action row.
 ## Use Tooltip for anchored Snackbar content
 
@@ -117,3 +117,9 @@ The design system calls the visual component Tooltip. Its content can
 include buttons, so the web component uses a click-open nonmodal popover
 with focus management. It composes Snackbar to share its layouts and
 chooses the SVG pointer from the resolved placement after collision handling.
+
+## Use readable display names in Storybook
+
+Use spaces between words in Storybook labels so compound names are easy
+to scan in the catalog. React uses PascalCase. Keep published story IDs
+stable so existing links and bookmarks still open the same examples.

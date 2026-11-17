@@ -7,6 +7,7 @@ import { PageHeader } from './PageHeader'
 
 const meta = {
   title: 'Blank/Components/Page Header',
+  id: 'blank-components-page-header',
   component: PageHeader,
   parameters: { layout: 'padded', componentDemoPadding: 'none', controls: { disable: true } },
 } satisfies Meta<typeof PageHeader>

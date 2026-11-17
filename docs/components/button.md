@@ -1,7 +1,7 @@
 # Button
 
 [Button](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=43-2540)
-and [Icon Button](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=112-5176)
+and [IconButton](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=112-5176)
 share a native button, size scale, and state handling.
 
 Pass a label and optional leading or trailing icon for a text button.

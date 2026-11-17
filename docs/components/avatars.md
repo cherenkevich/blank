@@ -1,6 +1,6 @@
 # Avatars
 
-Use Avatars for a compact preview of a group, including in the List Item
+Use Avatars for a compact preview of a group, including in the ListItem
 Trail. Pass people in display order with a stable ID and the name, photo,
 or initials used by [Avatar](avatar.md).
 
@@ -8,7 +8,7 @@ The stack displays up to three items in S (16 px), M (20 px), L (24 px),
 or XL (40 px, the default). Overlap is 4, 6, 8, or 12 px respectively. Each item
 paints above the previous one, so the last item is on top at the right in
 left-to-right layouts. Every item has a 1 px outline in the page surface color. Use L in the
-List Item Trail.
+ListItem Trail.
 
 For four or more people, the third slot shows the number of hidden
 people on an opaque background, such as `+3` for a group of five. The count

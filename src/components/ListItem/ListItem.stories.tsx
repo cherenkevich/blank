@@ -30,6 +30,7 @@ import type { ListItemProps } from './ListItem'
 
 const meta = {
   title: 'Blank/Components/List Item',
+  id: 'blank-components-list-item',
   component: ListItem,
   parameters: { layout: 'fullscreen', componentDemoPadding: 'none', controls: { disable: true } },
 } satisfies Meta<typeof ListItem>

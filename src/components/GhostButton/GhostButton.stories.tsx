@@ -5,6 +5,7 @@ import type { GhostButtonSize } from './GhostButton'
 
 const meta = {
   title: 'Blank/Components/Ghost Button',
+  id: 'blank-components-ghost-button',
   component: GhostButton,
   parameters: { layout: 'centered', controls: { disable: true } },
 } satisfies Meta<typeof GhostButton>

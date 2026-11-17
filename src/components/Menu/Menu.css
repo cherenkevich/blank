@@ -10,6 +10,8 @@
   border-radius: var(--blank-radius-xl);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   box-shadow: var(--blank-shadow-elevation-l);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .blank-menu__item {

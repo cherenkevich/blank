@@ -15,7 +15,7 @@ const componentInfo: Record<string, { title?: string; description: string; badge
   Flag: { description: 'Identify a country or region with a flag. Pair it with a name when the flag alone may be ambiguous.' },
   'Ghost Button': { description: 'Offer a lightweight action near text or inside a compact row. An icon or chevron can clarify what happens next.' },
   Icon: { description: 'Browse the Blank icon catalog in stroke and fill. Use the search and categories to find a symbol.' },
-  IconView: { description: 'Place an icon on a circular surface. Use color to distinguish categories or highlight a meaningful symbol.' },
+  'Icon View': { description: 'Place an icon on a circular surface. Use color to distinguish categories or highlight a meaningful symbol.' },
   Image: { description: 'Show logos and thumbnails in list rows or use a standalone image that fills its container.', badge: 'Media' },
   Input: { description: 'Collect text, selections, or tags in a form. Add help or validation feedback where people enter a value.', badge: 'Form' },
   'List Item': { description: 'Present a record or setting in a row. Add supporting text, media, controls, or a separate action as needed.' },

@@ -6,14 +6,15 @@ Menu sizes to its contents and shrinks to the available width when needed.
 It always uses the dark theme, including Layer/Island, Radius/XL, and
 Shadow/Elevation L. Primary labels use
 Body M Emphasis in both layouts.
+Text selection is disabled across the menu surface in both layouts.
 
-Compose it with Menu Item and Menu Separator. Menu Item uses [List Item](list-item.md)
+Compose it with MenuItem and MenuSeparator. MenuItem uses [ListItem](list-item.md)
 with Default text density, 8 px of padding above and below, and a 12 px inline inset. It accepts
 a label, optional secondary text, and either a leading icon or a 40 px Avatar. Use either a shortcut in the end
 column or a chevron shifted 8 px toward the inline end. Add `shortcutIcon` when
 the end text needs a supporting icon. When a menu has leading assets, rows with
 or without an icon reserve 24 px for the icon and 12 px for the gap. An avatar
-row uses its own 40 px lead and the same 12 px gap. Menu Separator uses
+row uses its own 40 px lead and the same 12 px gap. MenuSeparator uses
 [Separator](separator.md) across the full width of the menu, centered in an 8 px band between groups.
 Adjacent items within a group have a 4 px gap.
 Menu applies 50% opacity to the separator.
@@ -31,7 +32,7 @@ chevrons are presentational in the demo.
 
 Use MenuRoot, MenuTrigger, and MenuPopup for an anchored popup. The trigger
 can render an existing control or use its native button with text or a
-decorative child. For a List Item trigger, wrap its action button with
+decorative child. For a ListItem trigger, wrap its action button with
 MenuTrigger through `renderAction`.
 
 Vertical menus prefer opening below the trigger. Horizontal Toolbars prefer

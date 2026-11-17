@@ -9,5 +9,5 @@ On pointer press, the artwork scales to 95% in 100 ms and returns in
 160 ms. The hit area stays steady. Reduced motion keeps the opacity feedback.
 
 Use `defaultChecked` for an uncontrolled Bookmark, or `checked` and
-`onChange` to control it. Pass Bookmark as a List Item `lead` or `trail`
+`onChange` to control it. Pass Bookmark as a ListItem `lead` or `trail`
 to let the user save or unsave an item independently of the row.
