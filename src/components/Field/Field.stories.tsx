@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Icon } from '../Icon/Icon'
+import { Button } from '../Button/Button'
+import { Checkbox } from '../Checkbox/Checkbox'
+import { Radio } from '../Radio/Radio'
 import { Input } from '../Input/Input'
 import { Field, FieldRow } from './Field'
+import './Field.stories.css'
 
 const meta = {
   title: 'Blank/Components/Field',
@@ -44,6 +48,37 @@ function Examples() {
       <Field hint="A control can have its own accessible name.">
         {props => <Input {...props} aria-label="Search" placeholder="Search" />}
       </Field>
+      <Field label="Updates" hint="You can unsubscribe at any time.">
+        {props => <Checkbox {...props} name="updates" label="Send me product updates, helpful tips, and occasional news about new features and improvements" />}
+      </Field>
+      <Field hint="Choose as many topics as you like.">
+        {({ id, ...props }) => (
+          <fieldset className="blank-field-demo__group" id={id} aria-describedby={props['aria-describedby']}>
+            <legend className="blank-field__label">Interests</legend>
+            <div className="blank-field-demo__options">
+              <Checkbox {...props} name="interests" value="design" label="Design, illustration, and the small details that make everyday products more enjoyable to use" defaultChecked />
+              <Checkbox {...props} name="interests" value="technology" label="Technology, useful new tools, and practical ideas for making creative work easier" />
+              <Checkbox {...props} name="interests" value="travel" label="Travel" />
+            </div>
+          </fieldset>
+        )}
+      </Field>
+      <Field label="Delivery" hint="Standard delivery is available for this address.">
+        {props => <Radio {...props} name={`${props.id}-delivery`} value="standard" label="Standard delivery" defaultChecked />}
+      </Field>
+      <Field hint="Choose how often you’d like to hear from us.">
+        {({ id, ...props }) => (
+          <fieldset className="blank-field-demo__group" id={id} aria-describedby={props['aria-describedby']}>
+            <legend className="blank-field__label">Email frequency</legend>
+            <div className="blank-field-demo__options">
+              <Radio {...props} name={`${id}-frequency`} value="weekly" label="Weekly" defaultChecked />
+              <Radio {...props} name={`${id}-frequency`} value="monthly" label="Monthly" />
+              <Radio {...props} name={`${id}-frequency`} value="important" label="Only important updates" />
+            </div>
+          </fieldset>
+        )}
+      </Field>
+      <Button label="Continue" size="l" fullWidth />
     </div>
   )
 }

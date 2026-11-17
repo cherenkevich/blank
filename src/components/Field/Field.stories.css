@@ -1,0 +1,16 @@
+.blank-field-demo__group {
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.blank-field-demo__group > legend {
+  padding: 0;
+  margin-block-end: var(--blank-spacing-8);
+}
+
+.blank-field-demo__options {
+  display: grid;
+  gap: var(--blank-spacing-8);
+}

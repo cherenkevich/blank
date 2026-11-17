@@ -11,6 +11,7 @@
   --input-placeholder: var(--input-affix-color);
   --input-icon-color: var(--blank-color-content-tertiary);
   --input-background: var(--blank-color-bg-neutral-secondary);
+  --input-focus-background: var(--blank-color-layer-island);
   --input-focus-border: var(--blank-color-content-action-primary);
 
   --blank-icon-size: var(--blank-spacing-24);
@@ -107,6 +108,7 @@
 
 .blank-input[data-invalid] {
   --input-background: var(--blank-color-bg-danger-secondary);
+  --input-focus-background: var(--blank-color-bg-active-danger-secondary);
   --input-text-color: var(--blank-color-content-danger-primary);
   --input-affix-color: var(--blank-color-content-danger-secondary);
   --input-icon-color: color-mix(
@@ -127,7 +129,7 @@
 }
 
 .blank-input:has([data-input-control]:focus) {
-  --input-background: var(--blank-color-layer-island);
+  --input-background: var(--input-focus-background);
 }
 
 .blank-input__layout::after {

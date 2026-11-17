@@ -17,6 +17,10 @@ briefly dims it, with 100 ms on press and 160 ms on release. The field keeps
 its size. Nested buttons and affix selects keep their own feedback.
 Keyboard focus is immediate.
 
+Focused invalid controls use Background Active Danger Secondary rather than
+Layer Island, preserving a red-tinted error surface in both themes. This applies
+to input, textarea, and select. Ordinary focused controls retain Layer Island.
+
 | Size | Height |
 | --- | --- |
 | L | 56 px |
