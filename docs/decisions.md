@@ -127,12 +127,16 @@ be chosen independently of that placement.
 
 ## Use shorter vertical offsets for elevation shadows
 
-Halve the vertical offset and round down to whole pixels. A smaller offset
-lets more of the shadow reach the visible top edge of surfaces such as a
-bottom-pinned ButtonStack. Keep the existing blur and spread for each layer when adjusting offsets. Use the same offset adjustment for Tooltip's shaped shadow.
+Halve the Figma vertical offset, round down to whole pixels, then multiply
+by 0.8. A smaller offset lets more of the shadow reach the visible top edge
+of surfaces such as a bottom-pinned ButtonStack. Use the same scaling for
+Tooltip's shaped shadow. Add 1 px to each layer's vertical offset in S, M,
+and L to bring those shadows slightly lower. Keep the existing blur and spread.
 
 Elevation XXL extends XL with wider blur at the same offsets. This lets more
 of the shadow show above the pinned surface without casting it farther down.
+ButtonStack uses XL for a tighter shadow with 13% opacity in both layers
+to make the edge easier to see.
 
 ## Use readable display names in Storybook
 

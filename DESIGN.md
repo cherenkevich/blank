@@ -21,9 +21,12 @@ on the web.
 - Use the shared opacity tokens for component states.
 - Use the shared styles in `src/tokens/shadows.css` for elevation.
   For Figma-derived tokens, halve each vertical offset, rounding down to whole pixels,
-  and add four percentage points of opacity to each layer. The frontend and
-  Storybook share these tokens. Elevation XXL extends the scale on the web
+  then multiply by 0.8. Add 1 px to the vertical offset of each layer in S, M,
+  and L. Add six percentage points of opacity to each layer,
+  or seven for XL.
+  The frontend and Storybook share these tokens. Elevation XXL extends the scale on the web
   with wider blur at the same vertical offsets as XL.
+  Preview each shared shadow on a white surface at the top of Storybook Welcome.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.

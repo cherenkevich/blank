@@ -17,8 +17,8 @@ buttons. Use Body M Emphasis for the main primary text. Stacks without a
 ListItem use a 16 px top inset.
 
 Choose `background` for an island surface and add `elevated` for an
-Elevation XL shadow on that surface. Pass an optional `disclaimer` for
-centered Body S text in Content Secondary with a 12 px gap above it and a
+Elevation XL shadow with 13% opacity in each layer. Pass an optional
+`disclaimer` for centered Body S text in Content Secondary with a 12 px gap above it and a
 20 px bottom inset. Stacks without a disclaimer use a 24 px bottom inset.
 
 For persistent actions, place the stack after the scrollable content in a

@@ -1,9 +1,8 @@
 /* Web elevation tokens based on the Figma Shadow styles. */
 :root {
-  --blank-shadow-device: 0 1px 10px -6px rgb(0 0 0 / 9%), 0 2px 25px -5px rgb(0 0 0 / 9%);
-  --blank-shadow-elevation-xxl: 0 3px 14px -6px rgb(0 0 0 / 10%), 0 7px 35px -5px rgb(0 0 0 / 10%);
-  --blank-shadow-elevation-xl: 0 3px 10px -6px rgb(0 0 0 / 10%), 0 7px 25px -5px rgb(0 0 0 / 10%);
-  --blank-shadow-elevation-l: 0 1px 6px -4px rgb(0 0 0 / 10%), 0 3px 15px -3px rgb(0 0 0 / 10%);
-  --blank-shadow-elevation-m: 0 0px 4px -2px rgb(0 0 0 / 10%), 0 1px 6px -1px rgb(0 0 0 / 10%);
-  --blank-shadow-elevation-s: 0 0px 3px rgb(0 0 0 / 9%), 0 0px 2px -1px rgb(0 0 0 / 9%);
+  --blank-shadow-elevation-xxl: 0 2.4px 14px -6px rgb(0 0 0 / 12%), 0 5.6px 35px -5px rgb(0 0 0 / 12%);
+  --blank-shadow-elevation-xl: 0 2.4px 10px -6px rgb(0 0 0 / 13%), 0 5.6px 25px -5px rgb(0 0 0 / 13%);
+  --blank-shadow-elevation-l: 0 1.8px 6px -4px rgb(0 0 0 / 12%), 0 3.4px 15px -3px rgb(0 0 0 / 12%);
+  --blank-shadow-elevation-m: 0 1px 4px -2px rgb(0 0 0 / 12%), 0 1.8px 6px -1px rgb(0 0 0 / 12%);
+  --blank-shadow-elevation-s: 0 1px 3px rgb(0 0 0 / 11%), 0 1px 2px -1px rgb(0 0 0 / 11%);
 }

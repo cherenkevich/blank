@@ -64,6 +64,20 @@ body {
   list-style: none;
 }
 
+.token-demo .token-demo__shadows {
+  display: grid;
+  gap: var(--blank-spacing-24);
+  padding: var(--blank-spacing-64) var(--blank-spacing-24) 0;
+}
+
+.token-demo__shadows li {
+  padding: var(--blank-spacing-24);
+  border-radius: var(--blank-radius-xxxl);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background: var(--blank-color-static-bg-white);
+  color: var(--blank-color-static-content-primary);
+}
+
 .token-demo__swatches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
