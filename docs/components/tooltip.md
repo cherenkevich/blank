@@ -28,4 +28,4 @@ variants. The floating panel always uses the dark theme, and the SVG masks
 match its Island surface. The corner
 masks meet the rounded panel at the SVG shoulder and the center masks
 overlap the panel slightly. The side pointers rotate the top-center SVG.
-A shared shadow follows the combined shape.
+A single shadow follows the combined shape with a 2 px vertical offset and 12% opacity.

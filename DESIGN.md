@@ -19,9 +19,11 @@ on the web.
   `--blank-color-content-primary`. Themes change the role's value. The default
   is Light, and `data-theme="dark"` selects Dark.
 - Use the shared opacity tokens for component states.
-- Use the Figma effect styles in `src/tokens/shadows.css` for elevation.
-  The web tokens keep the Figma geometry and add two percentage points of
-  opacity to each shadow layer. The frontend and Storybook share these tokens.
+- Use the shared styles in `src/tokens/shadows.css` for elevation.
+  For Figma-derived tokens, halve each vertical offset, rounding down to whole pixels,
+  and add four percentage points of opacity to each layer. The frontend and
+  Storybook share these tokens. Elevation XXL extends the scale on the web
+  with wider blur at the same vertical offsets as XL.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.
@@ -72,8 +74,17 @@ on the web.
   the component and links back to Welcome. Stack the example beneath it.
   Center the demo column, cap its content at 512 px, and align examples to
   the column's start. Use 24 px side insets. ListItem and Separator use their
-  own horizontal spacing. Tabs and Image may use the full preview width.
+  own horizontal spacing. Tabs, Image, and ButtonStack may use the full preview width.
 
+- Use ButtonStack at the bottom of a screen. Give its large actions 24 px
+  side and bottom insets, 16 px top inset, and a 12 px gap. Use one or two
+  rows. A single button fills its row and two buttons split it evenly. In a
+  single-row pair, put Primary at the inline end. Place an optional centered
+  Body S disclaimer 12 px below the actions with 20 px below the text. Use Primary,
+  Danger, or Warning for the main action and Secondary for the alternate
+  action. Place an optional full-width ListItem above the actions with
+  4 px on either side of the row vertically. Use Body M Emphasis for the
+  row’s main primary text. Apply optional elevation to the filled stack surface.
 - Use a transparent surface and an outer 1 px separator outline for the
   default Badge so labels are visually distinct from filled buttons.
 - Use the 6 px XS Badge dot for compact status across components. Choose
@@ -252,6 +263,7 @@ on the web.
 - [Segments](docs/components/segments.md)
 - [Tabs](docs/components/tabs.md)
 - [Button](docs/components/button.md)
+- [ButtonStack](docs/components/button-stack.md)
 - [GhostButton](docs/components/ghost-button.md)
 - [Icon](docs/components/icon.md)
 - [IconView](docs/components/icon-view.md)

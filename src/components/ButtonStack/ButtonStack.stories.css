@@ -1,0 +1,15 @@
+[data-component-demo='full-width'] {
+  max-inline-size: none;
+}
+
+.blank-button-stack-demo {
+  display: grid;
+  padding-block-end: var(--fixed-stack-height, 0px);
+}
+
+.blank-button-stack-demo__fixed {
+  position: fixed;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: 0;
+}

@@ -17,7 +17,7 @@
   --tooltip-origin-x: 50%;
   --tooltip-origin-y: calc(-1 * var(--tooltip-tail-outset));
   position: relative;
-  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 10%));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 12%));
   transform-origin: var(--tooltip-origin-x) var(--tooltip-origin-y);
 }
 

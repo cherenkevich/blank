@@ -118,6 +118,22 @@ include buttons, so the web component uses a click-open nonmodal popover
 with focus management. It composes Snackbar to share its layouts and
 chooses the SVG pointer from the resolved placement after collision handling.
 
+## Keep ButtonStack placement in the screen layout
+
+The screen owns the scroll region and reserves a bottom row for persistent
+actions. This keeps the last content reachable when actions wrap into more
+rows or the disclaimer takes up more space. Background and elevation can
+be chosen independently of that placement.
+
+## Use shorter vertical offsets for elevation shadows
+
+Halve the vertical offset and round down to whole pixels. A smaller offset
+lets more of the shadow reach the visible top edge of surfaces such as a
+bottom-pinned ButtonStack. Keep the existing blur and spread for each layer when adjusting offsets. Use the same offset adjustment for Tooltip's shaped shadow.
+
+Elevation XXL extends XL with wider blur at the same offsets. This lets more
+of the shadow show above the pinned surface without casting it farther down.
+
 ## Use readable display names in Storybook
 
 Use spaces between words in Storybook labels so compound names are easy
