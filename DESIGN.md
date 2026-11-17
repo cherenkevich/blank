@@ -209,6 +209,15 @@ on the web.
 
 ## Interaction
 
+- Compose Field with any form control. Use Body M Emphasis for its secondary-color
+  label and Body S for supporting text, with 8 px vertical gaps. Give an optional
+  gray hint icon a 16 px size and a 4 px text gap, matching ListItem secondary
+  text sizing. Keep it inline so wrapped lines use the full hint width. Mark required
+  labels with a danger-colored asterisk and set the native required state.
+  An error replaces the hint using the danger content role. Field fills its
+  container; the parent owns screen insets. Use FieldRow for equal or weighted
+  columns with a 16 px gap, aligned at the top.
+
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
@@ -280,6 +289,7 @@ on the web.
 - [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
 - [Input](docs/components/input.md)
+- [Field](docs/components/field.md)
 - [Select](docs/components/select.md)
 - [Markdown](docs/components/markdown.md)
 - [Snackbar](docs/components/snackbar.md)

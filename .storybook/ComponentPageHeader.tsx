@@ -13,6 +13,7 @@ const componentInfo: Record<string, { title?: string; description: string; badge
   Counter: { description: 'Show a number in a label or compact pill. Use it for quantities such as unread items or results.' },
   Date: { description: 'Show the month and day in a compact tile. Use it at the start of an event or schedule row.' },
   Flag: { description: 'Identify a country or region with a flag. Pair it with a name when the flag alone may be ambiguous.' },
+  Field: { description: 'Pair any form control with a label, required marker, and supporting text or validation error.', badge: 'Form' },
   'Ghost Button': { description: 'Offer a lightweight action near text or inside a compact row. An icon or chevron can clarify what happens next.' },
   Icon: { description: 'Browse the Blank icon catalog in stroke and fill. Use the search and categories to find a symbol.' },
   'Icon View': { description: 'Place an icon on a circular surface. Use color to distinguish categories or highlight a meaningful symbol.' },

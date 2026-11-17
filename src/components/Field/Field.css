@@ -1,0 +1,58 @@
+.blank-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--blank-spacing-8);
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.blank-field__label {
+  -webkit-tap-highlight-color: transparent;
+  color: var(--blank-color-content-secondary);
+  font-family: var(--blank-typography-body-m-font-family);
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight-emphasis);
+  line-height: var(--blank-typography-body-m-line-height);
+  overflow-wrap: anywhere;
+}
+
+.blank-field__required,
+.blank-field[data-invalid] .blank-field__message {
+  color: var(--blank-color-content-danger-primary);
+}
+
+.blank-field__control {
+  min-inline-size: 0;
+}
+
+.blank-field__message {
+  color: var(--blank-color-content-secondary);
+  font-family: var(--blank-typography-body-s-font-family);
+  font-size: var(--blank-typography-body-s-font-size);
+  font-weight: var(--blank-typography-body-s-font-weight);
+  line-height: var(--blank-typography-body-s-line-height);
+  overflow-wrap: anywhere;
+}
+
+.blank-field__message:empty {
+  position: absolute;
+}
+
+.blank-field__hint-icon {
+  --blank-icon-size: var(--blank-spacing-16);
+  display: inline-flex;
+  color: var(--blank-color-content-secondary);
+  margin-inline-end: var(--blank-spacing-4);
+  vertical-align: -3px;
+}
+
+.blank-field-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: var(--field-columns, none);
+  align-items: start;
+  gap: var(--blank-spacing-16);
+  min-inline-size: 0;
+  inline-size: 100%;
+}

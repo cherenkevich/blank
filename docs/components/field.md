@@ -1,0 +1,40 @@
+# Field
+
+Field wraps a single control with an optional label and hint. An `error` replaces
+the hint and marks the control invalid. Validation timing belongs to the caller;
+validate after blur or submit, and clear a resolved error during input.
+
+Use the render function to spread the supplied `id`, `required`, `aria-invalid`,
+and `aria-describedby` onto Input, a native input/textarea/select, or a custom
+control that forwards these properties. `controlId` overrides the generated
+control ID. If the control already has descriptions, merge their IDs with the
+supplied `aria-describedby`. Without a visible label, supply an accessible name
+on the control. A persistent polite live region announces message changes.
+
+The label uses native HTML `label`/`for` association to focus its control;
+there is no JavaScript click handler. Suppress the label's native tap highlight
+with `-webkit-tap-highlight-color: transparent`, retaining control focus feedback.
+
+The Figma reference is node 268:24393 in Blank Design System. Label is Body M
+Emphasis in Content Secondary; hint is Body S Regular in Content Secondary.
+Both gaps are 8 px (reduced from the Figma reference's 12 px). Required markers and error messages use Content Danger
+Primary. The existing Input and email-2 stroke icon reproduce the reference
+control. Field adds no control styling or input interaction changes.
+
+`hintIcon` adds an optional decorative gray icon before the hint. Match ListItem
+Body S sizing: 16 × 16 px with 4 px to the text. Keep the icon and text inline,
+with a −3 px baseline offset for the icon; wrapped lines start at the full hint's
+inline-start edge, underneath the icon. Hide the hint icon when an error replaces
+the hint. The textarea story temporarily uses a long label with natural wrapping
+and no explicit line breaks, alongside a wrapping icon hint.
+
+Field is full width and has no screen padding: the containing layout owns the
+24 px screen inset, avoiding duplicated insets in rows. FieldRow keeps a 16 px
+gap, defaults to equal columns, and accepts relative weights such as `[2, 1]`.
+Columns stay on one row; callers should stack complex fields at appropriate
+breakpoints. Long labels and messages wrap without forcing wider columns.
+
+Verify label-click focus, unique IDs, required state, description/error linkage,
+error replacement and recovery, textarea and select composition, 50/50 and 2/1
+rows, narrow viewport overflow, and both themes. Physical iPhone Safari testing
+must be reported separately from desktop browser checks.
