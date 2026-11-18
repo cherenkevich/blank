@@ -33,6 +33,7 @@ const componentInfo: Record<string, { title?: string; description: string; badge
   Select: { description: 'Choose one value from a compact list of options. The current selection stays visible next to its label.' },
   Separator: { description: 'Divide related rows or sections with a line. Use an inset that aligns with the surrounding content.' },
   Snackbar: { description: 'Show a short message in place, with room for details or a related action.', badge: 'Feedback' },
+  Slider: { description: 'Adjust a numeric setting by dragging its surface, clicking the track, or editing the value directly.', badge: 'Form' },
   Spinner: { description: 'Show that an operation is still in progress. Match the spinner size to the surrounding content or control.' },
   Tabs: { description: 'Navigate between related views on the same screen. Each tab opens its own panel.' },
   Toast: { description: 'Show temporary feedback about an action. Include a follow-up action when there is something the user can do next.', badge: 'Feedback' },

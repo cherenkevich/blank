@@ -1,5 +1,32 @@
 # Design and implementation decisions
 
+## Distinguish scrolling from direct horizontal dragging
+
+A static `touch-action: pinch-zoom` stopped accidental drag cancellation but
+also blocked page scrolling when a finger merely landed on a control. Use
+`pan-y pinch-zoom` and a shared direction-intent helper instead. A vertical
+first movement belongs to scrolling. A dominant horizontal movement of 4 px
+claims the drag until release, including later vertical drift.
+
+A non-passive `touchmove` listener is scoped to each control and calls
+`preventDefault()` only for the claimed horizontal sequence. Changing CSS
+`touch-action` after touch-down cannot change the browser's gesture decision.
+This local exception avoids global scroll locking while preserving native
+scrolling, zoom, taps, and the existing pointer-based rendering code.
+Segments keeps decorative content outside hit testing so all variants share
+the same gesture target.
+
+## Keep Slider's native range beneath the full-surface interaction
+
+The Interface Craft reference maps the whole surface to a value, snaps clicks
+to deciles while dragging stays precise, and stretches past the boundaries.
+Native range pointer behavior alone cannot express that combination. Keep a
+native range for keyboard and assistive technology adjustment and form values,
+then handle only pointer mapping and visual feedback on the outer surface.
+This avoids replacing established range semantics with a custom ARIA slider.
+Use Input dimensions and existing semantic tokens so the new interaction fits
+Blank without introducing a separate visual language.
+
 ## Keep a Figma snapshot and generate CSS
 
 The project imports Figma Variables into JSON and generates CSS custom

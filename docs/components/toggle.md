@@ -30,6 +30,14 @@ At either end, the outside edge stays at the track inset and the thumb
 compresses horizontally by up to 16%, using the same curve as Segments.
 The track previews the state as the thumb crosses the midpoint. Release
 commits the native input state before the thumb settles, so it expands
-from the same edge. Vertical gestures can scroll the
-page, and a canceled drag restores the current state. A disabled Toggle
+from the same edge. The track initially permits page scrolling with
+`touch-action: pan-y pinch-zoom`. The shared direction helper claims the drag
+after 4 px of dominant horizontal movement and only then prevents touch scroll.
+Once claimed, X continues to control the thumb despite vertical drift. A
+vertical-first swipe scrolls normally, and pinch zoom remains available.
+A canceled drag restores the current state. A disabled Toggle
 ignores swipes. Disabling it during a swipe cancels the gesture.
+
+Run `scripts/check-drag-controls.mjs` with `CHROMIUM_BIN` and a Storybook base
+URL to verify off-surface touch drags, native clicks, and surrounding page scroll.
+Repeat gestures on physical iPhone Safari.

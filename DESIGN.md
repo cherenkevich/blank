@@ -209,6 +209,27 @@ on the web.
 
 ## Interaction
 
+- Use Slider for a numeric setting whose whole Input-shaped surface is the track.
+  Keep Input's S/M/L dimensions, Body M, semantic neutral/danger colors, and
+  tabular digits. Drag precisely; snap pointer clicks to tenths of the range.
+  Keep keyboard changes immediate and expose precise text editing. Respect
+  reduced motion. Pointer interaction shows no focus ring; keyboard focus remains visible.
+  Use a lighter neutral fill and danger-colored marks for invalid sliders.
+  Keep the fill subtle at rest (40% opacity), restoring full intensity on press
+  while track, text, and marks keep their opacity. Click transitions use critical
+  damping at 2× playback speed to approach the value without overshoot. Tapping
+  the number adjusts the track value and does not open inline editing.
+  Beyond either bound, stretch the surface toward the pointer with diminishing
+  resistance while anchoring the opposite edge, then settle back without
+  changing the range.
+
+- Slider, Segments, and Toggle let a vertical swipe scroll the page even when
+  it starts on the control. Claim a horizontal drag only after 4 px of dominant
+  horizontal movement; then retain it through vertical drift until release.
+  Use `pan-y pinch-zoom` and a local non-passive touch listener that prevents
+  scrolling only after the drag is claimed. Preserve pinch zoom. In Segments,
+  the button owns hit testing for decorative labels, icons, sublines, and markers.
+
 - Compose Field with any form control. Use Body M Emphasis for its secondary-color
   label and Body S for supporting text, with 8 px vertical gaps. Give an optional
   gray hint icon a 16 px size and a 4 px text gap, matching ListItem secondary
@@ -290,6 +311,7 @@ on the web.
 - [Date](docs/components/date.md)
 - [Separator](docs/components/separator.md)
 - [Input](docs/components/input.md)
+- [Slider](docs/components/slider.md)
 - [Field](docs/components/field.md)
 - [Select](docs/components/select.md)
 - [Markdown](docs/components/markdown.md)

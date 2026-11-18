@@ -3,6 +3,7 @@ import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
 import type { EmbeddedBadgeMarkerProps, BadgeMarkerProps } from '../Badge/Badge'
 import { dragCompression } from '../drag-compression'
+import { useHorizontalDrag } from '../use-horizontal-drag'
 import './Segments.css'
 
 export type Segment = {
@@ -41,7 +42,6 @@ const indicatorSizes = {
 type Drag = {
   pointerId: number
   startX: number
-  startY: number
   tabs: HTMLButtonElement[]
   start: { offset: number; scale: number } | null
 }
@@ -97,6 +97,7 @@ export function Segments({
     ?? items.find(item => !item.disabled)
 
   const track = useRef<HTMLDivElement>(null)
+  const horizontalDrag = useHorizontalDrag(track)
   const bounds = useRef({ left: 0, right: 0 })
   const highlight = useRef<HTMLSpanElement>(null)
   const animateSelection = useRef(false)
@@ -146,32 +147,29 @@ export function Segments({
     if (tab?.parentElement !== group) return
     const tabs = enabledTabs(group).sort((a, b) => a.offsetLeft - b.offsetLeft)
     if (tabs.length < 2) return
+    if (event.pointerType !== 'touch') event.preventDefault()
+    horizontalDrag.start(event)
 
     drag.current = {
-      pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
+      pointerId: event.pointerId, startX: event.clientX,
       tabs, start: null,
     }
+    group.setPointerCapture(event.pointerId)
   }
 
   function moveDrag(event: PointerEvent<HTMLDivElement>) {
     const gesture = drag.current
     const plate = highlight.current
     if (!gesture || gesture.pointerId !== event.pointerId || !plate) return
-    const group = event.currentTarget
+    if (!horizontalDrag.move(event)) return
     const dx = event.clientX - gesture.startX
-    const dy = event.clientY - gesture.startY
 
     if (!gesture.start) {
-      if (Math.abs(dy) > 4 && Math.abs(dy) > Math.abs(dx)) {
-        drag.current = null
-        return
-      }
-      if (Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return
+      if (Math.abs(dx) < 4) return
       const before = plate.getBoundingClientRect()
       plate.getAnimations().forEach(animation => animation.cancel())
       const base = plate.getBoundingClientRect()
       gesture.start = { offset: before.left - base.left, scale: base.width ? before.width / base.width : 1 }
-      group.setPointerCapture(event.pointerId)
       suppressClick.current = true
     }
 
@@ -197,7 +195,9 @@ export function Segments({
     const gesture = drag.current
     if (!gesture || gesture.pointerId !== event.pointerId) return
     const destination = commit && gesture.start ? moveDrag(event) : undefined
+    horizontalDrag.end()
     drag.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
     const plate = highlight.current
     if (!gesture.start || !plate) return
 
@@ -252,9 +252,6 @@ export function Segments({
         onPointerCancel={event => finishDrag(event, false)}
         onLostPointerCapture={event => {
           if (event.target === event.currentTarget) finishDrag(event, false)
-        }}
-        onPointerLeave={event => {
-          if (!drag.current?.start) finishDrag(event, false)
         }}
         onClickCapture={event => {
           if (!suppressClick.current || event.detail === 0) return

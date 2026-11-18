@@ -49,9 +49,14 @@ The highlight interpolates between enabled tab widths and matches each tab
 at its center before release. At either end of the track, the outer edge
 holds at the track inset while the highlight compresses by up to 16%.
 Releasing selects the enabled tab nearest the drag center. Cancellation
-returns the highlight to the selected tab. Vertical touch scrolling remains
-available outside the track. Dragging the selected tab moves the highlight
-in both Hug and Fill layouts.
+returns the highlight to the selected tab. Capture the pointer as soon as the
+selected tab is pressed. Initially, allow a vertical swipe to scroll. Claim
+horizontal dragging after 4 px of dominant X movement, then ignore Y until
+release. `touch-action: pan-y pinch-zoom` and the shared local touch listener
+preserve scrolling before drag intent and prevent it after a drag is claimed.
+Buttons inherit the track policy; decorative content uses `pointer-events: none`.
+Unselected tabs retain native taps. Pinch zoom remains available. Dragging the
+selected tab moves the highlight in both Hug and Fill layouts.
 
 On enabled, unselected tabs, the label and marker fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with
@@ -62,3 +67,7 @@ content color so the selected tab stands out from the track.
 
 Tab labels are not selectable, including in Safari. Text inside tab panels
 can still be selected and copied.
+
+Run `scripts/check-drag-controls.mjs` with `CHROMIUM_BIN` and a Storybook base
+URL to verify off-surface touch drags, retained selection, native clicks,
+and page scrolling outside drag surfaces. Repeat gestures on physical iPhone Safari.

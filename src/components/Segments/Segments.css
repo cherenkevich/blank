@@ -24,6 +24,7 @@
   border-radius: var(--segments-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-secondary);
+  touch-action: pan-y pinch-zoom;
 }
 
 .blank-segments[data-layout='fill'] {
@@ -80,8 +81,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.blank-segments__tab[aria-selected='true'] {
-  touch-action: pan-y pinch-zoom;
+.blank-segments__tab {
+  touch-action: inherit;
+}
+
+.blank-segments__tab > * {
+  pointer-events: none;
 }
 
 .blank-segments[data-layout='fill'] > .blank-segments__tab {

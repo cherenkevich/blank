@@ -6,8 +6,8 @@ to choose Heading L, M, or S independently.
 
 Pass one optional Body M paragraph through `description` and a static
 Badge through `badge`. Heading L uses Badge XL, Heading M uses Badge M,
-and Heading S uses Badge S. Add 2 px after the nonbreaking space before the
-badge, or 4 px with Heading S. The badge flows with the title and stays
+and Heading S uses Badge S. Add 6 px after the nonbreaking space before the
+badge, or 8 px with Heading S. The badge flows with the title and stays
 with its final line. The header's padding is 24 px and the description starts
 8 px below the heading.
 

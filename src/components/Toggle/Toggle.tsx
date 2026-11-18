@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
 import { dragCompression } from '../drag-compression'
+import { useHorizontalDrag } from '../use-horizontal-drag'
 import './Toggle.css'
 
 type ToggleInputProps = Pick<ComponentPropsWithoutRef<'input'>,
@@ -16,8 +17,10 @@ export type ToggleProps = ToggleInputProps & {
 
 export function Toggle({ label, size = 'm', disabled, ...inputProps }: ToggleProps) {
   const trackRef = useRef<HTMLSpanElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const horizontalDrag = useHorizontalDrag(inputRef)
   const thumbRef = useRef<HTMLSpanElement>(null)
-  const gesture = useRef<{ id: number; x: number; y: number; start: number; travel: number; width: number; direction: number; position: number; dragging: boolean } | null>(null)
+  const gesture = useRef<{ id: number; x: number; start: number; travel: number; width: number; direction: number; position: number; dragging: boolean } | null>(null)
   const suppressClick = useRef(false)
   const pendingRelease = useRef<number | null>(null)
 
@@ -51,11 +54,13 @@ export function Toggle({ label, size = 'm', disabled, ...inputProps }: TogglePro
     const width = thumb.offsetWidth
     const travel = track.clientWidth - width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
     if (travel <= 0) return
+    horizontalDrag.start(event)
     const start = event.currentTarget.checked ? travel : 0
     gesture.current = {
-      id: event.pointerId, x: event.clientX, y: event.clientY, start, travel, width,
+      id: event.pointerId, x: event.clientX, start, travel, width,
       direction: style.direction === 'rtl' ? -1 : 1, position: start, dragging: false,
     }
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   function moveDrag(event: PointerEvent<HTMLInputElement>) {
@@ -63,16 +68,11 @@ export function Toggle({ label, size = 'm', disabled, ...inputProps }: TogglePro
     const track = trackRef.current
     const thumb = thumbRef.current
     if (!drag || drag.id !== event.pointerId || !track || !thumb) return
+    if (!horizontalDrag.move(event)) return
     const dx = event.clientX - drag.x
-    const dy = event.clientY - drag.y
 
     if (!drag.dragging) {
-      if (Math.abs(dy) > 4 && Math.abs(dy) > Math.abs(dx)) {
-        gesture.current = null
-        return
-      }
-      if (Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return
-      event.currentTarget.setPointerCapture(event.pointerId)
+      if (Math.abs(dx) < 4) return
       drag.dragging = true
     }
 
@@ -89,7 +89,9 @@ export function Toggle({ label, size = 'm', disabled, ...inputProps }: TogglePro
     const drag = gesture.current
     if (!drag || drag.id !== event.pointerId) return
     if (commit && drag.dragging) moveDrag(event)
+    horizontalDrag.end()
     gesture.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
     if (!drag.dragging) return
 
     suppressClick.current = true
@@ -128,6 +130,7 @@ export function Toggle({ label, size = 'm', disabled, ...inputProps }: TogglePro
       <span className="blank-toggle__control">
         <input
           {...inputProps}
+          ref={inputRef}
           className="blank-toggle__input"
           type="checkbox"
           role="switch"
@@ -137,9 +140,6 @@ export function Toggle({ label, size = 'm', disabled, ...inputProps }: TogglePro
           onPointerUp={event => endDrag(event, true)}
           onPointerCancel={event => endDrag(event, false)}
           onLostPointerCapture={event => endDrag(event, false)}
-          onPointerLeave={event => {
-            if (!gesture.current?.dragging) endDrag(event, false)
-          }}
           onClickCapture={event => {
             if (suppressClick.current && event.detail > 0) {
               suppressClick.current = false

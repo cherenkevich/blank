@@ -54,14 +54,14 @@
 
 .blank-page-header__badge {
   display: inline-block;
-  margin-inline-start: var(--blank-spacing-2);
+  margin-inline-start: var(--blank-spacing-6);
   vertical-align: middle;
   line-height: 0;
   letter-spacing: normal;
 }
 
 .blank-page-header[data-size='s'] .blank-page-header__badge {
-  margin-inline-start: var(--blank-spacing-4);
+  margin-inline-start: var(--blank-spacing-8);
 }
 
 .blank-page-header__description {

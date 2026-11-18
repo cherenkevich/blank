@@ -1,0 +1,302 @@
+.blank-slider {
+  --slider-padding: var(--blank-spacing-12);
+  --slider-radius: var(--blank-radius-l);
+  --slider-background: var(--blank-color-bg-neutral-secondary);
+  --slider-fill: var(--blank-color-neutral-200);
+  --slider-marker: var(--blank-color-content-tertiary);
+  --slider-focus: var(--blank-color-content-action-primary);
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  inline-size: 100%;
+  color: var(--blank-color-content-primary);
+  font-family: var(--blank-typography-body-m-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight);
+  line-height: var(--blank-typography-body-m-line-height);
+  border-radius: var(--slider-radius);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.blank-slider[data-size='s'] {
+  --slider-padding: var(--blank-spacing-8);
+  --slider-radius: var(--blank-radius-m);
+}
+
+[data-theme='dark'] .blank-slider {
+  --slider-fill: color-mix(in srgb, var(--blank-color-bg-neutral-secondary-dark), var(--blank-color-base-white) calc((var(--blank-opacity-10) + var(--blank-opacity-5)) * 100%));
+}
+
+.blank-slider[data-size='l'] {
+  --slider-padding: var(--blank-spacing-16);
+}
+
+.blank-slider__surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--slider-background);
+  pointer-events: none;
+}
+
+.blank-slider__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--slider-fill);
+  opacity: var(--blank-opacity-40);
+}
+
+.blank-slider__range {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.blank-slider__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--blank-spacing-8);
+  padding: var(--slider-padding) var(--blank-spacing-16);
+  pointer-events: none;
+  opacity: var(--blank-opacity-80);
+}
+
+.blank-slider[data-dragging],
+.blank-slider[data-editing] {
+  --slider-handle-opacity: 1;
+}
+
+.blank-slider[data-pressed] .blank-slider__fill,
+.blank-slider[data-dragging] .blank-slider__fill,
+.blank-slider[data-editing] .blank-slider__fill,
+.blank-slider:not([data-pointer-focus]):has(:focus-visible) .blank-slider__fill {
+  opacity: 1;
+}
+
+.blank-slider__label {
+  min-inline-size: 0;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.blank-slider__label > span {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.blank-slider__value,
+.blank-slider__editor {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  box-sizing: border-box;
+  max-inline-size: 50%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--blank-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y pinch-zoom;
+}
+
+.blank-slider__value {
+  cursor: ew-resize;
+}
+
+.blank-slider__value:disabled {
+  color: inherit;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.blank-slider[data-dragging],
+.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) {
+  --slider-handle-opacity: 1;
+}
+
+.blank-slider__editor {
+  inline-size: 8ch;
+  outline: 0;
+  border-radius: 0;
+  box-shadow: 0 1px 0 var(--slider-focus);
+  font-size: max(16px, var(--blank-typography-body-m-font-size));
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible),
+.blank-slider:not([data-pointer-focus]):has(.blank-slider__value:focus-visible),
+.blank-slider[data-editing] {
+  outline: var(--blank-stroke-s) solid var(--slider-focus);
+  outline-offset: var(--blank-spacing-2);
+}
+
+.blank-slider__value:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.blank-slider__handle {
+  position: absolute;
+  inset-block: var(--blank-spacing-12);
+  left: 0;
+  inline-size: var(--blank-spacing-2);
+}
+
+.blank-slider__handle > span {
+  display: block;
+  block-size: 100%;
+  border-radius: var(--blank-radius-full);
+  background: var(--slider-marker);
+  opacity: 0;
+  transform: scaleX(0.5);
+}
+
+.blank-slider__ticks {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.blank-slider__ticks > span {
+  position: absolute;
+  inset-block-start: calc(50% - var(--blank-spacing-2));
+  inline-size: var(--blank-spacing-1);
+  block-size: var(--blank-spacing-4);
+  background: var(--slider-marker);
+}
+
+.blank-slider[data-dragging] .blank-slider__handle > span,
+.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__handle > span {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.blank-slider[data-dragging] .blank-slider__ticks,
+.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks {
+  opacity: var(--blank-opacity-50);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-slider:not([data-disabled]):hover {
+    --slider-handle-opacity: 1;
+  }
+
+  .blank-slider:not([data-disabled]):hover .blank-slider__handle > span {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .blank-slider:not([data-disabled]):hover .blank-slider__ticks {
+    opacity: var(--blank-opacity-50);
+  }
+
+
+}
+
+.blank-slider .blank-slider__handle[data-over-text] > span {
+  opacity: calc(var(--slider-handle-opacity, 0) * var(--blank-opacity-10));
+  transform: scaleX(0.5);
+}
+
+.blank-slider[data-editing] .blank-slider__handle > span,
+.blank-slider[data-editing] .blank-slider__ticks {
+  opacity: 0;
+}
+
+.blank-slider[data-invalid] {
+  --slider-background: var(--blank-color-bg-danger-secondary);
+  --slider-fill: color-mix(in srgb, var(--blank-color-content-danger-primary) calc(var(--blank-opacity-20) * 100%), transparent);
+  --slider-focus: var(--blank-color-content-danger-secondary);
+  --slider-marker: var(--blank-color-content-danger-secondary);
+  color: var(--blank-color-content-danger-primary);
+}
+
+.blank-slider[data-invalid] .blank-slider__fill {
+  opacity: 1;
+}
+
+.blank-slider[data-disabled] {
+  opacity: var(--blank-opacity-70);
+  cursor: default;
+}
+
+.blank-slider[data-disabled] .blank-slider__range,
+.blank-slider[data-disabled] .blank-slider__value {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-slider__surface {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-slider[data-dragging] .blank-slider__surface {
+    transition: none;
+  }
+
+  .blank-slider__handle > span {
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-slider__ticks,
+  .blank-slider__fill {
+    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-slider[data-pressed] .blank-slider__fill {
+    transition-duration: 100ms;
+  }
+
+  .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__handle > span,
+  .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks,
+  .blank-slider:not([data-pointer-focus]):has(:focus-visible) .blank-slider__fill {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .blank-slider[data-size='s'] .blank-slider__content {
+    min-block-size: var(--blank-spacing-32);
+  }
+}
+
+@media (forced-colors: active) {
+  .blank-slider__surface { outline: 1px solid CanvasText; }
+  .blank-slider__fill { background: Highlight; forced-color-adjust: none; opacity: var(--blank-opacity-30); }
+  .blank-slider__handle > span { background: CanvasText; opacity: 1; }
+  .blank-slider { --slider-focus: Highlight; }
+}

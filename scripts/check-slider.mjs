@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const browser = process.env.CHROMIUM_BIN
+if (!browser) throw new Error('Set CHROMIUM_BIN to a Chromium or Chrome executable.')
+const origin = process.argv[2] ?? 'http://localhost:6006'
+const url = new URL('iframe.html?id=blank-components-slider--variants&viewMode=story', origin.replace(/\/?$/, '/'))
+const profile = await mkdtemp(join(tmpdir(), 'blank-slider-check-'))
+const chrome = spawn(browser, ['--headless', '--disable-gpu', '--remote-debugging-pipe', `--user-data-dir=${profile}`], {
+  stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe'],
+})
+chrome.on('error', error => console.error(error.message))
+const exited = new Promise(resolve => chrome.once('close', resolve))
+const pending = new Map()
+let buffer = ''
+let id = 0
+chrome.stdio[4].on('data', chunk => {
+  buffer += chunk
+  const messages = buffer.split('\0')
+  buffer = messages.pop()
+  for (const message of messages) {
+    const data = JSON.parse(message)
+    pending.get(data.id)?.(data)
+    pending.delete(data.id)
+  }
+})
+function call(method, params = {}, sessionId) {
+  const requestId = ++id
+  const response = new Promise((resolve, reject) => {
+    pending.set(requestId, data => data.error ? reject(new Error(data.error.message)) : resolve(data.result))
+    chrome.stdio[3].write(JSON.stringify({ id: requestId, method, params, sessionId }) + '\0')
+  })
+  return Promise.race([response, browserStopped])
+}
+const browserStopped = exited.then(() => { throw new Error('Chromium exited before the checks finished.') })
+const watchdog = setTimeout(() => chrome.kill(), 45_000)
+try {
+  const { targetId } = await call('Target.createTarget', { url: 'about:blank' })
+  const { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true })
+  const page = (method, params) => call(method, params, sessionId)
+  const run = async expression => {
+    const result = await page('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception.description)
+    return result.result.value
+  }
+  const resize = width => page('Emulation.setDeviceMetricsOverride', { width, height: 760, deviceScaleFactor: 1, mobile: false })
+  await resize(1280)
+  await page('Page.navigate', { url: url.href })
+
+  for (let i = 0; i < 35; i++) {
+    if (await run("document.querySelectorAll('.blank-slider').length === 14").catch(() => false)) break
+    await delay(300)
+  }
+  assert.equal(await run("document.querySelectorAll('.blank-slider').length"), 14, 'Slider story loaded')
+  const control = "document.querySelector('.blank-slider__range')"
+  const value = () => run(control + '.valueAsNumber')
+  const key = async (key, code, number) => {
+    await page('Input.dispatchKeyEvent', {type:'keyDown',key,code,windowsVirtualKeyCode:number})
+    await page('Input.dispatchKeyEvent', {type:'keyUp',key,code,windowsVirtualKeyCode:number})
+    await delay(30)
+  }
+  await run(control + '.focus()')
+  await key('ArrowRight','ArrowRight',39)
+  assert.equal(await value(), .51, 'Native arrow-key step')
+  await key('Home','Home',36)
+  assert.equal(await value(), 0, 'Home')
+  await key('End','End',35)
+  assert.equal(await value(), 1, 'End')
+  await key('Enter','Enter',13)
+  assert.ok(await run("!!document.querySelector('.blank-slider__editor:focus')"), 'Keyboard precise edit')
+  await page('Input.insertText', {text:'0.37'})
+  await key('Enter','Enter',13)
+  assert.equal(await value(), .37, 'Precise value commit')
+  await key('Enter','Enter',13)
+  await page('Input.insertText', {text:'0.91'})
+  await key('Escape','Escape',27)
+  assert.equal(await value(), .37, 'Escape preserves original value')
+  await key('Enter','Enter',13)
+  await page('Input.insertText', {text:'999'})
+  await key('Enter','Enter',13)
+  assert.equal(await value(), 1, 'Precise value clamps to max')
+  const rect = () => run(`(() => {
+    const root=document.querySelector('.blank-slider');
+    root.scrollIntoView({block:'center'});
+    const r=root.getBoundingClientRect();
+    return {x:r.left,y:r.top,width:r.width,height:r.height};
+  })()`)
+  const mouse = async (type,x,y,buttons=0) => { await page('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'&&!buttons?'none':'left',buttons,clickCount:type==='mouseMoved'?0:1}); await delay(30) }
+  let r=await rect()
+  await mouse('mousePressed', r.x+r.width*.49,r.y+r.height/2,1)
+  await delay(130)
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'1','Press restores full fill intensity')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__content')).opacity"),'0.8','Press leaves text opacity unchanged')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__ticks')).opacity"),'0.5','Press leaves hover tick intensity unchanged')
+  await mouse('mouseReleased', r.x+r.width*.49,r.y+r.height/2)
+  assert.equal(await value(), .5, 'Click snaps to decile')
+  const progress=await run(`new Promise(resolve => {
+    const fill=document.querySelector('.blank-slider__fill');
+    const samples=[];
+    const start=performance.now();
+    function sample(now) {
+      const css=getComputedStyle(fill).clipPath;
+      const inset=Number(css.match(/inset\\(0(?:px)? ([0-9.]+)%/)?.[1]);
+      samples.push(1-inset/100);
+      if(now-start<850)requestAnimationFrame(sample);else resolve(samples);
+    }
+    requestAnimationFrame(sample);
+  })`)
+  assert.ok(progress.every(p=>p>=.4999 && p<=1.0001),'Click does not overshoot its destination')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'0.4','Resting fill is subtle')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__content')).opacity"),'0.8','Resting text returns to its normal intensity')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider')).outlineStyle"),'none','Pointer focus has no ring')
+  await key('ArrowRight','ArrowRight',39)
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider')).outlineStyle"),'solid','Keyboard restores focus ring')
+  await delay(150)
+  await mouse('mousePressed', r.x+r.width*.3,r.y+r.height/2,1)
+  await mouse('mouseMoved', r.x+r.width*.673,r.y+r.height/2,1)
+  assert.equal(await value(), .67, 'Drag remains precise')
+  await mouse('mouseReleased', r.x+r.width*.673,r.y+r.height/2)
+  assert.equal(await value(), .67)
+  await mouse('mousePressed', r.x+r.width*.6,r.y+r.height/2,1)
+  await mouse('mouseMoved', r.x+r.width+80,r.y+r.height/2,1)
+  assert.equal(await value(), 1, 'Drag clamps at max')
+  assert.ok(await run("Math.abs(document.querySelector('.blank-slider__surface').getBoundingClientRect().left-"+r.x+")<0.5"),'Right pull anchors the left edge')
+  assert.ok(await run("getComputedStyle(document.querySelector('.blank-slider__surface')).transform !== 'matrix(1, 0, 0, 1, 0, 0)'"), 'Edge resistance')
+  await mouse('mouseReleased', r.x+r.width+80,r.y+r.height/2)
+  await delay(220)
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__surface')).transform"), 'none', 'Stretch settles')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider')).transform"),'none','Entire bar returns on release')
+  await mouse('mousePressed',r.x+r.width*.4,r.y+r.height/2,1)
+  await mouse('mouseMoved',r.x-80,r.y+r.height/2,1)
+  assert.equal(await value(),0,'Drag clamps at min')
+  assert.ok(await run("Math.abs(document.querySelector('.blank-slider__surface').getBoundingClientRect().right-"+(r.x+r.width)+")<0.5"),'Left pull anchors the right edge')
+  await mouse('mouseReleased',r.x-80,r.y+r.height/2)
+  await delay(220)
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider')).transform"),'none','Left pull settles')
+  // A value tap behaves like a track click and never opens a delayed editor.
+  const vr=await run(`(() => {const r=document.querySelector('.blank-slider__value').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`)
+  await mouse('mousePressed',vr.x,vr.y,1)
+  await mouse('mouseReleased',vr.x,vr.y)
+  await delay(900)
+  assert.equal(await run("document.querySelector('.blank-slider__editor')"),null,'Value tap does not open editing')
+  const speed="document.querySelector('input[name=playbackSpeed]')"
+  await run(speed+'.focus()')
+  await key('ArrowRight','ArrowRight',39)
+  assert.equal(await run(speed+'.valueAsNumber'),1.05)
+  assert.equal(await run("new FormData(document.querySelector('form')).get('playbackSpeed')"),'1.05', 'Native form value')
+  await run("document.querySelector('form').reset()")
+  await delay(80)
+  assert.equal(await run(speed+'.valueAsNumber'),1, 'Form reset')
+  assert.equal(await run("document.querySelector('form .blank-slider__value').textContent"),'1.00×', 'Reset display')
+  const disabled="document.querySelector('.blank-slider[data-disabled] input')"
+  assert.ok(await run(disabled+'.disabled'))
+  const before=await run(disabled+'.value')
+  await run(disabled+'.click()')
+  assert.equal(await run(disabled+'.value'),before)
+  // A drag owns single-finger movement, including large vertical drift.
+  await resize(375)
+  await page('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
+  r=await rect()
+  const touch=(type,x,y)=>page('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]})
+  await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)
+  const scrollBefore=await run('scrollY')
+  await touch('touchMove',r.x+r.width*.36,r.y+r.height/2)
+  await touch('touchMove',r.x+r.width*.42,r.y+r.height/2+140)
+  await touch('touchEnd')
+  assert.equal(await value(),.42,'Horizontal touch drag survives later vertical drift')
+  assert.equal(await run('scrollY'),scrollBefore,'Drag does not become page scroll')
+  await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)
+  await touch('touchMove',r.x+r.width*.6,r.y+r.height/2)
+  await touch('touchCancel')
+  assert.equal(await value(),.42,'Pointer cancellation restores value')
+  r=await rect()
+  const verticalScroll=await run('scrollY')
+  await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)
+  await touch('touchMove',r.x+r.width*.3+1,r.y+r.height/2-40)
+  await touch('touchMove',r.x+r.width*.3+1,r.y+r.height/2-120)
+  await touch('touchEnd')
+  await delay(100)
+  assert.ok(await run('scrollY')>verticalScroll,'Vertical swipe on Slider scrolls the page')
+  assert.equal(await value(),.42,'Vertical scroll does not change Slider value')
+  for(const width of [320,375,1280]) {
+    await resize(width)
+    await delay(80)
+    assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"),'No overflow at '+width)
+  }
+  await page('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+  r=await rect()
+  await touch('touchStart',r.x+r.width*.2,r.y+r.height/2)
+  await touch('touchMove',r.x+r.width+60,r.y+r.height/2)
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__surface')).transform"),'none','Reduced motion skips edge stretch')
+  await touch('touchEnd')
+  await run("document.querySelector('.blank-slider').dir='rtl'")
+  r=await rect()
+  await touch('touchStart',r.x+r.width*.2,r.y+r.height/2)
+  await touch('touchEnd')
+  assert.equal(await value(),.8,'RTL pointer mapping')
+  await page('Page.navigate',{url:url.href})
+  for(let i=0;i<35;i++) {
+    if(await run("document.querySelectorAll('.blank-slider').length === 14").catch(()=>false))break
+    await delay(100)
+  }
+  await page('Emulation.setTouchEmulationEnabled',{enabled:false})
+  const {writeFile}=await import('node:fs/promises')
+  await resize(600)
+  await run("document.activeElement.blur(); window.scrollTo(0,0)")
+  for(const theme of ['light','dark']) {
+    await run('document.querySelector("[data-theme]").setAttribute("data-theme",'+JSON.stringify(theme)+')')
+    assert.ok(await run(`(() => {
+      const s=document.querySelector('.blank-slider[data-invalid]');
+      const probe=document.createElement('span');
+      probe.style.background='var(--blank-color-content-danger-secondary)';
+      s.append(probe);
+      const expected=getComputedStyle(probe).backgroundColor;
+      const ticks=getComputedStyle(s.querySelector('.blank-slider__ticks > span')).backgroundColor;
+      const handle=getComputedStyle(s.querySelector('.blank-slider__handle > span')).backgroundColor;
+      probe.remove();
+      return ticks===expected && handle===expected;
+    })()`),'Invalid ticks and handle use danger tokens')
+    const shot=await page('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
+    await writeFile('/tmp/blank-slider-'+theme+'.png',Buffer.from(shot.data,'base64'))
+  }
+  console.log('Slider passed: native keyboard, exact edit/Enter/Escape/clamping, click snap, precise mouse/touch drag, edge resistance, cancellation, form value/reset, disabled, responsive widths and reduced motion.')
+} finally {
+  clearTimeout(watchdog)
+  chrome.kill()
+  await exited
+  await rm(profile,{recursive:true,force:true})
+}
