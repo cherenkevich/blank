@@ -265,6 +265,7 @@ on the web.
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
 - Use the shared floating panel transition for Tooltip and both Menu layouts.
+  Keep the trigger rectangle fixed while the Button surface responds to a press.
   On pointer open, move 10 px away from the anchor and scale from 90% over
   160 ms. On dismissal, fade in place over 60 ms with linear easing.
   Keyboard activation and Escape are instant. Reduced motion uses opacity alone.
@@ -278,6 +279,8 @@ on the web.
   compress and 160 ms to return. Skip the scale with reduced motion.
 - Use a subtle opacity change for press feedback on large interactive rows.
   Keep their size and position steady.
+- Use Bg Active/Neutral Secondary for hover and visible keyboard focus
+  in vertical Menu and Toolbar actions. Dim pressed actions to 80% opacity.
 - Disable text selection in both columns of ListItem.
 - Disable the browser's native tap highlight on design-system controls.
   Scope selection restrictions to the interactive surface so users can

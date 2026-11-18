@@ -1,5 +1,6 @@
 .blank-menu {
   --menu-padding: var(--blank-spacing-4);
+  --menu-highlight: var(--blank-color-bg-active-neutral-secondary);
   box-sizing: border-box;
   inline-size: fit-content;
   max-inline-size: 100%;
@@ -43,7 +44,7 @@
   inset: 0;
   border-radius: inherit;
   corner-shape: inherit;
-  background: var(--blank-color-bg-active-neutral-secondary);
+  background: var(--menu-highlight);
   content: '';
   opacity: 0;
   pointer-events: none;
@@ -54,19 +55,25 @@
   corner-shape: inherit;
 }
 
-.blank-menu__item:has(> button.blank-list-item__action:is([data-pressed], :active)) {
-  opacity: 1;
-}
-
 .blank-menu__item:is([data-highlighted], [data-pressed])::before,
-.blank-menu__item:has(> button.blank-list-item__action:is([data-pressed], :active))::before {
+.blank-menu__item:has(> button.blank-list-item__action:enabled:is([data-pressed], :active, :focus-visible))::before {
   opacity: 1;
   transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-menu__item:is([data-action], [role='option'])::before {
+  .blank-menu__item[data-action]::before {
+    transition: opacity 100ms ease;
+  }
+
+  .blank-menu__item[role='option']::before {
     transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-menu__item:has(> button.blank-list-item__action:enabled:hover)::before {
+    opacity: 1;
   }
 }
 
@@ -154,9 +161,10 @@
 
 .blank-menu .blank-menu__action {
   --button-height: var(--blank-spacing-40);
-  --button-active: var(--blank-color-bg-active-neutral-secondary);
+  --button-active: var(--menu-highlight);
   --button-ink: var(--blank-color-content-primary);
   --button-active-ink: var(--blank-color-content-primary);
+  --button-press-scale: 1;
   flex: none;
   border-radius: var(--blank-radius-l);
 }
@@ -166,13 +174,23 @@
 }
 
 .blank-menu__action:has(.blank-button__icon--leading) {
-  padding-inline-start: var(--blank-spacing-12);
+  --button-padding-start: var(--blank-spacing-12);
+}
+
+.blank-menu .blank-menu__action:enabled:focus-visible {
+  --button-surface-background: var(--menu-highlight);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-menu .blank-menu__action {
+    transition: color 100ms ease, opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
 }
 
 .blank-menu .blank-menu__action:enabled:active {
-  transform: none;
+  opacity: var(--blank-opacity-80);
+  transition: none;
 }
-
 
 .blank-menu__measure {
   position: absolute;

@@ -64,26 +64,28 @@ export function Button({
       aria-busy={loading || undefined}
       disabled={disabled}
     >
-      <span className="blank-button__content" aria-hidden="true">
-        {iconOnly ? <span className="blank-button__icon">{icon}</span> : (
-          <>
-            {leadingIcon && <span className="blank-button__icon blank-button__icon--leading">{leadingIcon}</span>}
-            <span className="blank-button__label">{label}</span>
-            {indicator && inlineIndicator && <Badge {...indicator} size={indicatorSize} />}
-            {trailingIcon && <span className="blank-button__icon blank-button__icon--trailing">{trailingIcon}</span>}
-          </>
+      <span className="blank-button__surface">
+        <span className="blank-button__content" aria-hidden="true">
+          {iconOnly ? <span className="blank-button__icon">{icon}</span> : (
+            <>
+              {leadingIcon && <span className="blank-button__icon blank-button__icon--leading">{leadingIcon}</span>}
+              <span className="blank-button__label">{label}</span>
+              {indicator && inlineIndicator && <Badge {...indicator} size={indicatorSize} />}
+              {trailingIcon && <span className="blank-button__icon blank-button__icon--trailing">{trailingIcon}</span>}
+            </>
+          )}
+        </span>
+        {loading && (
+          <span className="blank-button__loading">
+            <Spinner size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'} tone="inherit" decorative />
+          </span>
+        )}
+        {indicator && !inlineIndicator && (
+          <span className="blank-button__indicator" aria-hidden="true">
+            <Badge {...indicator} size={indicatorSize} tone="attention" hasBorder />
+          </span>
         )}
       </span>
-      {loading && (
-        <span className="blank-button__loading">
-          <Spinner size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'} tone="inherit" decorative />
-        </span>
-      )}
-      {indicator && !inlineIndicator && (
-        <span className="blank-button__indicator" aria-hidden="true">
-          <Badge {...indicator} size={indicatorSize} tone="attention" hasBorder />
-        </span>
-      )}
       {indicatorLabel && <span id={indicatorId} hidden>{indicatorLabel}</span>}
     </button>
   )

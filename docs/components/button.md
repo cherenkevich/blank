@@ -22,6 +22,8 @@ and keyboard-accessible during loading unless `disabled` is set. The button defa
 
 Enabled buttons scale to 98.5% in L and 97% in XS through M for gentler
 feedback on the larger surface. They compress in 100 ms and return in 160 ms.
+Scale the visual surface inside the native button so its hit area and the
+anchor rectangle used by floating panels stay fixed.
 Reduced motion skips the scale.
 
 Icon slots are 16 px in XS, 18 px in S, 20 px in M, and 24 px in L.

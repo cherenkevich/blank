@@ -22,10 +22,11 @@ Menu applies 50% opacity to the separator.
 Pass `indicator` to show a Badge marker next to the label. Its accessible label
 also describes the popup action.
 
-Pass `onClick` to make an item a button. Pressing it shows the Figma
-Bg Active/Neutral Secondary fill at Radius/L. The fill appears immediately
-and fades out over 160 ms after release or cancellation. With reduced motion,
-it disappears immediately.
+Pass `onClick` to make an item a button. Vertical menu items and Toolbar
+actions use Bg Active/Neutral Secondary at Radius/L on pointer hover and
+visible keyboard focus. Pressing either action dims it to 80% opacity
+with the same bounds. Opacity returns over 160 ms after release or
+cancellation, or immediately with reduced motion.
 
 The Variants story previews the surface in both themes. Shortcut text and
 chevrons are presentational in the demo.
