@@ -1,4 +1,4 @@
-import { generatePalette } from './engine/palette-engine.js'
+import { generatePalette, isColorLocked } from './engine/palette-engine.js'
 import { HARMONIES } from './engine/harmony-engine.js'
 import { orderRampsForDisplay, withBrandSyncNames } from './engine/palette-presentation.js'
 import { RECIPE_VERSION, restoreRecipeState } from './engine/recipe-state.js'
@@ -11,6 +11,7 @@ export type ColorDefinition = {
   name: string
   type: 'brand' | 'brand-derived' | 'system' | 'custom'
   mode: 'auto' | 'manual'
+  locked?: boolean
   autoRole?: string
   anchorColor?: string
   anchorOklch?: Oklch
@@ -24,6 +25,7 @@ type Shade = Oklch & {
   hex: string
   css: string
   oklch: string
+  anchor?: boolean
   input?: boolean
   mapped?: boolean
 }
@@ -67,9 +69,9 @@ const defaults: Recipe = {
   rampOrder: [],
 }
 
-export function loadRecipe(): Recipe {
+export function loadRecipe(serialized?: string): Recipe {
   try {
-    const saved = restoreRecipeState(localStorage.getItem(storageKey), defaults)
+    const saved = restoreRecipeState(serialized ?? localStorage.getItem(storageKey), defaults)
     return {
       ...saved,
       colorRamps: saved.colorRamps ?? saved.customRamps.map(ramp => ({
@@ -100,10 +102,25 @@ export function calculatePalette(recipe: Recipe) {
 }
 
 export function compactDefinition({
-  id, name, type, mode, autoRole, anchorColor, anchorOklch, isUserSeed, ignoredBrandMatch,
+  id, name, type, mode, locked, autoRole, anchorColor, anchorOklch, isUserSeed,
 }: ColorDefinition): ColorDefinition {
   return {
-    id, name, type, mode, autoRole, isUserSeed, ignoredBrandMatch,
+    id, name, type, mode, locked, autoRole, isUserSeed,
     ...(mode === 'manual' ? { anchorColor, anchorOklch } : {}),
   }
+}
+
+export function recipeFingerprint(recipe: Recipe, { ramps, definitions }: ReturnType<typeof calculatePalette>) {
+  const inactive = recipe.colorRamps.filter(color => color.type === 'brand-derived' &&
+    color.mode === 'manual' && !definitions.some(active => active.id === color.id))
+  return JSON.stringify({
+    harmony: recipe.harmony,
+    angles: Object.keys(harmonies).map(harmony => recipe.harmonyAngles[harmony]),
+    neutralTint: recipe.neutralTint,
+    ramps: ramps.map(ramp => [ramp.id, ramp.name]),
+    definitions: [...definitions, ...inactive].map(color => [
+      color.id, color.mode, isColorLocked(color),
+      color.mode === 'manual' ? color.anchorOklch ?? color.anchorColor : null,
+    ]),
+  })
 }

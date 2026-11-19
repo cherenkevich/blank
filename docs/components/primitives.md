@@ -1,37 +1,73 @@
 # Primitives
 
-The first column is 112 px wide, or 98 px below 560 px, with a continuous
-Elevation L shadow along its edge. Scale names align to the top with 8 px
-block and 12 px inline padding. Wrap names at existing hyphens and break long
-unbroken segments as needed. Show the secondary `From …` label on the next
-line with the same inset and no gap when a scale inherits a brand color
-or all its swatches exactly match a brand scale. Use the source scale's
-current display name.
+The chromatic generator assigns the exact base to the closest shared OKLCH
+lightness target. It offsets the neighboring targets around the base and
+samples chroma and hue from the smoothed family profile. Sampled colors
+are mapped to the preview gamut and to sRGB for HEX export. A centered
+white dot identifies the base and its swatch opens the editor. The button name
+includes the scale, shade, and base HEX. Inherited scales include the
+source name and a colored center sampled from the source base. The neutral
+500 swatch opens the neutral editor, where Save commits the tint.
+Changing the base color or neutral tint previews the recalculated palette
+while the editor is open. Cancel restores the saved colors.
+Editing or adding a scale replaces the palette controls in the bottom
+panel. Pointer-triggered swaps move the outgoing panel down while the
+incoming panel rises into place. The palette stays still. Keyboard and
+reduced-motion changes are immediate. Compact icon buttons precede the primary action, which fills the
+remaining width. The trash button opens a confirmation with Back and Remove
+scale. Back or Escape returns to the editor with its draft intact.
+Brand, harmony-derived, and neutral names use the disabled Input style.
+Only system and custom scales can be removed. For system and custom
+scales, unlocking allows inheritance from the closest eligible brand
+color. Locking uses the scale's own base. For derived brand scales, locking
+pins the base and unlocking uses the current Harmony and Angle. A manual
+base edit closes the lock in the draft. Clicking the lock applies it
+immediately, while Save commits the form fields.
 
-The shade cells split all remaining width equally at every viewport size.
-They display only color, with accessible shade labels and no visible column
-headers. Keep the color area at least 61 px tall and fill taller rows when
-scale names wrap. Use 1 px static white dividers between swatch rows.
+## Regression checks
 
-Older saved recipes drop the retired built-in Amber scale on load. Custom
-scales continue to load with their saved names and base colors.
+- Check that all palette rows fill the space above the dock at short and
+  tall viewport sizes. Open the neutral editor and check the rows resize
+  to account for the taller dock.
 
-Primitives suppresses the native tap highlight. Dim the color picker and
-scale name while pressed.
+- With a clean draft, check that Apply is disabled. Save a change and
+  check that Reset and green Apply appear side by side. Reset restores
+  the latest published recipe. Apply opens Cancel and Publish. Cancel
+  keeps the draft and Publish saves it to the server.
+- Open and leave both confirmations by pointer. The dock transition
+  should match the editor transition. Check that Escape returns focus
+  immediately and preserves the draft.
+- Open and save an existing scale by pointer, then reopen and cancel.
+  Confirm that only the dock animates. Repeat with Enter and Escape and
+  check that focus returns to the swatch and the swap is immediate.
 
-Add and edit forms open above the fixed settings on the Layer surface, so
-the settings keep their position. The measured panel height accounts for
-the open form when reserving scroll space for the last swatch row.
-Apply toasts use the standard viewport-bottom position. Opening either form
-leaves focus where it was. Closing the form restores focus to the trigger.
-
-Use 12 px outer padding and row gaps in the fixed settings. Add the bottom safe
-area to the bottom padding and use at least the safe-area inset on each side.
-Use three rows for the fixed settings. Put the 40 px native Brand color picker
-beside Neutral tint in the first row. Put Harmony in the second row and share
-it equally with Harmony angle when the selected scheme uses an angle.
-Use the third row for Add color and Apply.
-
-In the add and edit forms, put the 40 px native color picker to the left of
-the scale name. A scale with no editable base color, such as Neutral, shows
-the name field at full width.
+- Compare adjacent OKLab distances around the base in the default green and
+  cyan scales. In particular, compare 500 → 600 and 600 → 700 in Display P3
+  and after decoding the exported sRGB hex values.
+- Compare the 800 → 900 and 900 → 950 differences after exporting to sRGB.
+- Confirm that the eleven shade names and the exact brand and custom sRGB
+  seeds survive generation. Include light and dark seeds that land at the
+  endpoints. Check that lightness decreases across each scale.
+- Open Storybook → Blank → Primitives and inspect neighboring swatches in
+  the green, cyan, yellow, and brand scales. With the default recipe, check
+  for dots at green 600, cyan 500, yellow 400, and brand 600.
+- Verify the inherited blue scale shows a colored center in its white dot.
+  Open brand and neutral by mouse and keyboard. Check focus returns to
+  the swatch on Cancel and follows the base if it moves after Save.
+- Change neutral tint and the base color of an existing scale. Check the
+  swatches update before Save, Cancel restores the saved colors, and Save
+  keeps the previewed colors. Inspect the rounded native color control in
+  the brand editor. The picker matches the size S icon button's full radius
+  and corner smoothing. The gap beside it uses the same 12 px as the
+  action row.
+- Open an inherited scale to check the back arrow, lock, trash, and
+  Save. Open the plus button to check the back arrow and Add scale. Check
+  focus returns to the original trigger on cancel.
+- Open the trash confirmation and check that only Back and Remove scale
+  appear. Back and Escape restore the editor draft and focus the trash.
+- Select a multi-color harmony and verify that derived names are disabled
+  and have no trash action. Check that an old deletion does not hide a
+  derived scale. Change Angle with a locked derived color, then unlock it
+  and verify it recalculates. Lock an inherited system scale and verify
+  it reverts to its own base, then unlock it to restore inheritance.
+  Check the swatches update immediately and the lock persists after Escape.

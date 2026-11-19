@@ -8,6 +8,7 @@ import { deriveBrandHarmony } from "./harmony-engine.js";
 import { getRampPatternForHue } from "./tailwind-pattern.js";
 
 export const SHADE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const CHROMATIC_LIGHTNESS = [0.98, 0.95, 0.91, 0.85, 0.77, 0.69, 0.60, 0.52, 0.44, 0.365, 0.26];
 // Neutral remains an independent epal model and deliberately does not learn
 // from Tailwind's gray families in this iteration.
 const NEUTRAL_LIGHTNESS = [0.975, 0.945, 0.89, 0.815, 0.72, 0.625, 0.535, 0.45, 0.365, 0.275, 0.19];
@@ -208,7 +209,7 @@ export function deriveBrandChromaCharacter(brand) {
 
 function relativeLightnessAt(index, seedPosition, anchor, pattern) {
   const referenceAnchor = interpolateAtPosition(pattern.lightness, seedPosition);
-  const referenceDelta = pattern.lightness[index] - referenceAnchor;
+  const referenceDelta = interpolateAtPosition(pattern.lightness, index) - referenceAnchor;
   if (referenceDelta === 0) return anchor.l;
 
   const lightSpan = pattern.lightness[0] - referenceAnchor;
@@ -231,11 +232,20 @@ export function generateColorRamp(definition, options, { discreteSeedPosition = 
   const seedDerivedPeak = anchor.c / anchorShape;
   const hueCapacity = Math.min(0.38, Math.max(pattern.referencePeakChroma * 1.3, anchor.c));
   const peakChroma = Math.min(seedDerivedPeak, hueCapacity);
+  const lastIndex = SHADE_STEPS.length - 1;
   const continuousScale = SHADE_STEPS.map((shade, index) => {
-    const relativeHueOffset = clamp(pattern.hueOffsets[index] - anchorHueOffset, -32, 32);
+    // Resample both sides of the profile so the exact seed lands on its
+    // numbered shade without leaving the neighboring samples behind.
+    let position = seedPosition;
+    if (index < anchorIndex) {
+      position = seedPosition * index / anchorIndex;
+    } else if (index > anchorIndex) {
+      position += (lastIndex - seedPosition) * (index - anchorIndex) / (lastIndex - anchorIndex);
+    }
+    const relativeHueOffset = clamp(interpolateAtPosition(pattern.hueOffsets, position) - anchorHueOffset, -32, 32);
     const requested = {
-      l: relativeLightnessAt(index, seedPosition, anchor, pattern),
-      c: Math.max(0, peakChroma * pattern.chromaShape[index]),
+      l: relativeLightnessAt(position, seedPosition, anchor, pattern),
+      c: Math.max(0, peakChroma * interpolateAtPosition(pattern.chromaShape, position)),
       h: normalizeHue(anchor.h + relativeHueOffset),
     };
     return { shade, ...serializeColor(mapToGamut(requested, options.gamut), options.gamut) };
@@ -259,6 +269,46 @@ export function generateColorRamp(definition, options, { discreteSeedPosition = 
     gamutReductions: continuousScale.filter((color) => color.mapped).length,
     generatedScale,
     colors: generatedScale,
+  };
+}
+
+function sampleRampAtLightness(colors, l) {
+  const darkerIndex = colors.findIndex((color) => color.l <= l);
+  if (darkerIndex <= 0) {
+    const edge = darkerIndex === 0 ? colors[0] : colors.at(-1);
+    return { l, c: edge.c, h: edge.h };
+  }
+
+  const lighter = colors[darkerIndex - 1];
+  const darker = colors[darkerIndex];
+  const mix = (lighter.l - l) / (lighter.l - darker.l);
+  const hueDelta = ((darker.h - lighter.h + 540) % 360) - 180;
+  return { l, c: lighter.c + (darker.c - lighter.c) * mix, h: normalizeHue(lighter.h + hueDelta * mix) };
+}
+
+function alignRampLightness(ramp, gamut) {
+  const base = ramp.generatedScale.find((color) => color.anchor);
+  const baseIndex = nearestLightnessIndex(base.l, CHROMATIC_LIGHTNESS);
+  const baseTarget = CHROMATIC_LIGHTNESS[baseIndex];
+  const generatedScale = SHADE_STEPS.map((shade, index) => {
+    if (index === baseIndex) return { ...base, shade };
+
+    // Taper the exact base's offset to zero at the ends of the scale.
+    const endpoint = index < baseIndex ? CHROMATIC_LIGHTNESS[0] : CHROMATIC_LIGHTNESS.at(-1);
+    const target = CHROMATIC_LIGHTNESS[index];
+    const weight = (target - endpoint) / (baseTarget - endpoint);
+    const l = target + (base.l - baseTarget) * weight;
+    const color = mapToGamut(sampleRampAtLightness(ramp.generatedScale, l), gamut);
+    const serialized = serializeColor(color, gamut);
+    const hex = gamut === "p3" ? oklchToHex(mapToGamut(color, "srgb")) : serialized.hex;
+    return { shade, ...serialized, hex };
+  });
+  return {
+    ...ramp,
+    anchorPosition: SHADE_STEPS[baseIndex],
+    generatedScale,
+    colors: generatedScale,
+    gamutReductions: generatedScale.filter((color) => color.mapped).length,
   };
 }
 
@@ -322,37 +372,27 @@ export function reconcileColorRamps(colors, proposals, deletedRampIds = []) {
   const existing = new Map(colors.map((color) => [color.id, color]));
   const proposed = new Set(proposals.map((color) => color.id));
   return [
-    ...proposals.filter((color) => (color.id === "brand-primary" || !deleted.has(color.id))).map((color) => color.id === "brand-primary" ? { ...color, name: existing.get(color.id)?.name ?? color.name } : existing.get(color.id) ?? color),
-    ...colors.filter((color) => !deleted.has(color.id) && !proposed.has(color.id) && color.mode === "manual"),
+    ...proposals.filter((color) => color.type !== "system" || !deleted.has(color.id)).map((color) => color.id === "brand-primary" ? { ...color, name: existing.get(color.id)?.name ?? color.name } : existing.get(color.id) ?? color),
+    ...colors.filter((color) => !deleted.has(color.id) && !proposed.has(color.id) && color.type !== "brand-derived" && color.mode === "manual"),
   ];
 }
 
-export function setColorMode(color, mode) {
-  if (mode === "auto") {
-    if (!color.autoRole || color.id === "brand-primary") return color;
-    const { anchorColor: _anchorColor, anchorOklch: _anchorOklch, ...rest } = color;
-    return { ...rest, mode };
-  }
-  return { ...color, mode: "manual", anchorOklch: color.anchorOklch ? { ...color.anchorOklch } : hexToOklch(color.anchorColor) };
+export function isColorLocked(color) {
+  return color.locked ?? (color.mode === "manual" || Boolean(color.ignoredBrandMatch));
 }
 
-export function canResetColor(color) {
-  return Boolean(color.autoRole && (color.mode === "manual" || color.brandMatch));
+export function setColorLock(color, locked) {
+  if (color.type === "brand") return color;
+  if (color.type !== "brand-derived") return { ...color, locked };
+  if (locked) return { ...color, mode: "manual" };
+  const { anchorColor: _anchorColor, anchorOklch: _anchorOklch, ...rest } = color;
+  return { ...rest, mode: "auto", autoRole: color.id };
 }
 
-/** Manual Reset restores matching; matched Reset ignores this source value only. */
-export function resetColorOverride(color) {
-  if (!canResetColor(color)) return color;
-  const { ignoredBrandMatch: _ignoredBrandMatch, brandMatch, ...rest } = color;
-  const reset = setColorMode(rest, "auto");
-  return color.mode === "manual" || !brandMatch ? reset
-    : { ...reset, ignoredBrandMatch: { sourceId: brandMatch.sourceId, anchorOklch: { ...brandMatch.anchorOklch } } };
-}
-
-/** Editing any proposed color takes ownership of its base; primary is the seed. */
+/** A manual edit pins the supplied HEX as the scale's own base. */
 export function editColorBase(color, anchorColor) {
-  const { anchorOklch: _anchorOklch, brandMatch: _brandMatch, ...rest } = color;
-  return { ...rest, mode: "manual", anchorColor: anchorColor.toUpperCase() };
+  const { anchorOklch: _anchorOklch, ...rest } = color;
+  return setColorLock({ ...rest, mode: "manual", anchorColor: anchorColor.toUpperCase() }, true);
 }
 
 export function primaryBaseColor(colorRamps, fallback = "#635BFF") {
@@ -363,31 +403,25 @@ export function primaryBaseColor(colorRamps, fallback = "#635BFF") {
 // except for the guard against unstable hue in near-neutral brand colors.
 export const BRAND_HUE_INHERITANCE_THRESHOLD = 12;
 export const BRAND_MIN_INHERITANCE_CHROMA = 0.03;
-const SYSTEM_HUE_FAMILIES = BUILT_IN_RAMPS.slice(1).map((color) => ({ id: color.id, hue: hexToOklch(color.anchorColor).h }));
 export const hueDistance = (a, b) => Math.abs(((a - b + 540) % 360 + 360) % 360 - 180);
 
 export function resolveColorRoleSources(definitions) {
   const sources = Object.fromEntries(definitions.map((color) => [color.id, color.id]));
-  const distances = new Map();
-  // Seed ramps win near ties, followed by derived brands in Harmony order.
-  // Discover sources by type so any number of derived ramps can participate.
-  const brandColors = [
-    ...definitions.filter((color) => color.type === "brand"),
-    ...definitions.filter((color) => color.type === "brand-derived"),
-  ];
-  for (const brand of brandColors) {
-    const anchor = brand.anchorOklch ?? hexToOklch(brand.anchorColor);
-    if (anchor.c < BRAND_MIN_INHERITANCE_CHROMA) continue;
-    const nearest = SYSTEM_HUE_FAMILIES.reduce((best, family) => {
-      const distance = hueDistance(anchor.h, family.hue);
-      return distance < best.distance ? { id: family.id, distance } : best;
-    }, { distance: Infinity });
-    const target = definitions.find((color) => color.id === nearest.id && color.type === "system" && color.mode === "auto");
-    if (!target || target.ignoredBrandMatch || nearest.distance > BRAND_HUE_INHERITANCE_THRESHOLD) continue;
-    // Each brand nominates exactly one family. Near ties retain brand priority.
-    if (nearest.distance < (distances.get(target.id) ?? Infinity) - 0.000001) {
-      sources[target.id] = brand.id;
-      distances.set(target.id, nearest.distance);
+  const brands = definitions
+    .filter((color) => color.type === "brand" || color.type === "brand-derived")
+    .map((color) => ({ id: color.id, base: color.anchorOklch ?? hexToOklch(color.anchorColor) }))
+    .filter(({ base }) => base.c >= BRAND_MIN_INHERITANCE_CHROMA);
+
+  for (const color of definitions) {
+    if ((color.type !== "system" && color.type !== "custom") || isColorLocked(color)) continue;
+    const base = color.anchorOklch ?? hexToOklch(color.anchorColor);
+    if (base.c < BRAND_MIN_INHERITANCE_CHROMA) continue;
+    let bestDistance = Infinity;
+    for (const brand of brands) {
+      const distance = hueDistance(base.h, brand.base.h);
+      if (distance > BRAND_HUE_INHERITANCE_THRESHOLD || distance >= bestDistance - 0.000001) continue;
+      sources[color.id] = brand.id;
+      bestDistance = distance;
     }
   }
   return sources;
@@ -401,31 +435,27 @@ export function generatePalette({ brand = "#635BFF", neutralTint = 3, gamut = "p
   const byRole = new Map(proposals.map((color) => [color.autoRole, color]));
   const colors = reconcileColorRamps(colorRamps ?? customRamps.map((color) => ({ ...color, mode: "manual", isUserSeed: true })), proposals, deletedRampIds);
   const calculatedDefinitions = colors.map((color) => {
-    // Calculated proposals never consult a previously saved override.
-    return color.mode === "auto" ? { ...byRole.get(color.autoRole), id: color.id, name: color.name,
-      ...(color.ignoredBrandMatch ? { ignoredBrandMatch: color.ignoredBrandMatch } : {}) } : { ...color };
+    const { ignoredBrandMatch, brandMatch: _brandMatch, ...definition } = color;
+    const lock = definition.locked ?? (ignoredBrandMatch ? true : undefined);
+    const base = definition.mode === "auto"
+      ? { ...byRole.get(definition.autoRole), id: definition.id, name: definition.name }
+      : definition;
+    return { ...base, ...(lock !== undefined && { locked: lock }) };
   });
-  // Expire an ignored match only when its actual source base changes or disappears.
-  // This also runs while a manual override is active, so old snapshots cannot revive.
-  for (const color of calculatedDefinitions) {
-    const ignored = color.ignoredBrandMatch;
-    if (!ignored) continue;
-    const source = calculatedDefinitions.find((candidate) => candidate.id === ignored.sourceId && ["brand", "brand-derived"].includes(candidate.type));
-    const anchor = source && (source.anchorOklch ?? hexToOklch(source.anchorColor));
-    if (!anchor || ["l", "c", "h"].some((key) => Math.abs(anchor[key] - ignored.anchorOklch[key]) > 1e-10)) {
-      delete color.ignoredBrandMatch;
-    }
-  }
   const roleSources = inheritBrandColors ? resolveColorRoleSources(calculatedDefinitions)
     : Object.fromEntries(calculatedDefinitions.map((color) => [color.id, color.id]));
+  const byDefinitionId = new Map(calculatedDefinitions.map((color) => [color.id, color]));
   const colorDefinitions = calculatedDefinitions.map((color) => {
-    if (roleSources[color.id] === color.id) return color;
-    const source = calculatedDefinitions.find((brand) => brand.id === roleSources[color.id]);
-    // Keep the semantic identity and generate its own scale from the brand base.
-    return { ...color, anchorColor: source.anchorColor, anchorOklch: source.anchorOklch,
-      brandMatch: { sourceId: source.id, anchorOklch: { ...(source.anchorOklch ?? hexToOklch(source.anchorColor)) } } };
+    const sourceId = roleSources[color.id];
+    if (sourceId === color.id) return color;
+    const source = byDefinitionId.get(sourceId);
+    return { ...color, brandMatch: { sourceId, anchorOklch: { ...(source.anchorOklch ?? hexToOklch(source.anchorColor)) } } };
   });
-  const chromatic = colorDefinitions.map((definition) => generateColorRamp(definition, options));
+  const chromatic = colorDefinitions.map((definition) => {
+    const source = byDefinitionId.get(definition.brandMatch?.sourceId);
+    const base = source ? { ...definition, anchorColor: source.anchorColor, anchorOklch: source.anchorOklch } : definition;
+    return alignRampLightness(generateColorRamp(base, options), gamut);
+  });
   const brandOklch = hexToOklch(brand);
   const palettes = [...chromatic, generateNeutral(options, brandOklch)];
   const byId = Object.fromEntries(palettes.map((ramp) => [ramp.id, ramp.generatedScale]));

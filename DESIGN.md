@@ -44,6 +44,11 @@ on the web.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
   details available for inspection.
+- Use shared OKLCH lightness targets for generated chromatic scales. Place
+  the exact base color at the closest lightness step and mark it with a
+  white dot without an outline. Use that swatch to open the scale editor.
+  For inherited scales, center a smaller dot in the source color inside
+  the white marker. Check steps in the preview and exported sRGB values.
 
 ## Components
 

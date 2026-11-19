@@ -7,6 +7,9 @@ import './typography.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+import { loadAppliedColorPrimitives } from './tokens/applied-color-primitives'
+
+loadAppliedColorPrimitives()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

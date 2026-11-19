@@ -28,11 +28,22 @@ previous source revision.
 ## Design tokens
 
 [Primitives](https://blank.cherenkevich.com/storybook/?path=/story/blank-primitives--default) uses the palette engine
-from the Figma plugin. **Apply** on the published Storybook updates the
-color primitives for previews in the current browser. To update the shared
-palette, open Primitives in local `npm run storybook` and click **Apply**. This
-updates the Primitives collection in the workspace and regenerates its CSS.
-Deploy that workspace version to publish the shared palette.
+from the Figma plugin. In the published Storybook, **Apply** opens a
+confirmation. **Publish** saves the recipe and generated color primitives
+to Blank's server. Anyone visiting the catalog can publish. Frontend and
+Storybook both load that palette. The editor
+can keep a local draft based on the current published revision. Before the
+first publication it opens the existing browser recipe, so the chosen
+device can publish its own palette.
+
+Production serves `/api/primitivo/palette` through the Blank Apache vhost
+and a dedicated PHP-FPM pool. The script lives in the site's `primitivo`
+directory outside the public tree and the palette state lives in
+`/var/lib/blank-primitivo`. Keep that directory across deployments.
+
+In local Storybook, **Apply** still updates the workspace snapshot and
+regenerates its CSS. The published palette supplies the production color
+primitives independently of that snapshot.
 
 `src/tokens/figma.variables.json` is the snapshot of the Blank Figma Variables
 collections. It preserves Figma IDs, names, scopes, modes, and aliases.

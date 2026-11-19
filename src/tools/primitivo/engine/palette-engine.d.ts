@@ -5,6 +5,6 @@ export function generatePalette(options: Pick<Recipe, 'brand' | 'neutralTint' | 
   gamut: 'p3' | 'srgb'
   harmonyAngle?: number
 }): { ramps: Ramp[]; colorDefinitions: ColorDefinition[] }
-export function canResetColor(color: ColorDefinition): boolean
+export function isColorLocked(color: ColorDefinition): boolean
 export function editColorBase(color: ColorDefinition, anchorColor: string): ColorDefinition
-export function resetColorOverride(color: ColorDefinition): ColorDefinition
+export function setColorLock(color: ColorDefinition, locked: boolean): ColorDefinition

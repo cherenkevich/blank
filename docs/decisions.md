@@ -40,20 +40,45 @@ and effect styles are a separate layer to import as needed.
 
 The Primitives tool reuses the Figma plugin's OKLCH engine. It lives beside Welcome in
 Storybook so the applied palette is visible when switching directly to a
-component preview. The published Storybook stores the applied palette in the
-current browser. A same-origin loopback development endpoint updates the shared
+component preview. Production Apply publishes the recipe and generated sRGB
+primitives as a single revision after an inline confirmation. Unpublished
+edits enable Apply and expose Reset, which reloads the published recipe. The
+frontend and catalog read that revision. An editor with an older revision
+must reopen before publishing. A same-origin loopback development endpoint updates the shared
 Primitives snapshot and regenerates CSS. Existing names keep their variable
 IDs, so semantic aliases still resolve. Scales omitted from a submission
 remain in the snapshot to preserve existing aliases. The workspace uses
 sRGB values to match the snapshot format and the Figma plugin's variable sync.
 
-Primitives composes size S Input, Slider, and Button controls in a fixed
-bottom panel so the table can use the preview width and the document's
-vertical scroll. The panel follows ButtonStack's island background, XL
+Primitives composes size S Input, Slider, and Button controls in a bottom
+panel. A viewport-height grid gives the panel its natural height and
+distributes the remaining height among the swatch rows. The panel follows
+ButtonStack's island background, XL
 elevation, 24 px side and bottom insets, 16 px top inset, and 12 px gaps.
-Brand color and Harmony share a row with equal widths. The fixed ButtonStack
-demo's measured-height approach reserves space below the table and offsets
-focus scrolling when the panel wraps or the scale editor opens.
+Harmony and palette actions stay in the bottom panel. The base swatch opens
+each chromatic scale editor, and the neutral midpoint opens the neutral
+editor with its tint control. The swatch rows resize when the panel changes
+height.
+Adding or editing a scale replaces the palette controls for the duration
+of that edit. A short dock transition makes the change visible on pointer
+activation. The editor uses icon controls beside a primary action that
+fills the remaining width. Removal is confirmed in the same panel, with a
+way back to the current draft.
+Brand and neutral names use the disabled Input style. Harmony-generated
+scales remain available even for recipes that previously marked them as
+deleted. A saved lock controls brand inheritance for system and custom
+scales and pins the base of a derived brand scale. Older ignored matches
+load as locks. Clicking the lock updates the recipe immediately. The form
+keeps name, color, and tint edits in a draft until Save. The palette
+renders the draft color and tint through the same generator as Save.
+
+Chromatic ramps use shared OKLCH lightness targets to make the same numbered
+step more comparable across families. The closest target determines the exact
+base's step. Neighboring lightness values taper from that base to the targets
+at the ends of the scale. The 900 target balances the final two intervals.
+Applying the palette keeps variable names and
+aliases while updating the values behind them. See the
+[Primitives checks](components/primitives.md).
 
 ## Sync frontend and Storybook to a fixed production directory
 

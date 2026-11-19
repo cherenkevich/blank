@@ -57,6 +57,10 @@ export function parseRecipeState(serialized) {
         if (color.autoRole !== undefined && (!roles.has(color.autoRole) || color.autoRole !== color.id)) return null;
         if (color.mode === "auto" && !color.autoRole) return null;
         const saved = { id: color.id, name: color.name, type: color.type, mode: color.mode, ...(color.autoRole ? { autoRole: color.autoRole } : {}), isUserSeed: Boolean(color.isUserSeed) };
+        if (color.locked !== undefined) {
+          if (typeof color.locked !== "boolean" || !["system", "custom"].includes(color.type)) return null;
+          saved.locked = color.locked;
+        }
         if (color.ignoredBrandMatch !== undefined) {
           const ignored = color.ignoredBrandMatch;
           if (color.type !== "system" || !ignored || typeof ignored.sourceId !== "string" || !ignored.sourceId || !ignored.anchorOklch) return null;
