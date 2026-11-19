@@ -29,8 +29,17 @@ function TagInput() {
       value={draft}
       onChange={event => setDraft(event.currentTarget.value)}
       onKeyDown={event => {
-        const value = draft.trim()
-        if (event.key !== 'Enter' || event.nativeEvent.isComposing || !value) return
+        if (event.nativeEvent.isComposing) return
+        const text = event.currentTarget.value
+        if (event.key === 'Backspace' && !text && tags.length && !event.repeat
+            && !event.altKey && !event.ctrlKey && !event.metaKey) {
+          event.preventDefault()
+          setTags(current => current.slice(0, -1))
+          return
+        }
+        if (event.key !== 'Enter' || event.nativeEvent.keyCode === 229) return
+        const value = text.trim()
+        if (!value) return
         event.preventDefault()
         setTags(current => current.includes(value) ? current : [...current, value])
         setDraft('')

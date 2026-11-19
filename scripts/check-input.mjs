@@ -62,6 +62,59 @@ try {
     const selector = `input[aria-label="${label}"]`
     assert.equal(await run(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).paddingInlineStart`), padding, label)
   }
+  for (const theme of ['light', 'dark']) {
+    await run(`document.documentElement.dataset.theme = '${theme}'`)
+    for (const label of [
+      'Project name', 'Search', 'Postal code', 'Discount code', 'Notes, S', 'Feedback, L',
+    ]) {
+      const control = `document.querySelector('[data-input-control][aria-label="${label}"]')`
+      const { x, y, expected } = await run(`(() => {
+        document.activeElement?.blur()
+        const control = ${control}
+        control.scrollIntoView({ block: 'center' })
+        const { left, top, height } = control.getBoundingClientRect()
+        const swatch = document.createElement('span')
+        swatch.style.backgroundColor = 'var(--blank-color-layer-island)'
+        control.parentElement.append(swatch)
+        const expected = getComputedStyle(swatch).backgroundColor
+        swatch.remove()
+        return { x: left + parseFloat(getComputedStyle(control).paddingLeft) + 4, y: top + Math.min(24, height / 2), expected }
+      })()`)
+      await page('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y })
+      await page('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 })
+      await delay(120)
+      const state = await run(`(() => {
+        const control = ${control}
+        return { focused: control.matches(':focus'), background: getComputedStyle(control).backgroundColor,
+          overlay: getComputedStyle(control.parentElement, '::after').visibility }
+      })()`)
+      await page('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 })
+      assert.deepEqual(state, { focused: true, background: expected, overlay: 'hidden' }, `${theme}: ${label} during mouse-down`)
+      assert.equal(await run(`getComputedStyle(${control}).backgroundColor`), expected, `${theme}: ${label} after release`)
+    }
+  }
+  await run("document.documentElement.dataset.theme = 'light'")
+  const tagInput = "document.querySelector('input[aria-label=\"Add a tag\"]')"
+  const tagExists = label => run(`!!document.querySelector('button[aria-label="Remove ${label}"]')`)
+  async function pressKey(key, windowsVirtualKeyCode, autoRepeat = false) {
+    for (const type of ['keyDown', 'keyUp']) {
+      await page('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode, autoRepeat: type === 'keyDown' && autoRepeat })
+    }
+  }
+  await run(tagInput + '.focus()')
+  await page('Input.insertText', { text: 'Keyboard tag' })
+  await pressKey('Enter', 13)
+  assert.equal(await tagExists('Keyboard tag'), true)
+  await page('Input.insertText', { text: 'x' })
+  await pressKey('Backspace', 8)
+  assert.equal(await run(tagInput + '.value'), '')
+  assert.equal(await tagExists('Keyboard tag'), true, 'Erasing the draft preserves the last tag')
+  await pressKey('Backspace', 8, true)
+  assert.equal(await tagExists('Keyboard tag'), true, 'Key repeat preserves the last tag')
+  await pressKey('Backspace', 8)
+  assert.equal(await tagExists('Keyboard tag'), false, 'Backspace on empty entry removes the last tag')
+  assert.equal(await tagExists('Product'), true, 'Earlier tags remain')
+  assert.equal(await run(tagInput + ".matches(':focus')"), true)
   await resize(375)
   await page('Emulation.setTouchEmulationEnabled', {enabled:true,maxTouchPoints:1})
   await page('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'reduce'}]})
@@ -156,9 +209,7 @@ try {
     await delay(90)
     await tap(tags, true)
     await page('Input.insertText', { text: longTag })
-    for (const type of ['keyDown', 'keyUp']) {
-      await page('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
-    }
+    await pressKey('Enter', 13)
     const badge = 'button[aria-label="Remove ' + longTag + '"]'
     await delay(90)
     assert.deepEqual(await rect(tags), await rect(tagField))

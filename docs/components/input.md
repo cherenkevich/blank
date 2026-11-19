@@ -15,11 +15,13 @@ The main control displays a focus indicator. Affix selectors change the value an
 when the browser indicates visible focus. A pointer press on the field
 briefly dims it, with 100 ms on press and 160 ms on release. The field keeps
 its size. Nested buttons and affix selects keep their own feedback.
-Keyboard focus is immediate.
+The background and border change together as soon as the main control gains
+focus. On desktop, its focus background takes precedence over the press overlay
+while the mouse button is still down.
 
-Focused invalid controls use Background Active Danger Secondary rather than
-Layer Island, preserving a red-tinted error surface in both themes. This applies
-to input, textarea, and select. Ordinary focused controls retain Layer Island.
+Focused input, textarea, and select controls use Layer Island in both themes,
+including when invalid. The error colors remain on the text, affixes, icons,
+and focus border.
 
 | Size | Height |
 | --- | --- |
@@ -67,7 +69,9 @@ The flag follows the selected code and shares the selector’s tap target.
 
 The demo clears the error after the first edit. Its tag example adds a
 nonempty tag on Enter and uses the dismissible Badge in size S with
-the inverted tone.
+the inverted tone. A separate Backspace press on an empty entry removes
+the last tag and keeps focus in the entry. Holding Backspace can erase
+the draft but does not remove tags through key repeat.
 
 ## Textarea
 
@@ -101,7 +105,8 @@ CHROMIUM_BIN=/path/to/chromium node scripts/check-input.mjs
 ```
 
 Pass a Storybook base URL as the first argument to verify a deployment.
-The check exercises the existing Variants story. It covers the initially
+The check exercises the existing Variants story. It covers desktop focus
+backgrounds during mouse-down and after release in both themes, the initially
 filled Search field, first character and Clear in every editable field,
 focus preservation with and without prior focus, the expanded hit target,
 trailing accessory priority, tag entry and removal, and Textarea growth,

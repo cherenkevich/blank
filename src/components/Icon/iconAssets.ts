@@ -1,8 +1,12 @@
 import type { IconProps } from './Icon'
+import chevronGrabberVertical from './chevron-grabber-vertical.svg?raw'
 
 export const defaultIconStrokeWidth = 1.75
 
 export function getIconUrl({ name, variant }: IconProps) {
+  if (variant === 'stroke' && name === 'chevron-grabber-vertical') {
+    return `data:image/svg+xml,${encodeURIComponent(chevronGrabberVertical)}`
+  }
   return `${import.meta.env.BASE_URL}icons/${variant}/${name}.svg`
 }
 

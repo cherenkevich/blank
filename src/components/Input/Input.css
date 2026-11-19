@@ -11,7 +11,6 @@
   --input-placeholder: var(--input-affix-color);
   --input-icon-color: var(--blank-color-content-tertiary);
   --input-background: var(--blank-color-bg-neutral-secondary);
-  --input-focus-background: var(--blank-color-layer-island);
   --input-focus-border: var(--blank-color-content-action-primary);
 
   --blank-icon-size: var(--blank-spacing-24);
@@ -108,7 +107,6 @@
 
 .blank-input[data-invalid] {
   --input-background: var(--blank-color-bg-danger-secondary);
-  --input-focus-background: var(--blank-color-bg-active-danger-secondary);
   --input-text-color: var(--blank-color-content-danger-primary);
   --input-affix-color: var(--blank-color-content-danger-secondary);
   --input-icon-color: color-mix(
@@ -128,10 +126,6 @@
   opacity: var(--blank-opacity-70);
 }
 
-.blank-input:has([data-input-control]:focus) {
-  --input-background: var(--input-focus-background);
-}
-
 .blank-input__layout::after {
   content: '';
   position: absolute;
@@ -146,6 +140,12 @@
 
 .blank-input:enabled:active:not(:has(:is(button, a[href], .blank-select > select):active)) .blank-input__layout::after {
   opacity: var(--blank-opacity-5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-input__layout:has(> [data-input-control]:focus)::after {
+    visibility: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -318,6 +318,7 @@
 }
 
 .blank-input [data-input-control]:focus {
+  background-color: var(--blank-color-layer-island);
   box-shadow: inset 0 0 0 1px var(--input-focus-border);
 }
 
