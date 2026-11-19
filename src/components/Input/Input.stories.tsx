@@ -286,6 +286,7 @@ function Examples() {
 }
 
 export const Variants: Story = {
+  name: 'Input',
   render: () => (
     <>
       <CitySuggestions />

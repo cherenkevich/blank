@@ -15,6 +15,7 @@ export default meta
 type Story = StoryObj<typeof Separator>
 
 export const Variants: Story = {
+  name: 'Separator',
   render: () => (
     <>
       <SectionHeader>List Item insets</SectionHeader>

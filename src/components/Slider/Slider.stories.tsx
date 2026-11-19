@@ -45,4 +45,4 @@ function Examples() {
   )
 }
 
-export const Variants: Story = { args: { label: 'Opacity' }, render: () => <Examples /> }
+export const Variants: Story = { name: 'Slider', args: { label: 'Opacity' }, render: () => <Examples /> }

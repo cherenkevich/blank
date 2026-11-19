@@ -39,7 +39,7 @@ error replacement and recovery, textarea and select composition, 50/50 and 2/1
 rows, narrow viewport overflow, and both themes. Physical iPhone Safari testing
 must be reported separately from desktop browser checks.
 
-The Variants story also shows a single Checkbox, a vertical checkbox group,
+The Field story also shows a single Checkbox, a vertical checkbox group,
 a single Radio and a vertical radio group, followed by a full-width Button. For groups, omit
 Field's single-control label and place a native fieldset/legend in its content;
 style the legend as a Field label. Link the hint to the group and its controls,

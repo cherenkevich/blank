@@ -18,7 +18,7 @@ type Story = StoryObj<typeof Image>
 const brandStyle = { backgroundColor: '#060606' }
 
 export const Sizes: Story = {
-  name: 'Variants',
+  name: 'Image',
   args: { src: stillLife, alt: 'Flowers against a dark background', size: 'full-width', ratio: 1 },
   render: args => (
     <div className="blank-image-demo">

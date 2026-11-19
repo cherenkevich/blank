@@ -105,7 +105,7 @@ CHROMIUM_BIN=/path/to/chromium node scripts/check-input.mjs
 ```
 
 Pass a Storybook base URL as the first argument to verify a deployment.
-The check exercises the existing Variants story. It covers desktop focus
+The check exercises the Input story. It covers desktop focus
 backgrounds during mouse-down and after release in both themes, the initially
 filled Search field, first character and Clear in every editable field,
 focus preservation with and without prior focus, the expanded hit target,

@@ -49,7 +49,7 @@ applies to text markers.
 
 Use the leading asset from the text badge in its compact form.
 Pass the same `avatar` or pass the leading Icon as `icon`. The Badge
-Variants story pairs the forms for badges with a leading asset.
+Badge story pairs the forms for badges with a leading asset.
 
 Pass `onClick` to make a text or icon-only Badge a native button. Pressing
 the main action scales the badge to 97% in 100 ms and returns it to full

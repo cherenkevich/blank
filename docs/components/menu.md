@@ -28,7 +28,7 @@ visible keyboard focus. Pressing either action dims it to 80% opacity
 with the same bounds. Opacity returns over 160 ms after release or
 cancellation, or immediately with reduced motion.
 
-The Variants story previews the surface in both themes. Shortcut text and
+The Menu story previews the surface in both themes. Shortcut text and
 chevrons are presentational in the demo.
 
 Use MenuRoot, MenuTrigger, and MenuPopup for an anchored popup. The trigger
@@ -48,7 +48,7 @@ For Input suggestions, render the same Menu and MenuItem through the
 combobox popup and option render slots. The suggestions fade and scale
 from the anchor over 160 ms, with immediate changes in reduced-motion mode.
 Base UI handles keyboard navigation, dismissal, and focus restoration.
-The Variants story cycles through examples on each open.
+The Menu story cycles through examples on each open.
 
 The [horizontal example in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=351-27740)
 is named Toolbar. For the popup, set `orientation="horizontal"` on MenuRoot

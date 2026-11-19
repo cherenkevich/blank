@@ -85,4 +85,4 @@ function Examples() {
   )
 }
 
-export const Variants: StoryObj<typeof Tooltip> = { render: () => <Examples /> }
+export const Variants: StoryObj<typeof Tooltip> = { name: 'Tooltip', render: () => <Examples /> }

@@ -42,7 +42,7 @@ accessible `dismissLabel` and control removal through the callback. When
 Toast uses the same surface with a thin outline inside Sonner.
 [Tooltip](tooltip.md) anchors the surface to a trigger and adds a pointer.
 
-The Variants story aligns each card at the start of the demo column. In Light mode it uses
+The Snackbar story aligns each card at the start of the demo column. In Light mode it uses
 a gray page background. It shows each combination of icon, description, and
 action, close button, or neither for every layout at Relaxed fit. The close
 button removes its card. The action buttons illustrate the layouts.

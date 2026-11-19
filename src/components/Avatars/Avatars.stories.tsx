@@ -26,6 +26,7 @@ type Story = StoryObj<typeof meta>
 const sizes = ['s', 'm', 'l', 'xl'] as const
 
 export const Variants: Story = {
+  name: 'Avatars',
   render: ({ people }) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, auto)', alignItems: 'center', justifyItems: 'start', gap: 'var(--blank-spacing-24)' }}>
       {sizes.flatMap(size => [

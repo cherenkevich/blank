@@ -156,4 +156,4 @@ function IconCatalog() {
   )
 }
 
-export const Catalog: Story = { name: 'Variants', render: () => <IconCatalog /> }
+export const Catalog: Story = { name: 'Icon', render: () => <IconCatalog /> }

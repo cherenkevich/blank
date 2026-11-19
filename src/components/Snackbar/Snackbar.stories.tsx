@@ -87,5 +87,6 @@ function Examples() {
 }
 
 export const Variants: StoryObj<typeof meta> = {
+  name: 'Snackbar',
   render: () => <Examples />,
 }

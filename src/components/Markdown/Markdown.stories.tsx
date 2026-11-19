@@ -11,6 +11,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Variants: Story = {
+  name: 'Markdown',
   render: () => (
     <Markdown lang="en">
       <p>

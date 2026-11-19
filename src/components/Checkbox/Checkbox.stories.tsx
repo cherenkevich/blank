@@ -32,5 +32,6 @@ function CheckboxVariants() {
 }
 
 export const Variants: Story = {
+  name: 'Checkbox',
   render: () => <CheckboxVariants />,
 }

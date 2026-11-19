@@ -13,6 +13,7 @@ export default meta
 const sizes = ['xs', 's', 'm'] as const satisfies readonly SelectSize[]
 
 export const Variants: StoryObj<typeof Select> = {
+  name: 'Select',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--blank-spacing-24)' }}>
       {sizes.map(size => (

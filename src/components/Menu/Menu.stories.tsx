@@ -125,5 +125,6 @@ function Demo() {
 }
 
 export const Variants: Story = {
+  name: 'Menu',
   render: () => <Demo />,
 }

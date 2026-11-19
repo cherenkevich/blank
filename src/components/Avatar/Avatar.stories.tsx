@@ -97,4 +97,4 @@ function AvatarMatrix({ name, src }: AvatarProps) {
   )
 }
 
-export const Variants: Story = { render: args => <AvatarMatrix {...args} /> }
+export const Variants: Story = { name: 'Avatar', render: args => <AvatarMatrix {...args} /> }

@@ -33,7 +33,7 @@ function Demo({ label }: { label: string }) {
 }
 
 export const Examples: Story = {
-  name: 'Variants',
+  name: 'Ghost Button',
   args: { label: 'Details' },
   render: ({ label }) => <Demo label={label} />,
 }

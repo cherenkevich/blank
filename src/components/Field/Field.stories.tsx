@@ -83,4 +83,4 @@ function Examples() {
   )
 }
 
-export const Variants: Story = { args: { children: () => null }, render: () => <Examples /> }
+export const Variants: Story = { name: 'Field', args: { children: () => null }, render: () => <Examples /> }

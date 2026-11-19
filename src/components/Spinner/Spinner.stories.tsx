@@ -14,6 +14,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Variants: Story = {
+  name: 'Spinner',
   render: () => (
     <div style={{
       display: 'grid',

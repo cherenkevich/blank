@@ -18,7 +18,7 @@ export const Default: StoryObj<typeof meta> = {
 
       const index: StoryIndex = await response.json()
       const components = Object.values(index.entries)
-        .filter(entry => entry.type === 'story' && entry.name === 'Variants' && entry.title.startsWith(componentPrefix))
+        .filter(entry => entry.type === 'story' && entry.title.startsWith(componentPrefix))
         .map(entry => ({ id: entry.id, name: entry.title.slice(componentPrefix.length) }))
         .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 

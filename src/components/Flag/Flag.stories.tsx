@@ -21,6 +21,7 @@ const groups = [
 ]
 
 export const Variants: Story = {
+  name: 'Flag',
   render: () => (
     <div className="blank-flag-catalog">
       {groups.map(({ label, codes }) => (

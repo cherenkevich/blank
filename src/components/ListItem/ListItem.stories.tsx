@@ -423,7 +423,7 @@ function Examples() {
 }
 
 export const ExamplesAndStates: Story = {
-  name: 'Variants',
+  name: 'List Item',
   args: { primary: 'Primary text' },
   render: () => <Examples />,
 }

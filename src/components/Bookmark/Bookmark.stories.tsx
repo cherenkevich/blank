@@ -11,6 +11,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Variants: Story = {
+  name: 'Bookmark',
   args: { 'aria-label': 'Bookmark article' },
   render: args => (
     <div className="blank-bookmark-demo" style={{

@@ -69,9 +69,11 @@ on the web.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - List component stories alphabetically on Storybook Welcome and link each
-  name to its Variants story using the Storybook index.
-- Give each component one Storybook story named Variants. Group its sizes, states, and
-  representative combinations in compact matrices or sections. Use the theme
+  name to its story using the Storybook index.
+- Give each component one Storybook story whose display name matches the last
+  segment of its title. Storybook then opens the page directly from the
+  sidebar. Keep the story export name stable to preserve its URL. Group sizes,
+  states, and representative combinations in compact matrices or sections. Use the theme
   button in the PageHeader toolbar to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
 - Introduce each component demo with a PageHeader that names and describes

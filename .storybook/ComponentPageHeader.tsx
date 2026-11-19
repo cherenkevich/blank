@@ -3,7 +3,7 @@ import { Icon } from '../src/components/Icon/Icon'
 import { PageHeader } from '../src/components/PageHeader/PageHeader'
 import { ThemeButton } from './ThemeButton'
 
-const componentInfo: Record<string, { title?: string; description: string; badge?: string }> = {
+const componentInfo: Record<string, { description: string; badge?: string }> = {
   Avatar: { description: 'Identify a person with a photo or initials. Add a status dot when availability matters.' },
   Avatars: { description: 'Show who belongs to a group in a compact stack. Use the overflow count when more people are involved.' },
   Badge: { description: 'Label an item, show a count, or signal a status. A label can include a count or a dot of its own.', badge: 'Status' },
@@ -21,7 +21,6 @@ const componentInfo: Record<string, { title?: string; description: string; badge
   Input: { description: 'Collect text, selections, or tags in a form. Add help or validation feedback where people enter a value.', badge: 'Form' },
   'List Item': { description: 'Present a record or setting in a row. Add supporting text, media, controls, or a separate action as needed.' },
   Markdown: {
-    title: 'Markdown for long-form content',
     description: 'Format longer content with headings, paragraphs, lists, links, and code using Blank typography.',
   },
   Menu: { description: 'Group actions behind a trigger. Use a menu for choices that do not need to stay visible on the page.' },
@@ -58,7 +57,7 @@ export function ComponentPageHeader({
   return (
     <div className="blank-component-page-header">
       <PageHeader
-        title={info?.title ?? name}
+        title={name}
         description={info?.description}
         badge={badge ? { label: badge } : undefined}
         toolbarStart={

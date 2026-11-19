@@ -175,4 +175,4 @@ function Examples() {
   )
 }
 
-export const Variants: Story = { render: () => <Examples /> }
+export const Variants: Story = { name: 'Badge', render: () => <Examples /> }

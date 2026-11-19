@@ -40,4 +40,4 @@ function IconViewDemo() {
   )
 }
 
-export const Variants: Story = { render: () => <IconViewDemo /> }
+export const Variants: Story = { name: 'Icon View', render: () => <IconViewDemo /> }

@@ -100,6 +100,7 @@ function SharedCollections() {
 }
 
 export const Variants: Story = {
+  name: 'Section Header',
   args: { children: 'Saved collections' },
   render: ({ children }) => (
     <div className="blank-section-header-demo">

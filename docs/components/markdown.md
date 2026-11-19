@@ -23,5 +23,5 @@ Markdown inherits the shared `text-wrap-style: pretty`. Preformatted code preser
 its line breaks and scrolls horizontally when needed.
 
 Inline emphasis inherits the surrounding weight and style. Links use a 0.5 px
-underline with a 0.25 em offset. The Variants story shows H2–H4 and lets their
+underline with a 0.25 em offset. The Markdown story shows H2–H4 and lets their
 text wrap to fit the available width.

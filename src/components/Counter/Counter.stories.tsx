@@ -13,6 +13,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Variants: Story = {
+  name: 'Counter',
   render: ({ value }) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--blank-spacing-16)' }}>
       <Counter value={value} size="m" />

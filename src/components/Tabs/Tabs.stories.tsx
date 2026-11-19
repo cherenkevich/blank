@@ -19,6 +19,7 @@ const meta = {
 
 export default meta
 export const Variants: StoryObj<typeof meta> = {
+  name: 'Tabs',
   render: args => (
     <div className="blank-tabs-demo">
       <Tabs {...args} size="m" label="Watchlist (M)" />

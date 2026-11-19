@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>
 const methods = Object.keys(paymentNames) as PaymentMethod[]
 
 export const Variants: Story = {
+  name: 'Payment',
   render: () => (
     <ul className="blank-payment-catalog" role="list">
       {methods.map(method => (

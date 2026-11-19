@@ -98,6 +98,7 @@ function Examples() {
 }
 
 export const Variants: Story = {
+  name: 'Button',
   args: { label: 'Button' },
   render: () => <Examples />,
 }

@@ -110,6 +110,7 @@ function Examples() {
 }
 
 export const Variants: StoryObj<typeof meta> = {
+  name: 'Button Stack',
   args: { primary, secondary },
   render: () => <Examples />,
 }

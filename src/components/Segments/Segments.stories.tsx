@@ -107,5 +107,6 @@ function Examples(args: SegmentsProps) {
 }
 
 export const Variants: Story = {
+  name: 'Segments',
   render: args => <Examples {...args} />,
 }

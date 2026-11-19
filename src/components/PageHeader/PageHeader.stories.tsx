@@ -104,6 +104,7 @@ function ActivityHeader() {
 }
 
 export const Variants: StoryObj<typeof meta> = {
+  name: 'Page Header',
   args: { title: 'Design references for the next release' },
   render: ({ title }) => (
     <div>
