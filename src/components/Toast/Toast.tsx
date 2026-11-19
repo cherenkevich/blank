@@ -1,4 +1,5 @@
 import { Toaster } from 'sonner'
+import type { ComponentProps } from 'react'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
@@ -49,18 +50,20 @@ export function Toast({ title, description, tone = 'neutral', action, layout = '
   )
 }
 
-export function ToastViewport() {
+export function ToastViewport({ position = 'bottom-right' }: Pick<ComponentProps<typeof Toaster>, 'position'>) {
   return (
     <div data-theme="dark">
       <Toaster
         className="blank-toast-viewport"
-        position="bottom-right"
+        position={position}
         offset={{
+          top: 'var(--blank-spacing-24)',
           left: 'var(--blank-spacing-24)',
           right: 'var(--blank-spacing-24)',
           bottom: 'var(--blank-spacing-24)',
         }}
         mobileOffset={{
+          top: 'calc(var(--blank-spacing-16) + env(safe-area-inset-top, 0px))',
           left: 'var(--blank-spacing-16)',
           right: 'var(--blank-spacing-16)',
           bottom: 'calc(var(--blank-spacing-16) + env(safe-area-inset-bottom, 0px))',

@@ -8,21 +8,27 @@
   width: var(--width);
 }
 
-.blank-toast-viewport {
-  --blank-toast-bottom-offset: var(--offset-bottom);
+.blank-toast-viewport[data-y-position='bottom'] {
+  --blank-toast-offscreen: translateY(calc(100% + var(--blank-toast-edge-offset)));
+  --blank-toast-edge-offset: var(--offset-bottom);
+}
+
+.blank-toast-viewport[data-y-position='top'] {
+  --blank-toast-offscreen: translateY(calc(-100% - var(--blank-toast-edge-offset)));
+  --blank-toast-edge-offset: var(--offset-top);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .blank-toast-viewport > [data-sonner-toast][data-y-position='bottom'][data-front='true'][data-swiping='false'][data-swipe-out='false'] {
+  .blank-toast-viewport > [data-sonner-toast][data-front='true'][data-swiping='false'][data-swipe-out='false'] {
     transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease-out;
   }
 
   /* Sonner measures travel from the resting position, including its viewport inset. */
-  .blank-toast-viewport > [data-sonner-toast][data-y-position='bottom'][data-front='true']:is([data-mounted='false'], [data-removed='true'][data-swipe-out='false']) {
-    --y: translateY(calc(100% + var(--blank-toast-bottom-offset)));
+  .blank-toast-viewport > [data-sonner-toast][data-front='true']:is([data-mounted='false'], [data-removed='true'][data-swipe-out='false']) {
+    --y: var(--blank-toast-offscreen);
   }
 
-  .blank-toast-viewport > [data-sonner-toast][data-y-position='bottom'][data-front='true'][data-removed='true'][data-swiping='false'][data-swipe-out='false'] {
+  .blank-toast-viewport > [data-sonner-toast][data-front='true'][data-removed='true'][data-swiping='false'][data-swipe-out='false'] {
     transition-duration: 160ms, 125ms;
   }
 }
@@ -48,14 +54,17 @@
 }
 
 @media (max-width: 600px) {
-  .blank-toast-viewport {
-    --blank-toast-bottom-offset: var(--mobile-offset-bottom);
+  .blank-toast-viewport[data-y-position='bottom'] {
+    --blank-toast-edge-offset: var(--mobile-offset-bottom);
+  }
+
+  .blank-toast-viewport[data-y-position='top'] {
+    --blank-toast-edge-offset: var(--mobile-offset-top);
   }
 
   .blank-toast-viewport[data-sonner-toaster]:is([data-x-position='right'], [data-x-position='center']) {
     left: var(--mobile-offset-left);
     right: var(--mobile-offset-right);
-    bottom: var(--mobile-offset-bottom);
     width: auto;
   }
 

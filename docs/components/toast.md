@@ -16,20 +16,21 @@ action stay open by default. Activating the action or the close button dismisses
 the toast.
 
 Sonner places regular toasts at the bottom right and inline toasts at the
-bottom center. It manages timers and gestures and
+bottom center by default. Primitives sets the viewport's `position` to
+`top-right`, with the top safe area included on mobile. Sonner manages timers and gestures and
 announces new notifications in a polite live region. Use Alt+T to focus and
 expand the stack from the keyboard. A collapsed back card shows its surface
 at Sonner’s default opacity. Its handle and controls stay out of the Tab
 order until expanded.
 Toasts beyond Sonner’s visible limit stay hidden from keyboard navigation.
 
-The front toast starts below the viewport edge and slides into the standard
-24 px desktop or 16 px mobile bottom inset, including the mobile safe area.
-It eases in over 250 ms and returns below the edge in 160 ms on dismissal.
+The front toast starts outside its viewport edge and slides into the
+24 px desktop or 16 px mobile inset, including the mobile safe area.
+It eases in over 250 ms and returns past the same edge in 160 ms on dismissal.
 Sonner handles stack movement and swipe gestures. With reduced motion,
 the toast appears and disappears immediately.
 
-The Storybook Variants story randomizes the title, description, icon, and
+The Storybook Toast story randomizes the title, description, icon, and
 choice of action or close button for either trigger. Show an inline toast uses the Hug
 layout with content-sized width and a viewport limit.
 Toggle Dark mode while a toast is open to compare the stack against both page backgrounds.
