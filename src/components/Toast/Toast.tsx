@@ -55,7 +55,11 @@ export function ToastViewport() {
       <Toaster
         className="blank-toast-viewport"
         position="bottom-right"
-        offset="var(--blank-spacing-24)"
+        offset={{
+          left: 'var(--blank-spacing-24)',
+          right: 'var(--blank-spacing-24)',
+          bottom: 'var(--blank-spacing-24)',
+        }}
         mobileOffset={{
           left: 'var(--blank-spacing-16)',
           right: 'var(--blank-spacing-16)',

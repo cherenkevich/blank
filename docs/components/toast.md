@@ -23,6 +23,12 @@ at Sonner’s default opacity. Its handle and controls stay out of the Tab
 order until expanded.
 Toasts beyond Sonner’s visible limit stay hidden from keyboard navigation.
 
+The front toast starts below the viewport edge and slides into the standard
+24 px desktop or 16 px mobile bottom inset, including the mobile safe area.
+It eases in over 250 ms and returns below the edge in 160 ms on dismissal.
+Sonner handles stack movement and swipe gestures. With reduced motion,
+the toast appears and disappears immediately.
+
 The Storybook Variants story randomizes the title, description, icon, and
 choice of action or close button for either trigger. Show an inline toast uses the Hug
 layout with content-sized width and a viewport limit.
