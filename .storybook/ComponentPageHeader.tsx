@@ -1,6 +1,6 @@
 import { Button } from '../src/components/Button/Button'
 import { Icon } from '../src/components/Icon/Icon'
-import { PageHeader } from '../src/components/PageHeader/PageHeader'
+import { ScrollPageHeader } from '../src/components/PageHeader/ScrollPageHeader'
 import { ThemeButton } from './ThemeButton'
 
 const componentInfo: Record<string, { description: string; badge?: string }> = {
@@ -56,19 +56,24 @@ export function ComponentPageHeader({
 
   return (
     <div className="blank-component-page-header">
-      <PageHeader
-        title={name}
-        description={info?.description}
-        badge={badge ? { label: badge } : undefined}
-        toolbarStart={
-          <Button
-            aria-label="Back to Welcome"
-            variant="secondary"
-            icon={<Icon name="arrow-left" variant="stroke" />}
-            onClick={goBack}
-          />
-        }
-        toolbarEnd={<ThemeButton dark={dark} onChange={onThemeChange} />}
+      <ScrollPageHeader
+        expanded={{
+          title: name,
+          description: info?.description,
+          badge: badge ? { label: badge } : undefined,
+          toolbarStart: (
+            <Button
+              aria-label="Back to Welcome"
+              variant="secondary"
+              icon={<Icon name="arrow-left" variant="stroke" />}
+              onClick={goBack}
+            />
+          ),
+          toolbarEnd: <ThemeButton dark={dark} onChange={onThemeChange} />,
+        }}
+        compact={{
+          toolbarStart: <Icon name="arrow-left" variant="stroke" aria-label="Back to Welcome" onClick={goBack} />,
+        }}
       />
     </div>
   )

@@ -188,12 +188,20 @@ on the web.
   navigation and actions above the title and optional description below.
   Use a background-bearing Button for toolbar controls. Place end actions
   only when there is a start action. Keep the static Badge inline at the end
-  of the title and use Badge XL alongside Heading L.
+  of the title. Use 18 px for text badges across heading sizes and layouts,
+  matching the primary text marker in ListItem.
 - Use compact PageHeader for a single row with centered Body M Compact
   Emphasis and optional Body S Compact in secondary color. Truncate each
   line independently. Use plain icon actions with 48 px targets. Use a
   GhostButton at the end when both its label and the title fit at the
   narrowest supported width, including in translation.
+  Center an optional text badge or 6 px status dot with the compact title,
+  6 px before the title. Truncate the title while keeping the badge visible.
+  Match ListItem secondary text for the optional leading icon. Use 16 px
+  artwork and a 4 px gap in the secondary content color.
+- When a screen keeps page actions available on scroll, show the fixed
+  compact PageHeader with Elevation M. Slide it in from the top and
+  reverse the transition on return. Use opacity alone for reduced motion.
 - Use SectionHeader to introduce a section of content. In lists, align its
   text and divider to the baseline list inset. Omit the divider when the
   content beneath already forms a distinct group. Place optional static accessories 8 px

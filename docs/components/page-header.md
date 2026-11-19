@@ -5,8 +5,9 @@ Use `as` to choose the heading level from the page outline and `size`
 to choose Heading L, M, or S independently.
 
 Pass one optional Body M paragraph through `description` and a static
-Badge through `badge`. Heading L uses Badge XL, Heading M uses Badge M,
-and Heading S uses Badge S. Add 6 px after the nonbreaking space before the
+Badge through `badge`. Text badges are 18 px high in every heading size
+and in compact mode, matching ListItem's size S primary text marker.
+Add 6 px after the nonbreaking space before the
 badge, or 8 px with Heading S. The badge flows with the title and stays
 with its final line. The header's padding is 24 px and the description starts
 8 px below the heading.
@@ -28,6 +29,14 @@ in secondary color for the optional description. Each line truncates
 independently, with the full string in the DOM. The fixed baseline for
 alignment is the center of the header. The row is at least 56 px high,
 with 4 px of padding at the top and bottom.
+An optional static text badge or 6 px status dot sits 6 px before the title.
+The title and badge are centered as a group, and the title truncates
+independently of the badge. Clip only the title text so the badge's outer
+outline remains visible. Pass `badge={{ kind: 'dot', label: 'Unread messages' }}`
+to give the dot an accessible description.
+Use `descriptionIcon` for a decorative icon before the secondary text.
+It matches ListItem at 16 px with a 4 px gap and inherits the secondary
+text color. The text can truncate while the icon stays visible.
 
 Both toolbar slots are optional and independent. Use one 48 px icon action
 at the start and up to two at the end, or use one GhostButton with a short
@@ -43,3 +52,22 @@ Check the compact examples at the bottom of the Storybook demo at 320 px,
 both edges of the preview, and check centered text
 with asymmetric actions, ellipsis without overlap, and keyboard focus and
 activation on each control.
+
+## On scroll
+
+Use `ScrollPageHeader` in a document-scrolling screen. Pass the regular
+header props to `expanded` and the lightweight controls to `compact`.
+Both headers share the expanded title and heading level. Give both sets
+of actions the same handlers and state. The compact surface appears when
+the expanded header's top passes 50 px above the viewport by default.
+The `threshold` prop adjusts that distance.
+
+The compact surface uses Elevation M and a reversible 200 ms slide with
+a 160 ms opacity transition. Reduced motion uses opacity alone. Hidden
+actions are inert. If focus is inside the compact header when it closes,
+focus returns to the expanded header without moving the viewport.
+
+Storybook applies this behavior to the shared header on component demo
+pages. The compact header contains the component name and a back action
+to Welcome. Use the [Page Header demo](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-page-header--variants)
+to check the threshold, quick reversals, reduced motion, and back navigation.

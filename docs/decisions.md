@@ -221,3 +221,12 @@ The `compact` prop selects the one-row layout. Screens own fixed positioning
 because placement depends on the surrounding page and scroll container.
 The [PageHeader notes](components/page-header.md) describe the action slots
 and text budget.
+
+## Compose the scroll behavior around PageHeader
+
+`ScrollPageHeader` owns the viewport threshold, fixed placement, and
+transition. Both presentations reuse PageHeader. Keeping the expanded
+header in the document flow preserves the scroll position as the compact
+header appears or leaves.
+Storybook uses this wrapper in the shared component demo header so all
+component pages demonstrate the same scroll behavior.
