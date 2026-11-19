@@ -45,7 +45,8 @@ white initials on its 500 shade. The tone applies when initials are shown.
 
 Use `tone="auto"` for a stable palette color based on the initials, whether
 supplied or derived from the name. One or two ASCII letters map to one of
-the nine palette colors at shade 500. Case does not affect the mapping.
+the eight palette colors at shade 500. Case does not affect the mapping.
+Initials that previously selected Amber now select Yellow.
 Other initials keep their text and use the default gray. Several sets of
 initials can share a color. The auto row in Storybook picks one or two
 random letters on mount and uses the same initials at every size.

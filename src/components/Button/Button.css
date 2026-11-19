@@ -114,6 +114,7 @@
 .blank-button[data-variant='warning'] {
   --button-background: var(--blank-color-bg-warning-primary);
   --button-active: var(--blank-color-bg-active-warning-primary);
+  --button-ink: var(--blank-color-static-content-primary);
 }
 
 .blank-button[data-variant='danger'] {
