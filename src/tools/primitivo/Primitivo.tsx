@@ -6,10 +6,10 @@ import { Input } from '../../components/Input/Input'
 import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
-import { SHADE_STEPS, canResetColor, editColorBase, resetColorOverride } from './engine/palette-engine.js'
+import { canResetColor, editColorBase, resetColorOverride } from './engine/palette-engine.js'
 import { normalizeRampName, suggestRampName, uniqueRampName } from './engine/ramp-naming.js'
 import { variableNameFor } from './engine/variable-namespace.js'
-import { calculatePalette, compactDefinition, harmonies, loadRecipe, storageKey, swatchTextColor } from './palette'
+import { calculatePalette, compactDefinition, harmonies, loadRecipe, storageKey } from './palette'
 import type { ColorDefinition, Ramp, Recipe } from './palette'
 import { applyColorPrimitives } from '../../tokens/applied-color-primitives'
 import './Primitivo.css'
@@ -99,8 +99,6 @@ function RampEditor({ ramp, definition, otherNames, onSave, onClose, onReset, on
 
 export function Primitivo() {
   const dockRef = useRef<HTMLElement>(null)
-  const tableWrapRef = useRef<HTMLDivElement>(null)
-  const middleShadeRef = useRef<HTMLTableCellElement>(null)
   const applyToast = useRef<ReturnType<typeof showToast>>(undefined)
   const [recipe, setRecipe] = useState(loadRecipe)
   const [editor, setEditor] = useState<{ rampId: string | null; trigger: HTMLElement } | null>(null)
@@ -110,19 +108,6 @@ export function Primitivo() {
   const editingRamp = ramps.find(ramp => ramp.id === editor?.rampId)
   const [applying, setApplying] = useState(false)
   const brand = definitions.find(color => color.id === 'brand-primary')?.anchorColor ?? recipe.brand
-
-  useLayoutEffect(() => {
-    const viewport = tableWrapRef.current
-    const target = middleShadeRef.current
-    const stickyHeader = target?.parentElement?.firstElementChild
-    if (!viewport || !target || !stickyHeader) return
-
-    const bounds = viewport.getBoundingClientRect()
-    const shade = target.getBoundingClientRect()
-    const direction = getComputedStyle(viewport).direction === 'rtl' ? -1 : 1
-    const center = bounds.left + (bounds.width + direction * stickyHeader.getBoundingClientRect().width) / 2
-    viewport.scrollBy({ left: shade.left + shade.width / 2 - center, behavior: 'instant' })
-  }, [])
 
   useLayoutEffect(() => {
     const dock = dockRef.current
@@ -286,16 +271,8 @@ export function Primitivo() {
         <p className="primitivo-status" role="status">{storageError ? 'Browser storage is unavailable. Changes are kept for this session.' : ''}</p>
       </section>
       <section aria-label="Palette">
-        <div className="primitivo-table-wrap" role="region" aria-label="Color scale table" tabIndex={0} ref={tableWrapRef}>
+        <div className="primitivo-table-wrap">
           <table className="primitivo-table" aria-label="Color scales and shades">
-            <thead>
-              <tr>
-                <th scope="col">{ramps.length} scales</th>
-                {SHADE_STEPS.map((step: number) => (
-                  <th key={step} scope="col" ref={step === 500 ? middleShadeRef : undefined}>{step}</th>
-                ))}
-              </tr>
-            </thead>
             <tbody>
               {ramps.map(ramp => (
                 <tr key={ramp.id}>
@@ -306,25 +283,13 @@ export function Primitivo() {
                     </button>
                     {ramp.brandSyncName && <span className="primitivo-ramp-meta">From {ramp.brandSyncName}</span>}
                   </th>
-                  {ramp.generatedScale.map(shade => {
-                    const lightness = `L ${Math.round(shade.l * 1000) / 10}`
-                    const chroma = `C ${shade.c.toFixed(3)}`
-                    const hue = `H ${Math.round(shade.h * 10) / 10}°`
-                    return (
-                      <td className="primitivo-swatch-cell" key={shade.shade}
-                        style={{
-                          '--swatch-fallback': shade.hex,
-                          '--swatch-color': shade.css,
-                          '--swatch-text': swatchTextColor(shade.hex),
-                        } as CSSProperties}>
-                        <div className="primitivo-swatch">
-                          <span>{lightness}</span>
-                          <span>{chroma}</span>
-                          <span>{hue}</span>
-                        </div>
-                      </td>
-                    )
-                  })}
+                  {ramp.generatedScale.map(shade => (
+                    <td className="primitivo-swatch-cell" key={shade.shade} aria-label={`Shade ${shade.shade}`}
+                      style={{
+                        '--swatch-fallback': shade.hex,
+                        '--swatch-color': shade.css,
+                      } as CSSProperties} />
+                  ))}
                 </tr>
               ))}
             </tbody>

@@ -14,12 +14,19 @@ export function orderRampsForDisplay(ramps, colorOrder = []) {
   ];
 }
 
-/** Resolve visible source names after renames; include them in row render data. */
+function sameSwatches(a, b) {
+  return a.length > 0 && a.length === b.length && a.every((shade, index) =>
+    shade.shade === b[index].shade && shade.css === b[index].css && shade.hex === b[index].hex);
+}
+
+/** Resolve source names after renames, including exact matches of independent ramps. */
 export function withBrandSyncNames(ramps) {
   const names = new Map(ramps.map((ramp) => [ramp.id, ramp.name]));
-  return ramps.map((ramp) => ({
-    ...ramp,
-    brandSyncName: ramp.type === "system" && ramp.mode === "auto" && ramp.brandMatch
-      ? names.get(ramp.brandMatch.sourceId) : undefined,
-  }));
+  const brandRamps = ramps.filter((ramp) => ramp.type === "brand" || ramp.type === "brand-derived");
+  return ramps.map((ramp) => {
+    if (!isReorderableRamp(ramp)) return ramp;
+    const brandSyncName = names.get(ramp.brandMatch?.sourceId)
+      ?? brandRamps.find((brand) => sameSwatches(ramp.generatedScale, brand.generatedScale))?.name;
+    return { ...ramp, brandSyncName };
+  });
 }

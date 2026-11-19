@@ -116,8 +116,7 @@ html:has(.primitivo-dock) {
   --scale-name-width: 88px;
 
   display: grid;
-  max-inline-size: 100%;
-  overflow-x: auto;
+  overflow: clip;
   background: var(--blank-color-layer-page);
 }
 
@@ -125,8 +124,6 @@ html:has(.primitivo-dock) {
   content: '';
   grid-area: 1 / 1;
   justify-self: start;
-  position: sticky;
-  inset-inline-start: 0;
   z-index: 1;
   inline-size: calc(var(--scale-name-width) + 2 * var(--blank-spacing-12));
   box-shadow: var(--blank-shadow-elevation-l);
@@ -134,50 +131,25 @@ html:has(.primitivo-dock) {
 }
 
 .primitivo-table {
-  --swatch-width: 72px;
-
   grid-area: 1 / 1;
-  justify-self: start;
-  min-inline-size: 100%;
+  inline-size: 100%;
+  table-layout: fixed;
   border-spacing: 0;
-  font-size: 13px;
-  text-align: start;
-  font-variant-numeric: tabular-nums;
-}
-
-.primitivo-table th {
-  background: var(--blank-color-layer-page);
-}
-
-.primitivo-table th:first-child {
-  position: sticky;
-  inset-inline-start: 0;
-  z-index: 1;
-  inline-size: var(--scale-name-width);
-  min-inline-size: var(--scale-name-width);
-  max-inline-size: var(--scale-name-width);
-  padding-inline: var(--blank-spacing-12);
-  text-align: start;
-}
-
-.primitivo-table thead th {
-  padding-block: 10px;
-}
-
-.primitivo-table tbody {
   font-size: 0.6875rem;
   line-height: var(--blank-typography-body-xs-line-height-compact);
 }
 
-.primitivo-table tbody th {
-  padding-block: var(--blank-spacing-8);
+.primitivo-table th {
+  inline-size: var(--scale-name-width);
+  padding: var(--blank-spacing-8) var(--blank-spacing-12);
+  text-align: start;
   vertical-align: top;
+  background: var(--blank-color-layer-page);
 }
 
 .primitivo-swatch-cell {
-  min-inline-size: var(--swatch-width);
+  block-size: 61px;
   padding: 0;
-  vertical-align: top;
   background-color: var(--swatch-fallback);
 }
 
@@ -224,17 +196,6 @@ html:has(.primitivo-dock) {
   overflow-wrap: anywhere;
   font-weight: var(--blank-typography-body-xs-font-weight);
   color: var(--blank-color-content-secondary);
-}
-
-.primitivo-swatch {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  padding: var(--blank-spacing-8) var(--blank-spacing-12);
-  color: var(--swatch-text);
-  font-weight: var(--blank-typography-body-xs-font-weight);
-  text-align: start;
-  white-space: nowrap;
 }
 
 @supports (color: color(display-p3 1 0 0)) {
