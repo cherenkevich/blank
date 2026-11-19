@@ -2,7 +2,7 @@
   --slider-padding: var(--blank-spacing-12);
   --slider-radius: var(--blank-radius-l);
   --slider-background: var(--blank-color-bg-neutral-secondary);
-  --slider-fill: var(--blank-color-neutral-200);
+  --slider-fill: var(--blank-color-bg-neutral-secondary-dark);
   --slider-marker: var(--blank-color-content-tertiary);
   --slider-focus: var(--blank-color-content-action-primary);
   position: relative;
@@ -29,7 +29,7 @@
 }
 
 [data-theme='dark'] .blank-slider {
-  --slider-fill: color-mix(in srgb, var(--blank-color-bg-neutral-secondary-dark), var(--blank-color-base-white) calc((var(--blank-opacity-10) + var(--blank-opacity-5)) * 100%));
+  --slider-fill: color-mix(in srgb, var(--blank-color-bg-neutral-secondary-dark), var(--blank-color-static-bg-white) calc((var(--blank-opacity-10) + var(--blank-opacity-5)) * 100%));
 }
 
 .blank-slider[data-size='l'] {

@@ -3,7 +3,8 @@
 Toggle is Blank's binary setting control. The
 [Figma component](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=60%3A1478)
 and the [Storybook examples](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-toggle--variants)
-show the two sizes and on, off, and disabled states.
+show the two sizes and on, off, and disabled states. The off track mixes 8% Static Background Black
+into Background Neutral Secondary Dark on hover and press.
 
 | Size | Track | Thumb |
 | --- | --- | --- |

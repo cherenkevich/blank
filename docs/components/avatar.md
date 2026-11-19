@@ -16,6 +16,8 @@ Loading priority follows the
 browser default because the component can appear anywhere on a page.
 
 Photos and initials use the shared superellipse curve at every size.
+For a decorative color preview, pass empty initials and a custom background
+through `style`. Use the decorative variant when the row text names the color.
 
 Set `hasBorder` to draw a 1 px white ring outside the avatar in both themes.
 The ring leaves the image area intact. Initials compensate for trailing

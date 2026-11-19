@@ -21,10 +21,11 @@ export type AvatarProps = {
   tone?: 'auto' | 'default' | 'always-inverted' | PaletteColor
   decorative?: boolean
   hasBorder?: boolean
+  style?: CSSProperties
   status?: AvatarStatus
 }
 
-export function Avatar({ name, src, initials, size = 'xl', tone = 'default', decorative = false, hasBorder = false, status }: AvatarProps) {
+export function Avatar({ name, src, initials, size = 'xl', tone = 'default', decorative = false, hasBorder = false, style, status }: AvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string>()
   const showPhoto = src && src !== failedSrc
   const words = name.trim().split(/\s+/u)
@@ -41,7 +42,7 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
       data-size={size}
       data-initials-tone={initialsTone}
       data-photo={Boolean(showPhoto) || undefined}
-      style={colorStyle}
+      style={colorStyle ? { ...colorStyle, ...style } : style}
       data-bordered={hasBorder || undefined}
       role={decorative || showPhoto ? undefined : 'img'}
       aria-label={decorative || showPhoto ? undefined : name}
@@ -57,7 +58,7 @@ export function Avatar({ name, src, initials, size = 'xl', tone = 'default', dec
           onError={() => setFailedSrc(src)}
         />
       ) : (
-        <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
+        fallback && <span className="blank-avatar__initials" aria-hidden="true">{fallback}</span>
       )}
     </span>
   )

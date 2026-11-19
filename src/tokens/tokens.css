@@ -221,7 +221,7 @@
   --blank-color-bg-active-danger-primary: var(--blank-color-red-700);
   --blank-color-bg-active-danger-secondary: color-mix(in srgb, var(--blank-color-red-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-warning-primary: var(--blank-color-orange-600);
-  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-300) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-orange-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-positive-primary: var(--blank-color-green-700);
   --blank-color-bg-active-positive-secondary: color-mix(in srgb, var(--blank-color-green-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-border-neutral-primary: var(--blank-color-neutral-400);
@@ -244,7 +244,7 @@
   --blank-color-bg-danger-primary: var(--blank-color-red-600);
   --blank-color-bg-danger-secondary: color-mix(in srgb, var(--blank-color-red-600) calc(var(--blank-opacity-5) * 100%), transparent);
   --blank-color-bg-warning-primary: var(--blank-color-orange-500);
-  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-700) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-orange-700) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-positive-primary: var(--blank-color-green-600);
   --blank-color-bg-positive-secondary: color-mix(in srgb, var(--blank-color-green-600) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-static-content-black: var(--blank-color-base-black);
@@ -375,7 +375,7 @@
   --blank-color-bg-active-danger-primary: var(--blank-color-red-700);
   --blank-color-bg-active-danger-secondary: color-mix(in srgb, var(--blank-color-red-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-warning-primary: var(--blank-color-orange-600);
-  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-300) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-orange-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-positive-primary: var(--blank-color-green-700);
   --blank-color-bg-active-positive-secondary: color-mix(in srgb, var(--blank-color-green-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-border-neutral-primary: var(--blank-color-neutral-400);
@@ -398,7 +398,7 @@
   --blank-color-bg-danger-primary: var(--blank-color-red-600);
   --blank-color-bg-danger-secondary: color-mix(in srgb, var(--blank-color-red-600) calc(var(--blank-opacity-5) * 100%), transparent);
   --blank-color-bg-warning-primary: var(--blank-color-orange-500);
-  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-700) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-orange-700) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-positive-primary: var(--blank-color-green-600);
   --blank-color-bg-positive-secondary: color-mix(in srgb, var(--blank-color-green-600) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-static-content-black: var(--blank-color-base-black);
@@ -449,7 +449,7 @@
   --blank-color-bg-active-danger-primary: var(--blank-color-red-700);
   --blank-color-bg-active-danger-secondary: color-mix(in srgb, var(--blank-color-red-400) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-warning-primary: var(--blank-color-orange-600);
-  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-400) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-active-warning-secondary: color-mix(in srgb, var(--blank-color-orange-400) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-positive-primary: var(--blank-color-green-700);
   --blank-color-bg-active-positive-secondary: color-mix(in srgb, var(--blank-color-green-400) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-border-neutral-primary: var(--blank-color-neutral-600);
@@ -472,7 +472,7 @@
   --blank-color-bg-danger-primary: var(--blank-color-red-600);
   --blank-color-bg-danger-secondary: color-mix(in srgb, var(--blank-color-red-400) calc(var(--blank-opacity-5) * 100%), transparent);
   --blank-color-bg-warning-primary: var(--blank-color-orange-500);
-  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-yellow-400) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-bg-warning-secondary: color-mix(in srgb, var(--blank-color-orange-400) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-positive-primary: var(--blank-color-green-600);
   --blank-color-bg-positive-secondary: color-mix(in srgb, var(--blank-color-green-500) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-static-content-black: var(--blank-color-base-black);

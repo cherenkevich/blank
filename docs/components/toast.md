@@ -16,7 +16,7 @@ action stay open by default. Activating the action or the close button dismisses
 the toast.
 
 Sonner places regular toasts at the bottom right and inline toasts at the
-bottom center by default. Primitives sets the viewport's `position` to
+bottom center by default. Primitives and Themes set the viewport's `position` to
 `top-right`, with the top safe area included on mobile. Sonner manages timers and gestures and
 announces new notifications in a polite live region. Use Alt+T to focus and
 expand the stack from the keyboard. A collapsed back card shows its surface

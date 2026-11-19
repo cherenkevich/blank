@@ -1,0 +1,76 @@
+# Themes
+
+Open Themes next to Primitives in Storybook. It groups the color roles
+from the Themes collection. ListItem and SectionHeader span the panel
+with their default internal insets. The Light Theme and
+Dark Theme tabs sit above the actions in the bottom dock. Each mode has
+its own draft. Switching changes the theme and values on the same list.
+The list scroll, open picker, and its horizontal scroll position stay
+in place.
+Each row uses Body S. The final segment of the token path appears on the
+left in Content Primary, and the current primitive appears on the
+right in Content Secondary. If it has reduced opacity, its percentage
+appears before the primitive, separated by a middle dot. The button
+keeps the full path as its accessible name and the current value as its
+description. Long labels truncate on narrow screens to keep rows compact. A solid 16 px Badge dot in the leading slot previews the color directly against
+the row surface. Row separators start at the text column and end at the row’s
+trailing inset. Open rows and the final row of each group have no separator. Open a row to swipe
+through the color primitives. The palette follows the active, published Primitives
+ramps in order: brand, neutral, and color ramps. Base black and white
+follow the ramps as standalone choices. The swatch strip opens with the current
+scale centered and the horizontal scrollbar hidden. It snaps to each
+scale’s center. The track reserves 24 px on each side and divides the
+remaining width by eleven to size square swatches. Shades in each scale touch, with Radius M and superellipse on the
+outer corners. A 12 px gap separates scales. The selected swatch has a
+2 px frame extending 2 px beyond its edges. Pressed swatches use 90% opacity. The slider sits 12 px below the swatches. Adjust opacity from 0% to 100% in 1%
+steps with the Slider under the swatches, inset 24 px on each side. Selecting a swatch leaves the picker open and preserves the role's current
+opacity. Opening a row closes the previous picker. Activating the open row
+closes it. Pointer activation expands it
+in 160 ms and collapses it in 100 ms. Keyboard and reduced-motion toggles
+are immediate. Check that the opacity slider remains visible after opening
+a picker in Safari at a phone-sized viewport. The panel clips to its
+animated bounds with `clip-path` so the swatches and slider can paint
+during the reveal without an overflow container. The open picker stays open
+when switching themes, resetting, or publishing.
+
+Draft values are applied to the Themes page as they change. Any component
+that uses a changed semantic color shows the new value, including row
+text, dividers, and surfaces. The active mode controls the preview.
+Apply opens the publication confirmation. Publish applies the draft to Blank
+and Storybook. Publication feedback uses the same top-right Toast as
+Primitives. Reset reloads the saved revision. Local Storybook saves to
+browser storage. The Figma snapshot defines role names, the available modes,
+and the default aliases.
+
+Warning background roles use Orange in both modes. The Warning button uses
+the primary roles. Secondary background roles keep their 10% opacity.
+
+## Regression checks
+
+- Verify all 71 rows appear once in both modes. Open a row at a narrow
+  viewport. Verify that rows and section headings span the panel with their
+  standard 24 px internal side insets and both tabs fit above the dock buttons.
+  Check that the unbordered preview aligns with the section heading inset. Scroll through the swatches to Base white and select it.
+  Reopen the row and check the Base group is centered. Swipe in both
+  directions and check the track settles on the adjacent scale. Check horizontal overflow stays inside the palette and the dock remains
+  visible while the list scrolls.
+- Scroll halfway down the list and switch themes in both directions. Check
+  the visible token keeps its vertical position and the same picker stays
+  open at its existing horizontal position.
+- Change a separator or text role and check that the components on the
+  page update before publishing. Switch modes to check the other mode,
+  then switch back and Reset to restore the published colors.
+- Change a translucent Background role with the opacity slider. Check
+  that the row preview updates as the slider moves and that the value
+  survives a color change. Check Arrow keys, Home and End, and Escape
+  from precise entry. Select a swatch and verify the picker stays open.
+  Open another row and verify the previous picker closes. Activate the
+  open row again and confirm both are closed.
+- Set Static colors → `static/content/inverted-primary` to Base white.
+  Switch to the other mode and verify its value is unchanged. Check that
+  Apply becomes enabled, Cancel keeps the draft, and Reset restores the
+  published value. Verify the Danger button uses the saved Light or Dark
+  value after publication. Primary and Warning buttons share this role.
+- Reload the editor and a separate component story after publishing.
+  Verify the saved value persists. Try saving a stale revision after
+  publishing from another tab and verify the draft survives the conflict.

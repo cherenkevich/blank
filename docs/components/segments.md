@@ -35,6 +35,9 @@ The selected tab is the entry point for keyboard navigation. Left and right
 arrows move focus and wrap around, skipping disabled tabs. Home and End move
 to the first and last enabled tab. Enter and Space open the focused tab.
 Panels stay mounted so their contents keep their state when switching tabs.
+Use `sharedPanel` when the same content remains visible across selections.
+The single panel keeps its DOM state and takes its accessible name from
+the active tab.
 
 The 2 px track inset also sets the gap between tabs. Tab padding on each
 side is 12 px in XS, 16 px in S, and 24 px in M and L, with room to shrink

@@ -6,7 +6,7 @@
   --toggle-travel: calc(var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding));
   --toggle-track-off: var(--blank-color-bg-neutral-secondary-dark);
   --toggle-track-on: var(--blank-color-bg-positive-primary);
-  --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-base-black) 8%);
+  --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-static-bg-black) 8%);
   --toggle-track-on-hover: var(--blank-color-bg-active-positive-primary);
   --toggle-easing: cubic-bezier(0.23, 1, 0.32, 1);
 

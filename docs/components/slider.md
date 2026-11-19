@@ -4,8 +4,8 @@ Slider adapts the full-surface interaction in the supplied Interface Craft lesso
 to Blank. It uses Input's 40/48/56 px S/M/L heights, 16 px text insets, Radius M/L,
 corner smoothing, Body M Regular, and existing semantic colors. Numeric values
 use Inter with tabular digits; no new design tokens, fonts, or palettes are added.
-The neutral fill uses the existing Neutral 200 token in Light. Dark keeps its
-semantic background mixed with 15% base white, using existing opacity tokens,
+The neutral fill uses Background Neutral Secondary Dark in both themes.
+Dark mixes in 15% Static Background White using existing opacity tokens
 to retain readable text. Invalid ticks and the handle use Content Danger Secondary.
 At rest the fill uses 40% opacity and text stays at 80%. Press, drag, precise
 editing, and keyboard focus restore the fill's full intensity. Text, track,

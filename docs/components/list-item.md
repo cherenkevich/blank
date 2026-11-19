@@ -4,11 +4,15 @@
 
 Pass primary text and optionally secondary text. Set `secondaryFirst` to
 render secondary text above primary text. The optional `end` column takes
-the same text fields and aligns to the inline end. Pass `indicator` with
+the same text fields and aligns to the inline end. Pass only
+`end.secondary` for a value in Body S without a primary line. Pass `indicator` with
 [Badge marker props](badge.md#counts-compact-labels-and-dots) to place it 6 px after the primary text
 in either column. Counts and compact labels in this position use size S (18 px).
 Pass a decorative `primaryIcon` to place it 6 px before the primary text.
 The Icon size follows the primary line height in either layout.
+Use `primaryPath` for slash-delimited names. The prefix through the last
+slash uses Content Tertiary. The final segment uses Content Primary.
+The row action keeps the full path as its accessible name.
 Pass a decorative `secondaryIcon` to place it before secondary text in
 either column. It measures 16 × 16 px and inherits the text color.
 

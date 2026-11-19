@@ -35,6 +35,7 @@ export const Default: StoryObj<typeof meta> = {
       <main className="blank-welcome">
         <nav aria-label="Tools">
           <a href={storyHref('blank-primitives--default')} target="_top">Primitives</a>
+          <a href={storyHref('blank-themes--default')} target="_top">Themes</a>
         </nav>
         <h1>Components</h1>
         <ul>

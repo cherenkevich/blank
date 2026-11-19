@@ -230,3 +230,15 @@ header in the document flow preserves the scroll position as the compact
 header appears or leaves.
 Storybook uses this wrapper in the shared component demo header so all
 component pages demonstrate the same scroll behavior.
+
+## Publish semantic color assignments from Storybook
+
+Themes lists the architecture-defined color roles from the Figma
+snapshot. A published revision stores only changed assignments by mode.
+Each assignment references a primitive so later changes to that primitive
+flow through to components. Opacity is retained when switching primitives.
+The published Themes and Primitives revisions have separate files and
+share a publication lock. The frontend and Storybook load both revisions.
+The Themes editor applies the active draft to its own page through the same
+semantic CSS properties so components preview the changes before publication.
+See the [Themes checks](components/themes.md).

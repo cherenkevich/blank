@@ -14,9 +14,8 @@ function reply(int $status, mixed $value): never
     exit;
 }
 
-function loadPalette(): ?object
+function loadState(string $file): ?object
 {
-    $file = STATE_DIR . '/palette.json';
     return is_file($file) ? json_decode(file_get_contents($file), false, 32, JSON_THROW_ON_ERROR) : null;
 }
 
@@ -32,8 +31,46 @@ function validPalette(mixed $palette): bool
     return true;
 }
 
+function validThemeColors(mixed $colors, ?object $palette, ?object $previous): bool
+{
+    if (!is_object($colors)) return false;
+    $snapshot = json_decode(file_get_contents(__DIR__ . '/figma.variables.json'), false, 32, JSON_THROW_ON_ERROR);
+    $primitives = array_fill_keys(array_keys(get_object_vars($palette->palette ?? new stdClass())), true);
+    $tokens = [];
+    $modes = [];
+    foreach ($snapshot->collections as $collection) {
+        if ($collection->name === 'Primitives') {
+            foreach ($collection->variables as $variable) {
+                if ($variable->type === 'COLOR') $primitives[$variable->name] = true;
+            }
+        }
+        if ($collection->name === 'Themes') {
+            $modes = array_column($collection->modes, 'modeId');
+            foreach ($collection->variables as $variable) {
+                if ($variable->type === 'COLOR') $tokens[$variable->name] = true;
+            }
+        }
+    }
+    foreach ($colors as $mode => $entries) {
+        if (!in_array($mode, $modes, true) || !is_object($entries)) return false;
+        foreach ($entries as $token => $color) {
+            if (!isset($tokens[$token]) || !is_object($color)
+                || count(get_object_vars($color)) !== 2 || !property_exists($color, 'opacity')
+                || !is_string($color->primitive ?? null)) return false;
+            if (!isset($primitives[$color->primitive])
+                && $color->primitive !== ($previous->{$mode}->{$token}->primitive ?? null)) return false;
+            $opacity = $color->opacity;
+            if ($opacity !== null && (!is_int($opacity) || $opacity < 0 || $opacity > 100)) return false;
+        }
+    }
+    return true;
+}
+
 try {
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') reply(200, loadPalette());
+    $isThemes = ($_GET['collection'] ?? '') === 'themes';
+    $paletteFile = STATE_DIR . '/palette.json';
+    $file = $isThemes ? STATE_DIR . '/themes.json' : $paletteFile;
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') reply(200, loadState($file));
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
         reply(405, ['error' => 'Method not allowed.']);
@@ -43,38 +80,47 @@ try {
         reply(403, ['error' => 'Publish from Blank Storybook.']);
     }
     $body = file_get_contents('php://input', false, null, 0, MAX_BODY + 1);
-    if (strlen($body) > MAX_BODY) reply(413, ['error' => 'The palette is too large.']);
+    if (strlen($body) > MAX_BODY) reply(413, ['error' => 'The request is too large.']);
     try {
         $request = json_decode($body, false, 32, JSON_THROW_ON_ERROR);
     } catch (JsonException) {
-        reply(400, ['error' => 'Invalid palette request.']);
+        reply(400, ['error' => 'Invalid request.']);
     }
-    $recipe = $request->recipe ?? null;
-    $palette = $request->palette ?? null;
-    if (!is_object($recipe) || ($recipe->version ?? null) !== 1
-        || !is_string($recipe->brand ?? null) || !preg_match('/^#[a-f0-9]{6}$/iD', $recipe->brand)
-        || !validPalette($palette)) reply(400, ['error' => 'Invalid recipe or color primitives.']);
-
     $lock = fopen(STATE_DIR . '/publish.lock', 'c');
-    if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire palette lock.');
-    $current = loadPalette();
+    if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire publication lock.');
+    $current = loadState($file);
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
-        reply(409, ['error' => 'The shared palette changed on another device. Reopen Primitives before publishing.']);
+        reply(409, ['error' => $isThemes
+            ? 'Themes changed on another device. Reset to load the latest version.'
+            : 'The shared palette changed on another device. Reopen Primitives before publishing.']);
     }
 
-    $next = ['revision' => bin2hex(random_bytes(16)), 'recipe' => $recipe, 'palette' => $palette];
-    $pending = tempnam(STATE_DIR, 'palette-');
-    if ($pending === false) throw new RuntimeException('Cannot create palette file.');
+    if ($isThemes) {
+        $colors = $request->colors ?? null;
+        if (!validThemeColors($colors, loadState($paletteFile), $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
+        $payload = ['colors' => $colors];
+    } else {
+        $recipe = $request->recipe ?? null;
+        $palette = $request->palette ?? null;
+        if (!is_object($recipe) || ($recipe->version ?? null) !== 1
+            || !is_string($recipe->brand ?? null) || !preg_match('/^#[a-f0-9]{6}$/iD', $recipe->brand)
+            || !validPalette($palette)) reply(400, ['error' => 'Invalid recipe or color primitives.']);
+        $payload = ['recipe' => $recipe, 'palette' => $palette];
+    }
+
+    $next = ['revision' => bin2hex(random_bytes(16))] + $payload;
+    $pending = tempnam(STATE_DIR, 'publish-');
+    if ($pending === false) throw new RuntimeException('Cannot create publication file.');
     try {
         if (file_put_contents($pending, json_encode($next, JSON_THROW_ON_ERROR)) === false
-            || !rename($pending, STATE_DIR . '/palette.json')) {
-            throw new RuntimeException('Cannot save palette file.');
+            || !rename($pending, $file)) {
+            throw new RuntimeException('Cannot save publication file.');
         }
     } finally {
         if (is_file($pending)) unlink($pending);
     }
     reply(200, $next);
 } catch (Throwable $error) {
-    error_log('Blank Primitives: ' . $error->getMessage());
-    reply(500, ['error' => 'Could not access the shared palette.']);
+    error_log('Blank color tokens: ' . $error->getMessage());
+    reply(500, ['error' => 'Could not access saved color tokens.']);
 }

@@ -10,14 +10,17 @@ import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
 import { loadAppliedColorPrimitives } from '../src/tokens/applied-color-primitives'
 
+import { loadAppliedColorThemes } from '../src/tokens/applied-color-themes'
+
 loadAppliedColorPrimitives()
+loadAppliedColorThemes()
 
 const preview: Preview = {
   globalTypes: {
     blankTheme: { description: 'Blank preview color theme' },
   },
   parameters: {
-    options: { storySort: { order: ['Blank', ['Welcome', 'Primitives', 'Components']] } },
+    options: { storySort: { order: ['Blank', ['Welcome', 'Primitives', 'Themes', 'Components']] } },
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [

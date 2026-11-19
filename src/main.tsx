@@ -9,7 +9,10 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import { loadAppliedColorPrimitives } from './tokens/applied-color-primitives'
 
+import { loadAppliedColorThemes } from './tokens/applied-color-themes'
+
 loadAppliedColorPrimitives()
+loadAppliedColorThemes()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

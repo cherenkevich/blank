@@ -10,7 +10,7 @@ export type Segment = {
   value: string
   label: string
   subline?: string
-  panel: ReactNode
+  panel?: ReactNode
   indicator?: EmbeddedBadgeMarkerProps
   disabled?: boolean
 }
@@ -26,6 +26,7 @@ export type SegmentsProps = {
   size?: 'xs' | 's' | 'm' | 'l'
   value?: string
   defaultValue?: string
+  sharedPanel?: ReactNode
   onValueChange?: (value: string) => void
 } & (
   | { iconOnly?: false; layout?: 'hug' | 'fill'; items: readonly Segment[] }
@@ -87,7 +88,7 @@ function placeHighlight(plate: HTMLSpanElement, tab: HTMLButtonElement, animate:
 }
 
 export function Segments({
-  label, items, size = 'm', iconOnly = false, layout: requestedLayout = 'hug', value, defaultValue, onValueChange,
+  label, items, size = 'm', iconOnly = false, layout: requestedLayout = 'hug', value, defaultValue, sharedPanel, onValueChange,
 }: SegmentsProps) {
   const id = useId()
   const layout = iconOnly ? 'hug' : requestedLayout
@@ -104,6 +105,7 @@ export function Segments({
   const drag = useRef<Drag | null>(null)
   const suppressClick = useRef(false)
   const selectedValue = selected?.value
+  const hasSharedPanel = sharedPanel !== undefined
 
   useLayoutEffect(() => {
     const group = track.current
@@ -280,7 +282,7 @@ export function Segments({
               type="button"
               role="tab"
               id={`${id}-tab-${index}`}
-              aria-controls={`${id}-panel-${index}`}
+              aria-controls={hasSharedPanel ? `${id}-panel` : `${id}-panel-${index}`}
               aria-selected={item === selected}
               aria-label={iconOnly ? item.label : undefined}
               tabIndex={item === selected ? 0 : -1}
@@ -299,7 +301,13 @@ export function Segments({
           )
         })}
       </div>
-      {items.map((item, index) => (
+      {hasSharedPanel ? (
+        <div role="tabpanel" id={`${id}-panel`}
+          aria-labelledby={selected ? `${id}-tab-${items.findIndex(item => item === selected)}` : undefined}
+          tabIndex={sharedPanel == null ? undefined : 0} hidden={!selected}>
+          {sharedPanel}
+        </div>
+      ) : items.map((item, index) => (
         <div
           key={item.value}
           role="tabpanel"

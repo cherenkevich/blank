@@ -73,7 +73,8 @@ Primary, Neutral Primary, and Positive tones.
 Marker sizes differ from those of the full label badge. M is 20 px, S
 is 18 px for text and 16 px for a dot, XS Large is 12 px, and XS is 6 px.
 At XS and XS Large, text reduces to a solid dot and stays available to
-assistive technology. At S and M, a dot has a contrasting center. An
+assistive technology. At S and M, a dot has a contrasting center. Use a decorative XS Large dot
+with a custom background via `style` to preview a color named in nearby text. An
 Always Inverted label renders its nested dot in static white.
 
 Pass `marker={{ kind: 'count', value: 3 }}` or

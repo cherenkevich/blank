@@ -10,12 +10,15 @@ import './ListItem.css'
 
 type TextColumn = {
   primary: string
+  primaryPath?: boolean
   primaryIcon?: ReactNode
   indicator?: BadgeMarkerProps
   secondary?: string
   secondaryIcon?: ReactNode
   secondaryFirst?: boolean
 }
+
+type EndColumn = Omit<TextColumn, 'primary'> & { primary?: string }
 
 type RowAction =
   | { href: string; onClick?: never; controlId?: never }
@@ -27,7 +30,7 @@ type BodySlots =
   | { topSlot?: never; bottomSlot?: ReactNode; bottomSlotIcon?: ReactNode }
 
 export type ListItemProps = TextColumn & BodySlots & {
-  end?: TextColumn
+  end?: EndColumn
   edgeToEdge?: boolean
   lead?: ReactNode
   secondLead?: ReactNode
@@ -50,14 +53,19 @@ function SupportingText({ children, icon }: { children: ReactNode; icon?: ReactN
   )
 }
 
-function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, topSlot, bottomSlot, bottomSlotIcon, id, end }: TextColumn & BodySlots & {
+function Column({ primary, primaryPath, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, topSlot, bottomSlot, bottomSlotIcon, id, end }: EndColumn & BodySlots & {
   id?: string
   end?: boolean
 }) {
-  const title = (
+  const lastSlash = primaryPath ? primary?.lastIndexOf('/') ?? -1 : -1
+  const prefixEnd = primary && lastSlash < primary.length - 1 ? lastSlash + 1 : 0
+  const title = primary !== undefined && (
     <span className="blank-list-item__primary">
       {primaryIcon && <span className="blank-list-item__primary-icon">{primaryIcon}</span>}
-      <span id={id} className="blank-list-item__primary-text">{primary}</span>
+      <span id={id} className="blank-list-item__primary-text">
+        {prefixEnd > 0 && <span className="blank-list-item__primary-prefix">{primary.slice(0, prefixEnd)}</span>}
+        {primary.slice(prefixEnd)}
+      </span>
       {indicator && <Badge {...indicator} size={indicator.kind !== 'dot' ? 's' : indicator.size} />}
     </span>
   )
@@ -86,7 +94,7 @@ function Column({ primary, primaryIcon, indicator, secondary, secondaryIcon, sec
 }
 
 export function ListItem({
-  primary, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, end, edgeToEdge = false,
+  primary, primaryPath, primaryIcon, indicator, secondary, secondaryIcon, secondaryFirst, end, edgeToEdge = false,
   lead, secondLead, trail, layout = 'compact', action, className, render, renderAction,
   hasChevron = action?.href !== undefined || action?.onClick !== undefined,
   separator = false,
@@ -113,6 +121,7 @@ export function ListItem({
         <Column
           id={titleId}
           primary={primary}
+          primaryPath={primaryPath}
           primaryIcon={primaryIcon}
           indicator={indicator}
           secondary={secondary}

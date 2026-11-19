@@ -18,6 +18,9 @@ on the web.
 - Use semantic color roles in components, such as
   `--blank-color-content-primary`. Themes change the role's value. The default
   is Light, and `data-theme="dark"` selects Dark.
+- Edit semantic color assignments by mode in Storybook Themes. Store a
+  primitive reference and preserve the role's opacity when choosing a new
+  color. Keep the role names and modes in the token architecture.
 - Use the shared opacity tokens for component states.
 - Use the shared styles in `src/tokens/shadows.css` for elevation.
   For Figma-derived tokens, halve each vertical offset, rounding down to whole pixels,
@@ -323,6 +326,7 @@ on the web.
 ## Implementation notes
 
 - [Primitives](docs/components/primitives.md)
+- [Themes](docs/components/themes.md)
 - [Toggle](docs/components/toggle.md)
 - [Radio](docs/components/radio.md)
 - [Checkbox](docs/components/checkbox.md)

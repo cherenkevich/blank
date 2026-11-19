@@ -1,5 +1,6 @@
 import type { ColorDefinition, Ramp, Recipe } from '../palette'
 
+export const BUILT_IN_RAMPS: readonly { id: string; name: string; type: 'brand' | 'system'; anchorColor: string | null }[]
 export const SHADE_STEPS: readonly number[]
 export function generatePalette(options: Pick<Recipe, 'brand' | 'neutralTint' | 'harmony' | 'colorRamps' | 'deletedRampIds'> & {
   gamut: 'p3' | 'srgb'

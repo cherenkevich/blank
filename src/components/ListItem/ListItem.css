@@ -88,6 +88,10 @@
   min-inline-size: 0;
 }
 
+.blank-list-item__primary-prefix {
+  color: var(--blank-color-content-tertiary);
+}
+
 .blank-list-item__primary-icon {
   --blank-icon-size: var(--list-item-primary-height);
   display: inline-flex;

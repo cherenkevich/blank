@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import './BadgeMarker.css'
 
 export type BadgeMarkerProps = {
@@ -5,6 +6,7 @@ export type BadgeMarkerProps = {
   tone?: 'attention' | 'action-primary' | 'neutral-primary' | 'positive'
   hasBorder?: boolean
   label?: string
+  style?: CSSProperties
 } & (
   | { kind: 'count'; value: string | number }
   | { kind: 'compact-label'; value: string }
@@ -13,7 +15,7 @@ export type BadgeMarkerProps = {
 
 export type EmbeddedBadgeMarkerProps = BadgeMarkerProps & { size?: 'xs' | 'xs-large' }
 
-export function BadgeMarker({ kind, value, size: visualSize = 'm', tone = 'attention', hasBorder = false, label }: BadgeMarkerProps) {
+export function BadgeMarker({ kind, value, size: visualSize = 'm', tone = 'attention', hasBorder = false, label, style }: BadgeMarkerProps) {
   const isText = kind !== 'dot'
   const isCompact = visualSize === 'xs' || visualSize === 'xs-large'
   const accessibleLabel = label ?? (isCompact && isText ? String(value) : undefined)
@@ -25,6 +27,7 @@ export function BadgeMarker({ kind, value, size: visualSize = 'm', tone = 'atten
       data-tone={tone}
       data-kind={isText ? 'text' : 'dot'}
       data-bordered={hasBorder || undefined}
+      style={style}
       role={accessibleLabel ? 'img' : undefined}
       aria-label={accessibleLabel}
       aria-hidden={!accessibleLabel && !isText ? true : undefined}
