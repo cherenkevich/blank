@@ -2,6 +2,7 @@ import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
 import { dragCompression } from '../drag-compression'
 import { useHorizontalDrag } from '../use-horizontal-drag'
+import '../touch-target.css'
 import './Slider.css'
 
 export type SliderProps = Omit<ComponentPropsWithoutRef<'input'>,
@@ -78,27 +79,31 @@ export function Slider({
   // value and accessibility source; callbacks expose the same rounded value.
   const paint = useCallback((number: number) => {
     visual.current = number
+    const track = root.current
+    const thumb = handle.current
+    if (!track || !thumb) return
+
+    // Read geometry before changing clip, transform, or visibility for this frame.
+    const { left } = track.getBoundingClientRect()
+    const width = track.clientWidth
+    const rtl = getComputedStyle(track).direction === 'rtl'
+    const textBounds = [labelNode.current?.getBoundingClientRect(), valueNode.current?.getBoundingClientRect()]
+    const overlapsText = (x: number) => textBounds.some(rect => rect && x >= rect.left - 8 && x <= rect.right + 8)
+
     const ratio = max > min ? Math.min(1, Math.max(0, (number - min) / (max - min))) : 0
-    const rtl = root.current && getComputedStyle(root.current).direction === 'rtl'
     if (fill.current) fill.current.style.clipPath = rtl
       ? `inset(0 0 0 ${(1 - ratio) * 100}% round var(--slider-radius))`
       : `inset(0 ${(1 - ratio) * 100}% 0 0 round var(--slider-radius))`
-    if (!root.current || !handle.current) return
-    const width = root.current.clientWidth
     const inset = 8
     const logical = Math.min(Math.max(inset, ratio * width - inset), Math.max(inset, width - inset))
     const x = rtl ? width - logical : logical
-    handle.current.style.transform = `translateX(${x}px)`
-    const labelBounds = labelNode.current?.getBoundingClientRect()
-    const valueBounds = valueNode.current?.getBoundingClientRect()
-    const clientX = root.current.getBoundingClientRect().left + x
-    const collision = [labelBounds, valueBounds].some(rect => rect && clientX >= rect.left - 8 && clientX <= rect.right + 8)
-    handle.current.toggleAttribute('data-over-text', collision)
-    const left = root.current.getBoundingClientRect().left
+    thumb.style.transform = `translateX(${x}px)`
+    thumb.toggleAttribute('data-over-text', overlapsText(left + x))
     tickNodes.current?.childNodes.forEach((node, index) => {
+      const tick = node as HTMLElement
       const tickX = left + width * (rtl ? 1 - (index + 1) / 10 : (index + 1) / 10)
-      const underText = [labelBounds, valueBounds].some(rect => rect && tickX >= rect.left - 8 && tickX <= rect.right + 8)
-      ;(node as HTMLElement).style.visibility = underText ? 'hidden' : ''
+      const visibility = overlapsText(tickX) ? 'hidden' : ''
+      if (tick.style.visibility !== visibility) tick.style.visibility = visibility
     })
   }, [min, max])
 
@@ -282,7 +287,7 @@ export function Slider({
   }
 
   return (
-    <div className={['blank-slider', className].filter(Boolean).join(' ')} ref={root}
+    <div className={['blank-slider', size === 's' && 'blank-touch-target', className].filter(Boolean).join(' ')} ref={root}
       data-size={size} data-disabled={unavailable || undefined} data-invalid={ariaInvalid && ariaInvalid !== 'false' || undefined}
       data-editing={editing || undefined} dir={inputProps.dir}
       onKeyDownCapture={event => { delete event.currentTarget.dataset.pointerFocus }}

@@ -13,7 +13,8 @@ and marks do not change opacity on press. The fill returns to rest over
 160 ms (100 ms on press).
 Invalid sliders mix Content Danger Primary at 20% and keep that fill at full
 opacity even at rest, clearly separating it from the unfilled error background.
-On coarse pointers, S grows to a 48 px touch target.
+On coarse pointers, the shared touch-target class extends S to a 48 px hit
+area around its 40 px surface.
 
 The entire surface is a drag target. A pointer click snaps to the nearest tenth
 of the configured range, then to the valid step; `snapOnClick={false}` disables
@@ -45,7 +46,8 @@ range, and rounds it to the step. Escape restores the previous value. Empty or
 non-numeric drafts leave the value unchanged. Decimal commas are accepted.
 
 The fill and clamped, inset handle use direct DOM writes during pointer tracking,
-not React state updates per move. Clicks animate the fill with a unit-mass spring
+not React state updates per move. Each update reads the track and text geometry
+before changing the fill, handle, and tick visibility. Clicks animate the fill with a unit-mass spring
 (stiffness 100, critical damping 20) at 2× playback speed, removing overshoot;
 a new gesture cancels it. Keyboard and
 precise-entry changes are immediate. The handle and subtle decile ticks appear

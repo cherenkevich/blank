@@ -161,6 +161,12 @@ try {
   // A drag owns single-finger movement, including large vertical drift.
   await resize(375)
   await page('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
+  assert.ok(await run("matchMedia('(pointer: coarse)').matches"), 'Coarse pointer emulation is active')
+  const smallTrack = "document.querySelector('.blank-slider[data-size=s]')"
+  assert.equal(await run(smallTrack + ".querySelector('.blank-slider__surface').getBoundingClientRect().height"), 40,
+    'S keeps its 40 px visible surface with touch input')
+  assert.equal(await run(`getComputedStyle(${smallTrack}, '::after').height`), '48px',
+    'S keeps a 48 px hit area with touch input')
   r=await rect()
   const touch=(type,x,y)=>page('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]})
   await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)

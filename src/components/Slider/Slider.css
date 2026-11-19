@@ -288,12 +288,6 @@
   }
 }
 
-@media (pointer: coarse) {
-  .blank-slider[data-size='s'] .blank-slider__content {
-    min-block-size: var(--blank-spacing-32);
-  }
-}
-
 @media (forced-colors: active) {
   .blank-slider__surface { outline: 1px solid CanvasText; }
   .blank-slider__fill { background: Highlight; forced-color-adjust: none; opacity: var(--blank-opacity-30); }
