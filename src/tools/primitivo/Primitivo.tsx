@@ -453,7 +453,7 @@ export function Primitivo() {
                 {hasChanges && <Button label="Reset" size="s" variant="secondary" fullWidth
                   loading={pendingPublication === 'reset'} disabled={applying}
                   onClick={() => void resetPalette()} />}
-                <Button id="primitivo-apply" className="primitivo-apply" label="Apply" size="s" fullWidth
+                <Button id="primitivo-apply" label="Apply" size="s" fullWidth
                   disabled={revision === undefined || applying || !hasChanges}
                   onClick={event => swapDock(() => setPublishing(true), event.detail > 0)} />
               </div>

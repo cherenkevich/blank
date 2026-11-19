@@ -145,11 +145,6 @@ body:has(.primitivo) {
   min-inline-size: 0;
 }
 
-.primitivo-apply:enabled {
-  --button-background: var(--blank-color-bg-positive-primary);
-  --button-active: var(--blank-color-bg-active-positive-primary);
-}
-
 .primitivo-status {
   margin: 0;
   color: var(--blank-color-content-secondary);

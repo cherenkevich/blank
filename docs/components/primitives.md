@@ -31,7 +31,7 @@ immediately, while Save commits the form fields.
   to account for the taller dock.
 
 - With a clean draft, check that Apply is disabled. Save a change and
-  check that Reset and green Apply appear side by side. Reset restores
+  check that Reset and Primary Apply appear side by side. Reset restores
   the latest published recipe. Apply opens Cancel and Publish. Cancel
   keeps the draft and Publish saves it to the server.
 - Open and leave both confirmations by pointer. The dock transition
