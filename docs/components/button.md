@@ -13,8 +13,9 @@ Icon buttons use the shared superellipse curve, including when loading.
 Both button forms share Primary, Secondary, Tertiary, Floating, Warning,
 and Danger, with the same colors and interaction states. Floating uses
 the shared elevation tokens and a light surface in both themes.
-Warning uses Yellow 500 at rest and Yellow 600 on hover and press in both
-themes through the primary warning background roles, with dark static ink.
+Warning uses Orange 500 at rest and Orange 600 on hover and press in both
+themes through the primary warning background roles. Text and icons use
+the shared Static Content Inverted Primary token, also used by Danger.
 
 Loading shows a centered Spinner that inherits the button's text color.
 A loading text button has equal width and height by default. Set `fullWidth` on it to
