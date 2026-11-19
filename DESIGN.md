@@ -189,6 +189,11 @@ on the web.
   Use a background-bearing Button for toolbar controls. Place end actions
   only when there is a start action. Keep the static Badge inline at the end
   of the title and use Badge XL alongside Heading L.
+- Use compact PageHeader for a single row with centered Body M Compact
+  Emphasis and optional Body S Compact in secondary color. Truncate each
+  line independently. Use plain icon actions with 48 px targets. Use a
+  GhostButton at the end when both its label and the title fit at the
+  narrowest supported width, including in translation.
 - Use SectionHeader to introduce a section of content. In lists, align its
   text and divider to the baseline list inset. Omit the divider when the
   content beneath already forms a distinct group. Place optional static accessories 8 px

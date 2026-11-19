@@ -72,3 +72,83 @@
   letter-spacing: var(--blank-typography-body-m-letter-spacing);
   overflow-wrap: anywhere;
 }
+
+.blank-page-header--compact {
+  --page-header-font-family: var(--blank-typography-body-m-font-family);
+  --page-header-font-size: var(--blank-typography-body-m-font-size);
+  --page-header-line-height: var(--blank-typography-body-m-line-height-compact);
+  --page-header-letter-spacing: var(--blank-typography-body-m-letter-spacing);
+  --page-header-font-weight: var(--blank-typography-body-m-font-weight-emphasis);
+  --page-header-side-space: 0px;
+
+  display: grid;
+  grid-template-columns: 1fr fit-content(calc(100% - 2 * var(--page-header-side-space))) 1fr;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--blank-spacing-56);
+  padding-block: var(--blank-spacing-4);
+  padding-inline: var(--blank-spacing-8);
+}
+
+.blank-page-header--compact:has(> .blank-page-header__compact-start) {
+  --page-header-side-space: var(--blank-spacing-48);
+}
+
+.blank-page-header--compact:has(> .blank-page-header__compact-end) {
+  --page-header-side-space: var(--blank-spacing-96);
+}
+
+.blank-page-header__compact-start,
+.blank-page-header__compact-end {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.blank-page-header__compact-start {
+  grid-column: 1;
+}
+
+.blank-page-header__compact-end {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+.blank-page-header--compact :is(.blank-icon-action, .blank-ghost-button) {
+  min-inline-size: var(--blank-spacing-48);
+  min-block-size: var(--blank-spacing-48);
+}
+
+.blank-page-header__compact-start .blank-ghost-button {
+  justify-content: center;
+}
+
+.blank-page-header__compact-end .blank-ghost-button {
+  box-sizing: border-box;
+  justify-content: flex-end;
+  padding-inline-end: var(--blank-spacing-16);
+}
+
+.blank-page-header--compact .blank-icon-action:enabled {
+  color: var(--blank-color-content-primary);
+}
+
+.blank-page-header__compact-text {
+  grid-column: 2;
+  min-inline-size: 0;
+  padding-inline: var(--blank-spacing-4);
+  text-align: center;
+}
+
+.blank-page-header__compact-text > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blank-page-header__compact-text > .blank-page-header__description {
+  margin: 0;
+  font: var(--blank-typography-body-s-font-weight) var(--blank-typography-body-s-font-size) /
+    var(--blank-typography-body-s-line-height-compact) var(--blank-typography-body-s-font-family), system-ui, sans-serif;
+  letter-spacing: var(--blank-typography-body-s-letter-spacing);
+}

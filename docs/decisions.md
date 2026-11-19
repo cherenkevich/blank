@@ -214,3 +214,10 @@ to make the edge easier to see.
 Use spaces between words in Storybook labels so compound names are easy
 to scan in the catalog. React uses PascalCase. Keep published story IDs
 stable so existing links and bookmarks still open the same examples.
+
+## Keep compact PageHeader positioning at the screen level
+
+The `compact` prop selects the one-row layout. Screens own fixed positioning
+because placement depends on the surrounding page and scroll container.
+The [PageHeader notes](components/page-header.md) describe the action slots
+and text budget.

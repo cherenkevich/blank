@@ -33,7 +33,10 @@ const preview: Preview = {
           {componentName ? (
             <>
               <ComponentPageHeader name={componentName} dark={dark} onThemeChange={onThemeChange} />
-              <main data-component-demo={parameters.componentDemoPadding ?? 'default'}>
+              <main
+                data-component-demo={parameters.componentDemoPadding ?? 'default'}
+                data-component-demo-full-width={parameters.componentDemoFullWidth || undefined}
+              >
                 <Story />
               </main>
             </>

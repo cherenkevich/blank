@@ -42,6 +42,10 @@ body.sb-show-main > #storybook-root:has(> [data-component-demo]) {
   padding-inline: var(--blank-spacing-24);
 }
 
+[data-component-demo-full-width] {
+  max-inline-size: none;
+}
+
 .blank-tabs-demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

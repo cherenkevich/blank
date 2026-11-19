@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../Button/Button'
+import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import { MenuItem, MenuPopup, MenuRoot, MenuTrigger } from '../Menu/Menu'
+import { Separator } from '../Separator/Separator'
 import { PageHeader } from './PageHeader'
 
 const meta = {
   title: 'Blank/Components/Page Header',
   id: 'blank-components-page-header',
   component: PageHeader,
-  parameters: { layout: 'padded', componentDemoPadding: 'none', controls: { disable: true } },
+  parameters: { layout: 'padded', componentDemoPadding: 'none', componentDemoFullWidth: true, controls: { disable: true } },
 } satisfies Meta<typeof PageHeader>
 
 export default meta
@@ -103,24 +105,66 @@ function ActivityHeader() {
   )
 }
 
+function CompactHeaders() {
+  const [message, setMessage] = useState('')
+
+  return (
+    <section aria-label="Compact page headers">
+      <PageHeader compact as="h2" title="Settings" />
+      <Separator variant="no-bleed" />
+      <PageHeader
+        compact as="h2" title="Release activity" description="November 2026"
+        toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to project" onClick={() => setMessage('Back to project')} />}
+      />
+      <Separator variant="no-bleed" />
+      <PageHeader
+        compact as="h2" title="Profile"
+        toolbarEnd={<GhostButton label="Edit" hasChevron={false} onClick={() => setMessage('Edit profile')} />}
+      />
+      <Separator variant="no-bleed" />
+      <PageHeader
+        compact as="h2" title="Edit profile" description="Personal details"
+        toolbarStart={<Icon name="cross-medium" variant="stroke" aria-label="Close editor" onClick={() => setMessage('Editor closed')} />}
+        toolbarEnd={<GhostButton label="Done" hasChevron={false} onClick={() => setMessage('Profile saved')} />}
+      />
+      <Separator variant="no-bleed" />
+      <PageHeader
+        compact as="h2" title="Design references for the next release"
+        description="Shared with the Product Design team"
+        toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to collections" onClick={() => setMessage('Back to collections')} />}
+        toolbarEnd={
+          <>
+            <Icon name="bookmark" variant="stroke" aria-label="Save collection" onClick={() => setMessage('Collection saved')} />
+            <Icon name="share-os" variant="stroke" aria-label="Share collection" onClick={() => setMessage('Share collection')} />
+          </>
+        }
+      />
+      <p role="status" style={{ margin: 0 }}>{message}</p>
+    </section>
+  )
+}
+
 export const Variants: StoryObj<typeof meta> = {
   name: 'Page Header',
   args: { title: 'Design references for the next release' },
   render: ({ title }) => (
-    <div>
-      <CollectionHeader title={title} />
-      <PageHeader as="h2" title="Workspace settings" />
-      <PageHeader as="h2" size="s" title="Notifications" badge={{ label: 'New' }} />
-      <ActivityHeader />
-      <PageHeader
-        as="h2"
-        size="m"
-        title="Files shared with your team"
-        description="Find designs and documents you can access."
-        badge={{ label: 'Team' }}
-      />
-      <PageHeader as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
-      <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
-    </div>
+    <>
+      <div style={{ maxInlineSize: 'var(--component-demo-max-width)', marginInline: 'auto' }}>
+        <CollectionHeader title={title} />
+        <PageHeader as="h2" title="Workspace settings" />
+        <PageHeader as="h2" size="s" title="Notifications" badge={{ label: 'New' }} />
+        <ActivityHeader />
+        <PageHeader
+          as="h2"
+          size="m"
+          title="Files shared with your team"
+          description="Find designs and documents you can access."
+          badge={{ label: 'Team' }}
+        />
+        <PageHeader as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
+        <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
+      </div>
+      <CompactHeaders />
+    </>
   ),
 }
