@@ -27,6 +27,13 @@ previous source revision.
 
 ## Design tokens
 
+[Primitives](https://blank.cherenkevich.com/storybook/?path=/story/blank-primitives--default) uses the palette engine
+from the Figma plugin. **Apply** on the published Storybook updates the
+color primitives for previews in the current browser. To update the shared
+palette, open Primitives in local `npm run storybook` and click **Apply**. This
+updates the Primitives collection in the workspace and regenerates its CSS.
+Deploy that workspace version to publish the shared palette.
+
 `src/tokens/figma.variables.json` is the snapshot of the Blank Figma Variables
 collections. It preserves Figma IDs, names, scopes, modes, and aliases.
 Run `npm run tokens:generate` after updating the snapshot, and commit the

@@ -27,5 +27,6 @@ with scrolling on the first row. The action row stays visible and reserves
 space for its full height, including a multiline disclaimer.
 
 In Storybook, the elevated example includes the ListItem and is fixed to the
-viewport bottom. The demo reserves bottom padding equal to its rendered height. The inline examples
-have edge-to-edge separators between them.
+viewport bottom within the centered demo column. The demo reserves bottom
+padding equal to its rendered height. The inline examples have separators
+that span the column.

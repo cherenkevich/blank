@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import TokenCatalog from './TokenCatalog'
+import type { StoryIndex } from 'storybook/internal/types'
 import './App.css'
 
 const meta = {
@@ -7,33 +7,44 @@ const meta = {
   parameters: { layout: 'fullscreen' },
 } satisfies Meta
 
-const shadows = [
-  ['Elevation S', 'elevation-s'],
-  ['Elevation M', 'elevation-m'],
-  ['Elevation L', 'elevation-l'],
-  ['Elevation XL', 'elevation-xl'],
-  ['Elevation XXL', 'elevation-xxl'],
-]
+const componentPrefix = 'Blank/Components/'
 
 export default meta
 export const Default: StoryObj<typeof meta> = {
-  render: (_, { globals }) => (
-    <main className="token-demo">
-      <ul className="token-demo__shadows" aria-label="Shadow styles">
-        {shadows.map(([label, token]) => (
-          <li key={token} style={{ boxShadow: `var(--blank-shadow-${token})` }}>{label}</li>
-        ))}
-      </ul>
-      <div className="token-demo__main">
-        <header className="token-demo__header">
-          <div>
-            <p className="token-demo__eyebrow">Blank Design System</p>
-            <h1>Token playground</h1>
-            <p>Explore the colors, type, spacing, and shapes that make up Blank.</p>
-          </div>
-        </header>
-        <TokenCatalog theme={globals.blankTheme === 'dark' ? 'dark' : 'light'} />
-      </div>
-    </main>
-  ),
+  loaders: [
+    async () => {
+      const response = await fetch('./index.json')
+      if (!response.ok) throw new Error('Could not load the Storybook component list.')
+
+      const index: StoryIndex = await response.json()
+      const components = Object.values(index.entries)
+        .filter(entry => entry.type === 'story' && entry.name === 'Variants' && entry.title.startsWith(componentPrefix))
+        .map(entry => ({ id: entry.id, name: entry.title.slice(componentPrefix.length) }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+
+      return { components }
+    },
+  ],
+  render: (_, { globals, loaded }) => {
+    function storyHref(id: string) {
+      const params = new URLSearchParams({ path: `/story/${id}` })
+      if (globals.blankTheme === 'dark') params.set('globals', 'blankTheme:dark')
+      return `./?${params}`
+    }
+    return (
+      <main className="blank-welcome">
+        <nav aria-label="Tools">
+          <a href={storyHref('blank-primitives--default')} target="_top">Primitives</a>
+        </nav>
+        <h1>Components</h1>
+        <ul>
+          {(loaded.components as { id: string; name: string }[]).map(({ id, name }) => (
+            <li key={id}>
+              <a href={storyHref(id)} target="_top">{name}</a>
+            </li>
+          ))}
+        </ul>
+      </main>
+    )
+  },
 }

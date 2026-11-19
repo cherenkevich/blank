@@ -12,7 +12,7 @@ const meta = {
   title: 'Blank/Components/Button Stack',
   id: 'blank-components-button-stack',
   component: ButtonStack,
-  parameters: { layout: 'fullscreen', componentDemoPadding: 'full-width', controls: { disable: true } },
+  parameters: { layout: 'fullscreen', componentDemoPadding: 'none', controls: { disable: true } },
 } satisfies Meta<typeof ButtonStack>
 
 export default meta

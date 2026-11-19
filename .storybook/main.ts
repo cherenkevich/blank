@@ -1,10 +1,12 @@
 import type { StorybookConfig } from '@storybook/react-vite'
+import { primitivoWorkspace } from '../scripts/primitivo-workspace.ts'
 
 // Keep bookmarks working after stories move or change names.
 const legacyStoryRedirect = `<script>
   (() => {
     const url = new URL(window.location.href)
     const aliases = new Map([
+      ['blank-primitivo--default', 'blank-primitives--default'],
       ['blank-components-list-subheading--variants', 'blank-components-section-header--variants'],
       ['blank-components-indicator--variants', 'blank-components-badge--variants'],
       ['blank-components-suggest--variants', 'blank-components-input--variants'],
@@ -26,6 +28,10 @@ const legacyStoryRedirect = `<script>
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
   framework: '@storybook/react-vite',
+  viteFinal: config => ({
+    ...config,
+    plugins: [...(config.plugins ?? []), primitivoWorkspace()],
+  }),
   managerHead: head => `${legacyStoryRedirect}${head}`,
   previewHead: head => `${head}
     ${legacyStoryRedirect}

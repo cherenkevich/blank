@@ -46,7 +46,7 @@ function DismissibleExample({ size, leadingIcon, compactLabel }: Pick<BadgeLabel
 const sizes = ['xl', 'l', 'm', 's', 'xs'] as const
 const tones = ['default', 'filled', 'inverted', 'always-inverted'] as const
 const groupLayout = { display: 'grid', gap: 'var(--blank-spacing-8)' } as const
-const rowLayout = { display: 'flex', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
+const rowLayout = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
 const markerTones = ['attention', 'action-primary', 'neutral-primary', 'positive'] as const
 const dotSizes = ['m', 's', 'xs-large', 'xs'] as const

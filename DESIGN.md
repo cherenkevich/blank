@@ -26,7 +26,6 @@ on the web.
   or seven for XL.
   The frontend and Storybook share these tokens. Elevation XXL extends the scale on the web
   with wider blur at the same vertical offsets as XL.
-  Preview each shared shadow on a white surface at the top of Storybook Welcome.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.
@@ -41,7 +40,7 @@ on the web.
 - Use `text-wrap-style: pretty` by default. Preserve explicit no-wrap and preformatted
   whitespace settings. Textarea and Snackbar use `text-wrap-style: auto`.
 - Underline text links with a 0.5 px stroke and a 0.25 em offset.
-  Disable their native tap highlight and use 70% opacity while pressed.
+  Use 70% opacity while pressed.
 - Share the generated CSS between the frontend and Storybook. Present colors
   together by palette or role. Show typography as rendered text, with token
   details available for inspection.
@@ -69,15 +68,18 @@ on the web.
   Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
+- List component stories alphabetically on Storybook Welcome and link each
+  name to its Variants story using the Storybook index.
 - Give each component one Storybook story named Variants. Group its sizes, states, and
   representative combinations in compact matrices or sections. Use the theme
   button in the PageHeader toolbar to check both themes.
   Check the appearance against Figma and verify keyboard and touch separately.
 - Introduce each component demo with a PageHeader that names and describes
   the component and links back to Welcome. Stack the example beneath it.
-  Center the demo column, cap its content at 512 px, and align examples to
-  the column's start. Use 24 px side insets. ListItem and Separator use their
-  own horizontal spacing. Tabs, Image, and ButtonStack may use the full preview width.
+  Center the header and examples in a column capped at 512 px, including
+  side insets. Align examples to the column's start. Use 24 px side insets
+  unless the examples provide their own horizontal spacing. Fixed examples
+  use the same centered width.
 
 - Use ButtonStack at the bottom of a screen. Give its large actions 24 px
   side and bottom insets, 16 px top inset, and a 12 px gap. Use one or two
@@ -163,6 +165,8 @@ on the web.
   standalone upper-right button on Snackbars without actions. Use a text
   label for Dismiss in the action row. Toast keeps notifications with an action visible until
   acted on or dismissed.
+- Bring Toast in from the bottom edge of the viewport with a quick ease-out.
+  Dismiss it toward the same edge and respect reduced motion.
 - Use Tooltip for a click-open Snackbar anchored to a control. Choose a
   top or bottom SVG pointer at the start, center, or end of the surface.
   Use a centered pointer on the left or right side for horizontal placement.
@@ -211,7 +215,9 @@ on the web.
 
 - Use Slider for a numeric setting whose whole Input-shaped surface is the track.
   Keep Input's S/M/L dimensions, Body M, semantic neutral/danger colors, and
-  tabular digits. Drag precisely; snap pointer clicks to tenths of the range.
+  tabular digits. Keep the S surface at 40 px on coarse pointers and extend
+  its hit area to 48 px with the shared touch-target class. Drag precisely;
+  snap pointer clicks to tenths of the range.
   Keep keyboard changes immediate and expose precise text editing. Respect
   reduced motion. Pointer interaction shows no focus ring; keyboard focus remains visible.
   Use a lighter neutral fill and danger-colored marks for invalid sliders.
@@ -241,7 +247,7 @@ on the web.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
-  Keep a danger-tinted background on focus using Background Active Danger Secondary.
+  Use Layer Island for the focused background in both valid and invalid fields.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
   on an empty indicator and a solid danger fill for selected or mixed states.
   Keep disabled controls neutral.
@@ -264,6 +270,10 @@ on the web.
 - Let motion communicate the change in state. Use short, interruptible
   transitions for reversible controls and remove spatial motion when
   `prefers-reduced-motion` is set.
+- Transition explicit properties. Prefer transforms and opacity for movement
+  and fades. In frame-driven gestures, read geometry before writing visual
+  styles. Add `will-change` to the moving element only when profiling shows
+  a benefit, and release the hint after the interaction.
 - Use the shared floating panel transition for Tooltip and both Menu layouts.
   Keep the trigger rectangle fixed while the Button surface responds to a press.
   On pointer open, move 10 px away from the anchor and scale from 90% over
@@ -282,12 +292,17 @@ on the web.
 - Use Bg Active/Neutral Secondary for hover and visible keyboard focus
   in vertical Menu and Toolbar actions. Dim pressed actions to 80% opacity.
 - Disable text selection in both columns of ListItem.
-- Disable the browser's native tap highlight on design-system controls.
-  Scope selection restrictions to the interactive surface so users can
+- Set `-webkit-tap-highlight-color: transparent` for all interactive Blank
+  surfaces, including links and native controls. Give each tappable element
+  immediate visual feedback while pressed, using `:active` or its component's
+  press state. Keep keyboard focus visible and provide press feedback on
+  touch regardless of hover support.
+- Scope selection restrictions to the interactive surface so users can
   still copy adjacent text.
 
 ## Implementation notes
 
+- [Primitives](docs/components/primitives.md)
 - [Toggle](docs/components/toggle.md)
 - [Radio](docs/components/radio.md)
 - [Checkbox](docs/components/checkbox.md)

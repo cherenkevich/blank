@@ -1,7 +1,3 @@
-[data-component-demo='full-width'] {
-  max-inline-size: none;
-}
-
 .blank-button-stack-demo {
   display: grid;
   padding-block-end: var(--fixed-stack-height, 0px);
@@ -12,4 +8,6 @@
   z-index: 1;
   inset-inline: 0;
   inset-block-end: 0;
+  max-inline-size: var(--component-demo-max-width);
+  margin-inline: auto;
 }

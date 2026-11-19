@@ -1,174 +1,22 @@
-body {
-  margin: 0;
-}
-
-.token-demo {
-  min-height: 100vh;
-  background: var(--blank-color-layer-page);
-  color: var(--blank-color-content-primary);
-  font-family: var(--blank-font-family-body), system-ui, sans-serif;
-}
-
-.token-demo__main {
-  max-width: 64rem;
-  margin: auto;
-  padding: var(--blank-spacing-48) clamp(1rem, 5vw, 3rem);
-}
-
-.token-demo__header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--blank-spacing-24);
-}
-
-.token-demo h1 {
-  margin: var(--blank-spacing-8) 0;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-}
-
-.token-demo h2,
-.token-demo h3,
-.token-demo p {
-  margin: 0;
-}
-
-.token-demo h2 + p {
-  margin-top: var(--blank-spacing-8);
-}
-
-.token-demo h3 {
-  margin: var(--blank-spacing-24) 0 var(--blank-spacing-8);
-  font-size: 1rem;
-}
-
-.token-demo__eyebrow {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.token-demo section {
-  margin-top: var(--blank-spacing-40);
-  padding-top: var(--blank-spacing-24);
-  border-top: 1px solid var(--blank-color-border-neutral-secondary);
-}
-
-.token-demo ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.token-demo .token-demo__shadows {
-  display: grid;
-  gap: var(--blank-spacing-24);
-  padding: var(--blank-spacing-64) var(--blank-spacing-24) 0;
-}
-
-.token-demo__shadows li {
+.blank-welcome {
+  max-inline-size: 512px;
+  margin-inline: auto;
   padding: var(--blank-spacing-24);
-  border-radius: var(--blank-radius-xxxl);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-static-bg-white);
-  color: var(--blank-color-static-content-primary);
 }
 
-.token-demo__swatches {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: var(--blank-spacing-12);
+.blank-welcome nav,
+.blank-welcome h1 {
+  margin: 0 0 var(--blank-spacing-16);
 }
 
-.token-demo__swatches li {
-  overflow: hidden;
-  border: 1px solid var(--blank-color-border-neutral-secondary);
-  border-radius: var(--blank-radius-l);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
+.blank-welcome ul {
+  margin: 0;
+  padding-inline-start: var(--blank-spacing-24);
 }
 
-.token-demo__swatch {
-  height: var(--blank-spacing-56);
-  border-bottom: 1px solid var(--blank-color-border-neutral-secondary);
-}
-
-.token-demo__swatches code {
-  display: block;
-  padding: var(--blank-spacing-8);
-  overflow-wrap: anywhere;
-}
-
-.token-catalog__search {
-  display: grid;
-  gap: var(--blank-spacing-8);
-  max-width: 26rem;
-  margin: var(--blank-spacing-16) 0 var(--blank-spacing-8);
-}
-
-.token-catalog__search input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: var(--blank-spacing-8) var(--blank-spacing-12);
-  border: 1px solid var(--blank-color-border-neutral-primary);
-  border-radius: var(--blank-radius-s);
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-page);
-  color: var(--blank-color-content-primary);
-  font: inherit;
-}
-
-.token-catalog__row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  align-items: center;
-  gap: var(--blank-spacing-8) var(--blank-spacing-24);
-  padding: var(--blank-spacing-12) 0;
-  border-bottom: 1px solid var(--blank-color-border-neutral-secondary);
-  overflow-wrap: anywhere;
-}
-
-.token-catalog__swatch-label {
-  display: grid;
-  gap: var(--blank-spacing-4);
-  padding: var(--blank-spacing-8);
-  overflow-wrap: anywhere;
-  font-size: 0.875rem;
-}
-
-.token-demo .token-catalog__swatch-label code {
-  padding: 0;
-}
-
-.token-catalog__checker {
-  background: conic-gradient(#d9d9d9 25%, #fff 0 50%, #d9d9d9 0 75%, #fff 0) 0 0 / 12px 12px;
-}
-
-.token-catalog__specimen {
-  padding-bottom: var(--blank-spacing-16);
-  border-bottom: 1px solid var(--blank-color-border-neutral-secondary);
-}
-
-.token-catalog__specimen h3,
-.token-catalog__scale-title {
-  text-transform: capitalize;
-}
-
-.token-catalog__sample + .token-catalog__sample,
-.token-catalog__specimen details {
-  margin-top: var(--blank-spacing-8);
-}
-
-.token-catalog__measure--radius {
-  corner-shape: superellipse(var(--blank-corner-smoothing));
-}
-
-.token-catalog__measure {
-  width: var(--blank-spacing-32);
-  height: var(--blank-spacing-16);
-  max-width: 100%;
-  background: var(--blank-color-bg-action-primary);
+.blank-welcome a {
+  display: inline-block;
+  min-block-size: var(--blank-spacing-24);
+  color: inherit;
+  line-height: var(--blank-spacing-24);
 }

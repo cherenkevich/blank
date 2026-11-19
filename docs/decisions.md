@@ -36,6 +36,25 @@ defined as a base color plus opacity keep both parts in the generated CSS.
 The current snapshot covers Primitives, Themes, and Sizes. Figma text, paint,
 and effect styles are a separate layer to import as needed.
 
+## Edit color primitives in Storybook
+
+The Primitives tool reuses the Figma plugin's OKLCH engine. It lives beside Welcome in
+Storybook so the applied palette is visible when switching directly to a
+component preview. The published Storybook stores the applied palette in the
+current browser. A same-origin loopback development endpoint updates the shared
+Primitives snapshot and regenerates CSS. Existing names keep their variable
+IDs, so semantic aliases still resolve. Scales omitted from a submission
+remain in the snapshot to preserve existing aliases. The workspace uses
+sRGB values to match the snapshot format and the Figma plugin's variable sync.
+
+Primitives composes size S Input, Slider, and Button controls in a fixed
+bottom panel so the table can use the preview width and the document's
+vertical scroll. The panel follows ButtonStack's island background, XL
+elevation, 24 px side and bottom insets, 16 px top inset, and 12 px gaps.
+Brand color and Harmony share a row with equal widths. The fixed ButtonStack
+demo's measured-height approach reserves space below the table and offsets
+focus scrolling when the panel wraps or the scale editor opens.
+
 ## Sync frontend and Storybook to a fixed production directory
 
 Apache serves the frontend and `/storybook/` from `current`, a symlink to

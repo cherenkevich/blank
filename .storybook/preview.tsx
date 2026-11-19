@@ -8,10 +8,16 @@ import { useGlobals } from 'storybook/preview-api'
 import { ComponentPageHeader } from './ComponentPageHeader'
 import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
+import { loadAppliedColorPrimitives } from '../src/tokens/applied-color-primitives'
+
+loadAppliedColorPrimitives()
 
 const preview: Preview = {
   globalTypes: {
     blankTheme: { description: 'Blank preview color theme' },
+  },
+  parameters: {
+    options: { storySort: { order: ['Blank', ['Welcome', 'Primitives', 'Components']] } },
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [
@@ -33,9 +39,11 @@ const preview: Preview = {
             </>
           ) : (
             <>
-              <div className="blank-preview-theme">
-                <ThemeButton dark={dark} onChange={onThemeChange} />
-              </div>
+              {parameters.showPreviewTheme !== false && (
+                <div className="blank-preview-theme">
+                  <ThemeButton dark={dark} onChange={onThemeChange} />
+                </div>
+              )}
               <Story />
             </>
           )}

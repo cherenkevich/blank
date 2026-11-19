@@ -32,30 +32,20 @@ body.sb-show-main > #storybook-root:has(> [data-component-demo]) {
 
 .blank-component-page-header,
 [data-component-demo] {
+  box-sizing: border-box;
+  inline-size: 100%;
   max-inline-size: var(--component-demo-max-width);
   margin-inline: auto;
 }
 
-.blank-component-page-header:has(+ [data-component-demo='default']) {
-  max-inline-size: calc(var(--component-demo-max-width) + 2 * var(--blank-spacing-24));
-}
-
 [data-component-demo='default'] {
-  inline-size: calc(100% - 2 * var(--blank-spacing-24));
-}
-
-[data-component-demo]:has(> :is(.blank-tabs-demo, .blank-image-demo)) {
-  max-inline-size: none;
+  padding-inline: var(--blank-spacing-24);
 }
 
 .blank-tabs-demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--blank-spacing-16);
-}
-
-.blank-tabs-demo .blank-tabs__list {
-  padding-inline: max(var(--blank-spacing-24), calc((100% - var(--component-demo-max-width)) / 2 + var(--blank-spacing-24)));
 }
 
 html:has(:is(.blank-bookmark-demo, .blank-date)),
