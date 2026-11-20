@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
 import type { BadgeMarkerProps } from '../Badge/Badge'
 import { Spinner } from '../Spinner/Spinner'
-import './button-sizing.css'
+import '../shared/button-sizing.css'
 import './Button.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'floating' | 'warning' | 'danger'

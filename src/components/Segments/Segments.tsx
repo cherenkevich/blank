@@ -2,8 +2,8 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
 import type { EmbeddedBadgeMarkerProps, BadgeMarkerProps } from '../Badge/Badge'
-import { dragCompression } from '../drag-compression'
-import { useHorizontalDrag } from '../use-horizontal-drag'
+import { dragCompression } from '../shared/drag-compression'
+import { useHorizontalDrag } from '../shared/use-horizontal-drag'
 import './Segments.css'
 
 export type Segment = {

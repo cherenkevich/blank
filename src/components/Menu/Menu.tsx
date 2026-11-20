@@ -9,10 +9,10 @@ import type { IconName } from '../Icon/Icon'
 import type { BadgeMarkerProps } from '../Badge/Badge'
 import { ListItem } from '../ListItem/ListItem'
 import type { ListItemProps } from '../ListItem/ListItem'
-import { pressFeedback } from '../press-feedback'
+import { pressFeedback } from '../shared/press-feedback'
 import { Separator } from '../Separator/Separator'
 import './Menu.css'
-import '../floating-panel.css'
+import '../shared/floating-panel.css'
 
 const PopupContext = createContext<RefObject<HTMLDivElement | null> | null>(null)
 

@@ -226,6 +226,25 @@ Use spaces between words in Storybook labels so compound names are easy
 to scan in the catalog. React uses PascalCase. Keep published story IDs
 stable so existing links and bookmarks still open the same examples.
 
+## Keep Storybook media in the story source tree
+
+Store images used by stories in `src/storybook/assets/` and import them
+from the stories that use them. This gives shared demo images one home
+and lets Storybook bundle them with its examples. Keep example props and
+text next to their story so the examples can be read in one place.
+
+## Use one SVG source for the inline grabber
+
+Input and Select need the vertical grabber available on first paint.
+Read the stroke SVG from the public icon catalog at build time so its
+inline and public forms come from the same file.
+
+## Keep shared component behavior and styles together
+
+Use `src/components/shared/` for code that multiple components import.
+Button, GhostButton, and Select import their shared sizing stylesheet
+from there, so the stylesheet can be edited independently of Button.
+
 ## Keep compact PageHeader positioning at the screen level
 
 The `compact` prop selects the one-row layout. Screens own fixed positioning

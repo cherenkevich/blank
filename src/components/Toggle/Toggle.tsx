@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
-import { dragCompression } from '../drag-compression'
-import { useHorizontalDrag } from '../use-horizontal-drag'
+import { dragCompression } from '../shared/drag-compression'
+import { useHorizontalDrag } from '../shared/use-horizontal-drag'
 import './Toggle.css'
 
 type ToggleInputProps = Pick<ComponentPropsWithoutRef<'input'>,

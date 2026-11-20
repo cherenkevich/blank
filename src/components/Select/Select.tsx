@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
-import '../Button/button-sizing.css'
+import '../shared/button-sizing.css'
 import './Select.css'
 
 export type SelectSize = 'xs' | 's' | 'm'

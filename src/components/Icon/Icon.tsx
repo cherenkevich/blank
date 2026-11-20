@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, MouseEventHandler } from 'react'
 import type catalog from './catalog.json'
 import { defaultIconStrokeWidth, getIconUrl, loadStrokeSource } from './iconAssets'
 import './Icon.css'
-import '../touch-target.css'
+import '../shared/touch-target.css'
 
 export type IconName = keyof typeof catalog
 export type IconVariant = 'fill' | 'stroke'

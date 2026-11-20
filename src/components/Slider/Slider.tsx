@@ -1,8 +1,8 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
-import { dragCompression } from '../drag-compression'
-import { useHorizontalDrag } from '../use-horizontal-drag'
-import '../touch-target.css'
+import { dragCompression } from '../shared/drag-compression'
+import { useHorizontalDrag } from '../shared/use-horizontal-drag'
+import '../shared/touch-target.css'
 import './Slider.css'
 
 export type SliderProps = Omit<ComponentPropsWithoutRef<'input'>,

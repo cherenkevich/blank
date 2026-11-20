@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 import { Snackbar } from '../Snackbar/Snackbar'
 import type { SnackbarProps } from '../Snackbar/Snackbar'
 import './Tooltip.css'
-import '../floating-panel.css'
+import '../shared/floating-panel.css'
 
 export type TooltipTail = `${'top' | 'bottom'}-${'left' | 'center' | 'right'}` | 'left-center' | 'right-center'
 

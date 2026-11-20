@@ -5,7 +5,7 @@ import { Badge } from '../Badge/Badge'
 import type { BadgeMarkerProps } from '../Badge/Badge'
 import { Separator } from '../Separator/Separator'
 import type { SeparatorVariant } from '../Separator/Separator'
-import { pressFeedback } from '../press-feedback'
+import { pressFeedback } from '../shared/press-feedback'
 import './ListItem.css'
 
 type TextColumn = {

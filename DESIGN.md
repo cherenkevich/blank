@@ -78,6 +78,10 @@ on the web.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
 - List component stories alphabetically on Storybook Welcome and link each
   name to its story using the Storybook index.
+- Store Storybook demo images in `src/storybook/assets/`. Keep example text
+  and props next to the stories that use them.
+- Keep behavior and styles reused by multiple components in
+  `src/components/shared/`.
 - Give each component one Storybook story whose display name matches the last
   segment of its title. Storybook then opens the page directly from the
   sidebar. Keep the story export name stable to preserve its URL. Group sizes,
