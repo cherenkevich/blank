@@ -225,6 +225,8 @@ to make the edge easier to see.
 Use spaces between words in Storybook labels so compound names are easy
 to scan in the catalog. React uses PascalCase. Keep published story IDs
 stable so existing links and bookmarks still open the same examples.
+Keep the Welcome story and its styles together in `src/storybook/`, with
+the published story ID `blank-welcome--default`.
 
 ## Keep Storybook media in the story source tree
 

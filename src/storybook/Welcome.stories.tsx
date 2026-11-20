@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { StoryIndex } from 'storybook/internal/types'
-import './App.css'
+import './Welcome.css'
 
 const meta = {
   title: 'Blank/Welcome',
