@@ -1,5 +1,5 @@
 import type { IconProps } from './Icon'
-import chevronGrabberVertical from './chevron-grabber-vertical.svg?raw'
+import chevronGrabberVertical from '../../../public/icons/stroke/chevron-grabber-vertical.svg?raw'
 
 export const defaultIconStrokeWidth = 1.75
 

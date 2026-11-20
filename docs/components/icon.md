@@ -20,6 +20,11 @@ kebab-case names. `catalog.json` maps those names to the source names,
 labels, keywords, and categories. Keep both asset folders in sync with the
 catalog when adding or removing icons.
 
+Input and Select share the stroke `chevron-grabber-vertical`. Vite
+imports it from `public/icons/stroke/` as raw SVG so it can render on the
+first paint without a separate asset request. Verify that both Storybook
+examples render the chevron with a `data:image/svg+xml` mask.
+
 Set `strokeWidth` on a stroke icon to override the width of existing SVG
 strokes. The default is 1.75 units of the 24-unit viewBox. The browser
 reuses the original SVG file across widths. Fill icons use their original
