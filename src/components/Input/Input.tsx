@@ -274,7 +274,7 @@ export function Input({
           )}
           {loading && (
             <span className="blank-input__icon">
-              <Spinner size={size === 's' ? 's' : 'm'} tone="inherit" decorative />
+              <Spinner size={size === 's' ? 's' : 'm'} decorative />
             </span>
           )}
           {trailingIcon != null && <span className="blank-input__icon">{trailingIcon}</span>}

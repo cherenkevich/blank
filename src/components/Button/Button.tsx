@@ -77,7 +77,11 @@ export function Button({
         </span>
         {loading && (
           <span className="blank-button__loading">
-            <Spinner size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'} tone="inherit" decorative />
+            <Spinner
+              size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'}
+              tone={variant === 'secondary' || variant === 'tertiary' ? 'neutral' : 'inherit'}
+              decorative
+            />
           </span>
         )}
         {indicator && !inlineIndicator && (

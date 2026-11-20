@@ -230,6 +230,10 @@ on the web.
 - Use a 1.75 px default stroke at 24 × 24 px for stroke icons and Spinner.
   Scale the drawing and stroke together. At 16 × 16 px the default
   stroke renders at about 1.17 px.
+- Choose one Spinner shape per project, either ring or petals. Apply the
+  choice to standalone indicators and loading states inside controls. Blank
+  uses nine neutral petals. On filled action buttons, use the button
+  foreground for contrast.
 - Match unchecked Radio and Checkbox outlines to the 1.75 px stroke
   and tertiary content color of adjacent 24 px icons. Use an inset shadow
   to retain the fractional width.

@@ -18,7 +18,8 @@ themes through `color/bg/warning-primary` and
 `color/bg-active/warning-primary` in Themes. Text and icons use
 the shared Static Content Inverted Primary token, also used by Danger.
 
-Loading shows a centered Spinner that inherits the button's text color.
+Loading shows a centered Spinner. Secondary and Tertiary use the neutral
+tone. Filled action buttons and Floating use the button foreground for contrast.
 A loading text button has equal width and height by default. Set `fullWidth` on it to
 fill its container, including during loading. Both forms remain clickable
 and keyboard-accessible during loading unless `disabled` is set. The button defaults to

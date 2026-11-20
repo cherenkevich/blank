@@ -1,5 +1,16 @@
 # Design and implementation decisions
 
+## Choose one Spinner shape per project
+
+Ring and petals share sizes, tones, and loading semantics. Blank defaults to
+nine petals for standalone Spinner instances and indicators inside controls.
+Projects that choose the ring configure it at the React root. Storybook's
+Spinner page demonstrates both shapes.
+
+Use the neutral tone for loading indicators by default. Button inherits its
+foreground on filled action surfaces and Floating to keep the indicator
+legible on those backgrounds.
+
 ## Distinguish scrolling from direct horizontal dragging
 
 A static `touch-action: pinch-zoom` stopped accidental drag cancellation but
