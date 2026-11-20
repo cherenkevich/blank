@@ -1,4 +1,4 @@
-import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ComponentPropsWithoutRef, PointerEvent } from 'react'
 import { dragCompression } from '../shared/drag-compression'
 import { useHorizontalDrag } from '../shared/use-horizontal-drag'
@@ -34,6 +34,30 @@ type Drag = {
   before: number
 }
 
+function getRoundMarks(min: number, max: number, step: number, normalize: (value: number) => number) {
+  const span = max - min
+  if (!Number.isFinite(span) || span <= 0) return []
+
+  const decade = 10 ** Math.floor(Math.log10(span) + 1e-12)
+  const intervals = [decade / 10, decade, decade / 5, decade / 2, decade * 2, decade * 5]
+  for (const interval of intervals) {
+    const sections = span / interval
+    if (sections > 10 + 1e-9 || sections < 1 || interval < step) continue
+    if (interval === decade && sections < 4 - 1e-9) continue
+
+    const first = Math.ceil(min / interval)
+    const marks: number[] = []
+    for (let offset = 0; offset <= Math.ceil(sections); offset++) {
+      const candidate = (first + offset) * interval
+      const mark = normalize(candidate)
+      if (mark > min && mark < max && Math.abs(mark - candidate) / step < 1e-7
+        && mark !== marks[marks.length - 1]) marks.push(mark)
+    }
+    if (marks.length) return marks
+  }
+  return []
+}
+
 export function Slider({
   label, size = 'm', min: requestedMin = 0, max: requestedMax = 100, step: requestedStep = 1,
   value, defaultValue, onValueChange, onValueCommit, formatValue,
@@ -52,6 +76,8 @@ export function Slider({
     const index = Math.min(steps, Math.max(0, Math.round(((Number.isFinite(number) ? number : min) - min) / step)))
     return Number((min + index * step).toPrecision(12))
   }, [min, max, step])
+  const marks = useMemo(() => getRoundMarks(min, max, step, normalize), [min, max, step, normalize])
+  const markRatios = useMemo(() => marks.map(mark => (mark - min) / (max - min)), [marks, min, max])
   const [internalValue, setInternalValue] = useState(() => normalize(defaultValue ?? min + (max - min) / 2))
   const current = normalize(value ?? internalValue)
   const live = useRef(current)
@@ -101,11 +127,12 @@ export function Slider({
     thumb.toggleAttribute('data-over-text', overlapsText(left + x))
     tickNodes.current?.childNodes.forEach((node, index) => {
       const tick = node as HTMLElement
-      const tickX = left + width * (rtl ? 1 - (index + 1) / 10 : (index + 1) / 10)
+      const ratio = markRatios[index]
+      const tickX = left + width * (rtl ? 1 - ratio : ratio)
       const visibility = overlapsText(tickX) ? 'hidden' : ''
       if (tick.style.visibility !== visibility) tick.style.visibility = visibility
     })
-  }, [min, max])
+  }, [min, max, markRatios])
 
   function stopAnimation() {
     cancelAnimationFrame(animation.current)
@@ -185,7 +212,7 @@ export function Slider({
     if (labelNode.current) observer.observe(labelNode.current)
     if (valueNode.current) observer.observe(valueNode.current)
     return () => { observer.disconnect(); stopAnimation() }
-  }, [min, max, size, editing, paint])
+  }, [min, max, size, editing, ticks, paint])
 
   useLayoutEffect(() => {
     if (editing) { editor.current?.focus(); editor.current?.select() }
@@ -268,9 +295,11 @@ export function Slider({
     }
     if (!gesture.moved) {
       let next = position(event.clientX, gesture)
-      if (snapOnClick && max > min) next = min + Math.round((next - min) / (max - min) * 10) / 10 * (max - min)
+      if (snapOnClick && marks.length) {
+        next = [...marks, normalize(max)].reduce((closest, mark) =>
+          Math.abs(mark - next) <= Math.abs(closest - next) ? mark : closest, min)
+      }
       update(next, true)
-
     }
     commit()
   }
@@ -299,7 +328,7 @@ export function Slider({
       onLostPointerCapture={event => endDrag(event, true)}>
       <div className="blank-slider__surface" ref={surface} aria-hidden="true">
         <span className="blank-slider__fill" ref={fill} />
-        {ticks && <span className="blank-slider__ticks" ref={tickNodes}>{Array.from({ length: 9 }, (_, index) => <span key={index} style={{ insetInlineStart: `${(index + 1) * 10}%` }} />)}</span>}
+        {ticks && <span className="blank-slider__ticks" ref={tickNodes}>{markRatios.map((ratio, index) => <span key={marks[index]} style={{ insetInlineStart: `${ratio * 100}%` }} />)}</span>}
         <span className="blank-slider__handle" ref={handle}><span /></span>
       </div>
       <input {...inputProps} ref={range} id={id} className="blank-slider__range" type="range"

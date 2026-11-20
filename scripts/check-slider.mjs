@@ -83,13 +83,23 @@ try {
   await page('Input.insertText', {text:'999'})
   await key('Enter','Enter',13)
   assert.equal(await value(), 1, 'Precise value clamps to max')
-  const rect = () => run(`(() => {
-    const root=document.querySelector('.blank-slider');
+  const markPositions = label => run(`Array.from(document.querySelector(
+    'input[aria-label="${label}"]').closest('.blank-slider').querySelectorAll('.blank-slider__ticks > span'),
+    mark => mark.style.insetInlineStart)`)
+  assert.deepEqual(await markPositions('Minimum'), ['25%', '50%', '75%'], '30–70 marks 40, 50, and 60')
+  assert.deepEqual(await markPositions('Maximum'), ['20%', '40%', '60%', '80%'], '100–150 marks every ten')
+  const rect = (label = 'Opacity') => run(`(() => {
+    const root=document.querySelector('input[aria-label="${label}"]').closest('.blank-slider');
     root.scrollIntoView({block:'center'});
     const r=root.getBoundingClientRect();
     return {x:r.left,y:r.top,width:r.width,height:r.height};
   })()`)
   const mouse = async (type,x,y,buttons=0) => { await page('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'&&!buttons?'none':'left',buttons,clickCount:type==='mouseMoved'?0:1}); await delay(30) }
+  const minimumRect = await rect('Minimum')
+  await mouse('mousePressed', minimumRect.x + minimumRect.width * .35, minimumRect.y + minimumRect.height / 2, 1)
+  await mouse('mouseReleased', minimumRect.x + minimumRect.width * .35, minimumRect.y + minimumRect.height / 2)
+  assert.equal(await run("document.querySelector('input[aria-label=Minimum]').valueAsNumber"), 40,
+    'Click at 44 snaps to the marked value 40')
   let r=await rect()
   await mouse('mousePressed', r.x+r.width*.49,r.y+r.height/2,1)
   await delay(130)
@@ -97,7 +107,7 @@ try {
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__content')).opacity"),'0.8','Press leaves text opacity unchanged')
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__ticks')).opacity"),'0.5','Press leaves hover tick intensity unchanged')
   await mouse('mouseReleased', r.x+r.width*.49,r.y+r.height/2)
-  assert.equal(await value(), .5, 'Click snaps to decile')
+  assert.equal(await value(), .5, 'Click snaps to a round mark')
   const progress=await run(`new Promise(resolve => {
     const fill=document.querySelector('.blank-slider__fill');
     const samples=[];
@@ -170,6 +180,13 @@ try {
   r=await rect()
   const touch=(type,x,y)=>page('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]})
   await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)
+  const ticksOpacity = () => run(`(async () => {
+    const ticks = document.querySelector('.blank-slider__ticks');
+    getComputedStyle(ticks).opacity;
+    await Promise.all(ticks.getAnimations().map(animation => animation.finished));
+    return getComputedStyle(ticks).opacity;
+  })()`)
+  assert.equal(await ticksOpacity(), '0.5', 'Touch shows ticks before any movement')
   const scrollBefore=await run('scrollY')
   await touch('touchMove',r.x+r.width*.36,r.y+r.height/2)
   await touch('touchMove',r.x+r.width*.42,r.y+r.height/2+140)
@@ -180,6 +197,7 @@ try {
   await touch('touchMove',r.x+r.width*.6,r.y+r.height/2)
   await touch('touchCancel')
   assert.equal(await value(),.42,'Pointer cancellation restores value')
+  assert.equal(await ticksOpacity(), '0', 'Touch cancellation hides ticks')
   r=await rect()
   const verticalScroll=await run('scrollY')
   await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)

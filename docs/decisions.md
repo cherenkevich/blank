@@ -42,7 +42,9 @@ the same gesture target.
 ## Keep Slider's native range beneath the full-surface interaction
 
 The Interface Craft reference maps the whole surface to a value, snaps clicks
-to deciles while dragging stays precise, and stretches past the boundaries.
+while dragging stays precise, and stretches past the boundaries. Blank snaps
+clicks to round marks or selectable endpoints so the visible scale reflects
+the actual values and step of each range.
 Native range pointer behavior alone cannot express that combination. Keep a
 native range for keyboard and assistive technology adjustment and form values,
 then handle only pointer mapping and visual feedback on the outer surface.

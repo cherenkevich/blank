@@ -41,17 +41,17 @@ The neutral fill uses Background Neutral Secondary Dark in both themes.
 Dark mixes in 15% Static Background White using existing opacity tokens
 to retain readable text. Invalid ticks and the handle use Content Danger Secondary.
 At rest the fill uses 40% opacity and text stays at 80%. Press, drag, precise
-editing, and keyboard focus restore the fill's full intensity. Text, track,
-and marks do not change opacity on press. The fill returns to rest over
+editing, and keyboard focus restore the fill's full intensity. Text and track do not change opacity on press. Ticks appear on pointer down
+at the same opacity as on hover, before the value changes. The fill returns to rest over
 160 ms (100 ms on press).
 Invalid sliders mix Content Danger Primary at 20% and keep that fill at full
 opacity even at rest, clearly separating it from the unfilled error background.
 On coarse pointers, the shared touch-target class extends S to a 48 px hit
 area around its 40 px surface.
 
-The entire surface is a drag target. A pointer click snaps to the nearest tenth
-of the configured range, then to the valid step; `snapOnClick={false}` disables
-the tenth snapping. A horizontal movement of 4 px starts precise dragging with
+The entire surface is a drag target. A pointer click snaps to the nearest round
+mark or selectable endpoint. With no valid marks or with
+`snapOnClick={false}`, a click uses the nearest valid step. A horizontal movement of 4 px starts precise dragging with
 no easing. The hidden native `input type="range"` owns focus, min/max/step,
 keyboard behavior, accessible value text, and the submitted form value. Custom
 pointer handling is limited to the lesson's full-width mapping, click-versus-drag
@@ -80,10 +80,13 @@ not React state updates per move. Each update reads the track and text geometry
 before changing the fill, handle, and tick visibility. Clicks animate the fill with a unit-mass spring
 (stiffness 100, critical damping 20) at 2× playback speed, removing overshoot;
 a new gesture cancels it. Keyboard and
-precise-entry changes are immediate. The handle and subtle decile ticks appear
-on hover, drag, or keyboard focus; ticks beneath text are hidden, and the handle
-fades/scales when it crosses text. Nine interior marks divide the track into ten
-segments. An 8 px dead zone beyond either bound precedes diminishing resistance,
+precise-entry changes are immediate. The handle appears on hover, drag, or
+keyboard focus. The subtle ticks appear on hover, press, or keyboard focus; ticks beneath text are hidden, and the handle
+fades/scales when it crosses text. Marks align to absolute multiples of a 1, 2, or 5 × power-of-ten
+interval. Prefer a power of ten when it gives roughly four to ten sections.
+Only interior values allowed by the configured step are marked. For example,
+30–70 marks 40, 50, and 60, and 100–150 marks 110, 120, 130, and 140.
+`ticks={false}` hides the marks. An 8 px dead zone beyond either bound precedes diminishing resistance,
 using the shared drag-compression curve. Only the surface stretches, by up to
 4%, anchored to the opposite edge: left stays fixed when pulling right, and
 right stays fixed when pulling left. Text and the hit area remain fixed. The
@@ -107,7 +110,7 @@ CHROMIUM_BIN=/path/to/chromium node scripts/check-slider.mjs http://localhost:60
 ```
 
 Pass the production Storybook base URL to check a release. The check exercises
-native arrows/Home/End, Enter/Escape editing, clamping, tenth snapping, precise
+native arrows/Home/End, Enter/Escape editing, clamping, round marks and click snapping, precise
 mouse/touch dragging, resistance and cancellation, form submission/reset,
 disabled state, 320/375/1280 px layouts, and reduced motion. It captures both
 themes under `/tmp/blank-slider-{light,dark}.png` for visual review. Physical

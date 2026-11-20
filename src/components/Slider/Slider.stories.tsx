@@ -16,7 +16,7 @@ function Examples() {
   const [opacity, setOpacity] = useState(0.5)
   return (
     <div style={{ display: 'grid', gap: 'var(--blank-spacing-32)' }}>
-      <Field hint="Drag anywhere to adjust. Click to snap to tenths. Use Enter or F2 to type a precise number.">
+      <Field hint="Drag anywhere to adjust. Click to snap to a mark. Use Enter or F2 to type a precise number.">
         {props => <Slider {...props} label="Opacity" min={0} max={1} step={0.01} value={opacity} onValueChange={setOpacity} formatValue={number => number.toFixed(2)} />}
       </Field>
       <Slider label="Volume" defaultValue={65} formatValue={number => `${number}%`} />
@@ -27,8 +27,8 @@ function Examples() {
         <Slider label="Shadows" defaultValue={25} />
         <Slider label="Highlights" defaultValue={75} />
       </FieldRow>
-      <Slider label="Minimum" defaultValue={0} />
-      <Slider label="Maximum" defaultValue={100} />
+      <Slider label="Minimum" min={30} max={70} defaultValue={30} />
+      <Slider label="Maximum" min={100} max={150} defaultValue={150} />
       <Field label="Output limit" error="Choose a limit within your plan.">
         {props => <Slider {...props} label="Limit" defaultValue={80} formatValue={number => `${number}%`} />}
       </Field>

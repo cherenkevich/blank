@@ -258,12 +258,14 @@ verify the index, contracts, and their local links.
   Keep Input's S/M/L dimensions, Body M, semantic neutral/danger colors, and
   tabular digits. Keep the S surface at 40 px on coarse pointers and extend
   its hit area to 48 px with the shared touch-target class. Drag precisely;
-  snap pointer clicks to tenths of the range.
+  place marks at round values that the configured step allows, and snap
+  pointer clicks to the nearest mark or selectable endpoint.
   Keep keyboard changes immediate and expose precise text editing. Respect
   reduced motion. Pointer interaction shows no focus ring; keyboard focus remains visible.
   Use a lighter neutral fill and danger-colored marks for invalid sliders.
   Keep the fill subtle at rest (40% opacity), restoring full intensity on press
-  while track, text, and marks keep their opacity. Click transitions use critical
+  while track and text keep their opacity. Reveal ticks on pointer down at the
+  same opacity as on hover. Click transitions use critical
   damping at 2× playback speed to approach the value without overshoot. Tapping
   the number adjusts the track value and does not open inline editing.
   Beyond either bound, stretch the surface toward the pointer with diminishing

@@ -205,7 +205,7 @@
   transform: scaleX(1);
 }
 
-.blank-slider[data-dragging] .blank-slider__ticks,
+.blank-slider[data-pressed] .blank-slider__ticks,
 .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks {
   opacity: var(--blank-opacity-50);
 }
