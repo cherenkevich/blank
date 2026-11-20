@@ -10,8 +10,9 @@ on the web.
 - Load the same self-hosted Inter font in the frontend and Storybook preview.
   Preload the regular font and use a system sans-serif fallback while it
   loads. The regular font lives in `public/fonts/` for a stable preload URL.
-  Declare fonts in `src/styles/fonts.css` and keep font licenses in
-  `public/licenses/`.
+  Declare fonts in `src/styles/fonts.css` and keep their license notices
+  alongside the font files in `public/fonts/`. Keep the Square Flags
+  license notice in `public/icons/` so it ships with the web assets.
 - Place global element styles shared by the frontend and Storybook in
   `src/styles/base.css`. Use design tokens for shared values.
 

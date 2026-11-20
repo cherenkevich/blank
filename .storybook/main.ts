@@ -44,7 +44,6 @@ const config: StorybookConfig = {
     { from: '../public/icons', to: '/icons' },
     { from: '../public/payment', to: '/payment' },
     { from: '../public/fonts', to: '/fonts' },
-    { from: '../public/licenses', to: '/licenses' },
   ],
 }
 
