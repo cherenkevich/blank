@@ -293,3 +293,10 @@ CSS directly. This lets the editors publish without importing Figma variables.
 The Themes editor applies the active draft to its own page through the same
 semantic CSS properties so components preview the changes before publication.
 See the [Themes checks](components/themes.md).
+
+## Use the web implementation for design verification
+
+The web implementation and the Figma library have evolved independently.
+Review component appearance and behavior in Storybook using the rules in
+`DESIGN.md` and the component notes. Use the published Primitives and Themes
+revisions for color values and the shared CSS tokens for other values.

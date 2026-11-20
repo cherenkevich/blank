@@ -1,9 +1,7 @@
 # Blank design system
 
-Blank is a React and TypeScript implementation of the
-[Blank Figma library](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=0%3A1).
-Figma describes visual intent. Storybook shows how components render and behave
-on the web.
+Blank is a React and TypeScript design system. Storybook shows how its
+components render and behave on the web.
 
 ## Foundations
 
@@ -36,13 +34,9 @@ on the web.
 - Maintain typography, spacing, radii, shadows, and other non-color tokens
   in code until they have their own editors.
 - Use the shared opacity tokens for component states.
-- Use the shared styles in `src/tokens/primitives.css` for elevation.
-  For Figma-derived tokens, halve each vertical offset, rounding down to whole pixels,
-  then multiply by 0.8. Add 1 px to the vertical offset of each layer in S, M,
-  and L. Add six percentage points of opacity to each layer,
-  or seven for XL.
-  The frontend and Storybook share these tokens. Elevation XXL extends the scale on the web
-  with wider blur at the same vertical offsets as XL.
+- Use the shared elevation tokens in `src/tokens/primitives.css` in the
+  frontend and Storybook. Elevation XXL uses wider blur at the same vertical
+  offsets as XL.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.
@@ -108,7 +102,7 @@ verify the index, contracts, and their local links.
   sidebar. Keep the story export name stable to preserve its URL. Group sizes,
   states, and representative combinations in compact matrices or sections. Use the theme
   button in the PageHeader toolbar to check both themes.
-  Check the appearance against Figma and verify keyboard and touch separately.
+  Review the rendered examples in Storybook and verify keyboard and touch separately.
 - Introduce each component demo with a PageHeader that names and describes
   the component and links back to Welcome. Stack the example beneath it.
   Center the header and examples in a column capped at 512 px, including
