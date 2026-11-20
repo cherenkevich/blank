@@ -10,7 +10,10 @@ on the web.
 - Load the same self-hosted Inter font in the frontend and Storybook preview.
   Preload the regular font and use a system sans-serif fallback while it
   loads. The regular font lives in `public/fonts/` for a stable preload URL.
-  The italic font, font CSS, and SIL Open Font License live in `src/fonts/`.
+  Declare fonts in `src/styles/fonts.css` and keep font licenses in
+  `public/licenses/`.
+- Place global element styles shared by the frontend and Storybook in
+  `src/styles/base.css`. Use design tokens for shared values.
 
 - Preserve the names, modes, and aliases of Figma Variables in the source
   snapshot. Regenerate the CSS when the snapshot changes. See the
