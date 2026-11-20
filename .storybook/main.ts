@@ -41,6 +41,7 @@ const config: StorybookConfig = {
     </style>
     <link rel="preload" href="./fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />`,
   staticDirs: [
+    { from: '../public/LICENSE.square-flags.md', to: '/LICENSE.square-flags.md' },
     { from: '../public/icons', to: '/icons' },
     { from: '../public/payment', to: '/payment' },
     { from: '../public/fonts', to: '/fonts' },

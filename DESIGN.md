@@ -12,7 +12,7 @@ on the web.
   loads. The regular font lives in `public/fonts/` for a stable preload URL.
   Declare fonts in `src/styles/fonts.css` and keep their license notices
   alongside the font files in `public/fonts/`. Keep the Square Flags
-  license notice in `public/icons/` so it ships with the web assets.
+  license notice at `public/LICENSE.square-flags.md` so both builds serve it.
 - Place global element styles shared by the frontend and Storybook in
   `src/styles/base.css`. Use design tokens for shared values.
 
