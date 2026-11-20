@@ -15,10 +15,9 @@
 
 ## Checks and releases
 
-- Use Modern Web Guidance when reviewing components or choosing web APIs.
-  Ask focused questions, reuse guidance within the task, and check Baseline
-  Widely available and relevant Safari support. Use additional design skills
-  for open questions or when requested.
+- For routine tweaks using established Blank patterns, follow the component
+  notes and existing checks. Use additional design skills for open questions
+  or when requested.
 - Reuse one local Storybook and existing browser checks in `scripts/` during
   iteration. For Input layout, focus, Clear, or tags, follow the
   [Input checks](docs/components/input.md) before and after deployment.
