@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import portrait1 from '../Avatar/portraits/portrait-01.jpg'
-import portrait2 from '../Avatar/portraits/portrait-02.jpg'
-import portrait3 from '../Avatar/portraits/portrait-03.jpg'
+import portrait1 from '../../storybook/assets/portraits/portrait-01.jpg'
+import portrait2 from '../../storybook/assets/portraits/portrait-02.jpg'
+import portrait3 from '../../storybook/assets/portraits/portrait-03.jpg'
 import { Avatars } from './Avatars'
 import type { AvatarsProps } from './Avatars'
 

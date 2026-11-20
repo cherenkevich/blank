@@ -7,7 +7,7 @@ import type { BadgeLabelProps } from './Badge'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import catalog from '../Icon/catalog.json'
-import photo from '../Avatar/portraits/portrait-01.jpg'
+import photo from '../../storybook/assets/portraits/portrait-01.jpg'
 
 const meta = {
   title: 'Blank/Components/Badge',

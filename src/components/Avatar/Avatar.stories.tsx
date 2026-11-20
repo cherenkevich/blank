@@ -3,10 +3,10 @@ import type { CSSProperties } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar'
 import type { AvatarProps } from './Avatar'
-import portrait1 from './portraits/portrait-01.jpg'
-import portrait2 from './portraits/portrait-02.jpg'
-import portrait3 from './portraits/portrait-03.jpg'
-import portrait4 from './portraits/portrait-04.jpg'
+import portrait1 from '../../storybook/assets/portraits/portrait-01.jpg'
+import portrait2 from '../../storybook/assets/portraits/portrait-02.jpg'
+import portrait3 from '../../storybook/assets/portraits/portrait-03.jpg'
+import portrait4 from '../../storybook/assets/portraits/portrait-04.jpg'
 
 const portraits = [portrait1, portrait2, portrait3, portrait4]
 const portraitOptions = {

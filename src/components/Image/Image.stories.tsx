@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ListItem } from '../ListItem/ListItem'
 import { Image } from './Image'
-import stillLife from './fixtures/poster.png'
-import uberM from './fixtures/uber-m.svg'
-import uberL from './fixtures/uber-l.svg'
+import stillLife from '../../storybook/assets/images/poster.png'
+import uberM from '../../storybook/assets/images/uber-m.svg'
+import uberL from '../../storybook/assets/images/uber-l.svg'
 
 const meta = {
   title: 'Blank/Components/Image',

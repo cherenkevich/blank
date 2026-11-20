@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import { Image } from '../Image/Image'
-import cover from '../Image/fixtures/poster.png'
+import cover from '../../storybook/assets/images/poster.png'
 import { Snackbar } from './Snackbar'
 
 const meta = {
