@@ -31,32 +31,79 @@ function validPalette(mixed $palette): bool
     return true;
 }
 
+function colorRoles(): object
+{
+    return json_decode(file_get_contents(__DIR__ . '/color-roles.json'), false, 32, JSON_THROW_ON_ERROR);
+}
+
+function cssName(string $name): string
+{
+    return '--blank-' . str_replace('/', '-', $name);
+}
+
+function themeValue(object $color, ?object $fallback = null): string
+{
+    $opaque = $color->opacity === null || $color->opacity === 100;
+    if ($fallback && !$opaque) {
+        $fallback = (object) ['primitive' => $fallback->primitive, 'opacity' => null];
+    }
+    $base = 'var(' . cssName($color->primitive) . ($fallback ? ', ' . themeValue($fallback) : '') . ')';
+    return $opaque ? $base : 'color-mix(in srgb, ' . $base . ' ' . $color->opacity . '%, transparent)';
+}
+
+function replyCss(?object $palette, ?object $themes): never
+{
+    $architecture = colorRoles();
+    $css = ":root {\n";
+    foreach (($palette->palette ?? new stdClass()) as $name => $hex) {
+        $css .= '  ' . cssName($name) . ": $hex;\n";
+    }
+    $css .= "}\n";
+    foreach ($architecture->modes as $mode) {
+        $selector = '[data-theme="' . strtolower($mode->name) . '"]';
+        if ($mode->modeId === $architecture->defaultModeId) $selector = ':root:not([data-theme]), ' . $selector;
+        $css .= "$selector {\n";
+        foreach (($themes->colors->{$mode->modeId} ?? new stdClass()) as $role => $color) {
+            $baseline = $architecture->roles->{$role}->{$mode->modeId} ?? null;
+            if (!$baseline) continue;
+            $css .= '  ' . cssName($role) . ': ' . themeValue($color, $baseline) . ";\n";
+        }
+        $css .= "}\n";
+    }
+
+    header('Content-Type: text/css; charset=utf-8');
+    header('Cache-Control: no-cache');
+    header('X-Content-Type-Options: nosniff');
+    $hash = hash('sha256', $css);
+    header('ETag: "' . $hash . '"');
+    header('Vary: Accept-Encoding');
+    foreach (explode(',', $_SERVER['HTTP_IF_NONE_MATCH'] ?? '') as $clientTag) {
+        $clientTag = trim($clientTag);
+        // Apache adds a suffix when it compresses the stylesheet.
+        if (preg_match('/^(?:W\/)?"' . $hash . '(?:-gzip)?"$/D', $clientTag)) {
+            header('ETag: ' . $clientTag);
+            http_response_code(304);
+            exit;
+        }
+    }
+    echo $css;
+    exit;
+}
+
 function validThemeColors(mixed $colors, ?object $palette, ?object $previous): bool
 {
     if (!is_object($colors)) return false;
-    $snapshot = json_decode(file_get_contents(__DIR__ . '/figma.variables.json'), false, 32, JSON_THROW_ON_ERROR);
-    $primitives = array_fill_keys(array_keys(get_object_vars($palette->palette ?? new stdClass())), true);
-    $tokens = [];
-    $modes = [];
-    foreach ($snapshot->collections as $collection) {
-        if ($collection->name === 'Primitives') {
-            foreach ($collection->variables as $variable) {
-                if ($variable->type === 'COLOR') $primitives[$variable->name] = true;
-            }
-        }
-        if ($collection->name === 'Themes') {
-            $modes = array_column($collection->modes, 'modeId');
-            foreach ($collection->variables as $variable) {
-                if ($variable->type === 'COLOR') $tokens[$variable->name] = true;
-            }
-        }
-    }
+    $architecture = colorRoles();
+    $primitives = array_fill_keys(array_merge($architecture->primitives,
+        array_keys(get_object_vars($palette->palette ?? new stdClass()))), true);
+    $modes = array_column($architecture->modes, 'modeId');
     foreach ($colors as $mode => $entries) {
         if (!in_array($mode, $modes, true) || !is_object($entries)) return false;
         foreach ($entries as $token => $color) {
-            if (!isset($tokens[$token]) || !is_object($color)
+            if (!isset($architecture->roles->{$token}) || !is_object($color)
                 || count(get_object_vars($color)) !== 2 || !property_exists($color, 'opacity')
-                || !is_string($color->primitive ?? null)) return false;
+                || !is_string($color->primitive ?? null)
+                || !preg_match('~^color/(?:base/(?:black|white)|[a-z0-9]+(?:-[a-z0-9]+)*/(?:50|[1-9]00|950))$~D', $color->primitive)) return false;
             if (!isset($primitives[$color->primitive])
                 && $color->primitive !== ($previous->{$mode}->{$token}->primitive ?? null)) return false;
             $opacity = $color->opacity;
@@ -70,7 +117,14 @@ try {
     $isThemes = ($_GET['collection'] ?? '') === 'themes';
     $paletteFile = STATE_DIR . '/palette.json';
     $file = $isThemes ? STATE_DIR . '/themes.json' : $paletteFile;
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') reply(200, loadState($file));
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        if (($_GET['format'] ?? '') === 'css') {
+            $lock = fopen(STATE_DIR . '/publish.lock', 'c');
+            if (!$lock || !flock($lock, LOCK_SH)) throw new RuntimeException('Cannot read published colors.');
+            replyCss(loadState($paletteFile), loadState(STATE_DIR . '/themes.json'));
+        }
+        reply(200, loadState($file));
+    }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
         reply(405, ['error' => 'Method not allowed.']);

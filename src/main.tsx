@@ -1,18 +1,15 @@
 import './styles/fonts.css'
-import './tokens/tokens.css'
-import './tokens/corners.css'
-import './tokens/shadows.css'
+import './tokens/primitives.css'
+import './tokens/typography.css'
+import './tokens/themes.css'
 import './styles/base.css'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
-import { loadAppliedColorPrimitives } from './tokens/applied-color-primitives'
+import { watchPublishedStyles } from './tools/primitivo/published-styles'
 
-import { loadAppliedColorThemes } from './tokens/applied-color-themes'
-
-loadAppliedColorPrimitives()
-loadAppliedColorThemes()
+watchPublishedStyles()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

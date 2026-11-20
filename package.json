@@ -10,9 +10,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "docs:check": "node scripts/check-component-docs.mjs",
-    "tokens:generate": "node scripts/generate-tokens.mjs",
-    "tokens:check": "node scripts/generate-tokens.mjs --check"
+    "docs:check": "node scripts/check-component-docs.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

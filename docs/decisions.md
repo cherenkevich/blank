@@ -52,14 +52,17 @@ This avoids replacing established range semantics with a custom ARIA slider.
 Use Input dimensions and existing semantic tokens so the new interaction fits
 Blank without introducing a separate visual language.
 
-## Keep a Figma snapshot and generate CSS
+## Keep three token collections in CSS
 
-The project imports Figma Variables into JSON and generates CSS custom
-properties from that snapshot. This preserves variable IDs and references for
-future imports and gives React and Storybook one shared set of tokens. Colors
-defined as a base color plus opacity keep both parts in the generated CSS.
-The current snapshot covers Primitives, Themes, and Sizes. Figma text, paint,
-and effect styles are a separate layer to import as needed.
+Primitives holds base values and scales, including font families. Typography
+holds the typography styles that use those primitives. Themes maps semantic
+color roles to primitives for Light and Dark. The frontend and Storybook
+consume the same three CSS files. Typography is the web name for the
+original Sizes collection.
+
+Storybook Primitives owns published palette values. Storybook Themes owns
+published Light and Dark assignments. Bundled CSS provides defaults, and
+non-color tokens are maintained in code.
 
 ## Edit color primitives in Storybook
 
@@ -69,11 +72,10 @@ component preview. Production Apply publishes the recipe and generated sRGB
 primitives as a single revision after an inline confirmation. Unpublished
 edits enable Apply and expose Reset, which reloads the published recipe. The
 frontend and catalog read that revision. An editor with an older revision
-must reopen before publishing. A same-origin loopback development endpoint updates the shared
-Primitives snapshot and regenerates CSS. Existing names keep their variable
-IDs, so semantic aliases still resolve. Scales omitted from a submission
-remain in the snapshot to preserve existing aliases. The workspace uses
-sRGB values to match the snapshot format and the Figma plugin's variable sync.
+must reopen before publishing. A same-origin loopback development endpoint
+writes the shared primitive CSS and saves the recipe with its revision.
+Scales omitted from a workspace submission remain in the CSS to preserve
+existing aliases. The workspace stores generated colors as sRGB HEX values.
 
 Primitives composes size S Input, Slider, and Button controls in a bottom
 panel. A viewport-height grid gives the panel its natural height and
@@ -279,12 +281,15 @@ component pages demonstrate the same scroll behavior.
 
 ## Publish semantic color assignments from Storybook
 
-Themes lists the architecture-defined color roles from the Figma
-snapshot. A published revision stores only changed assignments by mode.
+Themes lists the color roles and baseline assignments defined in
+`src/tools/themes/color-roles.json`. A published revision stores only changed assignments by mode.
+The bundled `src/tokens/themes.css` keeps Light and Dark assignments together.
 Each assignment references a primitive so later changes to that primitive
 flow through to components. Opacity is retained when switching primitives.
 The published Themes and Primitives revisions have separate files and
-share a publication lock. The frontend and Storybook load both revisions.
+share a publication lock. The production API serves both revisions together
+as CSS over the bundled stylesheets. Local publication writes the workspace
+CSS directly. This lets the editors publish without importing Figma variables.
 The Themes editor applies the active draft to its own page through the same
 semantic CSS properties so components preview the changes before publication.
 See the [Themes checks](components/themes.md).

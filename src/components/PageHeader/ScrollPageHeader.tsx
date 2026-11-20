@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PageHeader } from './PageHeader'
 import type { PageHeaderProps } from './PageHeader'
-import '../../tokens/shadows.css'
 import './ScrollPageHeader.css'
 
 type ScrollPageHeaderProps = {

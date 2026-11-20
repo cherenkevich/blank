@@ -33,7 +33,8 @@ immediately, while Save commits the form fields.
 - With a clean draft, check that Apply is disabled. Save a change and
   check that Reset and Primary Apply appear side by side. Reset restores
   the latest published recipe. Apply opens Cancel and Publish. Cancel
-  keeps the draft and Publish saves it to the server.
+  keeps the draft. Publish updates `src/tokens/primitives.css` in local
+  Storybook. In deployed Storybook it updates the server revision and stylesheet.
 - Open and leave both confirmations by pointer. The dock transition
   should match the editor transition. Check that Escape returns focus
   immediately and preserves the draft.

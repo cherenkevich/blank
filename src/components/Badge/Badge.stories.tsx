@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { paletteColors } from '../../tokens/paletteColors'
+import { paletteColors } from '../paletteColors'
 import { Badge } from './Badge'
 import type { BadgeLabelProps } from './Badge'
 import { Icon } from '../Icon/Icon'

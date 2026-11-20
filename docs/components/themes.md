@@ -38,9 +38,9 @@ that uses a changed semantic color shows the new value, including row
 text, dividers, and surfaces. The active mode controls the preview.
 Apply opens the publication confirmation. Publish applies the draft to Blank
 and Storybook. Publication feedback uses the same top-right Toast as
-Primitives. Reset reloads the saved revision. Local Storybook saves to
-browser storage. The Figma snapshot defines role names, the available modes,
-and the default aliases.
+Primitives. Reset reloads the saved revision. Local Storybook writes the
+revision and overrides to `src/tokens/themes.css`. The theme editor defines
+role names, available modes, and default aliases in `color-roles.json`.
 
 Warning background roles use Orange in both modes. The Warning button uses
 the primary roles. Secondary background roles keep their 10% opacity.

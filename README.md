@@ -27,33 +27,27 @@ previous source revision.
 
 ## Design tokens
 
-[Primitives](https://blank.cherenkevich.com/storybook/?path=/story/blank-primitives--default) uses the palette engine
-from the Figma plugin. In the published Storybook, **Apply** opens a
-confirmation. **Publish** saves the recipe and generated color primitives
-to Blank's server. Anyone visiting the catalog can publish. Frontend and
-Storybook both load that palette. The editor
-can keep a local draft based on the current published revision. Before the
-first publication it opens the existing browser recipe, so the chosen
-device can publish its own palette.
+`src/tokens/` contains the CSS shared by the frontend and Storybook.
+`primitives.css` holds base values and scales, including font families, shadows,
+and corner smoothing.
+`typography.css` holds the typography styles that use those base values.
+`themes.css` defines the semantic roles and their Light and Dark assignments. Components use semantic variables such as
+`var(--blank-color-layer-page)`. Set `data-theme="dark"` or
+`data-theme="light"` on the root to select a mode.
 
-Production serves `/api/primitivo/palette` through the Blank Apache vhost
-and a dedicated PHP-FPM pool. The script lives in the site's `primitivo`
-directory outside the public tree and the palette state lives in
-`/var/lib/blank-primitivo`. Keep that directory across deployments.
+Use Primitives to edit the color palette and Themes to assign colors by mode.
+The editors' published revisions are the source of truth for those values.
+Maintain other tokens in code.
+Apply opens the publication confirmation. In local Storybook, Publish writes
+to the corresponding workspace stylesheet. Commit the CSS changes to carry
+them into the next build. The editors keep the publication revision with the
+local CSS so Reset and concurrent-tab checks use the same state.
 
-In local Storybook, **Apply** still updates the workspace snapshot and
-regenerates its CSS. The published palette supplies the production color
-primitives independently of that snapshot.
-
-`src/tokens/figma.variables.json` is the snapshot of the Blank Figma Variables
-collections. It preserves Figma IDs, names, scopes, modes, and aliases.
-Run `npm run tokens:generate` after updating the snapshot, and commit the
-generated `src/tokens/tokens.css` with it. `npm run tokens:check` verifies that
-the two files agree.
-
-The frontend and Storybook load the same CSS. Use semantic variables such as
-`var(--blank-color-layer-page)` in components. Light is the default. Set
-`data-theme="dark"` or `data-theme="light"` on a root element to select a mode.
+In published Storybook, Publish saves a revision on the server. The frontend
+and Storybook load the published CSS from `/api/primitivo/palette?format=css`
+over the bundled defaults. The API runs in Blank's Apache vhost and dedicated
+PHP-FPM pool. Keep `/var/lib/blank-primitivo` across deployments to preserve
+published colors and editor revisions.
 
 ## Documentation
 

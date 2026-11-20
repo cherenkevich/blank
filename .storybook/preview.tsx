@@ -1,19 +1,16 @@
 import '../src/styles/fonts.css'
-import '../src/tokens/tokens.css'
-import '../src/tokens/corners.css'
-import '../src/tokens/shadows.css'
+import '../src/tokens/primitives.css'
+import '../src/tokens/typography.css'
+import '../src/tokens/themes.css'
 import '../src/styles/base.css'
 import type { Preview } from '@storybook/react-vite'
 import { useGlobals } from 'storybook/preview-api'
 import { ComponentPageHeader } from './ComponentPageHeader'
 import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
-import { loadAppliedColorPrimitives } from '../src/tokens/applied-color-primitives'
+import { watchPublishedStyles } from '../src/tools/primitivo/published-styles'
 
-import { loadAppliedColorThemes } from '../src/tokens/applied-color-themes'
-
-loadAppliedColorPrimitives()
-loadAppliedColorThemes()
+watchPublishedStyles()
 
 const preview: Preview = {
   globalTypes: {

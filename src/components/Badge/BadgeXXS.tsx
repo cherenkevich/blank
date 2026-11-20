@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactElement } from 'react'
-import type { PaletteColor } from '../../tokens/paletteColors'
+import type { PaletteColor } from '../paletteColors'
 import './Badge.css'
 
 export type BadgeTone =

@@ -16,17 +16,27 @@ on the web.
 - Place global element styles shared by the frontend and Storybook in
   `src/styles/base.css`. Use design tokens for shared values.
 
-- Preserve the names, modes, and aliases of Figma Variables in the source
-  snapshot. Regenerate the CSS when the snapshot changes. See the
-  [token workflow](README.md#design-tokens).
+- Keep three shared token collections in `src/tokens/`.
+  - Primitives holds base values and scales such as palettes, font families,
+    spacing, radii, and shadows.
+  - Typography holds reusable typography styles such as Heading, Body, and Label.
+    Use the primitive font families in those styles.
+  - Themes holds semantic color roles and their assignments to primitives.
+    Keep Light and Dark assignments for each role in `themes.css`.
+  Keep palette generation and theme publication in the editor code.
+  See the [token workflow](README.md#design-tokens).
 - Use semantic color roles in components, such as
   `--blank-color-content-primary`. Themes change the role's value. The default
   is Light, and `data-theme="dark"` selects Dark.
-- Edit semantic color assignments by mode in Storybook Themes. Store a
-  primitive reference and preserve the role's opacity when choosing a new
-  color. Keep the role names and modes in the token architecture.
+- Publish primitive colors through Storybook Primitives and semantic color
+  assignments for Light and Dark through Storybook Themes. The published
+  revisions are the source of truth for colors. Keep role names and modes in
+  code, store assignments as primitive references, and preserve the role's
+  opacity when choosing a new color.
+- Maintain typography, spacing, radii, shadows, and other non-color tokens
+  in code until they have their own editors.
 - Use the shared opacity tokens for component states.
-- Use the shared styles in `src/tokens/shadows.css` for elevation.
+- Use the shared styles in `src/tokens/primitives.css` for elevation.
   For Figma-derived tokens, halve each vertical offset, rounding down to whole pixels,
   then multiply by 0.8. Add 1 px to the vertical offset of each layer in S, M,
   and L. Add six percentage points of opacity to each layer,
@@ -36,7 +46,7 @@ on the web.
 - Use `corner-shape: superellipse(var(--blank-corner-smoothing))` on rounded
   elements. Radio uses a circular outline and dot so its shape distinguishes
   it from Checkbox.
-  The shared value lives in `src/tokens/corners.css`. Keep each
+  The shared value lives in `src/tokens/primitives.css`. Keep each
   `border-radius` for sizing and as the browser fallback.
 - Use native CSS for corner shapes. Use standard rounded corners when CSS
   cannot reproduce the desired contour. Do not use SVG masks.

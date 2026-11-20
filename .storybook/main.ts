@@ -1,5 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite'
-import { primitivoWorkspace } from '../scripts/primitivo-workspace.ts'
+import { primitivoWorkspace } from '../src/tools/primitivo/workspace.ts'
 
 // Keep bookmarks working after stories move or change names.
 const legacyStoryRedirect = `<script>

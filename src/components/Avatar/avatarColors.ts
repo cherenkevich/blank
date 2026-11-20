@@ -1,4 +1,4 @@
-import type { PaletteColor } from '../../tokens/paletteColors'
+import type { PaletteColor } from '../paletteColors'
 
 // Keep the original hash slots. Yellow replaces Amber in its former slot.
 const avatarColors = ['red', 'yellow', 'green', 'blue', 'orange', 'yellow', 'cyan', 'purple', 'pink'] as const satisfies readonly PaletteColor[]

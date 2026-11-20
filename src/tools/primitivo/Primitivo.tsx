@@ -13,7 +13,7 @@ import { normalizeRampName, suggestRampName, uniqueRampName } from './engine/ram
 import { variableNameFor } from './engine/variable-namespace.js'
 import { calculatePalette, compactDefinition, harmonies, loadRecipe, recipeFingerprint, storageKey } from './palette'
 import type { ColorDefinition, Ramp, Recipe } from './palette'
-import { fetchSharedPalette, publishColorPrimitives } from '../../tokens/applied-color-primitives'
+import { fetchSharedPalette, publishColorPrimitives } from './publication'
 import './Primitivo.css'
 
 function clearTouchPress(event: PointerEvent<HTMLElement>) {
@@ -161,7 +161,7 @@ export function Primitivo() {
   const applyToast = useRef<ReturnType<typeof showToast>>(undefined)
   const [recipe, setRecipe] = useState(() => loadRecipe())
   const [publishedRecipe, setPublishedRecipe] = useState(recipe)
-  const [revision, setRevision] = useState<string | null | undefined>(import.meta.env.DEV ? null : undefined)
+  const [revision, setRevision] = useState<string | null | undefined>(undefined)
   const [sharedError, setSharedError] = useState('')
   const [publishing, setPublishing] = useState(false)
   const revisionKey = `${storageKey}:revision`
@@ -208,7 +208,6 @@ export function Primitivo() {
   }, [editorRampId])
 
   useEffect(() => {
-    if (import.meta.env.DEV) return
     let active = true
     fetchSharedPalette().then(shared => {
       if (!active) return
@@ -341,7 +340,7 @@ export function Primitivo() {
     if (!hasChanges || applying) return
     setPendingPublication('reset')
     try {
-      const shared = import.meta.env.DEV ? null : await fetchSharedPalette()
+      const shared = await fetchSharedPalette()
       const published = shared ? loadRecipe(JSON.stringify(shared.recipe)) : publishedRecipe
       setPublishedRecipe(published)
       setRecipe(published)
@@ -361,17 +360,8 @@ export function Primitivo() {
     ])))
     setPendingPublication('publish')
     try {
-      if (import.meta.env.DEV) {
-        const response = await fetch('/api/primitivo/apply', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(colors),
-        })
-        if (!response.ok) throw new Error(await response.text())
-      } else {
-        const shared = await publishColorPrimitives(recipe, colors, revision)
-        setRevision(shared.revision)
-      }
+      const shared = await publishColorPrimitives(recipe, colors, revision)
+      setRevision(shared.revision)
       setPublishedRecipe(recipe)
       closePublish(animate)
       notifyApply({

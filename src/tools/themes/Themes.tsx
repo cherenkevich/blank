@@ -10,9 +10,10 @@ import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { pressFeedback } from '../../components/shared/press-feedback'
-import { fetchSharedPalette } from '../../tokens/applied-color-primitives'
-import { defaultThemeColor, fetchSharedThemes, publishThemes, themeColorCss, themePalette, themePreviewStyles, themes } from '../../tokens/applied-color-themes'
-import type { ThemeColor, ThemeColors } from '../../tokens/applied-color-themes'
+import { fetchSharedPalette } from '../primitivo/publication'
+import { fetchSharedThemes, publishThemes, themePalette } from './publication'
+import { defaultThemeColor, themeColorCss, themePreviewStyles, themes } from './color-roles'
+import type { ThemeColor, ThemeColors } from './color-roles'
 import '../primitivo/Primitivo.css'
 import './Themes.css'
 
@@ -29,7 +30,7 @@ const groups = {
 
 const sections = Object.entries(groups).map(([group, label]) => ({
   label,
-  tokens: themes.variables.filter(variable => variable.type === 'COLOR' && variable.name.split('/')[1] === group),
+  tokens: themes.variables.filter(variable => variable.name.split('/')[1] === group),
 }))
 
 function colorLabel(primitive: string) {
@@ -88,7 +89,6 @@ export function Themes() {
   useEffect(() => {
     let active = true
     function refreshPalette() {
-      if (import.meta.env.DEV) return
       void fetchSharedPalette().then(shared => {
         if (active) setPalette(themePalette(Object.keys(shared?.palette ?? {})))
       }).catch(() => {})

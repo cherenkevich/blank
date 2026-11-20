@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { getAvatarColor } from './avatarColors'
-import type { PaletteColor } from '../../tokens/paletteColors'
+import type { PaletteColor } from '../paletteColors'
 import { BadgeMarker } from '../Badge/BadgeMarker'
 import { BadgeXXS } from '../Badge/BadgeXXS'
 import { Icon } from '../Icon/Icon'

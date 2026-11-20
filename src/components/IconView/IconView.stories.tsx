@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { paletteColors } from '../../tokens/paletteColors'
+import { paletteColors } from '../paletteColors'
 import type { IconName } from '../Icon/Icon'
 import { IconView } from './IconView'
 

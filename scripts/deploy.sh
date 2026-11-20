@@ -26,7 +26,7 @@ for file in "${entry_points[@]}"; do
 done
 
 # The API and its state live outside the public tree synchronized below.
-rsync -rc -e 'ssh -o BatchMode=yes' scripts/primitivo-api.php src/tokens/figma.variables.json "$remote:$root/primitivo/"
+rsync -rc -e 'ssh -o BatchMode=yes' src/tools/primitivo/primitivo-api.php src/tools/themes/color-roles.json "$remote:$root/primitivo/"
 
 # Compare content because build output timestamps change on every build.
 # Finish transferring updates before replacing files or removing stale output.

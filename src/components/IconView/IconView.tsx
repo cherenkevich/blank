@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
-import type { PaletteColor } from '../../tokens/paletteColors'
+import type { PaletteColor } from '../paletteColors'
 import './IconView.css'
 
 export type IconViewProps = {
