@@ -1,8 +1,26 @@
 # Icon
 
-Use `<Icon name="arrow-right" variant="stroke" />` for a decorative icon.
-Switch `variant` between `stroke` and `fill` to use the other drawing under
-the same name. Give an icon-only control its accessible name on the control.
+## Usage contract
+
+Use Icon for a catalog glyph inside text, a control, or an accessory slot.
+Use [IconView](icon-view.md) when the glyph identifies an item through a
+pictogram on a circular surface.
+
+```tsx
+<Icon name="arrow-right" variant="stroke" />
+```
+
+- Pass a catalog `name` and choose `variant="stroke"` or `variant="fill"`.
+  Decorative glyphs inherit color. When a glyph sits inside an icon-only
+  control, name the control.
+- For the standalone 24 px action used in a ListItem accessory, pass
+  `onClick` and `aria-label`. Use the icon-only [Button](button.md)
+  when the action needs a standard button surface and size.
+
+[React API](../../src/components/Icon/Icon.tsx) ·
+[Storybook examples](../../src/components/Icon/Icon.stories.tsx)
+
+## Design and implementation
 
 The icon inherits the text color and is 24 px by default. Set
 `--blank-icon-size` on the surrounding element when a different size is needed.

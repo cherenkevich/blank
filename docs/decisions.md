@@ -1,5 +1,17 @@
 # Design and implementation decisions
 
+## Put usage contracts at the top of component notes
+
+Use a contract for components with selection or integration decisions. A
+short index description is sufficient for Separator. Primitives and Themes
+document shared foundations. Use the existing component links in
+[DESIGN.md](../DESIGN.md#implementation-notes) to find a component by task.
+Keep the usage contract alongside the implementation and regression notes so
+maintainers have one place to update when the API or behavior changes.
+This lets consumers choose and compose components before opening the source.
+Run `npm run docs:check` locally and before deployment to catch missing
+notes, index entries, contract sections, and local links.
+
 ## Choose one Spinner shape per project
 
 Ring and petals share sizes, tones, and loading semantics. Blank defaults to

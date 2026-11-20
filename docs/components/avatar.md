@@ -1,11 +1,30 @@
 # Avatar
 
+## Usage contract
+
+Use Avatar to identify one person with a photo or initials. Use
+[Avatars](avatars.md) for a compact group preview.
+
+```tsx
+<Avatar name="Alex Morgan" src="/people/alex.jpg" />
+```
+
+- Pass the person’s `name` and an optional `src`. Missing or failed
+  images fall back to initials derived from the name. Use `initials`
+  to override the fallback. Size defaults to `xl`.
+- An informative avatar retains the person’s accessible name when it
+  falls back to initials. Set `decorative` when nearby text already
+  identifies the person.
+
+[React API](../../src/components/Avatar/Avatar.tsx) ·
+[Storybook examples](../../src/components/Avatar/Avatar.stories.tsx)
+
+## Design and implementation
+
 Avatar displays a photo or initials in sizes S (16 px), M (20 px), L (24 px),
 and XL (40 px), following the [Figma Avatar](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=443%3A6288).
-Pass a name and an optional image URL. Missing or failed images fall back to
-initials derived from the name. The default initials tone uses the static
-secondary neutral background token at every size. Pass `initials` to override them. Use
-`decorative` when nearby text already identifies the person.
+The default initials tone uses the static secondary neutral background
+token at every size.
 
 An informative photo uses the person's name as alt text. When initials
 replace the photo, the avatar keeps the same accessible name. The fixed

@@ -1,5 +1,26 @@
 # GhostButton
 
+## Usage contract
+
+Use GhostButton for a compact text action in a row or message. Use
+[Button](button.md) when the action needs a full button surface.
+
+```tsx
+<GhostButton label="Dismiss" hasChevron={false} onClick={dismissMessage} />
+```
+
+- Pass a visible `label`. Size defaults to `m`. Use
+  `hasChevron={false}` for a plain text action.
+- GhostButton is a native button with keyboard activation. It defaults to
+  `type="button"` and supports `disabled`.
+- In a [ListItem](list-item.md) trail, use size M, turn off the chevron,
+  and use only the optional leading icon.
+
+[React API](../../src/components/GhostButton/GhostButton.tsx) ·
+[Storybook examples](../../src/components/GhostButton/GhostButton.stories.tsx)
+
+## Design and implementation
+
 [Source in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=74-4516)
 
 GhostButton is a compact text action with no outer padding. It uses

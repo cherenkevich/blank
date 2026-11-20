@@ -1,9 +1,31 @@
 # Tooltip
 
-Tooltip opens a [Snackbar](snackbar.md) next to a button. Pass the button as
-`trigger` and pass the content and layout through `snackbar`. Use `open`
-with `onOpenChange` to coordinate several triggers or to close the panel from
-a Snackbar action.
+## Usage contract
+
+Use Tooltip to reveal information tied to a specific button. In Blank it
+opens a nonmodal Snackbar popover and can contain focusable actions. Use
+[Menu](menu.md) for a group of commands or [Toast](toast.md) for a transient
+notification without an anchor.
+
+```tsx
+<Tooltip
+  trigger={<Button label="About sync" />}
+  tail="top-center"
+  snackbar={{ title: 'How sync works', description: 'Changes sync when you reconnect.' }}
+/>
+```
+
+- Supply an accessible trigger button and a Snackbar title that names the
+  popover. Choose `tail` by the panel edge that points toward the trigger.
+  The panel can flip to fit.
+- Activating the trigger toggles the popover. Escape and outside clicks
+  dismiss it. Use `open` with `onOpenChange` to coordinate triggers or
+  close the popover from a Snackbar action.
+
+[React API](../../src/components/Tooltip/Tooltip.tsx) ·
+[Storybook examples](../../src/components/Tooltip/Tooltip.stories.tsx)
+
+## Design and implementation
 
 Set `tail` to `top-left`, `top-center`, `top-right`, `bottom-left`,
 `bottom-center`, `bottom-right`, `left-center`, or `right-center`.

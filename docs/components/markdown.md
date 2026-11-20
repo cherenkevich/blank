@@ -1,8 +1,27 @@
 # Markdown
 
-Markdown styles rendered Markdown or semantic React children. It fills the parent's
-available inline width and inherits the active Blank theme. Pass heading levels
-that fit the surrounding document.
+## Usage contract
+
+Use Markdown to apply Blank prose styles to rendered Markdown or
+semantic React content. Parse Markdown source before passing the result
+as children.
+
+```tsx
+<Markdown>
+  <h2>Release notes</h2>
+  <p>Projects now support custom notification settings.</p>
+</Markdown>
+```
+
+- Choose heading levels that fit the surrounding page outline. Use
+  semantic children for links, lists, and code.
+- Content inherits the active theme and fills its parent’s available width.
+  Preformatted code can scroll horizontally.
+
+[React API](../../src/components/Markdown/Markdown.tsx) ·
+[Storybook examples](../../src/components/Markdown/Markdown.stories.tsx)
+
+## Design and implementation
 
 Prose uses Body M. H1–H4 use the heading scale from L to XS.
 H5 and H6 use the Body M size and line height.

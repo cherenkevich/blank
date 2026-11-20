@@ -1,5 +1,27 @@
 # Spinner
 
+## Usage contract
+
+Use Spinner for work in progress when the completion percentage is
+unknown. Use [Button](button.md) or [Input](input.md)'s own `loading`
+state when the work belongs to that control.
+
+```tsx
+<Spinner label="Loading invoices" />
+```
+
+- Give a standalone spinner a task-specific `label` to announce it as a
+  status. Use `decorative` when visible loading text already conveys the
+  same information.
+- Size defaults to M and tone to `neutral`. Blank defaults to petals.
+  Use `SpinnerProvider` at the root to choose one shape for the project.
+  Reduced motion keeps the drawing static.
+
+[React API](../../src/components/Spinner/Spinner.tsx) ·
+[Storybook examples](../../src/components/Spinner/Spinner.stories.tsx)
+
+## Design and implementation
+
 Spinner indicates work in progress when the completion percentage is
 unknown. The [Figma component](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=109%3A1454)
 provides four sizes. The web scale extends it with XXS and XL. The sizes

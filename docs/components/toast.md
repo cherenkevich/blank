@@ -1,8 +1,33 @@
 # Toast
 
-Mount one `ToastViewport` inside the app's theme root. Use `showToast` from
-`src/components/Toast/notifications` to show a transient notification. It returns an ID
-that can be passed to `dismissToast`.
+## Usage contract
+
+Use Toast to report a transient result, warning, or error. Use an inline
+[Snackbar](snackbar.md) when the caller needs to place a message in the page
+and manage how long it stays visible.
+
+```tsx
+// Mount once inside the app’s theme root.
+<ToastViewport />
+
+// Call from the action or completion handler.
+showToast({ title: 'Changes saved', tone: 'success' })
+```
+
+- Import `ToastViewport` from the React component and `showToast` from
+  the notifications module. Pass the ID returned by `showToast` to
+  `dismissToast` to close it programmatically.
+- Write a title that conveys the status in text. Sonner announces new toasts
+  in a polite live region.
+- Without an action, the toast uses Sonner’s default timer unless `duration`
+  is set. With an action, it stays open by default and dismisses when the
+  action is activated.
+
+[React API](../../src/components/Toast/Toast.tsx) ·
+[Notifications API](../../src/components/Toast/notifications.tsx) ·
+[Storybook examples](../../src/components/Toast/Toast.stories.tsx)
+
+## Design and implementation
 
 Toast renders a Snackbar with Relaxed fit and defaults to vertical layout.
 An inset outline uses Stroke XS and Static Content White at 10% opacity.

@@ -7,6 +7,7 @@ site=blank.cherenkevich.com
 root="/var/www/$site"
 live="$root/live"
 
+npm run docs:check
 npm ci
 npm run build
 npm run build-storybook

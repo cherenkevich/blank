@@ -1,13 +1,38 @@
 # Button
 
+## Usage contract
+
+Use Button to run an action or submit a form. Pass `label` when the action
+needs visible text. For an icon-only action (IconButton in Figma), use the
+same React component with `icon` and an accessible name such as `aria-label`.
+Use a link for navigation. Use [ButtonStack](button-stack.md) for the
+layout of actions at the bottom of a screen.
+
+```tsx
+<Button type="submit" label="Save changes" />
+<Button icon={<Icon name="email-2" variant="stroke" />} aria-label="Send email" />
+```
+
+- Defaults are `type="button"`, `size="m"`, and `variant="primary"`.
+  Use `type="submit"` to submit the enclosing form.
+- `loading` shows a spinner and sets `aria-busy`. The button still accepts
+  pointer and keyboard activation. Set `disabled` if the action must be
+  unavailable while it runs.
+- Verify that both forms have the intended accessible name and that
+  loading, disabled, and form submission behave as expected.
+
+[React API](../../src/components/Button/Button.tsx) ·
+[Storybook examples](../../src/components/Button/Button.stories.tsx)
+
+## Design and implementation
+
 [Button](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=43-2540)
 and [IconButton](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=112-5176)
 share a native button, size scale, and state handling.
 
-Pass a label and optional leading or trailing icon for a text button.
-Use an icon and an accessible name for an icon-only button. Text buttons
+Text buttons support optional leading and trailing icons. Text buttons
 support XS through L, with heights of 32, 40, 48, and 56 px. Icon buttons
-are square and support XS through L. Both default to M and Primary.
+are square and support XS through L.
 Icon buttons use the shared superellipse curve, including when loading.
 
 Both button forms share Primary, Secondary, Tertiary, Floating, Warning,
@@ -21,9 +46,7 @@ the shared Static Content Inverted Primary token, also used by Danger.
 Loading shows a centered Spinner. Secondary and Tertiary use the neutral
 tone. Filled action buttons and Floating use the button foreground for contrast.
 A loading text button has equal width and height by default. Set `fullWidth` on it to
-fill its container, including during loading. Both forms remain clickable
-and keyboard-accessible during loading unless `disabled` is set. The button defaults to
-`type="button"` and can also be used as a form submit button.
+fill its container, including during loading.
 
 Enabled buttons scale to 98.5% in L and 97% in XS through M for gentler
 feedback on the larger surface. They compress in 100 ms and return in 160 ms.

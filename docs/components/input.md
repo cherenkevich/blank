@@ -1,12 +1,39 @@
 # Input
 
+## Usage contract
+
+Use Input for text entry or for a native select that needs Input’s
+appearance and accessories. Use the default control for single-line entry,
+`as="textarea"` for multiline entry, and `as="select"` for native options.
+Use [Select](select.md) for a compact selector with GhostButton styling.
+Compose it with [Field](field.md) for a visible label, hint, or validation
+message.
+
+```tsx
+<Input aria-label="Project name" name="projectName" />
+<Input as="textarea" aria-label="Project notes" name="notes" rows={3} />
+```
+
+- Supply an accessible name through an associated label or `aria-label`.
+  Size defaults to `m`. Use native `disabled` to disable the control.
+- Set `invalid` for standalone validation state. When composing with Field,
+  forward its attributes so the control shares the Field’s invalid state
+  and message association.
+- Static affixes and decorative icons forward pointer clicks to the main
+  control. Interactive accessories retain their own keyboard stops.
+  Use the [regression checks](#regression-check) when editing these behaviors.
+
+[React API](../../src/components/Input/Input.tsx) ·
+[Storybook examples](../../src/components/Input/Input.stories.tsx)
+
+## Design and implementation
+
 [Input in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=257-5753)
 
 The native input, textarea, or select spans the entire surface and owns its background
 and focus border. Affixes, icons, and tags overlay it as siblings. Their
-measured widths reserve space for the text. Supply an accessible name with a label or
-`aria-label`. Use the native `disabled` attribute and set `invalid` when the
-value has an error. CSS applies the field’s focus appearance when the main control receives
+measured widths reserve space for the text. CSS applies the field’s focus
+appearance when the main control receives
 browser focus. Invalid fields use the theme’s danger color for entered text,
 50% opacity for placeholders and static affixes, and 30% opacity for
 neutral icons, including Clear and the spinner. Clicking a static affix, decorative icon, or empty part

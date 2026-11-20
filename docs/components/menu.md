@@ -1,5 +1,34 @@
 # Menu
 
+## Usage contract
+
+Use Menu for a group of commands opened from a trigger. Use
+[Select](select.md) to choose a single form value, or
+[Tooltip](tooltip.md) to reveal information anchored to a button.
+
+```tsx
+<MenuRoot>
+  <MenuTrigger>Project actions</MenuTrigger>
+  <MenuPopup>
+    <MenuItem label="Rename project" onClick={renameProject} />
+    <MenuItem label="Duplicate project" onClick={duplicateProject} />
+  </MenuPopup>
+</MenuRoot>
+```
+
+- Give the trigger an accessible name and provide an `onClick` handler
+  for each command. Use `MenuTrigger render={...}` with an existing button
+  or compose it through a [ListItem](list-item.md) row's `renderAction`.
+- Use `MenuPopup` for keyboard navigation, dismissal, and focus restoration.
+  Use `MenuSeparator` between groups. Shortcut text is presentational.
+- For a horizontal toolbar, use `orientation="horizontal"` on `MenuRoot`,
+  `horizontal` on `MenuPopup`, and `MenuToolbar` for the commands.
+
+[React API](../../src/components/Menu/Menu.tsx) ·
+[Storybook examples](../../src/components/Menu/Menu.stories.tsx)
+
+## Design and implementation
+
 [Source in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=352-29131)
 
 Menu sizes to its contents and shrinks to the available width when needed.

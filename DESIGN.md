@@ -58,6 +58,13 @@ on the web.
 
 ## Components
 
+Start with the component links in [Implementation notes](#implementation-notes).
+Where a note has a usage contract, use it to choose and compose the component.
+Put the user task, selection criteria, typical API usage, observable behavior,
+and accessibility responsibilities at the top of the note. Keep design references,
+implementation details, and regression checks below it. Run `npm run docs:check` to
+verify the index, contracts, and their local links.
+
 - Use PascalCase for React component names, such as `ListItem` and
   `IconView`. In Storybook, show display names with spaces between words,
   such as List Item and Icon View. Preserve existing Storybook URLs when
@@ -338,37 +345,37 @@ on the web.
 
 - [Primitives](docs/components/primitives.md)
 - [Themes](docs/components/themes.md)
-- [Toggle](docs/components/toggle.md)
-- [Radio](docs/components/radio.md)
-- [Checkbox](docs/components/checkbox.md)
-- [Bookmark](docs/components/bookmark.md)
-- [Spinner](docs/components/spinner.md)
-- [Counter](docs/components/counter.md)
-- [Avatar](docs/components/avatar.md)
-- [Avatars](docs/components/avatars.md)
-- [Badge](docs/components/badge.md)
-- [Segments](docs/components/segments.md)
-- [Tabs](docs/components/tabs.md)
-- [Button](docs/components/button.md)
-- [ButtonStack](docs/components/button-stack.md)
-- [GhostButton](docs/components/ghost-button.md)
-- [Icon](docs/components/icon.md)
-- [IconView](docs/components/icon-view.md)
-- [Flag](docs/components/flag.md)
-- [Payment](docs/components/payment.md)
-- [ListItem](docs/components/list-item.md)
-- [PageHeader](docs/components/page-header.md)
-- [SectionHeader](docs/components/section-header.md)
-- [Menu](docs/components/menu.md)
-- [Image](docs/components/image.md)
-- [Date](docs/components/date.md)
-- [Separator](docs/components/separator.md)
-- [Input](docs/components/input.md)
-- [Slider](docs/components/slider.md)
-- [Field](docs/components/field.md)
-- [Select](docs/components/select.md)
-- [Markdown](docs/components/markdown.md)
-- [Snackbar](docs/components/snackbar.md)
-- [Tooltip](docs/components/tooltip.md)
-- [Toast](docs/components/toast.md)
+- [Toggle](docs/components/toggle.md) · Turn a binary setting on or off.
+- [Radio](docs/components/radio.md) · Choose one of several visible, mutually exclusive options.
+- [Checkbox](docs/components/checkbox.md) · Select independent options in a form or a list.
+- [Bookmark](docs/components/bookmark.md) · Save or unsave an individual item.
+- [Spinner](docs/components/spinner.md) · Indicate work with no known completion percentage.
+- [Counter](docs/components/counter.md) · Display a standalone number, such as a row number.
+- [Avatar](docs/components/avatar.md) · Identify one person with a photo or initials.
+- [Avatars](docs/components/avatars.md) · Preview a group of people in a compact stack.
+- [Badge](docs/components/badge.md) · Annotate an item with a label, count, or status dot.
+- [Segments](docs/components/segments.md) · Switch between views in a single segmented track.
+- [Tabs](docs/components/tabs.md) · Switch between panels in a horizontally scrolling row.
+- [Button](docs/components/button.md) · Run an action or submit a form with a visible label or an accessible icon-only action.
+- [ButtonStack](docs/components/button-stack.md) · Arrange primary and secondary actions at the bottom of a screen.
+- [GhostButton](docs/components/ghost-button.md) · Run a compact text action without a button surface.
+- [Icon](docs/components/icon.md) · Add a catalog glyph or a compact standalone icon action.
+- [IconView](docs/components/icon-view.md) · Identify a category or item with a pictogram on a circular surface.
+- [Flag](docs/components/flag.md) · Show a flag from the Square Flags catalog.
+- [Payment](docs/components/payment.md) · Show a payment method’s catalog logo.
+- [ListItem](docs/components/list-item.md) · Display a list row with an optional row action or independent controls.
+- [PageHeader](docs/components/page-header.md) · Introduce a screen with its title, navigation, and actions.
+- [SectionHeader](docs/components/section-header.md) · Label a section or list group, with an optional section action.
+- [Menu](docs/components/menu.md) · Open a group of commands from a trigger.
+- [Image](docs/components/image.md) · Display a thumbnail or a full-width image with a reserved frame.
+- [Date](docs/components/date.md) · Show a day and abbreviated month in a compact tile.
+- [Separator](docs/components/separator.md) · Add a decorative divider with layout-specific insets.
+- [Input](docs/components/input.md) · Enter text or choose a native option using the Input surface and accessories.
+- [Slider](docs/components/slider.md) · Adjust a numeric value within a bounded range.
+- [Field](docs/components/field.md) · Associate a form control with its label, hint, and validation message.
+- [Select](docs/components/select.md) · Choose one option from a compact native menu.
+- [Markdown](docs/components/markdown.md) · Apply Blank prose styles to rendered content.
+- [Snackbar](docs/components/snackbar.md) · Show an informational surface with optional actions or dismissal.
+- [Tooltip](docs/components/tooltip.md) · Open a Snackbar popover anchored to a button.
+- [Toast](docs/components/toast.md) · Show a transient notification through the shared viewport.
 - [Decision log](docs/decisions.md)

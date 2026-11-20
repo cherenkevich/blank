@@ -1,5 +1,38 @@
 # Slider
 
+## Usage contract
+
+Use Slider when the user should be able to adjust a number across a
+bounded range by dragging or using the keyboard. Use [Input](input.md)
+for a number entered directly as text.
+
+```tsx
+<Slider
+  label="Volume"
+  name="volume"
+  min={0}
+  max={100}
+  step={1}
+  defaultValue={50}
+  formatValue={value => `${value}%`}
+/>
+```
+
+- Choose `min`, `max`, and `step` for the task. Use `defaultValue` to
+  set the initial value or `value` with `onValueChange` for controlled
+  state. Use `onValueCommit` to react to a completed adjustment.
+- Supply a visible `label` and use `formatValue` for units. The native
+  range input owns keyboard adjustment and form submission. Compose with
+  [Field](field.md) for an associated external label, hint, or error.
+- Arrow keys adjust by one step. Home and End select the bounds.
+  With precise editing enabled, Enter or F2 opens the editor.
+  Use the [verification script](#verification) when changing interaction.
+
+[React API](../../src/components/Slider/Slider.tsx) ·
+[Storybook examples](../../src/components/Slider/Slider.stories.tsx)
+
+## Design and implementation
+
 Slider adapts the full-surface interaction in the supplied Interface Craft lesson
 to Blank. It uses Input's 40/48/56 px S/M/L heights, 16 px text insets, Radius M/L,
 corner smoothing, Body M Regular, and existing semantic colors. Numeric values
@@ -25,9 +58,7 @@ pointer handling is limited to the lesson's full-width mapping, click-versus-dra
 distinction, and resistance beyond the bounds. This intentionally supplements
 native range pointer behavior, which cannot provide those interactions alone.
 
-Use `label` for the name within the surface, `formatValue` for displayed units,
-and native `name`, `id`, `form`, ARIA, and `disabled` properties as needed.
-Compose with Field for an external label, hint, or error. `invalid` or
+Pass native `name`, `id`, `form`, ARIA, and `disabled` properties as needed. `invalid` or
 `aria-invalid` selects danger colors. Native range controls do not support
 `required` validation. Controlled `value` and `onValueChange` are supported;
 otherwise `defaultValue` initializes the midpoint if omitted. `onValueChange`
@@ -35,7 +66,6 @@ runs when the logical value changes, and `onValueCommit` marks a completed
 pointer, keyboard, or precise-entry adjustment. Uncontrolled forms reset to the
 initial value without emitting a change callback.
 
-Arrow keys adjust by the native step; Home and End select the bounds.
 Pointer interaction retains native focus without a visible ring; a keyboard
 event or keyboard re-entry restores the visible focus indicator. Enter or
 F2 on the range opens the precise editor immediately. The separate value button

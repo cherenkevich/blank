@@ -1,8 +1,37 @@
 # Segments
 
-Segments switches between related panels. Each item has a unique value, a
-visible text label, and a panel. An item can also show a trailing Badge marker. Give the indicator a label when it conveys
-information that the tab text does not include.
+## Usage contract
+
+Use Segments to switch between related views in one track. Text segments
+can hug their labels or divide the available width equally. Use
+[Tabs](tabs.md) when the labels need a horizontally scrolling row.
+
+```tsx
+<Segments
+  label="Activity view"
+  defaultValue="recent"
+  items={[
+    { value: 'recent', label: 'Recent', panel: <RecentActivity /> },
+    { value: 'saved', label: 'Saved', panel: <SavedActivity /> },
+  ]}
+/>
+```
+
+- Give the tablist a label and each item a unique `value` and a `label`.
+  For `iconOnly` items, pass an `icon` and keep the label as the accessible name.
+- Pass `panel` on each item or use `sharedPanel` for content shared across
+  selections. Use `defaultValue` for the initial tab or `value` with
+  `onValueChange` for controlled selection.
+- Arrow keys move focus. Enter or Space opens the focused panel. Inactive
+  panels stay mounted. Verify pointer dragging with the checks below.
+
+[React API](../../src/components/Segments/Segments.tsx) ·
+[Storybook examples](../../src/components/Segments/Segments.stories.tsx)
+
+## Design and implementation
+
+Give a trailing Badge marker a label when it conveys information beyond
+the tab text.
 
 The default size is M. The [Figma component](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn?node-id=232-4080)
 sets the group heights for XS, S, M, and L to 32, 40, 48, and 56 px respectively.

@@ -1,5 +1,26 @@
 # Toggle
 
+## Usage contract
+
+Use Toggle for an on/off setting such as notifications. Use
+[Checkbox](checkbox.md) for an independent selection in a form or list.
+
+```tsx
+<Toggle label="Email notifications" defaultChecked />
+```
+
+- Provide a visible `label` or an accessible name. Keep that name stable
+  across both states.
+- Use `defaultChecked` for local state or `checked` with `onChange` for
+  a caller-owned setting. The caller handles any persistence.
+- Toggle uses a native checkbox with switch semantics and supports pointer
+  and keyboard activation. Size defaults to M.
+
+[React API](../../src/components/Toggle/Toggle.tsx) ·
+[Storybook examples](../../src/components/Toggle/Toggle.stories.tsx)
+
+## Design and implementation
+
 Toggle is Blank's binary setting control. The
 [Figma component](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=60%3A1478)
 and the [Storybook examples](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-toggle--variants)
@@ -10,12 +31,6 @@ into Background Neutral Secondary Dark on hover and press.
 | --- | --- | --- |
 | S | 48 × 24 px | 30 × 20 px |
 | M | 64 × 28 px | 38 × 24 px |
-
-The [React component](../../src/components/Toggle/Toggle.tsx) uses a native
-checkbox with switch semantics. Supply a visible `label` or an `aria-label` for
-a switch without visible text. Use `defaultChecked` for local state
-or `checked` with `onChange` when the parent owns the value. Clicks, taps, and
-keyboard activation use the native checkbox behavior.
 
 The [CSS](../../src/components/Toggle/Toggle.css) moves the thumb between the
 track ends in 160 ms with an ease-out curve. Rapid changes can reverse the

@@ -1,5 +1,30 @@
 # Badge
 
+## Usage contract
+
+Use Badge to annotate an item or control with a category, status, or
+count. Use [Counter](counter.md) for a standalone numeral such as a row
+number, or [Button](button.md) for a main action.
+
+```tsx
+<Badge label="Beta" />
+<Badge kind="count" value={3} label="3 unread updates" />
+<Badge kind="dot" label="New activity" />
+```
+
+- Use `label` for a full text badge, `kind="compact-label"` for a compact marker,
+  `kind="count"` for a count, or `kind="dot"` for a status signal.
+- Give meaningful dots a `label`. Use it to add context to counts too.
+  For icon-only label badges, supply `accessibleLabel`.
+- Use `dismiss` for removal or `onClick` for another badge action.
+  Use the host component’s indicator prop when embedding a marker in a
+  Button or ListItem.
+
+[React API](../../src/components/Badge/Badge.tsx) ·
+[Storybook examples](../../src/components/Badge/Badge.stories.tsx)
+
+## Design and implementation
+
 Badge uses the [Chip in Figma](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=232%3A1013)
 as its reference. It supports XXS (16 px), XS (20 px), S (24 px), M (28 px), L (32 px), and XL (36 px),
 with Default, Filled, Inverted, Always Inverted, and Colored palettes. Default

@@ -1,15 +1,32 @@
 # Field
 
-Field wraps a single control with an optional label and hint. An `error` replaces
-the hint and marks the control invalid. Validation timing belongs to the caller;
-validate after blur or submit, and clear a resolved error during input.
+## Usage contract
 
-Use the render function to spread the supplied `id`, `required`, `aria-invalid`,
-and `aria-describedby` onto Input, a native input/textarea/select, or a custom
-control that forwards these properties. `controlId` overrides the generated
-control ID. If the control already has descriptions, merge their IDs with the
-supplied `aria-describedby`. Without a visible label, supply an accessible name
-on the control. A persistent polite live region announces message changes.
+Use Field when a form control needs a visible label, hint, or validation
+message. Compose it with [Input](input.md), a native control, or a custom
+control that forwards the supplied attributes. Use a native `fieldset`
+and `legend` to label a group of options.
+
+```tsx
+<Field label="Email" required hint="We’ll use this to contact you.">
+  {controlProps => <Input {...controlProps} name="email" type="email" />}
+</Field>
+```
+
+- Forward the render function’s `id`, `required`, `aria-invalid`, and
+  `aria-describedby` to the control. Merge existing description IDs with the
+  supplied ID. Provide an accessible name on the control when omitting `label`.
+- An `error` replaces the hint, marks the control invalid through the
+  supplied attributes, and is announced through a polite live region.
+  The caller controls when validation runs and when the error clears.
+
+[React API](../../src/components/Field/Field.tsx) ·
+[Storybook examples](../../src/components/Field/Field.stories.tsx)
+
+## Design and implementation
+
+Validate after blur or submit, and clear a resolved error during input.
+Use `controlId` to override the generated control ID.
 
 The label uses native HTML `label`/`for` association to focus its control;
 there is no JavaScript click handler. Suppress the label's native tap highlight

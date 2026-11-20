@@ -1,8 +1,27 @@
 # PageHeader
 
-Use PageHeader at the top of a screen. It defaults to a native `h1`.
-Use `as` to choose the heading level from the page outline and `size`
-to choose Heading L, M, or S independently.
+## Usage contract
+
+Use PageHeader for the title of a screen, with optional description,
+back navigation, and screen actions. Use [SectionHeader](section-header.md)
+for a heading within the screen.
+
+```tsx
+<PageHeader title="Billing" description="Manage payment methods and invoices." />
+```
+
+- The expanded header defaults to `as="h1"` and `size="l"`. Choose the
+  heading level from the page outline. Choose the visual size independently.
+- In the expanded header, supply `toolbarStart` when using `toolbarEnd`.
+  Give icon-only controls accessible names.
+- Use `compact` for a single header row. The screen owns fixed placement.
+  For a document-scrolling screen with an expanded-to-compact transition,
+  use [ScrollPageHeader](#on-scroll) and share action handlers and state.
+
+[React API](../../src/components/PageHeader/PageHeader.tsx) ·
+[Storybook examples](../../src/components/PageHeader/PageHeader.stories.tsx)
+
+## Design and implementation
 
 Pass one optional Body M paragraph through `description` and a static
 Badge through `badge`. Text badges are 18 px high in every heading size

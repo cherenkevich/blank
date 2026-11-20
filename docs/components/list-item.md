@@ -1,5 +1,31 @@
 # ListItem
 
+## Usage contract
+
+Use ListItem for a row with primary text and optional supporting text
+or accessories. A row can display information, navigate, run one action,
+or activate a native form control.
+
+```tsx
+<ListItem primary="Billing" secondary="Payment methods" action={{ href: '/billing' }} />
+```
+
+- Pass `action={{ href }}` for navigation or `action={{ onClick }}` for
+  a row-wide button. Both show a chevron by default. Use `hasChevron`
+  to control the visual chevron.
+- For a row that labels a [Checkbox](checkbox.md), [Radio](radio.md), or
+  [Toggle](toggle.md), pass the input ID as `action={{ controlId }}`.
+  The row activates that same native input.
+- Keep lead and trail accessories passive when the row owns the action.
+  Omit `action` when a trail control owns the interaction, and give that
+  control an accessible name. Use `renderAction` to compose the native
+  row button with a [Menu](menu.md) trigger.
+
+[React API](../../src/components/ListItem/ListItem.tsx) ·
+[Storybook examples](../../src/components/ListItem/ListItem.stories.tsx)
+
+## Design and implementation
+
 [Source in Figma](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=209-4712)
 
 Pass primary text and optionally secondary text. Set `secondaryFirst` to
@@ -83,16 +109,6 @@ text column, after the occupied leading slots and their gaps. Pass a
 [Separator variant](separator.md) to set fixed insets. Omit `separator` on
 the last row.
 
-Give the row one action. Pass `action={{ href }}` for navigation or
-`action={{ onClick }}` to open details. Either displays the chevron and
-uses one hit area across the row. Set `hasChevron` to control the visual
-chevron independently of the row action. Keep the leading slots and Trail passive in
-rows with a row action.
-
-For a Checkbox, Radio, or Toggle, pass its input ID as `action={{ controlId }}`.
-The row's label surface activates the same native input. For independent
-Trail buttons, omit the row action and let the buttons own their hit areas.
-
 Text selection is disabled in both columns, including on passive rows.
 On interactive rows, the row action surface covers the text.
 Pressing the row action surface immediately reduces opacity to 80%.
@@ -100,5 +116,5 @@ Opacity returns over 160 ms on release or cancellation. With reduced
 motion, opacity returns immediately. Independent controls keep their
 own press feedback.
 
-Use `renderAction` to compose the native action button with a trigger or
-menu item while preserving the row label and pointer handlers.
+`renderAction` preserves the row label and pointer handlers when composing
+the native row button with a trigger or menu item.

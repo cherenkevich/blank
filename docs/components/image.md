@@ -1,5 +1,28 @@
 # Image
 
+## Usage contract
+
+Use Image for a thumbnail, poster, or full-width visual. Use
+[Avatar](avatar.md) to identify a person or [Payment](payment.md) for a
+catalog payment logo.
+
+```tsx
+<Image src="/covers/park.jpg" alt="Trees around the park entrance" size="m" ratio={3 / 4} />
+```
+
+- Pass `src` and `alt`. Describe the information carried by the image,
+  or pass an empty string for a decorative image.
+- Choose a named size, a pixel width, or `size="full-width"`. Where
+  supported, `ratio` is width divided by height. The frame reserves space
+  before the image loads.
+- Use the default `fit="cover"` for a cropped image or
+  `fit="scale-down"` to center an image such as a logo without cropping it.
+
+[React API](../../src/components/Image/Image.tsx) ·
+[Storybook examples](../../src/components/Image/Image.stories.tsx)
+
+## Design and implementation
+
 Pass `Image` into the ListItem `lead` slot for a square or portrait thumbnail.
 
 | Size | Dimensions | Corner radius | Figma Lead |

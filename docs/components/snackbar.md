@@ -1,5 +1,29 @@
 # Snackbar
 
+## Usage contract
+
+Use Snackbar to render a titled message whose placement and lifetime
+are managed by its parent. Use [Toast](toast.md) for a transient
+notification or [Tooltip](tooltip.md) for a message anchored to a button.
+
+```tsx
+<Snackbar title="Sync paused" description="Reconnect to resume syncing." />
+```
+
+- Pass `title` and optional `description`. The defaults are
+  `layout="vertical"` and `fit="relaxed"`. Use `horizontal` for at
+  most one action beside the message or `hug` for a content-sized surface.
+- Pass `onDismiss` to show Close and remove the message in the callback.
+  The close label defaults to “Dismiss”. Supplying `actions` takes priority
+  over Close.
+- Provide an understandable text title. The parent owns any announcement
+  needed when the message appears dynamically.
+
+[React API](../../src/components/Snackbar/Snackbar.tsx) ·
+[Storybook examples](../../src/components/Snackbar/Snackbar.stories.tsx)
+
+## Design and implementation
+
 Snackbar renders an informational surface with a title, optional description,
 accessories, and actions. It uses the Island color. The caller supplies
 elevation when the context requires it. The title and description use Body M at 16/24 px. The title

@@ -1,11 +1,34 @@
 # ButtonStack
 
-Use ButtonStack at the bottom of a screen. Pass `rows` with one or two
-rows. Each row takes one or two size L buttons. A single button fills the
-row and a pair shares it evenly. The gap is 12 px between buttons and rows.
+## Usage contract
+
+Use ButtonStack for the main actions at the bottom of a screen. Use a
+[Button](button.md) for an action placed within the content.
+
+```tsx
+<ButtonStack rows={[[
+  { label: 'Cancel', variant: 'secondary', onClick: cancel },
+  { label: 'Save changes', onClick: save },
+]]} />
+```
+
+- Pass one or two `rows`, with one or two labeled actions per row. A single
+  button fills its row. In a single-row pair with one Primary, the stack
+  places Primary at the inline end.
+  For a simple stack, `primary` and optional `secondary` are also supported.
+- Label each action by what it does. Verify the keyboard order matches the
+  visual order.
+- The screen controls placement. For persistent actions, reserve space below
+  the scrollable content for the full stack, including a wrapping disclaimer.
+
+[React API](../../src/components/ButtonStack/ButtonStack.tsx) ·
+[Storybook examples](../../src/components/ButtonStack/ButtonStack.stories.tsx)
+
+## Design and implementation
+
+Each row uses size L buttons. A pair shares the available width evenly.
+The gap is 12 px between buttons and rows.
 Row actions support Primary (default), Secondary, Danger, and Warning.
-In a single-row pair, place Primary at the inline end and follow the visual
-order during keyboard navigation.
 
 The `primary` and `secondary` props also support a single action or a pair.
 The pair occupies separate rows by default and shares a row with

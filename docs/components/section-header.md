@@ -1,7 +1,25 @@
 # SectionHeader
 
-SectionHeader introduces a section of content. Choose the
-native heading level with `as` to fit the page outline. It defaults to `h2`.
+## Usage contract
+
+Use SectionHeader to introduce a section or list group inside a screen.
+Use [PageHeader](page-header.md) for the screen title.
+
+```tsx
+<SectionHeader as="h2">Payment methods</SectionHeader>
+```
+
+- Pass the heading text as children. The default heading level is `h2`.
+  Choose `as` from the page outline. The separator is shown by default.
+- Use `lead` and `trail` for static accessories. Give status markers an
+  accessible label when they convey information.
+- Pass one section-level control through `action`. It sits outside the
+  heading. Name icon-only actions and give the control a 48 px touch target.
+
+[React API](../../src/components/SectionHeader/SectionHeader.tsx) ·
+[Storybook examples](../../src/components/SectionHeader/SectionHeader.stories.tsx)
+
+## Design and implementation
 
 Use Body M Emphasis in Content Secondary, with 24 px above and on each side,
 and 12 px below. The shared full-width Separator sits at the bottom with 24 px insets.
