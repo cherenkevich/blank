@@ -6,6 +6,10 @@
   inline-size: 100%;
 }
 
+label.blank-field__label {
+  display: inline;
+}
+
 .blank-field__label {
   -webkit-tap-highlight-color: transparent;
   color: var(--blank-color-content-secondary);

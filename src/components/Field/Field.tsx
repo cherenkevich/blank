@@ -30,9 +30,11 @@ export function Field({ label, controlId, required = false, hint, hintIcon, erro
   return (
     <div {...props} className={['blank-field', className].filter(Boolean).join(' ')} data-invalid={invalid || undefined}>
       {label != null && (
-        <label className="blank-field__label" htmlFor={id}>
-          {label}{required && <span className="blank-field__required" aria-hidden="true"> *</span>}
-        </label>
+        <div>
+          <label className="blank-field__label" htmlFor={id}>
+            {label}{required && <span className="blank-field__required" aria-hidden="true"> *</span>}
+          </label>
+        </div>
       )}
       <div className="blank-field__control">
         {children({ id, required, 'aria-invalid': invalid || undefined, 'aria-describedby': hasMessage ? messageId : undefined })}

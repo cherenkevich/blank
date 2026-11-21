@@ -28,8 +28,8 @@ and `legend` to label a group of options.
 Validate after blur or submit, and clear a resolved error during input.
 Use `controlId` to override the generated control ID.
 
-The label uses native HTML `label`/`for` association to focus its control;
-there is no JavaScript click handler. Suppress the label's native tap highlight
+The label is inline within its row. Clicking the label text focuses the
+control through the native HTML `label`/`for` association. Suppress the label's native tap highlight
 with `-webkit-tap-highlight-color: transparent`, retaining control focus feedback.
 
 The Figma reference is node 268:24393 in Blank Design System. Label is Body M

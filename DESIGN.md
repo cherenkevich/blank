@@ -285,7 +285,7 @@ verify the index, contracts, and their local links.
   the button owns hit testing for decorative labels, icons, sublines, and markers.
 
 - Compose Field with any form control. Use Body M Emphasis for its secondary-color
-  label and Body S for supporting text, with 8 px vertical gaps. Give an optional
+  inline label and Body S for supporting text, with 8 px vertical gaps. Give an optional
   gray hint icon a 16 px size and a 4 px text gap, matching ListItem secondary
   text sizing. Keep it inline so wrapped lines use the full hint width. Mark required
   labels with a danger-colored asterisk and set the native required state.
