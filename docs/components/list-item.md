@@ -93,7 +93,7 @@ For mixed square and portrait thumbnails, use the same size throughout the
 group, M (40 px) or L (72 px). Pass `ratio={3 / 4}` or `ratio={2 / 3}`
 for a taller thumbnail.
 The text and body-aligned separators share the same start across these rows.
-Use [IconView](icon-view.md) in either leading slot for a category or place.
+Use [FeaturedIcon](featured-icon.md) in either leading slot for a category or place.
 Use size M [Counter](counter.md) in `lead` for numbered rows. Use
 `secondLead` for a companion element such as Avatar.
 Use [Date](date.md) in Lead for an abbreviated month and day number.

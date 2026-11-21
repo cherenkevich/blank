@@ -195,9 +195,10 @@ the full group exceeds three people so the preview keeps the same width.
 
 ## Give pictograms on colored surfaces their own component
 
-IconView composes the existing filled Icon with the shared circular shape
+FeaturedIcon composes the existing filled Icon with the shared circular shape
 and palette tokens. A dedicated component keeps the pictogram's sizing and
-accessible name independent of Avatar's photo and initials fallback.
+accessible name independent of Avatar's photo and initials fallback. The name
+Featured Icon reflects its role as a visual accent.
 
 ## Use Sonner for Toast behavior
 

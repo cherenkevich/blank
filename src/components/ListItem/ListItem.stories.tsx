@@ -16,7 +16,7 @@ import { Flag } from '../Flag/Flag'
 import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
-import { IconView } from '../IconView/IconView'
+import { FeaturedIcon } from '../FeaturedIcon/FeaturedIcon'
 import { Image } from '../Image/Image'
 import stillLife from '../../storybook/assets/images/poster.png'
 import { Payment, paymentNames } from '../Payment/Payment'
@@ -248,7 +248,7 @@ function Examples() {
       <ListItem
         primary="Release notes"
         secondary="What’s new in version 2.4"
-        lead={<IconView name="file-text" color="blue" />}
+        lead={<FeaturedIcon name="file-text" color="blue" />}
         topSlot={<Badge kind="compact-label" size="m" tone="attention" value="New" />}
         separator
       />
@@ -262,7 +262,7 @@ function Examples() {
       <ListItem
         primary="Activity log"
         secondary={showSlotActivity ? 'Synced just now' : 'Recent changes to your account'}
-        lead={<IconView name="clock" />}
+        lead={<FeaturedIcon name="clock" />}
         bottomSlot={
           <GhostButton
             label={showSlotActivity ? 'Hide activity' : 'Show activity'}
@@ -278,21 +278,21 @@ function Examples() {
       <ListItem
         primary="Weekly digest"
         secondary="A summary of your recent activity"
-        lead={<IconView name="calendar-days" color="blue" />}
+        lead={<FeaturedIcon name="calendar-days" color="blue" />}
         topSlot={<span className="blank-list-item__secondary">Every Monday</span>}
         separator
       />
       <ListItem
         primary="Access your saved documents even without an internet connection"
         secondary="Available on this device"
-        lead={<IconView name="cloud-download" color="blue" />}
+        lead={<FeaturedIcon name="cloud-download" color="blue" />}
         topSlot="Availability"
         separator
       />
       <ListItem
         primary="Cloud backup"
         secondary="Backups run automatically"
-        lead={<IconView name="cloud-check" color="blue" />}
+        lead={<FeaturedIcon name="cloud-check" color="blue" />}
         bottomSlot="Synced just now"
         bottomSlotIcon={<Icon name="clock" variant="stroke" />}
         separator
@@ -301,7 +301,7 @@ function Examples() {
         primary="Shared folder"
         secondary="Updated just now"
         secondaryIcon={<Icon name="clock" variant="stroke" />}
-        lead={<IconView name="folder-1" color="blue" />}
+        lead={<FeaturedIcon name="folder-1" color="blue" />}
         separator
       />
       <ListItem
@@ -360,9 +360,9 @@ function Examples() {
       />
       <ListItem primary="Monthly subscription" end={{ primary: '$12.00' }} separator />
       <ListItem primary="Travel guide" trail={<Bookmark aria-label="Bookmark travel guide" defaultChecked />} separator />
-      <ListItem primary="Home" secondary="Saved address" lead={<IconView name="home" color="blue" />} separator />
-      <ListItem primary="Nearby places" lead={<IconView name="map-pin" />} separator />
-      <ListItem primary="Work" secondary="Saved address" lead={<IconView name="suitcase-work" size={56} color="black" />} separator />
+      <ListItem primary="Home" secondary="Saved address" lead={<FeaturedIcon name="home" color="blue" />} separator />
+      <ListItem primary="Nearby places" lead={<FeaturedIcon name="map-pin" />} separator />
+      <ListItem primary="Work" secondary="Saved address" lead={<FeaturedIcon name="suitcase-work" size={56} color="black" />} separator />
       {[
         { name: 'Alex Carter', username: '@alexcarter', src: portrait },
         { name: 'Ari Patel', username: '@aripatel', src: portrait2 },

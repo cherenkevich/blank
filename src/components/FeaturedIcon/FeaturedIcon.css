@@ -1,12 +1,12 @@
-.blank-icon-view {
-  --icon-view-size: var(--blank-spacing-40);
+.blank-featured-icon {
+  --featured-icon-size: var(--blank-spacing-40);
   --blank-icon-size: var(--blank-typography-body-s-line-height-compact);
 
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: var(--icon-view-size);
-  block-size: var(--icon-view-size);
+  inline-size: var(--featured-icon-size);
+  block-size: var(--featured-icon-size);
   border-radius: var(--blank-radius-full);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background-color: var(--blank-color-bg-neutral-secondary);
@@ -16,17 +16,17 @@
   user-select: none;
 }
 
-.blank-icon-view[data-size='56'] {
-  --icon-view-size: var(--blank-spacing-56);
+.blank-featured-icon[data-size='56'] {
+  --featured-icon-size: var(--blank-spacing-56);
   --blank-icon-size: var(--blank-typography-body-l-line-height);
 }
 
-.blank-icon-view[data-size='72'] {
-  --icon-view-size: 72px;
+.blank-featured-icon[data-size='72'] {
+  --featured-icon-size: 72px;
   --blank-icon-size: var(--blank-spacing-32);
 }
 
-.blank-icon-view[data-color] {
-  background-color: var(--icon-view-background, var(--blank-color-static-content-black));
+.blank-featured-icon[data-color] {
+  background-color: var(--featured-icon-background, var(--blank-color-static-content-black));
   color: var(--blank-color-static-content-white);
 }

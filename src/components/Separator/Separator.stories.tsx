@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Icon } from '../Icon/Icon'
-import { IconView } from '../IconView/IconView'
+import { FeaturedIcon } from '../FeaturedIcon/FeaturedIcon'
 import { ListItem } from '../ListItem/ListItem'
 import { SectionHeader } from '../SectionHeader/SectionHeader'
 import { Separator } from './Separator'
@@ -26,7 +26,7 @@ export const Variants: Story = {
           key={size}
           primary={`${size} px lead`}
           secondary={`${inset} px from the start`}
-          lead={<IconView name="home" size={size} />}
+          lead={<FeaturedIcon name="home" size={size} />}
           separator
         />
       ))}

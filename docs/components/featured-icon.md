@@ -1,26 +1,26 @@
-# IconView
+# FeaturedIcon
 
 ## Usage contract
 
-Use IconView for a pictogram on a circular surface, such as a category
+Use FeaturedIcon for a pictogram on a circular surface, such as a category
 or place in a [ListItem](list-item.md) lead. Use [Icon](icon.md) for a
 catalog glyph embedded in text or a control.
 
 ```tsx
-<IconView name="email-2" size={40} />
+<FeaturedIcon name="email-2" size={40} />
 ```
 
 - Pass a catalog `name`. Size defaults to 40 px, with 56 and 72 px
   also available. Omit `color` to follow the current theme.
-- IconView is decorative by default. Pass `label` if the pictogram
+- FeaturedIcon is decorative by default. Pass `label` if the pictogram
   conveys information that nearby text does not provide.
 
-[React API](../../src/components/IconView/IconView.tsx) ·
-[Storybook examples](../../src/components/IconView/IconView.stories.tsx)
+[React API](../../src/components/FeaturedIcon/FeaturedIcon.tsx) ·
+[Storybook examples](../../src/components/FeaturedIcon/FeaturedIcon.stories.tsx)
 
 ## Design and implementation
 
-IconView centers a filled Icon on a circle
+FeaturedIcon centers a filled Icon on a circle
 with Radius/Full and shared corner smoothing. Like IconButton S and L,
 size 40 uses an 18 × 18 px Icon and size 56 uses a 24 × 24 px Icon.
 Size 72 matches the dimensions of the

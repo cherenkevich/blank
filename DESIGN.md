@@ -71,8 +71,8 @@ implementation details, and regression checks below it. Run `npm run docs:check`
 verify the index, contracts, and their local links.
 
 - Use PascalCase for React component names, such as `ListItem` and
-  `IconView`. In Storybook, show display names with spaces between words,
-  such as List Item and Icon View. Preserve existing Storybook URLs when
+  `FeaturedIcon`. In Storybook, show display names with spaces between words,
+  such as List Item and Featured Icon. Preserve existing Storybook URLs when
   changing a display name.
 - Keep the React component, its CSS, and its stories together under
   `src/components/`. Use a native HTML control where it provides the required
@@ -143,7 +143,7 @@ verify the index, contracts, and their local links.
   so text and separators share an alignment across square and portrait rows.
   Use Radius/Full and shared corner smoothing for Flag,
   matching IconButton.
-- Use IconView for a filled pictogram on a circular surface with Radius/Full
+- Use FeaturedIcon for a filled pictogram on a circular surface with Radius/Full
   and shared corner smoothing.
 - Use GhostButton size M in the ListItem trail with text and an optional
   leading icon. Disable its chevron and omit its trailing icon.
@@ -385,7 +385,7 @@ verify the index, contracts, and their local links.
 - [ButtonStack](docs/components/button-stack.md) · Arrange primary and secondary actions at the bottom of a screen.
 - [GhostButton](docs/components/ghost-button.md) · Run a compact text action without a button surface.
 - [Icon](docs/components/icon.md) · Add a catalog glyph or a compact standalone icon action.
-- [IconView](docs/components/icon-view.md) · Identify a category or item with a pictogram on a circular surface.
+- [FeaturedIcon](docs/components/featured-icon.md) · Identify a category or item with a pictogram on a circular surface.
 - [Flag](docs/components/flag.md) · Show a flag from the Square Flags catalog.
 - [Payment](docs/components/payment.md) · Show a payment method’s catalog logo.
 - [ListItem](docs/components/list-item.md) · Display a list row with an optional row action or independent controls.

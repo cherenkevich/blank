@@ -3,7 +3,7 @@
 ## Usage contract
 
 Use Icon for a catalog glyph inside text, a control, or an accessory slot.
-Use [IconView](icon-view.md) when the glyph identifies an item through a
+Use [FeaturedIcon](featured-icon.md) when the glyph identifies an item through a
 pictogram on a circular surface.
 
 ```tsx

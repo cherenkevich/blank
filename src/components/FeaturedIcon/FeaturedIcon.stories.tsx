@@ -2,15 +2,16 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { paletteColors } from '../paletteColors'
 import type { IconName } from '../Icon/Icon'
-import { IconView } from './IconView'
+import { FeaturedIcon } from './FeaturedIcon'
 
 const meta = {
-  title: 'Blank/Components/Icon View',
+  title: 'Blank/Components/Featured Icon',
+  // Preserve links to this story from before the rename.
   id: 'blank-components-iconview',
-  component: IconView,
+  component: FeaturedIcon,
   parameters: { layout: 'centered', controls: { disable: true } },
   args: { name: 'home' },
-} satisfies Meta<typeof IconView>
+} satisfies Meta<typeof FeaturedIcon>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -21,7 +22,7 @@ const icons = [
   'star', 'bell', 'lightning', 'airplane', 'sun', 'moon',
 ] satisfies IconName[]
 
-function IconViewDemo() {
+function FeaturedIconDemo() {
   const [names] = useState(() => {
     const available = [...icons]
     return colors.map(() => available.splice(Math.floor(Math.random() * available.length), 1)[0])
@@ -31,13 +32,13 @@ function IconViewDemo() {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--blank-spacing-16)' }}>
       {colors.map((color, index) => (
         <div key={color ?? 'secondary'} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' }}>
-          <IconView name={names[index]} size={40} color={color} />
-          <IconView name={names[index]} size={56} color={color} />
-          <IconView name={names[index]} size={72} color={color} />
+          <FeaturedIcon name={names[index]} size={40} color={color} />
+          <FeaturedIcon name={names[index]} size={56} color={color} />
+          <FeaturedIcon name={names[index]} size={72} color={color} />
         </div>
       ))}
     </div>
   )
 }
 
-export const Variants: Story = { name: 'Icon View', render: () => <IconViewDemo /> }
+export const Variants: Story = { name: 'Featured Icon', render: () => <FeaturedIconDemo /> }

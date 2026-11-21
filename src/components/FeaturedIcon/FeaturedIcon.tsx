@@ -2,23 +2,23 @@ import type { CSSProperties } from 'react'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import type { PaletteColor } from '../paletteColors'
-import './IconView.css'
+import './FeaturedIcon.css'
 
-export type IconViewProps = {
+export type FeaturedIconProps = {
   name: IconName
   size?: 40 | 56 | 72
   color?: 'black' | 'neutral' | PaletteColor
   label?: string
 }
 
-export function IconView({ name, size = 40, color, label }: IconViewProps) {
+export function FeaturedIcon({ name, size = 40, color, label }: FeaturedIconProps) {
   const style = color && color !== 'black'
-    ? { '--icon-view-background': `var(--blank-color-${color}-500)` } as CSSProperties
+    ? { '--featured-icon-background': `var(--blank-color-${color}-500)` } as CSSProperties
     : undefined
 
   return (
     <span
-      className="blank-icon-view"
+      className="blank-featured-icon"
       data-size={size}
       data-color={color}
       style={style}
