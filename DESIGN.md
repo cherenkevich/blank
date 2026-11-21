@@ -329,17 +329,23 @@ verify the index, contracts, and their local links.
   Keyboard activation and Escape are instant. Reduced motion uses opacity alone.
 - Use Heading M for every expanded PageHeader in Drawer, one grade below
   the default Heading L at the root of a page. Leave 4 px between the
-  heading and description in Drawer.
+  heading and description in Drawer. Give the expanded Drawer header
+  20 px of top padding.
 - Let Drawer drag vertically anywhere on its header. Give upward drags
-  resistance at the open position. Add 8 px of top padding to the header
-  area. Let the contents set their own insets.
+  resistance at the open position. Reveal more of the scrollable body during
+  the pull and keep a fixed footer at the bottom of the viewport.
+  Let the contents set their own insets.
   Scroll the header with the content and keep the footer actions in view.
+  Focus the dialog itself when opening a protected form. With a form field
+  focused, keep a clean Drawer open on swipe, backdrop press, or Escape.
+  For unsaved edits, open a second Drawer with Back (Secondary) and
+  Don’t save (Danger). Keep the save action in the form.
   Give the footer an upward-only shadow when the body can scroll.
   Use Layer Overlay for the backdrop, Layer Page for the sheet, and
-  Radius XXXL at the top. Overlay a 32 × 4 px
-  Content Tertiary handle with Radius Full, 10 px from the top of the
-  scrollable body, without taking up layout space or intercepting pointer
-  events. Scroll it with the contents.
+  Radius XXXL at the top. Center the 32 × 4 px handle with Radius Full
+  8 px above the sheet. Use Static Content White at 50% opacity and a
+  44 × 44 px drag target above the sheet. Anchor the handle to the shell
+  so it stays visible while the body scrolls.
 - On Toggle and Segments drags, hold the moving surface at the track inset
   and compress it horizontally past the edge using the shared resistance curve.
 - Radio, Checkbox, and Bookmark scale their visible control to 95% on press.

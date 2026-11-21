@@ -8,40 +8,76 @@ label and the dialog a title. Supply `description` when assistive technology
 should announce a summary on open.
 
 Pass an expanded [PageHeader](page-header.md) as `header` and place
-the content in `children`. Drawer adds 8 px above the supplied header
-and sets PageHeader titles to Heading M.
+the content in `children`. Pass a render function when the body needs
+the close callback, for example after submitting a form.
+Protected forms focus the dialog itself on open so an untouched form can
+be dismissed immediately. Use `autoFocus` to override the default focus
+target. The header provides its own insets. PageHeader uses Heading M
+for expanded titles and adds 20 px of top padding.
 An optional `footer` receives a close callback
 for a Button or [ButtonStack](button-stack.md). The sheet and its footer
 share the page surface. Long content scrolls together with the header,
 and the footer stays in view. Drawer draws an upward-only shadow above
 the footer whenever the body has scrollable overflow.
-The grip overlays the top of the scrollable body, moves with its content,
-and passes pointer events through. The content owns its insets, including safe-area insets
+The grip sits above the shell for both the main sheet and the confirmation.
+Drag it to move the sheet. It stays visible as the body scrolls.
+An upward pull reveals more of a long body while space is available.
+A fixed footer stays at the bottom while the body expands.
+The content owns its insets, including safe-area insets
 when the host viewport extends behind system UI. Use `data-vaul-no-drag` on
 interactive header controls that should own their pointer gestures.
 
+Pass `formProtection` for an editable form. Supply an `isDirty` callback
+that compares the current draft with the last saved values.
+Use the second render callback, `requestClose`,
+for Cancel. Call the first callback, `close`, after saving successfully.
+A focused form field blocks swipe, Escape, and backdrop dismissal when there
+are no changes. With unsaved changes, those gestures and Cancel open a
+confirmation Drawer above the form. Back returns focus to the form and
+preserves the draft. Don’t save closes both drawers. Save through the form’s
+existing submit flow.
+
 The [Storybook examples](../../src/components/Drawer/Drawer.stories.tsx)
-include a message with OK, a short list, and a long city list with Apply
-and Cancel.
+include a message with OK, a short list, a long city list with Apply
+and Cancel, and an Edit profile form with Segments for record grouping,
+record display, and email notifications. Each segment group has an
+accessible name. Save changes and Cancel use a
+ButtonStack below the fields in the scrollable body, with no shadow.
 
 ## Verification
 
 - Open each example and check the dialog name and initial focus. Dismiss with
-  the action, Escape, or the backdrop and check focus returns to the trigger.
+  the action, Escape, or the backdrop after clearing form focus and check
+  focus returns to the trigger.
 - Check that Message and both list examples use Heading M, with
   4 px between the title and description.
 - Check that short content fits without scrolling. Scroll the long list to
-  the end and check the header and grip leave the viewport while ButtonStack
-  stays in place. Start a scroll over the header and check the first and last rows.
+  the end and check the header leaves the viewport while the grip and
+  ButtonStack stay in place. Pull down from the grip with the list still
+  scrolled. Start a scroll over the header and check the first and last rows.
 - In both themes, check that the sheet uses Layer Page. Verify the upward
   footer shadow appears only with overflow and never beneath the buttons
   while pulling upward. Resize the viewport to add and remove overflow.
 - In the expanded short list, check that the supplied header starts
-  8 px below the top edge and shares the page surface. Check the grip is 10 px from the top
-  and content under it can still receive pointer events.
-- Toggle a city and cancel. Reopen to check that the draft was discarded.
-  Repeat with Apply and confirm that the selection is retained.
-- Pull directly up from the handle, title, and empty header space. Release
+  at the panel’s top edge, with 20 px of top padding in PageHeader. Check the grip is
+  centered 8 px above the sheet edge and moves with the shell when dragged.
+- Open Long list and check focus starts on the dialog. Swipe down from the
+  grip immediately and check that the untouched drawer closes.
+- Toggle a city, press Cancel, then choose Don’t save. Reopen to check the
+  draft was discarded. Repeat with Back, then Apply, and check the selection
+  is retained.
+- In Edit profile, check that focus starts on the dialog and that the
+  form actions scroll with the fields. Try saving an invalid email, then correct it and save
+  with Enter. Reopen to check the saved value.
+- Focus a clean field and try Escape, backdrop press, and a downward swipe
+  from the header. Check that the drawer remains open and focus stays put.
+  Edit a field or change a collection preference and repeat. Check that
+  Back, Escape, and the confirmation backdrop preserve the draft. Check that
+  Back uses Secondary and Don’t save uses Danger. Verify that Don’t save
+  returns focus to the trigger and discards the draft.
+- Pull directly up from the handle, title, and empty header space
+  on Edit profile and Long list. While holding, verify the body reveals
+  more content and the Long list footer stays at the bottom. Release
   and check the sheet returns to its open position. Start another upward
   pull, then reverse downward and dismiss in the same gesture.
 - Check the surface and handle in both themes. Repeat gesture and viewport

@@ -9,6 +9,10 @@
   color: var(--blank-color-content-primary);
 }
 
+.blank-drawer__header .blank-page-header:not(.blank-page-header--compact) {
+  padding-block-start: var(--blank-spacing-20);
+}
+
 .blank-page-header[data-size='m'],
 .blank-drawer .blank-page-header:not(.blank-page-header--compact) {
   --page-header-font-family: var(--blank-typography-heading-m-font-family);
