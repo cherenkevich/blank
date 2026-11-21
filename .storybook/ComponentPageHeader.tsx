@@ -12,6 +12,7 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
   Checkbox: { description: 'Let people make independent choices. Use the mixed state when only some items in a group are selected.', badge: 'Form' },
   Counter: { description: 'Show a number in a label or compact pill. Use it for quantities such as unread items or results.' },
   Date: { description: 'Show the month and day in a compact tile. Use it at the start of an event or schedule row.' },
+  Drawer: { description: 'Open a short bottom sheet or scroll through a longer one with actions at the bottom.' },
   Flag: { description: 'Identify a country or region with a flag. Pair it with a name when the flag alone may be ambiguous.' },
   Field: { description: 'Pair any form control with a label, required marker, and supporting text or validation error.', badge: 'Form' },
   'Ghost Button': { description: 'Offer a lightweight action near text or inside a compact row. An icon or chevron can clarify what happens next.' },

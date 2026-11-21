@@ -327,6 +327,19 @@ verify the index, contracts, and their local links.
   On pointer open, move 10 px away from the anchor and scale from 90% over
   160 ms. On dismissal, fade in place over 60 ms with linear easing.
   Keyboard activation and Escape are instant. Reduced motion uses opacity alone.
+- Use Heading M for every expanded PageHeader in Drawer, one grade below
+  the default Heading L at the root of a page. Leave 4 px between the
+  heading and description in Drawer.
+- Let Drawer drag vertically anywhere on its header. Give upward drags
+  resistance at the open position. Add 8 px of top padding to the header
+  area. Let the contents set their own insets.
+  Scroll the header with the content and keep the footer actions in view.
+  Give the footer an upward-only shadow when the body can scroll.
+  Use Layer Overlay for the backdrop, Layer Page for the sheet, and
+  Radius XXXL at the top. Overlay a 32 × 4 px
+  Content Tertiary handle with Radius Full, 10 px from the top of the
+  scrollable body, without taking up layout space or intercepting pointer
+  events. Scroll it with the contents.
 - On Toggle and Segments drags, hold the moving surface at the track inset
   and compress it horizontally past the edge using the shared resistance curve.
 - Radio, Checkbox, and Bookmark scale their visible control to 95% on press.
@@ -376,6 +389,7 @@ verify the index, contracts, and their local links.
 - [Menu](docs/components/menu.md) · Open a group of commands from a trigger.
 - [Image](docs/components/image.md) · Display a thumbnail or a full-width image with a reserved frame.
 - [Date](docs/components/date.md) · Show a day and abbreviated month in a compact tile.
+- [Drawer](docs/components/drawer.md) · Present short content or a scrollable list in a modal bottom sheet.
 - [Separator](docs/components/separator.md) · Add a decorative divider with layout-specific insets.
 - [Input](docs/components/input.md) · Enter text or choose a native option using the Input surface and accessories.
 - [Slider](docs/components/slider.md) · Adjust a numeric value within a bounded range.

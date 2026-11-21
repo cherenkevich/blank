@@ -300,3 +300,31 @@ The web implementation and the Figma library have evolved independently.
 Review component appearance and behavior in Storybook using the rules in
 `DESIGN.md` and the component notes. Use the published Primitives and Themes
 revisions for color values and the shared CSS tokens for other values.
+
+## Allow upward pulls from the Drawer header
+
+Let users grab the entire header, including the area beneath the handle. Vaul already dampens
+upward movement once a downward drag has started. A small install-time patch
+allows the header to start a drag upward as well, using the same resistance
+and release logic. Keep the list under Vaul’s default gesture rules.
+Review the patch when upgrading Vaul.
+
+## Keep Drawer insets with its contents
+
+Use one Drawer for both short and long content. The shell owns placement,
+the tokenized surface and grip, the viewport height limit, and the 8 px
+of breathing room above the header. Headers, lists, and action stacks
+provide their own insets. Place the handle over the scrollable content so
+it moves with the header. Scroll the header with the list and keep the
+action stack visible below it. Use Layer Page
+across the sheet and let the footer inherit that surface. Apply elevation
+above the footer only when the content overflows, so pulling upward never
+reveals a separate shadow beneath the action stack.
+
+## Step PageHeader titles down in Drawer
+
+Use Heading M for all expanded titles in a bottom sheet, one grade below
+the default Heading L for a page. Resolve typography from the Drawer
+context so compositions with different PageHeader sizes still share the
+same title style. Pair the smaller expanded title with a 4 px description
+gap.
