@@ -69,8 +69,7 @@
   margin-inline-start: var(--blank-spacing-8);
 }
 
-.blank-page-header__badge > .blank-badge,
-.blank-page-header__title > .blank-badge {
+.blank-page-header--compact .blank-page-header__title > .blank-badge {
   block-size: calc(var(--blank-typography-body-xs-line-height) + 2 * var(--blank-spacing-1));
 }
 

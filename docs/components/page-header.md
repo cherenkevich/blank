@@ -27,8 +27,9 @@ for a heading within the screen.
 ## Design and implementation
 
 Pass one optional Body M paragraph through `description` and a static
-Badge through `badge`. Text badges are 18 px high in every heading size
-and in compact mode, matching ListItem's size S primary text marker.
+Badge through `badge`. Expanded headers use Badge S (24 px).
+Compact headers use Badge XS at a fixed height of 18 px, matching
+ListItem's size S primary text marker.
 Add 6 px after the nonbreaking space before the
 badge, or 8 px with Heading S. The badge flows with the title and stays
 with its final line. The header's padding is 24 px and the description starts
@@ -71,7 +72,8 @@ titles. Mount the header in the screen's fixed container when needed.
 
 Check the compact examples at the bottom of the Storybook demo at 320 px,
 400 px, and desktop widths. Verify that the headers and separators reach
-both edges of the preview, and check centered text
+both edges of the preview, that New and Draft have the same 18 px
+height, and that expanded badges are 24 px high. Check centered text
 with asymmetric actions, ellipsis without overlap, and keyboard focus and
 activation on each control.
 

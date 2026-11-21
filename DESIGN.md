@@ -209,8 +209,8 @@ verify the index, contracts, and their local links.
   navigation and actions above the title and optional description below.
   Use a background-bearing Button for toolbar controls. Place end actions
   only when there is a start action. Keep the static Badge inline at the end
-  of the title. Use 18 px for text badges across heading sizes and layouts,
-  matching the primary text marker in ListItem.
+  of the title. Use Badge S (24 px) in expanded headers and a consistent
+  18 px text badge in compact headers, matching the primary text marker in ListItem.
 - Use compact PageHeader for a single row with centered Body M Compact
   Emphasis and optional Body S Compact in secondary color. Truncate each
   line independently. Use plain icon actions with 48 px targets. Use a

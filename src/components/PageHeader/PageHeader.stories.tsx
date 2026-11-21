@@ -131,7 +131,7 @@ function CompactHeaders() {
       <PageHeader
         compact as="h2" title="Design references for the next release"
         description="Shared with the Product Design team"
-        descriptionIcon={<Icon name="people" variant="stroke" />}
+        descriptionIcon={<Icon name="people-group-2" variant="stroke" />}
         toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to collections" onClick={() => setMessage('Back to collections')} />}
         toolbarEnd={
           <>
@@ -148,7 +148,6 @@ function CompactHeaders() {
       <PageHeader
         compact as="h2" title="Release notes" description="November 2026"
         descriptionIcon={<Icon name="calendar-1" variant="stroke" />}
-        badge={{ label: 'Published', tone: 'colored', color: 'green', leadingIcon: <Icon name="checkmark-1-small" variant="stroke" /> }}
       />
       <Separator variant="no-bleed" />
       <PageHeader

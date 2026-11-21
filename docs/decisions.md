@@ -275,7 +275,9 @@ from there, so the stylesheet can be edited independently of Button.
 The `compact` prop selects the one-row layout. Screens own fixed positioning
 because placement depends on the surrounding page and scroll container.
 The [PageHeader notes](components/page-header.md) describe the action slots
-and text budget.
+and text budget. Expanded and compact headers choose their badge sizes
+internally. The expanded heading uses Badge S (24 px), and the compact title
+keeps its 18 px text badges aligned with ListItem's primary marker.
 
 ## Compose the scroll behavior around PageHeader
 

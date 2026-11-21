@@ -65,7 +65,7 @@ export function PageHeader({
       <Heading className="blank-page-header__title">
         {badge ? (
           <>
-            {title.trimEnd()}{'\u00a0'}<span className="blank-page-header__badge"><Badge {...badge} size="xs" /></span>
+            {title.trimEnd()}{'\u00a0'}<span className="blank-page-header__badge"><Badge {...badge} size="s" /></span>
           </>
         ) : title}
       </Heading>
