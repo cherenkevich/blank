@@ -10,11 +10,11 @@ import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { pressFeedback } from '../../components/shared/press-feedback'
-import { fetchSharedPalette } from '../primitivo/publication'
+import { fetchSharedPalette } from '../primitives/publication'
 import { fetchSharedThemes, publishThemes, themePalette } from './publication'
 import { defaultThemeColor, themeColorCss, themePreviewStyles, themes } from './color-roles'
 import type { ThemeColor, ThemeColors } from './color-roles'
-import '../primitivo/Primitivo.css'
+import '../primitives/Primitives.css'
 import './Themes.css'
 
 const groups = {
@@ -220,20 +220,20 @@ export function Themes() {
           sharedPanel={renderPanel()} onValueChange={setModeId} />
         <section className="themes-dock" aria-label="Theme settings">
           {confirming ? (
-            <div className="primitivo-action-pair" onKeyDown={event => {
+            <div className="primitives-action-pair" onKeyDown={event => {
               if (event.key === 'Escape' && !pending) setConfirming(false)
             }}>
               <Button label="Cancel" size="s" variant="secondary" fullWidth autoFocus disabled={Boolean(pending)} onClick={() => setConfirming(false)} />
               <Button label="Publish" size="s" fullWidth loading={pending === 'save'} disabled={Boolean(pending)} onClick={() => void save()} />
             </div>
           ) : (
-            <div className="primitivo-action-pair">
+            <div className="primitives-action-pair">
               <Button label="Reset" size="s" variant="secondary" fullWidth disabled={Boolean(pending) || (!changed && revision !== undefined)}
                 loading={pending === 'reset'} onClick={() => void reset()} />
               <Button label="Apply" size="s" fullWidth disabled={!changed || disabled} onClick={() => setConfirming(true)} />
             </div>
           )}
-          <p className="primitivo-status" role="status">{status}</p>
+          <p className="primitives-status" role="status">{status}</p>
         </section>
       </main>
       <ToastViewport position="top-right" />

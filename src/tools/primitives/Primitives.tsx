@@ -14,7 +14,7 @@ import { variableNameFor } from './engine/variable-namespace.js'
 import { calculatePalette, compactDefinition, harmonies, loadRecipe, recipeFingerprint, storageKey } from './palette'
 import type { ColorDefinition, Ramp, Recipe } from './palette'
 import { fetchSharedPalette, publishColorPrimitives } from './publication'
-import './Primitivo.css'
+import './Primitives.css'
 
 function clearTouchPress(event: PointerEvent<HTMLElement>) {
   delete event.currentTarget.dataset.touchPressed
@@ -39,10 +39,10 @@ type ColorControlProps = {
 
 function ColorChip({ label, value, onChange }: ColorControlProps) {
   return (
-    <div className="primitivo-color-chip-frame">
+    <div className="primitives-color-chip-frame">
       <input
         {...touchPress}
-        className="primitivo-color-chip"
+        className="primitives-color-chip"
         style={{ backgroundColor: value }}
         type="color"
         aria-label={`Pick ${label.toLowerCase()}`}
@@ -110,7 +110,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
 
   if (confirmingRemove) {
     return (
-      <div className="primitivo-action-pair" role="group" aria-label={`Remove ${ramp?.name}`} ref={confirmationRef}
+      <div className="primitives-action-pair" role="group" aria-label={`Remove ${ramp?.name}`} ref={confirmationRef}
         onKeyDown={event => {
           if (event.key === 'Escape') {
             event.preventDefault()
@@ -124,8 +124,8 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
   }
 
   return (
-    <form className="primitivo-editor" onSubmit={submit} aria-label={ramp ? `Edit ${ramp.name}` : 'Add color'}>
-      <div className={editableColor ? 'primitivo-color-field' : undefined}>
+    <form className="primitives-editor" onSubmit={submit} aria-label={ramp ? `Edit ${ramp.name}` : 'Add color'}>
+      <div className={editableColor ? 'primitives-color-field' : undefined}>
         {editableColor && <ColorChip label="Base color" value={hex} onChange={onColorChange} />}
         <Field error={error}>
           {props => <Input {...props} size="s" aria-label="Scale name" value={visibleName} disabled={disabledName} invalid={Boolean(error)} onChange={event => {
@@ -136,7 +136,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
       </div>
       {tint !== undefined && <Slider label="Neutral tint" size="s" value={tint} min={0} max={100}
         formatValue={value => `${value}%`} onValueChange={onTintChange} />}
-      <div className="primitivo-actions">
+      <div className="primitives-actions">
         <Button icon={<Icon name="arrow-left" variant="stroke" />} aria-label="Cancel" title="Cancel"
           size="s" variant="secondary" onClick={event => onClose(event.detail > 0)} />
         {locked !== undefined &&
@@ -153,7 +153,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
   )
 }
 
-export function Primitivo() {
+export function Primitives() {
   const dockRef = useRef<HTMLElement>(null)
   const dockTransition = useRef<ViewTransition>(null)
   const editorRef = useRef<HTMLDivElement>(null)
@@ -286,7 +286,7 @@ export function Primitivo() {
       setEditor(null)
       requestAnimationFrame(() => {
         const target = fallback ? null : trigger?.isConnected ? trigger : document.getElementById(trigger?.id ?? '')
-        const focusTarget = target ?? document.getElementById('primitivo-add')
+        const focusTarget = target ?? document.getElementById('primitives-add')
         focusTarget?.focus()
       })
     }, animate)
@@ -322,8 +322,8 @@ export function Primitivo() {
   function restoreHomeFocus() {
     requestAnimationFrame(() => {
       const dock = dockRef.current
-      const target = dock?.querySelector<HTMLElement>('#primitivo-apply:enabled')
-        ?? dock?.querySelector<HTMLElement>('#primitivo-add:enabled')
+      const target = dock?.querySelector<HTMLElement>('#primitives-apply:enabled')
+        ?? dock?.querySelector<HTMLElement>('#primitives-add:enabled')
         ?? dock?.querySelector<HTMLElement>('select:enabled')
       target?.focus()
     })
@@ -379,10 +379,10 @@ export function Primitivo() {
   }
 
   return (
-    <main className="primitivo" aria-label="Primitives">
-      <section className="primitivo-dock" aria-label="Palette settings" ref={dockRef}>
+    <main className="primitives" aria-label="Primitives">
+      <section className="primitives-dock" aria-label="Palette settings" ref={dockRef}>
         {publishing ? (
-          <div className="primitivo-action-pair" role="group" aria-label="Confirm palette publication"
+          <div className="primitives-action-pair" role="group" aria-label="Confirm palette publication"
             onKeyDown={event => {
               if (event.key === 'Escape' && !applying) closePublish()
             }}>
@@ -422,8 +422,8 @@ export function Primitivo() {
             />
           </div>
         ) : (
-          <div className="primitivo-settings">
-            <div className="primitivo-harmony-row">
+          <div className="primitives-settings">
+            <div className="primitives-harmony-row">
               <Input as="select" size="s" aria-label="Harmony" disabled={revision === undefined || applying} value={recipe.harmony}
                 onChange={event => {
                   const harmony = event.target.value
@@ -435,25 +435,25 @@ export function Primitivo() {
                 value={recipe.harmonyAngles[recipe.harmony] ?? angle.default} formatValue={value => `${value}°`}
                 onValueChange={value => update({ harmonyAngles: { ...recipe.harmonyAngles, [recipe.harmony]: value } })} />}
             </div>
-            <div className="primitivo-actions">
-              <Button id="primitivo-add" icon={<Icon name="plus-medium" variant="stroke" />} aria-label="Add color" title="Add color"
+            <div className="primitives-actions">
+              <Button id="primitives-add" icon={<Icon name="plus-medium" variant="stroke" />} aria-label="Add color" title="Add color"
                 size="s" variant="secondary" disabled={revision === undefined || applying || definitions.length >= 116}
                 onClick={event => openEditor(null, event.currentTarget, event.detail > 0)} />
-              <div className="primitivo-action-pair">
+              <div className="primitives-action-pair">
                 {hasChanges && <Button label="Reset" size="s" variant="secondary" fullWidth
                   loading={pendingPublication === 'reset'} disabled={applying}
                   onClick={() => void resetPalette()} />}
-                <Button id="primitivo-apply" label="Apply" size="s" fullWidth
+                <Button id="primitives-apply" label="Apply" size="s" fullWidth
                   disabled={revision === undefined || applying || !hasChanges}
                   onClick={event => swapDock(() => setPublishing(true), event.detail > 0)} />
               </div>
             </div>
           </div>
         )}
-        <p className="primitivo-status" role="status">{sharedError || (storageError ? 'Browser storage is unavailable. Changes are kept for this session.' : '')}</p>
+        <p className="primitives-status" role="status">{sharedError || (storageError ? 'Browser storage is unavailable. Changes are kept for this session.' : '')}</p>
       </section>
-      <section className="primitivo-palette" aria-label="Palette">
-        <table className="primitivo-table" aria-label="Color scales and shades">
+      <section className="primitives-palette" aria-label="Palette">
+        <table className="primitives-table" aria-label="Color scales and shades">
           <tbody>
             {visibleRamps.map(ramp => {
               const source = ramp.brandSyncName && visibleRamps.find(item => item.name === ramp.brandSyncName)
@@ -467,19 +467,19 @@ export function Primitivo() {
                       ? `Edit ${ramp.name}, base color ${shade.hex}, shade ${shade.shade}${sourceLabel}`
                       : `Edit ${ramp.name}`
                     return (
-                      <td className="primitivo-swatch-cell" key={shade.shade} aria-label={`Shade ${shade.shade}`}
+                      <td className="primitives-swatch-cell" key={shade.shade} aria-label={`Shade ${shade.shade}`}
                         style={{
                           '--swatch-fallback': shade.hex,
                           '--swatch-color': shade.css,
                           '--source-fallback': sourceBase?.hex,
                           '--source-color': sourceBase?.css,
                         } as CSSProperties}>
-                        {editSwatch && <button {...touchPress} className="primitivo-swatch-edit" type="button"
+                        {editSwatch && <button {...touchPress} className="primitives-swatch-edit" type="button"
                           id={`${swatchIdPrefix}-${ramp.id}`} aria-label={label} title={label}
                           aria-expanded={editorRampId === ramp.id} disabled={revision === undefined || applying || publishing}
                           onClick={event => openEditor(ramp.id, event.currentTarget, event.detail > 0)}>
-                          <span className="primitivo-base-dot" aria-hidden="true">
-                            {sourceBase && <span className="primitivo-source-dot" />}
+                          <span className="primitives-base-dot" aria-hidden="true">
+                            {sourceBase && <span className="primitives-source-dot" />}
                           </span>
                         </button>}
                       </td>

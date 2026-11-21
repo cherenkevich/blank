@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Primitivo } from './Primitivo'
+import { Primitives } from './Primitives'
 
 const meta = {
-  title: 'Blank/Primitives',
+  title: 'Blank/Tools/Primitives',
   parameters: { layout: 'fullscreen', showPreviewTheme: false },
 } satisfies Meta
 
@@ -10,5 +10,5 @@ export default meta
 
 export const Default: StoryObj<typeof meta> = {
   name: 'Primitives',
-  render: () => <Primitivo />,
+  render: () => <Primitives />,
 }

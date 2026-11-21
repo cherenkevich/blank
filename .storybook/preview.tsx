@@ -8,7 +8,7 @@ import { useGlobals } from 'storybook/preview-api'
 import { ComponentPageHeader } from './ComponentPageHeader'
 import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
-import { watchPublishedStyles } from '../src/tools/primitivo/published-styles'
+import { watchPublishedStyles } from '../src/tools/primitives/published-styles'
 
 watchPublishedStyles()
 
@@ -17,7 +17,7 @@ const preview: Preview = {
     blankTheme: { description: 'Blank preview color theme' },
   },
   parameters: {
-    options: { storySort: { order: ['Blank', ['Welcome', 'Primitives', 'Themes', 'Components']] } },
+    options: { storySort: { order: ['Blank', ['Welcome', 'Tools', ['Primitives', 'Themes'], 'Components']] } },
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [

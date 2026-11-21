@@ -49,7 +49,7 @@ immediately, while Save commits the form fields.
 - Confirm that the eleven shade names and the exact brand and custom sRGB
   seeds survive generation. Include light and dark seeds that land at the
   endpoints. Check that lightness decreases across each scale.
-- Open Storybook → Blank → Primitives and inspect neighboring swatches in
+- Open Storybook → Blank → Tools → Primitives and inspect neighboring swatches in
   the green, cyan, yellow, and brand scales. With the default recipe, check
   for dots at green 600, cyan 500, yellow 400, and brand 600.
 - Verify the inherited blue scale shows a colored center in its white dot.

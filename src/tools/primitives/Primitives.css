@@ -1,43 +1,43 @@
-body:has(.primitivo) {
+body:has(.primitives) {
   margin: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.primitivo-dock) {
+  html:has(.primitives-dock) {
     view-transition-name: none;
   }
 
-  .primitivo-dock {
-    view-transition-name: primitivo-dock;
+  .primitives-dock {
+    view-transition-name: primitives-dock;
   }
 
   ::view-transition {
     pointer-events: none;
   }
 
-  ::view-transition-group(primitivo-dock) {
+  ::view-transition-group(primitives-dock) {
     animation-duration: 210ms;
     animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
-  ::view-transition-old(primitivo-dock) {
-    animation: primitivo-dock-out 100ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  ::view-transition-old(primitives-dock) {
+    animation: primitives-dock-out 100ms cubic-bezier(0.23, 1, 0.32, 1) both;
   }
 
-  ::view-transition-new(primitivo-dock) {
-    animation: primitivo-dock-in 170ms cubic-bezier(0.23, 1, 0.32, 1) 40ms both;
+  ::view-transition-new(primitives-dock) {
+    animation: primitives-dock-in 170ms cubic-bezier(0.23, 1, 0.32, 1) 40ms both;
   }
 }
 
-@keyframes primitivo-dock-out {
+@keyframes primitives-dock-out {
   to { opacity: 0; transform: translateY(12px); }
 }
 
-@keyframes primitivo-dock-in {
+@keyframes primitives-dock-in {
   from { opacity: 0; transform: translateY(12px); }
 }
 
-:is(.primitivo, .themes) {
+:is(.primitives, .themes) {
   box-sizing: border-box;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -49,7 +49,7 @@ body:has(.primitivo) {
   -webkit-tap-highlight-color: transparent;
 }
 
-:is(.primitivo-dock, .themes-dock) {
+:is(.primitives-dock, .themes-dock) {
   position: relative;
   grid-row: 2;
   z-index: 2;
@@ -65,50 +65,50 @@ body:has(.primitivo) {
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 
-.primitivo-settings,
-.primitivo-harmony-row,
-.primitivo-action-pair {
+.primitives-settings,
+.primitives-harmony-row,
+.primitives-action-pair {
   display: grid;
   gap: var(--blank-spacing-12);
 }
 
-.primitivo-harmony-row {
+.primitives-harmony-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.primitivo-action-pair {
+.primitives-action-pair {
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
 }
 
-.primitivo-harmony-row > :only-child {
+.primitives-harmony-row > :only-child {
   grid-column: 1 / -1;
 }
 
-.primitivo-editor {
+.primitives-editor {
   display: grid;
   gap: var(--blank-spacing-12);
 }
 
-.primitivo-color-field {
+.primitives-color-field {
   display: grid;
   grid-template-columns: var(--blank-spacing-40) minmax(0, 1fr);
   gap: var(--blank-spacing-12);
 }
 
-.primitivo-color-chip-frame {
+.primitives-color-chip-frame {
   align-self: start;
   border-radius: var(--blank-radius-full);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   overflow: clip;
 }
 
-.primitivo-color-chip-frame:has(:focus-visible) {
+.primitives-color-chip-frame:has(:focus-visible) {
   outline: 2px solid var(--blank-color-content-action-primary);
   outline-offset: 2px;
 }
 
-.primitivo-color-chip {
+.primitives-color-chip {
   display: block;
   box-sizing: border-box;
   appearance: none;
@@ -121,63 +121,63 @@ body:has(.primitivo) {
   cursor: pointer;
 }
 
-.primitivo-color-chip::-webkit-color-swatch-wrapper {
+.primitives-color-chip::-webkit-color-swatch-wrapper {
   padding: 0;
 }
 
-.primitivo-color-chip::-webkit-color-swatch {
+.primitives-color-chip::-webkit-color-swatch {
   border: 0;
   border-radius: inherit;
 }
 
-.primitivo-color-chip::-moz-color-swatch {
+.primitives-color-chip::-moz-color-swatch {
   border: 0;
   border-radius: inherit;
 }
 
-.primitivo-actions {
+.primitives-actions {
   display: flex;
   gap: var(--blank-spacing-12);
 }
 
-.primitivo-actions > :last-child {
+.primitives-actions > :last-child {
   flex: 1;
   min-inline-size: 0;
 }
 
-.primitivo-status {
+.primitives-status {
   margin: 0;
   color: var(--blank-color-content-secondary);
   font-size: 14px;
 }
 
-.primitivo-status:empty {
+.primitives-status:empty {
   position: absolute;
 }
 
-.primitivo-palette {
+.primitives-palette {
   grid-row: 1;
   min-block-size: 0;
 }
 
-.primitivo-table {
+.primitives-table {
   inline-size: 100%;
   block-size: 100%;
   table-layout: fixed;
   border-spacing: 0;
 }
 
-.primitivo-swatch-cell {
+.primitives-swatch-cell {
   position: relative;
   padding: 0;
   background-color: var(--swatch-fallback);
 }
 
-.primitivo-table tbody tr + tr > .primitivo-swatch-cell {
+.primitives-table tbody tr + tr > .primitives-swatch-cell {
   box-shadow: inset 0 1px var(--blank-color-static-bg-white);
 }
 
-.primitivo-swatch-edit {
+.primitives-swatch-edit {
   position: absolute;
   inset: 0;
   display: grid;
@@ -190,13 +190,13 @@ body:has(.primitivo) {
   cursor: pointer;
 }
 
-.primitivo-swatch-edit:focus-visible {
+.primitives-swatch-edit:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
   box-shadow: inset 0 0 0 3px var(--blank-color-static-bg-black);
 }
 
-.primitivo-base-dot {
+.primitives-base-dot {
   display: grid;
   place-items: center;
   inline-size: 8px;
@@ -205,24 +205,24 @@ body:has(.primitivo) {
   background-color: currentColor;
 }
 
-.primitivo-source-dot {
+.primitives-source-dot {
   inline-size: 4px;
   block-size: 4px;
   border-radius: 50%;
   background-color: var(--source-fallback);
 }
 
-.primitivo-color-chip:is(:active, [data-touch-pressed]),
-.primitivo-swatch-edit:is(:active, [data-touch-pressed]) .primitivo-base-dot {
+.primitives-color-chip:is(:active, [data-touch-pressed]),
+.primitives-swatch-edit:is(:active, [data-touch-pressed]) .primitives-base-dot {
   opacity: var(--blank-opacity-80);
 }
 
 @supports (color: color(display-p3 1 0 0)) {
-  .primitivo-swatch-cell {
+  .primitives-swatch-cell {
     background-color: var(--swatch-color);
   }
 
-  .primitivo-source-dot {
+  .primitives-source-dot {
     background-color: var(--source-color);
   }
 }

@@ -1,5 +1,5 @@
-import { BUILT_IN_RAMPS } from '../primitivo/engine/palette-engine.js'
-import { refreshPublishedStyles } from '../primitivo/published-styles'
+import { BUILT_IN_RAMPS } from '../primitives/engine/palette-engine.js'
+import { refreshPublishedStyles } from '../primitives/published-styles'
 import architecture from './color-roles.json' with { type: 'json' }
 import { parseThemes } from './color-roles'
 import type { ThemeColors } from './color-roles'

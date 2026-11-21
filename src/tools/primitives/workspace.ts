@@ -31,9 +31,9 @@ function writeCss(file: string, css: string) {
   }
 }
 
-export function primitivoWorkspace(): Plugin {
+export function primitivesWorkspace(): Plugin {
   return {
-    name: 'blank-primitivo-workspace',
+    name: 'blank-primitives-workspace',
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {

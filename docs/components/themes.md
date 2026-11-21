@@ -1,6 +1,6 @@
 # Themes
 
-Open Themes next to Primitives in Storybook. It groups the color roles
+Open Storybook → Blank → Tools → Themes. It groups the color roles
 from the Themes collection. ListItem and SectionHeader span the panel
 with their default internal insets. The Light Theme and
 Dark Theme tabs sit above the actions in the bottom dock. Each mode has

@@ -66,7 +66,7 @@ non-color tokens are maintained in code.
 
 ## Edit color primitives in Storybook
 
-The Primitives tool reuses the Figma plugin's OKLCH engine. It lives beside Welcome in
+The Primitives tool reuses the Figma plugin's OKLCH engine. It lives in Blank → Tools in
 Storybook so the applied palette is visible when switching directly to a
 component preview. Production Apply publishes the recipe and generated sRGB
 primitives as a single revision after an inline confirmation. Unpublished

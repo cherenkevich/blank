@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Themes } from './Themes'
 
 const meta = {
-  title: 'Blank/Themes',
+  title: 'Blank/Tools/Themes',
   parameters: { layout: 'fullscreen', showPreviewTheme: false },
 } satisfies Meta
 

@@ -37,7 +37,8 @@ and corner smoothing.
 `var(--blank-color-layer-page)`. Set `data-theme="dark"` or
 `data-theme="light"` on the root to select a mode.
 
-Use Primitives to edit the color palette and Themes to assign colors by mode.
+In Storybook, open Blank → Tools. Use Primitives to edit the color palette and
+Themes to assign colors by mode.
 The editors' published revisions are the source of truth for those values.
 Maintain other tokens in code.
 Apply opens the publication confirmation. In local Storybook, Publish writes
