@@ -13,7 +13,8 @@ npm run build
 npm run build-storybook
 
 # Sync one tree so the frontend and Storybook share a single locked transfer.
-bundle=$(mktemp -d)
+mkdir -p .tmp
+bundle=$(mktemp -d "$PWD/.tmp/deploy.XXXXXXXX")
 trap 'rm -rf "$bundle"' EXIT
 chmod 755 "$bundle"
 cp -R dist/. "$bundle/"

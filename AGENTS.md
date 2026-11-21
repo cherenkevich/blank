@@ -28,14 +28,23 @@
   affects agent instructions. Deploy intermediate revisions when production
   verification requires it or the user requests it. The script builds both
   targets. Run separate builds for diagnosis, build changes, or local verification.
+- For a routine CSS tweak, run one focused browser check on the deployed
+  change. Run additional checks when the component notes require them or
+  when the change or a failure calls for broader verification.
 
 ## Context
 
 - Scope searches and diffs to the task. Start routine shell output at about
   2,000 tokens and inspect relevant hunks, assertions, and failures. Expand
   when evidence is incomplete or a skill requires a full source.
-- Keep verbose logs in temporary files and check exit status. Read relevant
-  warnings and errors. Poll builds and deploys for new output every 10–30
-  seconds initially, with shorter waits for interactive commands.
+- Do not search, read, or write `/tmp` or `/private/tmp` for work on Blank.
+  Keep scratch files and verbose logs in the project's ignored `.tmp/`
+  directory. Keep reusable scripts in `scripts/`. Return exit status and a
+  short result for routine checks. Read the relevant log excerpt on failure
+  or when a warning affects the result.
+- Prefer waiting for completion of builds and deploys. If a command is
+  still running, use the longest supported wait up to 60 seconds instead
+  of sending several short status calls. Check sooner when the command
+  needs input or an earlier result would change the next step.
 - Before implementing after a long exploration, capture the agreed behavior,
   relevant files, and acceptance checks in a short summary for handoff.
