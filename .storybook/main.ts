@@ -31,6 +31,7 @@ const legacyStoryRedirect = `<script>
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
   framework: '@storybook/react-vite',
+  features: { controls: false, actions: false, interactions: false },
   viteFinal: config => ({
     ...config,
     plugins: [...(config.plugins ?? []), primitivesWorkspace()],

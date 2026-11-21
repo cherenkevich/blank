@@ -238,6 +238,10 @@ to make the edge easier to see.
 
 ## Use readable display names in Storybook
 
+Disable the Controls tab for the catalog. Component demo pages show multiple
+examples and do not identify a single target for story args.
+Keep the Actions and Interactions tabs hidden for now.
+
 Use spaces between words in Storybook labels so compound names are easy
 to scan in the catalog. React uses PascalCase. Keep published story IDs
 stable so existing links and bookmarks still open the same examples.
