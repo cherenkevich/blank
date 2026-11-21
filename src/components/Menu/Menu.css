@@ -5,7 +5,7 @@
   inline-size: fit-content;
   max-inline-size: 100%;
   padding: var(--menu-padding);
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   color: var(--blank-color-content-primary);
   color-scheme: dark;
   border-radius: var(--blank-radius-xl);

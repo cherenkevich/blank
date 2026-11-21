@@ -39,7 +39,7 @@ uses its own insets. Give it 4 px from the top of the stack and 4 px to the
 buttons. Use Body M Emphasis for the main primary text. Stacks without a
 ListItem use a 16 px top inset.
 
-Choose `background` for an island surface and add `elevated` for an
+Choose `background` for the Floating surface and add `elevated` for an
 Elevation XL shadow with 13% opacity in each layer. Pass an optional
 `disclaimer` for centered Body S text in Content Secondary with a 12 px gap above it and a
 16 px bottom inset. Stacks without a disclaimer use a 24 px bottom inset.
@@ -52,5 +52,5 @@ space for its full height, including a multiline disclaimer.
 In Storybook, the elevated example includes the ListItem and is fixed to the
 viewport bottom within the centered demo column. The demo reserves bottom
 padding equal to its rendered height. In both themes, verify that the fixed
-stack uses the island surface and casts a shadow. The inline examples use
+stack uses the same Floating surface as Drawer and casts a shadow. The inline examples use
 transparent backgrounds and have separators that span the column.

@@ -11,7 +11,7 @@
   padding: var(--snackbar-inset);
   border-radius: var(--snackbar-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   color: var(--blank-color-content-primary);
   font: var(--blank-typography-body-m-font-weight) var(--blank-typography-body-m-font-size) /
     var(--blank-typography-body-m-line-height) var(--blank-font-family-body), system-ui, sans-serif;

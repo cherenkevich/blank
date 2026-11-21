@@ -61,7 +61,7 @@ body:has(.primitives) {
   padding-block: var(--blank-spacing-12) calc(var(--blank-spacing-12) + env(safe-area-inset-bottom, 0px));
   padding-left: max(var(--blank-spacing-12), env(safe-area-inset-left, 0px));
   padding-right: max(var(--blank-spacing-12), env(safe-area-inset-right, 0px));
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 

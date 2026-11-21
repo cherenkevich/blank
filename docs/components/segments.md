@@ -94,7 +94,7 @@ On enabled, unselected tabs, the label and marker fade to 80% opacity
 on hover and on press. The fade takes 100 ms and is instant with
 reduced motion.
 
-In Dark mode, the active surface mixes the island color with 20% primary
+In Dark mode, the active surface mixes the Floating color with 20% primary
 content color so the selected tab stands out from the track.
 
 Tab labels are not selectable, including in Safari. Text inside tab panels

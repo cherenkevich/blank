@@ -22,6 +22,10 @@ components render and behave on the web.
   - Themes holds semantic color roles and their assignments to primitives.
     Keep Light and Dark assignments for each role in `themes.css`.
   Keep palette generation and theme publication in the editor code.
+- Use Page for the screen canvas, Floating for the shell of a Drawer or a
+  floating panel, and Scrim for modal dimming. Use the contextual Island
+  color for a filled region within a surface. Page is the default island
+  context. A Drawer sets the floating island context for its contents.
   See the [token workflow](README.md#design-tokens).
 - Use semantic color roles in components, such as
   `--blank-color-content-primary`. Themes change the role's value. The default
@@ -62,6 +66,12 @@ components render and behave on the web.
   the white marker. Check steps in the preview and exported sRGB values.
 
 ## Components
+
+- Give Island Radius XXXL, shared corner smoothing, and 24 px of inline
+  padding and zero block padding by default. Resolve its fill from the
+  surrounding surface. Set block insets at composition time. Use 8 px at
+  an edge next to a ListItem and 24 px above Tabs or Segments. Use
+  edge-to-edge ListItem rows within Island.
 
 Start with the component links in [Implementation notes](#implementation-notes).
 Where a note has a usage contract, use it to choose and compose the component.
@@ -294,7 +304,7 @@ verify the index, contracts, and their local links.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
-  Use Layer Island for the focused background in both valid and invalid fields.
+  Use Field Focus for the focused background in both valid and invalid fields.
 - Place editable text directly after a static Input prefix.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
   on an empty indicator and a solid danger fill for selected or mixed states.
@@ -330,7 +340,7 @@ verify the index, contracts, and their local links.
 - Use Heading M for every expanded PageHeader in Drawer, one grade below
   the default Heading L at the root of a page. Leave 4 px between the
   heading and description in Drawer. Give the expanded Drawer header
-  20 px of top padding.
+  20 px of top and bottom padding.
 - Let Drawer drag vertically anywhere on its header. Give upward drags
   resistance at the open position. Reveal more of the scrollable body during
   the pull and keep a fixed footer at the bottom of the viewport.
@@ -341,7 +351,7 @@ verify the index, contracts, and their local links.
   For unsaved edits, open a second Drawer with Back (Secondary) and
   Don’t save (Danger). Keep the save action in the form.
   Give the footer an upward-only shadow when the body can scroll.
-  Use Layer Overlay for the backdrop, Layer Page for the sheet, and
+  Use Scrim for the backdrop, Floating for the sheet, and
   Radius XXXL at the top. Center the 32 × 4 px handle with Radius Full
   8 px above the sheet. Use Static Content White at 50% opacity and a
   44 × 44 px drag target above the sheet. Anchor the handle to the shell
@@ -395,6 +405,7 @@ verify the index, contracts, and their local links.
 - [Menu](docs/components/menu.md) · Open a group of commands from a trigger.
 - [Image](docs/components/image.md) · Display a thumbnail or a full-width image with a reserved frame.
 - [Date](docs/components/date.md) · Show a day and abbreviated month in a compact tile.
+- [Island](docs/components/island.md) · Group content on a rounded, context-aware surface.
 - [Drawer](docs/components/drawer.md) · Present short content or a scrollable list in a modal bottom sheet.
 - [Separator](docs/components/separator.md) · Add a decorative divider with layout-specific insets.
 - [Input](docs/components/input.md) · Enter text or choose a native option using the Input surface and accessories.

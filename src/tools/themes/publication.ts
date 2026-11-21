@@ -9,13 +9,13 @@ const legacyStorageKey = 'blank:applied-color-themes'
 
 export function themePalette(published: string[]) {
   const snapshotNames = architecture.primitives
-  const baseColors = snapshotNames.filter(name => name.startsWith('color/base/'))
+  const fixedColors = snapshotNames.filter(name => /^color\/(base|surface)\//.test(name))
   // Primitives publishes only its active ramps, in display order.
-  if (published.length) return [...published, ...baseColors]
+  if (published.length) return [...published, ...fixedColors]
 
   const families = ['brand-primary', 'neutral', ...BUILT_IN_RAMPS.filter(ramp => ramp.type === 'system').map(ramp => ramp.name)]
   const defaultRamps = families.flatMap(family => snapshotNames.filter(name => name.startsWith(`color/${family}/`)))
-  return [...defaultRamps, ...baseColors]
+  return [...defaultRamps, ...fixedColors]
 }
 
 async function readResponse(response: Response) {

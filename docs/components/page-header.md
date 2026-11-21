@@ -14,7 +14,7 @@ for a heading within the screen.
   heading level from the page outline. Choose the visual size independently.
 - In [Drawer](drawer.md), all expanded titles use Heading M, one grade
   below the default page title, with a 4 px gap to the description.
-  An expanded PageHeader in the Drawer header has 20 px of top padding.
+  An expanded PageHeader in the Drawer header has 20 px of top and bottom padding.
 - In the expanded header, supply `toolbarStart` when using `toolbarEnd`.
   Give icon-only controls accessible names.
 - Use `compact` for a single header row. The screen owns fixed placement.

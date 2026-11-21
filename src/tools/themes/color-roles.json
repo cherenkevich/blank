@@ -21,34 +21,44 @@
         "opacity": null
       }
     },
-    "color/layer/layer": {
-      "407:0": {
-        "primitive": "color/neutral/100",
-        "opacity": 30
-      },
-      "414:0": {
-        "primitive": "color/neutral/800",
-        "opacity": 30
-      }
-    },
-    "color/layer/overlay": {
-      "407:0": {
-        "primitive": "color/base/black",
-        "opacity": 50
-      },
-      "414:0": {
-        "primitive": "color/base/black",
-        "opacity": 50
-      }
-    },
-    "color/layer/island": {
+    "color/layer/floating": {
       "407:0": {
         "primitive": "color/base/white",
-        "opacity": 100
+        "opacity": null
       },
       "414:0": {
         "primitive": "color/neutral/900",
-        "opacity": 100
+        "opacity": null
+      }
+    },
+    "color/layer/island-page": {
+      "407:0": {
+        "primitive": "color/surface/50",
+        "opacity": null
+      },
+      "414:0": {
+        "primitive": "color/surface/900",
+        "opacity": null
+      }
+    },
+    "color/layer/island-floating": {
+      "407:0": {
+        "primitive": "color/surface/50",
+        "opacity": null
+      },
+      "414:0": {
+        "primitive": "color/surface/800",
+        "opacity": null
+      }
+    },
+    "color/layer/scrim": {
+      "407:0": {
+        "primitive": "color/base/black",
+        "opacity": 50
+      },
+      "414:0": {
+        "primitive": "color/base/black",
+        "opacity": 50
       }
     },
     "color/content/primary": {
@@ -720,6 +730,16 @@
         "primitive": "color/base/white",
         "opacity": null
       }
+    },
+    "color/bg/field-focus": {
+      "407:0": {
+        "primitive": "color/base/white",
+        "opacity": null
+      },
+      "414:0": {
+        "primitive": "color/neutral/900",
+        "opacity": null
+      }
     }
   },
   "primitives": [
@@ -856,6 +876,9 @@
     "color/pink/700",
     "color/pink/800",
     "color/pink/900",
-    "color/pink/950"
+    "color/pink/950",
+    "color/surface/50",
+    "color/surface/800",
+    "color/surface/900"
   ]
 }

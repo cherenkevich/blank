@@ -114,14 +114,14 @@
   transform-origin: left center;
   border-radius: var(--segments-tab-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   box-shadow: var(--blank-shadow-elevation-s);
 }
 
 [data-theme='dark'] .blank-segments__highlight {
   background: color-mix(
     in srgb,
-    var(--blank-color-layer-island),
+    var(--blank-color-layer-floating),
     var(--blank-color-content-primary) 20%
   );
 }

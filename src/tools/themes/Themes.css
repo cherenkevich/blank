@@ -19,7 +19,7 @@
 .themes::before {
   content: '';
   grid-area: 2 / 1 / 4 / 2;
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 

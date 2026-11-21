@@ -71,6 +71,6 @@ body:has(:is(.blank-bookmark-demo, .blank-date)),
   padding: var(--blank-spacing-8);
   border-radius: var(--blank-radius-s);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   box-shadow: 0 0 0 var(--blank-stroke-xs) var(--blank-color-border-separator);
 }

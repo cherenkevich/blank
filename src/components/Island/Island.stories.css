@@ -1,0 +1,26 @@
+.blank-island-demo,
+.blank-island-demo__example {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.blank-island-demo {
+  gap: var(--blank-spacing-24);
+}
+
+.blank-island-demo__example {
+  gap: var(--blank-spacing-8);
+}
+
+.blank-island-demo__drawer {
+  padding-inline: var(--blank-spacing-24);
+  padding-block-end: var(--blank-spacing-24);
+}
+
+:is(.blank-island-demo, .blank-island-demo__drawer) .blank-tabs__list {
+  padding-inline: 0;
+}
+
+:is(.blank-island-demo, .blank-island-demo__drawer) :is(.blank-tabs__scroller, .blank-segments) {
+  margin-block-end: var(--blank-spacing-8);
+}

@@ -100,14 +100,14 @@
 .blank-markdown :not(pre) > code {
   padding: var(--blank-spacing-2) var(--blank-spacing-4);
   border-radius: var(--blank-spacing-4);
-  background: var(--blank-color-layer-layer);
+  background: var(--blank-color-layer-island, var(--blank-color-layer-island-page));
 }
 
 .blank-markdown pre {
   padding: var(--blank-spacing-16);
   border-radius: var(--blank-radius-s);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-layer);
+  background: var(--blank-color-layer-island, var(--blank-color-layer-island-page));
   overflow: auto;
   overflow-wrap: normal;
 }

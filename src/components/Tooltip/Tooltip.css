@@ -82,7 +82,7 @@
   inline-size: var(--blank-spacing-24);
   block-size: var(--tooltip-tail-height);
   pointer-events: none;
-  background: var(--blank-color-layer-island);
+  background: var(--blank-color-layer-floating);
   mask: var(--tooltip-tail-center) center / 390px var(--tooltip-tail-height) no-repeat;
   /* The SVG exports are vertically mirrored relative to the Figma canvas. */
   transform: scaleY(-1);

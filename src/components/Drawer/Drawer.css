@@ -2,10 +2,11 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--blank-color-layer-overlay);
+  background: var(--blank-color-layer-scrim);
 }
 
 .blank-drawer {
+  --blank-color-layer-island: var(--blank-color-layer-island-floating);
   --blank-drawer-handle-target: 44px;
   --blank-drawer-pull: 0px;
   --blank-drawer-settle: 500ms cubic-bezier(0.32, 0.72, 0, 1);
@@ -22,7 +23,7 @@
   padding: var(--blank-spacing-0);
   border-radius: var(--blank-radius-xxxl) var(--blank-radius-xxxl) 0 0;
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-page);
+  background: var(--blank-color-layer-floating);
   color: var(--blank-color-content-primary);
   box-shadow: var(--blank-shadow-elevation-xxl);
 }

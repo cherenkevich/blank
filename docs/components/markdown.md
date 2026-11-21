@@ -39,7 +39,9 @@ Use more space above a heading than below it to group it with the text it
 introduces.
 
 Markdown inherits the shared `text-wrap-style: pretty`. Preformatted code preserves
-its line breaks and scrolls horizontally when needed.
+its line breaks and scrolls horizontally when needed. Code backgrounds use
+the contextual Island color. Verify a code block on the page and in a Drawer
+in both themes.
 
 Inline emphasis inherits the surrounding weight and style. Links use a 0.5 px
 underline with a 0.25 em offset. The Markdown story shows H2–H4 and lets their

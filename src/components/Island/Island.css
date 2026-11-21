@@ -1,0 +1,8 @@
+.blank-island {
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: var(--blank-spacing-24);
+  border-radius: var(--blank-radius-xxxl);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
+  background: var(--blank-color-layer-island, var(--blank-color-layer-island-page));
+}

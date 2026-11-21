@@ -335,10 +335,25 @@ the tokenized surface and grip, and the viewport height limit. Headers, lists, a
 provide their own insets. Position the handle above the shell so it stays
 visible as the header and body scroll. Use the
 optional footer for actions that stay visible during scrolling. Put
-actions in the body when they should follow the fields. Use Layer Page
-across the sheet and let the footer inherit that surface. Apply elevation
-above the footer only when the content overflows, so pulling upward never
+actions in the body when they should follow the fields. Use Floating
+across the sheet to match a bottom-pinned ButtonGroup. Let the footer
+inherit that surface. Apply elevation above the footer only when the content overflows, so pulling upward never
 reveals a separate shadow beneath the action stack.
+
+## Resolve island color from its surface
+
+Page and Floating define the canvas for a screen and a floating panel.
+Island colors are assigned independently for those two contexts so a filled
+region stays visible on either canvas. The page assignment is the fallback
+and Drawer provides the floating assignment to descendants. Scrim dims the
+background when a modal opens. Field Focus preserves the control background
+independently of how the surrounding surfaces are themed.
+
+## Set Island block insets in the composition
+
+Island owns its horizontal padding. The composition sets the start and end
+insets independently because the first and last visible content can sit
+inside fragments, wrappers, or interactive panels.
 
 ## Step PageHeader titles down in Drawer
 
@@ -346,7 +361,7 @@ Use Heading M for all expanded titles in a bottom sheet, one grade below
 the default Heading L for a page. Resolve typography from the Drawer
 context so compositions with different PageHeader sizes still share the
 same title style. Pair the smaller expanded title with a 4 px description
-gap and 20 px of top padding in the Drawer header.
+gap and 20 px of top and bottom padding in the Drawer header.
 
 
 ## Protect edits when dismissing form drawers

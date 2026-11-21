@@ -13,10 +13,12 @@ the close callback, for example after submitting a form.
 Protected forms focus the dialog itself on open so an untouched form can
 be dismissed immediately. Use `autoFocus` to override the default focus
 target. The header provides its own insets. PageHeader uses Heading M
-for expanded titles and adds 20 px of top padding.
+for expanded titles and adds 20 px of top and bottom padding.
 An optional `footer` receives a close callback
 for a Button or [ButtonGroup](button-group.md). The sheet and its footer
-share the page surface. Long content scrolls together with the header,
+share the Floating surface used by a bottom-pinned ButtonGroup. Islands
+inside the sheet use the floating island color. Long content scrolls
+together with the header,
 and the footer stays in view. Drawer draws an upward-only shadow above
 the footer whenever the body has scrollable overflow.
 The grip sits above the shell for both the main sheet and the confirmation.
@@ -55,11 +57,13 @@ ButtonGroup below the fields in the scrollable body, with no shadow.
   the end and check the header leaves the viewport while the grip and
   ButtonGroup stay in place. Pull down from the grip with the list still
   scrolled. Start a scroll over the header and check the first and last rows.
-- In both themes, check that the sheet uses Layer Page. Verify the upward
+- In both themes, check that the sheet and footer match the bottom-pinned ButtonGroup surface
+  (Floating). Check that a filled region inside the sheet uses Island Floating.
+  Verify the upward
   footer shadow appears only with overflow and never beneath the buttons
   while pulling upward. Resize the viewport to add and remove overflow.
 - In the expanded short list, check that the supplied header starts
-  at the panel’s top edge, with 20 px of top padding in PageHeader. Check the grip is
+  at the panel’s top edge, with 20 px of top and bottom padding in PageHeader. Check the grip is
   centered 8 px above the sheet edge and moves with the shell when dragged.
 - Open Long list and check focus starts on the dialog. Swipe down from the
   grip immediately and check that the untouched drawer closes.

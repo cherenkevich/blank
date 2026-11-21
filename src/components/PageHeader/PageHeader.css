@@ -10,7 +10,7 @@
 }
 
 .blank-drawer__header .blank-page-header:not(.blank-page-header--compact) {
-  padding-block-start: var(--blank-spacing-20);
+  padding-block: var(--blank-spacing-20);
 }
 
 .blank-page-header[data-size='m'],
