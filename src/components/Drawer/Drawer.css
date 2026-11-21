@@ -5,6 +5,10 @@
   background: var(--blank-color-layer-scrim);
 }
 
+.blank-drawer__overlay--nested {
+  z-index: 101;
+}
+
 .blank-drawer {
   --blank-color-layer-island: var(--blank-color-layer-island-floating);
   --blank-drawer-handle-target: 44px;

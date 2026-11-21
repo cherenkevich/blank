@@ -355,14 +355,18 @@ Island owns its horizontal padding. The composition sets the start and end
 insets independently because the first and last visible content can sit
 inside fragments, wrappers, or interactive panels.
 
-## Step PageHeader titles down in Drawer
+## Use Heading S for PageHeader in Drawer
 
-Use Heading M for all expanded titles in a bottom sheet, one grade below
-the default Heading L for a page. Resolve typography from the Drawer
-context so compositions with different PageHeader sizes still share the
-same title style. Pair the smaller expanded title with a 4 px description
-gap and 20 px of top and bottom padding in the Drawer header.
+Use the expanded PageHeader with `as="h2"` and `size="s"` for bottom
+sheets. All expanded sizes use 20 px of vertical padding. The toolbar
+adds 4 px of top padding so the buttons align with the 24 px side inset.
 
+
+## Restore the parent when a nested Drawer closes
+
+Synchronize Vaul’s parent transform with the controlled open state of the
+nested sheet. Back can close the sheet by updating state directly, so the
+parent must also restore its size and position on that path.
 
 ## Protect edits when dismissing form drawers
 

@@ -180,6 +180,15 @@ export const Variants: StoryObj<typeof meta> = {
         />
         <PageHeader as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
         <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
+        {(['l', 'm', 's'] as const).map(size => (
+          <PageHeader
+            key={size}
+            as="h2"
+            size={size}
+            title="Manage who can view and edit the design files shared with your team"
+            description="Review access for team members, external collaborators, and anyone with a shared link."
+          />
+        ))}
       </div>
       <CompactHeaders />
     </>

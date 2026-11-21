@@ -7,13 +7,12 @@ backed by [Vaul](https://github.com/emilkowalski/vaul). Give the trigger a
 label and the dialog a title. Supply `description` when assistive technology
 should announce a summary on open.
 
-Pass an expanded [PageHeader](page-header.md) as `header` and place
-the content in `children`. Pass a render function when the body needs
+Pass an expanded [PageHeader](page-header.md) with `as="h2"` and `size="s"`
+as `header` and place the content in `children`. Pass a render function when the body needs
 the close callback, for example after submitting a form.
 Protected forms focus the dialog itself on open so an untouched form can
 be dismissed immediately. Use `autoFocus` to override the default focus
-target. The header provides its own insets. PageHeader uses Heading M
-for expanded titles and adds 20 px of top and bottom padding.
+target. The header provides its own insets.
 An optional `footer` receives a close callback
 for a Button or [ButtonGroup](button-group.md). The sheet and its footer
 share the Floating surface used by a bottom-pinned ButtonGroup. Islands
@@ -28,6 +27,9 @@ A fixed footer stays at the bottom while the body expands.
 The content owns its insets, including safe-area insets
 when the host viewport extends behind system UI. Use `data-vaul-no-drag` on
 interactive header controls that should own their pointer gestures.
+For a child sheet that opens from an existing Drawer, render a Drawer
+with `nested` inside the parent. Pass a render function to `header` when
+a header button needs `requestClose`, such as a Back action.
 
 Pass `formProtection` for an editable form. Supply an `isDirty` callback
 that compares the current draft with the last saved values.
@@ -41,7 +43,7 @@ existing submit flow.
 
 The [Storybook examples](../../src/components/Drawer/Drawer.stories.tsx)
 include a message with OK, a short list, a long city list with Apply
-and Cancel, and an Edit profile form with Segments for record grouping,
+and Cancel, a nested delivery address sheet with a Back button, and an Edit profile form with Segments for record grouping,
 record display, and email notifications. Each segment group has an
 accessible name. Save changes and Cancel use a
 ButtonGroup below the fields in the scrollable body, with no shadow.
@@ -51,8 +53,12 @@ ButtonGroup below the fields in the scrollable body, with no shadow.
 - Open each example and check the dialog name and initial focus. Dismiss with
   the action, Escape, or the backdrop after clearing form focus and check
   focus returns to the trigger.
-- Check that Message and both list examples use Heading M, with
-  4 px between the title and description.
+- Open Nested drawer, then View delivery address. Press Back in the second
+  header and check that the first sheet returns to its original size and
+  position without another tap. Check that focus returns to View delivery
+  address. Repeat with Escape and a downward swipe.
+- Check that Message and both list examples render an `h2` with Heading S
+  and a 4 px gap before the description.
 - Check that short content fits without scrolling. Scroll the long list to
   the end and check the header leaves the viewport while the grip and
   ButtonGroup stay in place. Pull down from the grip with the list still
@@ -63,7 +69,8 @@ ButtonGroup below the fields in the scrollable body, with no shadow.
   footer shadow appears only with overflow and never beneath the buttons
   while pulling upward. Resize the viewport to add and remove overflow.
 - In the expanded short list, check that the supplied header starts
-  at the panel’s top edge, with 20 px of top and bottom padding in PageHeader. Check the grip is
+  at the panel’s top edge, with 20 px of vertical and 24 px of horizontal
+  padding in PageHeader. Check the grip is
   centered 8 px above the sheet edge and moves with the shell when dragged.
 - Open Long list and check focus starts on the dialog. Swipe down from the
   grip immediately and check that the untouched drawer closes.

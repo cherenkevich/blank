@@ -36,7 +36,9 @@ H5 and H6 use the Body M size and line height.
 | H6 | Body M | 16 px | 24 px |
 
 Use more space above a heading than below it to group it with the text it
-introduces.
+introduces. The gap to the next block is 8 px after H1, 6 px after H2,
+4 px after H3, and 8 px after H4–H6. Check the gaps before paragraphs
+and lists in the Storybook example.
 
 Markdown inherits the shared `text-wrap-style: pretty`. Preformatted code preserves
 its line breaks and scrolls horizontally when needed. Code backgrounds use

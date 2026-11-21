@@ -12,9 +12,7 @@ for a heading within the screen.
 
 - The expanded header defaults to `as="h1"` and `size="l"`. Choose the
   heading level from the page outline. Choose the visual size independently.
-- In [Drawer](drawer.md), all expanded titles use Heading M, one grade
-  below the default page title, with a 4 px gap to the description.
-  An expanded PageHeader in the Drawer header has 20 px of top and bottom padding.
+- In [Drawer](drawer.md), use the expanded header with `as="h2"` and `size="s"`.
 - In the expanded header, supply `toolbarStart` when using `toolbarEnd`.
   Give icon-only controls accessible names.
 - Use `compact` for a single header row. The screen owns fixed placement.
@@ -32,17 +30,21 @@ Compact headers use Badge XS at a fixed height of 18 px, matching
 ListItem's size S primary text marker.
 Add 6 px after the nonbreaking space before the
 badge, or 8 px with Heading S. The badge flows with the title and stays
-with its final line. The header's padding is 24 px and the description starts
-8 px below the heading.
+with its final line. Expanded headers have 24 px of horizontal padding
+and 20 px of vertical padding. The gap before the description is 8 px
+for L, 6 px for M, and 4 px for S.
 
 Use `toolbarStart` for back navigation and `toolbarEnd` for actions,
 including an optional overflow menu. Render actions only when the start
 slot is present. Use filled Button variants for navigation and actions.
 The controls wrap as needed and use
-their native tab order. The toolbar sits 16 px above the title. Use 48 px
+their native tab order. The toolbar adds 4 px of top padding and sits 16 px above the title. Use 48 px
 touch targets and give icon-only buttons accessible names.
 
 [Storybook demo](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-page-header--variants)
+
+Check that the three expanded sizes in Storybook wrap the same long title
+and description at the full demo width and at 320 px.
 
 ## Compact
 

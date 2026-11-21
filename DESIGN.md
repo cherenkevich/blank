@@ -337,10 +337,14 @@ verify the index, contracts, and their local links.
   On pointer open, move 10 px away from the anchor and scale from 90% over
   160 ms. On dismissal, fade in place over 60 ms with linear easing.
   Keyboard activation and Escape are instant. Reduced motion uses opacity alone.
-- Use Heading M for every expanded PageHeader in Drawer, one grade below
-  the default Heading L at the root of a page. Leave 4 px between the
-  heading and description in Drawer. Give the expanded Drawer header
-  20 px of top and bottom padding.
+- Use the expanded PageHeader with `as="h2"` and `size="s"` in Drawer. It uses
+  Heading S.
+- Set the gap after Heading L, M, and S to 8 px, 6 px, and 4 px
+  respectively in expanded PageHeader and Markdown. In Markdown, use
+  8 px after H4–H6.
+- Give every expanded PageHeader 24 px of horizontal padding and 20 px of
+  vertical padding. Give its toolbar 4 px of top padding so the buttons
+  sit 24 px below the top edge.
 - Let Drawer drag vertically anywhere on its header. Give upward drags
   resistance at the open position. Reveal more of the scrollable body during
   the pull and keep a fixed footer at the bottom of the viewport.

@@ -46,6 +46,16 @@ for (const entry of ['index.mjs', 'index.js']) {
   const file = new URL(`../node_modules/vaul/dist/${entry}`, import.meta.url)
   const unpatched = await readFile(file, 'utf8')
   let source = unpatched
+  const react = entry === 'index.mjs' ? 'React__default' : 'React'
+  const nestedContext = '    const { onNestedDrag, onNestedOpenChange, onNestedRelease } = useDrawerContext();'
+  const syncControlledNestedDrawer = `${nestedContext}
+    // Controlled changes can bypass Vaul's internal close handler.
+    const previousNestedOpen = ${react}.useRef(false);
+    useIsomorphicLayoutEffect(()=>{
+        if (nestedIsOpen === undefined || previousNestedOpen.current === nestedIsOpen) return;
+        previousNestedOpen.current = nestedIsOpen;
+        onNestedOpenChange(nestedIsOpen);
+    }, [nestedIsOpen, onNestedOpenChange]);`
 
   for (const [before, after, count] of [
     [original, patched, 1],
@@ -54,6 +64,9 @@ for (const entry of ['index.mjs', 'index.js']) {
     [dragTransition, trackPull, 1],
     [resetTransition, resetPull, 1],
     [resetStart, clearPull, 1],
+    [nestedContext, syncControlledNestedDrawer, 1],
+    ['            onNestedOpenChange(false);', '            if (nestedIsOpen === undefined) onNestedOpenChange(false);', 1],
+    ['            if (o) {\n                onNestedOpenChange(o);', '            if (nestedIsOpen === undefined && o) {\n                onNestedOpenChange(o);', 1],
   ]) {
     if (source.split(after).length - 1 === count) continue
 

@@ -12,7 +12,8 @@ type DrawerProps = {
   triggerLabel: string
   title: string
   description?: string
-  header?: ReactNode
+  header?: ReactNode | DrawerActions
+  nested?: boolean
   autoFocus?: boolean
   children: ReactNode | DrawerActions
   footer?: DrawerActions
@@ -30,7 +31,8 @@ function focusedField(drawer: HTMLElement | null) {
   return null
 }
 
-export function Drawer({ triggerLabel, title, description, header, autoFocus, children, footer, formProtection }: DrawerProps) {
+export function Drawer({ triggerLabel, title, description, header, nested, autoFocus, children, footer, formProtection }: DrawerProps) {
+  const Root = nested ? Vaul.NestedRoot : Vaul.Root
   const focusFirstControl = autoFocus ?? !formProtection
   const [open, setOpen] = useState(false)
   const [hasOverflow, setHasOverflow] = useState(false)
@@ -87,13 +89,13 @@ export function Drawer({ triggerLabel, title, description, header, autoFocus, ch
   }, [])
 
   return (
-    <Vaul.Root open={open} onOpenChange={setOpen} autoFocus={focusFirstControl}>
+    <Root open={open} onOpenChange={setOpen} autoFocus={focusFirstControl}>
       <Vaul.Trigger asChild>
         <Button label={triggerLabel} variant="secondary" />
       </Vaul.Trigger>
       <Vaul.Portal>
         <Vaul.Overlay
-          className="blank-drawer__overlay"
+          className={nested ? 'blank-drawer__overlay blank-drawer__overlay--nested' : 'blank-drawer__overlay'}
           onPointerDownCapture={() => {
             if (formProtection) pointerField.current = focusedField(contentRef.current)
           }}
@@ -139,7 +141,11 @@ export function Drawer({ triggerLabel, title, description, header, autoFocus, ch
           {description && <Vaul.Description asChild><span hidden>{description}</span></Vaul.Description>}
           <div className="blank-drawer__body" ref={footer ? observeBody : undefined}>
             <div className="blank-drawer__content">
-              {header && <div className="blank-drawer__header" data-blank-drawer-drag-header>{header}</div>}
+              {header && (
+                <div className="blank-drawer__header" data-blank-drawer-drag-header>
+                  {typeof header === 'function' ? header(close, requestClose) : header}
+                </div>
+              )}
               {typeof children === 'function' ? children(close, requestClose) : children}
             </div>
           </div>
@@ -168,7 +174,7 @@ export function Drawer({ triggerLabel, title, description, header, autoFocus, ch
               <div className="blank-drawer__body">
                 <div className="blank-drawer__header" data-blank-drawer-drag-header>
                   <Vaul.Title asChild><span hidden>Discard changes?</span></Vaul.Title>
-                  <PageHeader as="h2" title="Discard changes?" />
+                  <PageHeader as="h2" size="s" title="Discard changes?" />
                 </div>
                 <ButtonGroup rows={[[
                   { label: 'Back', variant: 'secondary', onClick: () => setConfirmOpen(false) },
@@ -183,6 +189,6 @@ export function Drawer({ triggerLabel, title, description, header, autoFocus, ch
           </Vaul.Portal>
         </Vaul.Root>
       )}
-    </Vaul.Root>
+    </Root>
   )
 }

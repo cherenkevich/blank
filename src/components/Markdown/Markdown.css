@@ -25,6 +25,14 @@
   margin-block-start: var(--blank-spacing-8);
 }
 
+.blank-markdown > :where(h2) + * {
+  margin-block-start: var(--blank-spacing-6);
+}
+
+.blank-markdown > :where(h3) + * {
+  margin-block-start: var(--blank-spacing-4);
+}
+
 .blank-markdown :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--blank-font-family-display), sans-serif;
   font-weight: var(--blank-typography-heading-l-font-weight-emphasis);

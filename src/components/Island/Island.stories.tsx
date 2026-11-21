@@ -111,7 +111,7 @@ export const Variants: StoryObj<typeof meta> = {
               <Drawer
                 triggerLabel={`Open ${title} in Drawer`}
                 title={title}
-                header={<PageHeader as="h2" title={title} />}
+                header={<PageHeader as="h2" size="s" title={title} />}
               >
                 <div className="blank-island-demo__drawer">
                   {island}

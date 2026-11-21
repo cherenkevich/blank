@@ -4,6 +4,7 @@ import { Button } from '../Button/Button'
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Field } from '../Field/Field'
+import { Icon } from '../Icon/Icon'
 import { Input } from '../Input/Input'
 import { ListItem } from '../ListItem/ListItem'
 import { PageHeader } from '../PageHeader/PageHeader'
@@ -34,7 +35,7 @@ function CityPicker() {
     <Drawer
       triggerLabel="Long list"
       {...header}
-      header={<PageHeader as="h2" {...header} />}
+      header={<PageHeader as="h2" size="s" {...header} />}
       formProtection={{
         isDirty: () => {
           if (!form.current) return false
@@ -81,7 +82,7 @@ export const Variants: Story = {
         triggerLabel="Message"
         title="Changes saved"
         description="Your preferences are up to date."
-        header={<PageHeader as="h2" title="Changes saved" description="Your preferences are up to date." />}
+        header={<PageHeader as="h2" size="s" title="Changes saved" description="Your preferences are up to date." />}
         footer={close => (
           <div style={{ padding: '0 var(--blank-spacing-24) var(--blank-spacing-24)' }}>
             <Button label="OK" fullWidth onClick={close} />
@@ -93,7 +94,7 @@ export const Variants: Story = {
       <Drawer
         triggerLabel="Short list"
         title="Delivery details"
-        header={<PageHeader as="h2" title="Delivery details" description="Your shipment is on its way." />}
+        header={<PageHeader as="h2" size="s" title="Delivery details" description="Your shipment is on its way." />}
         footer={close => <ButtonGroup primary={{ label: 'Done', onClick: close }} />}
       >
         <ListItem primary="Estimated arrival" secondary="Thursday, 26 November" separator />
@@ -101,6 +102,37 @@ export const Variants: Story = {
       </Drawer>
       <CityPicker />
       <ProfileEditor />
+      <Drawer
+        triggerLabel="Nested drawer"
+        title="Order details"
+        header={<PageHeader as="h2" size="s" title="Order details" />}
+      >
+        <div style={{ padding: '0 var(--blank-spacing-24) var(--blank-spacing-24)' }}>
+          <Drawer
+            nested
+            triggerLabel="View delivery address"
+            title="Delivery address"
+            header={(_, requestClose) => (
+              <PageHeader
+                as="h2"
+                size="s"
+                title="Delivery address"
+                toolbarStart={
+                  <Button
+                    aria-label="Back to order details"
+                    variant="secondary"
+                    icon={<Icon name="arrow-left" variant="stroke" />}
+                    onClick={requestClose}
+                    data-vaul-no-drag
+                  />
+                }
+              />
+            )}
+          >
+            <ListItem primary="Alex Morgan" secondary="12 Křižíkova, Prague" />
+          </Drawer>
+        </div>
+      </Drawer>
     </div>
   ),
 }
@@ -141,7 +173,7 @@ function ProfileEditor() {
     <Drawer
       triggerLabel={header.title}
       {...header}
-      header={<PageHeader as="h2" {...header} />}
+      header={<PageHeader as="h2" size="s" {...header} />}
       formProtection={{
         isDirty: () => {
           if (!form.current) return false
