@@ -16,7 +16,8 @@ incoming panel rises into place. The palette stays still. Keyboard and
 reduced-motion changes are immediate. Compact icon buttons precede the primary action, which fills the
 remaining width. The trash button opens a confirmation with Back and Remove
 scale. Back or Escape returns to the editor with its draft intact.
-Brand, harmony-derived, and neutral names use the disabled Input style.
+Existing scale names use the disabled Input style. Add scale allows editing
+the suggested name.
 Only system and custom scales can be removed. For system and custom
 scales, unlocking allows inheritance from the closest eligible brand
 color. Locking uses the scale's own base. For derived brand scales, locking
@@ -62,8 +63,9 @@ immediately, while Save commits the form fields.
   and corner smoothing. The gap beside it uses the same 12 px as the
   action row.
 - Open an inherited scale to check the back arrow, lock, trash, and
-  Save. Open the plus button to check the back arrow and Add scale. Check
-  focus returns to the original trigger on cancel.
+  Save. Verify that existing system and custom scale names are disabled.
+  Open the plus button to check the back arrow, editable name, and Add scale.
+  Check focus returns to the original trigger on cancel.
 - Open the trash confirmation and check that only Back and Remove scale
   appear. Back and Escape restore the editor draft and focus the trash.
 - Select a multi-color harmony and verify that derived names are disabled

@@ -76,6 +76,8 @@ must reopen before publishing. A same-origin loopback development endpoint
 writes the shared primitive CSS and saves the recipe with its revision.
 Scales omitted from a workspace submission remain in the CSS to preserve
 existing aliases. The workspace stores generated colors as sRGB HEX values.
+Existing scale names are disabled in the editor because Themes and CSS
+reference primitives by name. New scales can be named before saving.
 
 Primitives composes size S Input, Slider, and Button controls in a bottom
 panel. A viewport-height grid gives the panel its natural height and

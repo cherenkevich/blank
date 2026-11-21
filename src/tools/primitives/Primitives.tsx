@@ -79,7 +79,6 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
   const animateSubmit = useRef(false)
   const visibleName = name ?? ramp?.name ?? uniqueRampName(suggestRampName(hex), otherNames)
   const editableColor = !ramp || ramp.anchorColor !== null
-  const disabledName = Boolean(ramp && !canRemoveRamp(ramp))
 
   useLayoutEffect(() => {
     if (confirmingRemove) confirmationRef.current?.querySelector('button')?.focus()
@@ -96,7 +95,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
     event.preventDefault()
     const animate = animateSubmit.current
     animateSubmit.current = false
-    if (disabledName && ramp) {
+    if (ramp) {
       onSave(ramp.name, animate)
       return
     }
@@ -128,7 +127,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
       <div className={editableColor ? 'primitives-color-field' : undefined}>
         {editableColor && <ColorChip label="Base color" value={hex} onChange={onColorChange} />}
         <Field error={error}>
-          {props => <Input {...props} size="s" aria-label="Scale name" value={visibleName} disabled={disabledName} invalid={Boolean(error)} onChange={event => {
+          {props => <Input {...props} size="s" aria-label="Scale name" value={visibleName} disabled={Boolean(ramp)} invalid={Boolean(error)} onChange={event => {
             setName(event.target.value)
             setError('')
           }} />}
@@ -302,7 +301,6 @@ export function Primitives() {
     } else {
       update({
         ...(tint !== undefined && { neutralTint: tint }),
-        ...(canRemoveRamp(editingRamp) && { rampNames: { ...recipe.rampNames, [editingRamp.id]: name } }),
       }, editedColor)
     }
     closeEditor(false, animate)
