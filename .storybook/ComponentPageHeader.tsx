@@ -49,7 +49,7 @@ export function ComponentPageHeader({
 
   function goBack() {
     const url = new URL('./', window.location.href)
-    url.searchParams.set('path', '/story/blank-welcome--default')
+    url.searchParams.set('path', '/story/welcome--welcome')
     if (dark) url.searchParams.set('globals', 'blankTheme:dark')
     const destination = window.top ?? window
     destination.location.assign(url.href)

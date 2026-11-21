@@ -91,8 +91,7 @@ verify the index, contracts, and their local links.
   Image. Use a square when no ratio is supplied.
 - Prefer CSS for styling, state feedback, and transitions that it can express.
   Use JavaScript for behavior that needs it, such as tracking a drag gesture.
-- List component stories alphabetically on Storybook Welcome and link each
-  name to its story using the Storybook index.
+- Keep the Storybook Blank landing page to a single centered h2.
 - Store Storybook demo images in `src/storybook/assets/`. Keep example text
   and props next to the stories that use them.
 - Keep behavior and styles reused by multiple components in
@@ -104,7 +103,7 @@ verify the index, contracts, and their local links.
   button in the PageHeader toolbar to check both themes.
   Review the rendered examples in Storybook and verify keyboard and touch separately.
 - Introduce each component demo with a PageHeader that names and describes
-  the component and links back to Welcome. Stack the example beneath it.
+  the component and links back to Blank. Stack the example beneath it.
   Center the header and examples in a column capped at 512 px, including
   side insets. Align examples to the column's start. Use 24 px side insets
   unless the examples provide their own horizontal spacing. Fixed examples

@@ -6,6 +6,7 @@ const legacyStoryRedirect = `<script>
   (() => {
     const url = new URL(window.location.href)
     const aliases = new Map([
+      ['blank-welcome--default', 'welcome--welcome'],
       ['blank-primitivo--default', 'blank-tools-primitives--default'],
       ['blank-primitives--default', 'blank-tools-primitives--default'],
       ['blank-themes--default', 'blank-tools-themes--default'],

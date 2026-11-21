@@ -17,7 +17,7 @@ const preview: Preview = {
     blankTheme: { description: 'Blank preview color theme' },
   },
   parameters: {
-    options: { storySort: { order: ['Blank', ['Welcome', 'Tools', ['Primitives', 'Themes'], 'Components']] } },
+    options: { storySort: { order: ['Blank', ['Blank', 'Tools', ['Primitives', 'Themes'], 'Components']] } },
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [
