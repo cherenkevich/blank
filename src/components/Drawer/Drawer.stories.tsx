@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../Button/Button'
-import { ButtonStack } from '../ButtonStack/ButtonStack'
+import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Field } from '../Field/Field'
 import { Input } from '../Input/Input'
@@ -43,7 +43,7 @@ function CityPicker() {
         },
       }}
       footer={(_, requestClose) => (
-        <ButtonStack rows={[[
+        <ButtonGroup rows={[[
           { label: 'Cancel', variant: 'secondary', onClick: requestClose },
           { label: 'Apply', type: 'submit', form: formId },
         ]]} />
@@ -94,7 +94,7 @@ export const Variants: Story = {
         triggerLabel="Short list"
         title="Delivery details"
         header={<PageHeader as="h2" title="Delivery details" description="Your shipment is on its way." />}
-        footer={close => <ButtonStack primary={{ label: 'Done', onClick: close }} />}
+        footer={close => <ButtonGroup primary={{ label: 'Done', onClick: close }} />}
       >
         <ListItem primary="Estimated arrival" secondary="Thursday, 26 November" separator />
         <ListItem primary="Delivery method" secondary="Standard delivery" />
@@ -214,7 +214,7 @@ function ProfileEditor() {
             style={{ paddingBlockEnd: 'max(0px, env(safe-area-inset-bottom) - var(--blank-spacing-24))' }}
             data-vaul-no-drag
           >
-            <ButtonStack
+            <ButtonGroup
               primary={{ label: 'Save changes', type: 'submit' }}
               secondary={{ label: 'Cancel', onClick: requestClose }}
             />

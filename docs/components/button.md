@@ -5,7 +5,7 @@
 Use Button to run an action or submit a form. Pass `label` when the action
 needs visible text. For an icon-only action (IconButton in Figma), use the
 same React component with `icon` and an accessible name such as `aria-label`.
-Use a link for navigation. Use [ButtonStack](button-stack.md) for the
+Use a link for navigation. Use [ButtonGroup](button-group.md) for the
 layout of actions at the bottom of a screen.
 
 ```tsx

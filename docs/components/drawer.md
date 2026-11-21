@@ -15,7 +15,7 @@ be dismissed immediately. Use `autoFocus` to override the default focus
 target. The header provides its own insets. PageHeader uses Heading M
 for expanded titles and adds 20 px of top padding.
 An optional `footer` receives a close callback
-for a Button or [ButtonStack](button-stack.md). The sheet and its footer
+for a Button or [ButtonGroup](button-group.md). The sheet and its footer
 share the page surface. Long content scrolls together with the header,
 and the footer stays in view. Drawer draws an upward-only shadow above
 the footer whenever the body has scrollable overflow.
@@ -42,7 +42,7 @@ include a message with OK, a short list, a long city list with Apply
 and Cancel, and an Edit profile form with Segments for record grouping,
 record display, and email notifications. Each segment group has an
 accessible name. Save changes and Cancel use a
-ButtonStack below the fields in the scrollable body, with no shadow.
+ButtonGroup below the fields in the scrollable body, with no shadow.
 
 ## Verification
 
@@ -53,7 +53,7 @@ ButtonStack below the fields in the scrollable body, with no shadow.
   4 px between the title and description.
 - Check that short content fits without scrolling. Scroll the long list to
   the end and check the header leaves the viewport while the grip and
-  ButtonStack stay in place. Pull down from the grip with the list still
+  ButtonGroup stay in place. Pull down from the grip with the list still
   scrolled. Start a scroll over the header and check the first and last rows.
 - In both themes, check that the sheet uses Layer Page. Verify the upward
   footer shadow appears only with overflow and never beneath the buttons

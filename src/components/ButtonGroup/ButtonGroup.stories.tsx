@@ -4,22 +4,22 @@ import { Icon } from '../Icon/Icon'
 import { Image } from '../Image/Image'
 import poster from '../../storybook/assets/images/poster.png'
 import { Separator } from '../Separator/Separator'
-import { ButtonStack } from './ButtonStack'
-import type { ButtonStackProps } from './ButtonStack'
-import './ButtonStack.stories.css'
+import { ButtonGroup } from './ButtonGroup'
+import type { ButtonGroupProps } from './ButtonGroup'
+import './ButtonGroup.stories.css'
 
 const meta = {
-  title: 'Blank/Components/Button Stack',
-  id: 'blank-components-button-stack',
-  component: ButtonStack,
+  title: 'Blank/Components/Button Group',
+  id: 'blank-components-button-group',
+  component: ButtonGroup,
   parameters: { layout: 'fullscreen', componentDemoPadding: 'none', controls: { disable: true } },
-} satisfies Meta<typeof ButtonStack>
+} satisfies Meta<typeof ButtonGroup>
 
 export default meta
 
 const primary = { label: 'Continue', trailingIcon: <Icon name="arrow-right" variant="stroke" /> }
 const secondary = { label: 'Save draft' }
-const examples: { id: string; props: ButtonStackProps }[] = [
+const examples: { id: string; props: ButtonGroupProps }[] = [
   { id: 'vertical', props: { primary, secondary } },
   { id: 'single', props: { primary } },
   {
@@ -38,7 +38,7 @@ const examples: { id: string; props: ButtonStackProps }[] = [
       ],
     },
   },
-  { id: 'background', props: { primary, secondary, background: true } },
+  { id: 'continue-save-draft', props: { primary, secondary } },
   {
     id: 'danger',
     props: {
@@ -65,7 +65,7 @@ function Examples() {
     if (!demo || !panel) return
 
     const reservePanelSpace = () => {
-      demo.style.setProperty('--fixed-stack-height', `${panel.getBoundingClientRect().height}px`)
+      demo.style.setProperty('--fixed-group-height', `${panel.getBoundingClientRect().height}px`)
     }
 
     reservePanelSpace()
@@ -82,15 +82,15 @@ function Examples() {
   }, [])
 
   return (
-    <div ref={demoRef} className="blank-button-stack-demo">
+    <div ref={demoRef} className="blank-button-group-demo">
       {examples.map(({ id, props }, index) => (
         <Fragment key={id}>
           {index > 0 && <Separator variant="no-bleed" />}
-          <ButtonStack {...props} />
+          <ButtonGroup {...props} />
         </Fragment>
       ))}
-      <div ref={fixedRef} className="blank-button-stack-demo__fixed">
-        <ButtonStack
+      <div ref={fixedRef} className="blank-button-group-demo__fixed">
+        <ButtonGroup
           primary={{ label: 'Place order' }}
           secondary={{ label: 'Save for later' }}
           listItem={{
@@ -110,7 +110,7 @@ function Examples() {
 }
 
 export const Variants: StoryObj<typeof meta> = {
-  name: 'Button Stack',
+  name: 'Button Group',
   args: { primary, secondary },
   render: () => <Examples />,
 }

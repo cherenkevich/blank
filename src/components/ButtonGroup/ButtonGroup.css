@@ -1,49 +1,49 @@
-.blank-button-stack {
+.blank-button-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding-block: var(--blank-spacing-16) var(--blank-spacing-24);
 }
 
-.blank-button-stack:has(> .blank-button-stack__disclaimer) {
-  padding-block-end: var(--blank-spacing-20);
+.blank-button-group:has(> .blank-button-group__disclaimer) {
+  padding-block-end: var(--blank-spacing-16);
 }
 
-.blank-button-stack[data-list-item] {
+.blank-button-group[data-list-item] {
   padding-block-start: var(--blank-spacing-4);
 }
 
-.blank-button-stack[data-list-item] > .blank-button-stack__actions {
+.blank-button-group[data-list-item] > .blank-button-group__actions {
   margin-block-start: var(--blank-spacing-4);
 }
 
-.blank-button-stack > .blank-list-item .blank-list-item__column--start > .blank-list-item__primary {
+.blank-button-group > .blank-list-item .blank-list-item__column--start > .blank-list-item__primary {
   font-weight: var(--blank-typography-body-m-font-weight-emphasis);
 }
 
-.blank-button-stack__actions {
+.blank-button-group__actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--blank-spacing-12);
 }
 
-.blank-button-stack__actions,
-.blank-button-stack__disclaimer {
+.blank-button-group__actions,
+.blank-button-group__disclaimer {
   margin-inline: var(--blank-spacing-24);
 }
 
-.blank-button-stack__actions > [data-full-row] {
+.blank-button-group__actions > [data-full-row] {
   grid-column: 1 / -1;
 }
 
-.blank-button-stack[data-background] {
+.blank-button-group[data-background] {
   background: var(--blank-color-layer-island);
 }
 
-.blank-button-stack[data-background][data-elevated] {
+.blank-button-group[data-background][data-elevated] {
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 
-.blank-button-stack__disclaimer {
+.blank-button-group__disclaimer {
   margin-block-start: var(--blank-spacing-12);
   color: var(--blank-color-content-secondary);
   font: var(--blank-typography-body-s-font-weight) var(--blank-typography-body-s-font-size) /

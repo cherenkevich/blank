@@ -1,12 +1,12 @@
-# ButtonStack
+# ButtonGroup
 
 ## Usage contract
 
-Use ButtonStack for the main actions at the bottom of a screen. Use a
+Use ButtonGroup for the main actions at the bottom of a screen. Use a
 [Button](button.md) for an action placed within the content.
 
 ```tsx
-<ButtonStack rows={[[
+<ButtonGroup rows={[[
   { label: 'Cancel', variant: 'secondary', onClick: cancel },
   { label: 'Save changes', onClick: save },
 ]]} />
@@ -21,8 +21,8 @@ Use ButtonStack for the main actions at the bottom of a screen. Use a
 - The screen controls placement. For persistent actions, reserve space below
   the scrollable content for the full stack, including a wrapping disclaimer.
 
-[React API](../../src/components/ButtonStack/ButtonStack.tsx) ·
-[Storybook examples](../../src/components/ButtonStack/ButtonStack.stories.tsx)
+[React API](../../src/components/ButtonGroup/ButtonGroup.tsx) ·
+[Storybook examples](../../src/components/ButtonGroup/ButtonGroup.stories.tsx)
 
 ## Design and implementation
 
@@ -42,7 +42,7 @@ ListItem use a 16 px top inset.
 Choose `background` for an island surface and add `elevated` for an
 Elevation XL shadow with 13% opacity in each layer. Pass an optional
 `disclaimer` for centered Body S text in Content Secondary with a 12 px gap above it and a
-20 px bottom inset. Stacks without a disclaimer use a 24 px bottom inset.
+16 px bottom inset. Stacks without a disclaimer use a 24 px bottom inset.
 
 For persistent actions, place the stack after the scrollable content in a
 viewport-height screen layout. Use two grid rows, `minmax(0, 1fr) auto`,
@@ -51,5 +51,6 @@ space for its full height, including a multiline disclaimer.
 
 In Storybook, the elevated example includes the ListItem and is fixed to the
 viewport bottom within the centered demo column. The demo reserves bottom
-padding equal to its rendered height. The inline examples have separators
-that span the column.
+padding equal to its rendered height. In both themes, verify that the fixed
+stack uses the island surface and casts a shadow. The inline examples use
+transparent backgrounds and have separators that span the column.

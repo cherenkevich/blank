@@ -1,9 +1,9 @@
-.blank-button-stack-demo {
+.blank-button-group-demo {
   display: grid;
-  padding-block-end: var(--fixed-stack-height, 0px);
+  padding-block-end: var(--fixed-group-height, 0px);
 }
 
-.blank-button-stack-demo__fixed {
+.blank-button-group-demo__fixed {
   position: fixed;
   z-index: 1;
   inset-inline: 0;

@@ -82,7 +82,7 @@ reference primitives by name. New scales can be named before saving.
 Primitives composes size S Input, Slider, and Button controls in a bottom
 panel. A viewport-height grid gives the panel its natural height and
 distributes the remaining height among the swatch rows. The panel follows
-ButtonStack's island background, XL
+ButtonGroup's island background, XL
 elevation, 24 px side and bottom insets, 16 px top inset, and 12 px gaps.
 Harmony and palette actions stay in the bottom panel. The base swatch opens
 each chromatic scale editor, and the neutral midpoint opens the neutral
@@ -219,7 +219,7 @@ include buttons, so the web component uses a click-open nonmodal popover
 with focus management. It composes Snackbar to share its layouts and
 chooses the SVG pointer from the resolved placement after collision handling.
 
-## Keep ButtonStack placement in the screen layout
+## Keep ButtonGroup placement in the screen layout
 
 The screen owns the scroll region and reserves a bottom row for persistent
 actions. This keeps the last content reachable when actions wrap into more
@@ -230,13 +230,13 @@ be chosen independently of that placement.
 
 Halve the Figma vertical offset, round down to whole pixels, then multiply
 by 0.8. A smaller offset lets more of the shadow reach the visible top edge
-of surfaces such as a bottom-pinned ButtonStack. Use the same scaling for
+of surfaces such as a bottom-pinned ButtonGroup. Use the same scaling for
 Tooltip's shaped shadow. Add 1 px to each layer's vertical offset in S, M,
 and L to bring those shadows slightly lower. Keep the existing blur and spread.
 
 Elevation XXL extends XL with wider blur at the same offsets. This lets more
 of the shadow show above the pinned surface without casting it farther down.
-ButtonStack uses XL for a tighter shadow with 13% opacity in both layers
+ButtonGroup uses XL for a tighter shadow with 13% opacity in both layers
 to make the edge easier to see.
 
 ## Use readable display names in Storybook

@@ -109,11 +109,11 @@ verify the index, contracts, and their local links.
   unless the examples provide their own horizontal spacing. Fixed examples
   use the same centered width.
 
-- Use ButtonStack at the bottom of a screen. Give its large actions 24 px
+- Use ButtonGroup at the bottom of a screen. Give its large actions 24 px
   side and bottom insets, 16 px top inset, and a 12 px gap. Use one or two
   rows. A single button fills its row and two buttons split it evenly. In a
   single-row pair, put Primary at the inline end. Place an optional centered
-  Body S disclaimer 12 px below the actions with 20 px below the text. Use Primary,
+  Body S disclaimer 12 px below the actions with 16 px below the text. Use Primary,
   Danger, or Warning for the main action and Secondary for the alternate
   action. Place an optional full-width ListItem above the actions with
   4 px on either side of the row vertically. Use Body M Emphasis for the
@@ -382,7 +382,7 @@ verify the index, contracts, and their local links.
 - [Segments](docs/components/segments.md) · Switch between views in a single segmented track.
 - [Tabs](docs/components/tabs.md) · Switch between panels in a horizontally scrolling row.
 - [Button](docs/components/button.md) · Run an action or submit a form with a visible label or an accessible icon-only action.
-- [ButtonStack](docs/components/button-stack.md) · Arrange primary and secondary actions at the bottom of a screen.
+- [ButtonGroup](docs/components/button-group.md) · Arrange primary and secondary actions at the bottom of a screen.
 - [GhostButton](docs/components/ghost-button.md) · Run a compact text action without a button surface.
 - [Icon](docs/components/icon.md) · Add a catalog glyph or a compact standalone icon action.
 - [FeaturedIcon](docs/components/featured-icon.md) · Identify a category or item with a pictogram on a circular surface.

@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Drawer as Vaul } from 'vaul'
 import { Button } from '../Button/Button'
-import { ButtonStack } from '../ButtonStack/ButtonStack'
+import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
 import { PageHeader } from '../PageHeader/PageHeader'
 import './Drawer.css'
 
@@ -170,7 +170,7 @@ export function Drawer({ triggerLabel, title, description, header, autoFocus, ch
                   <Vaul.Title asChild><span hidden>Discard changes?</span></Vaul.Title>
                   <PageHeader as="h2" title="Discard changes?" />
                 </div>
-                <ButtonStack rows={[[
+                <ButtonGroup rows={[[
                   { label: 'Back', variant: 'secondary', onClick: () => setConfirmOpen(false) },
                   { label: 'Don’t save', variant: 'danger', onClick: () => {
                     discarding.current = true
