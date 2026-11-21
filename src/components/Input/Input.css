@@ -83,6 +83,14 @@
   padding-inline: var(--input-leading-inset) var(--input-gap);
 }
 
+.blank-input__layout:not([data-tags]):has(> .blank-input__overlay--start > .blank-input__affix:last-child) {
+  --input-leading-text-inset: 0px;
+}
+
+.blank-input__layout:not([data-tags]) > .blank-input__overlay--start:has(> .blank-input__affix:last-child) {
+  padding-inline-end: 0;
+}
+
 .blank-input__overlay--end:has(> *) {
   padding-inline-end: var(--input-padding);
 }
@@ -264,7 +272,7 @@
   min-block-size: calc(var(--blank-spacing-24) + 2 * var(--input-padding));
   padding-block: var(--input-padding);
   padding-inline:
-    calc(max(var(--input-padding), var(--input-start-width, 0px)) + var(--input-text-inset))
+    calc(max(var(--input-padding), var(--input-start-width, 0px)) + var(--input-leading-text-inset, var(--input-text-inset)))
     calc(max(var(--input-padding), var(--input-end-width, 0px)) + var(--input-text-inset));
   border-radius: var(--input-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));

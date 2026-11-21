@@ -146,6 +146,11 @@ Full Badge variants use an outline by default so a label reads as distinct
 from a compact filled button. Use the Filled tone when the label needs a
 neutral background.
 
+## Join static Input prefixes to editable text
+
+Static prefixes such as `@` and `https://` read as part of the value.
+Reserve their measured width without adding a gap before the text.
+
 ## Keep Radio and Checkbox self-contained
 
 Each control owns its input props and CSS in its component folder. The

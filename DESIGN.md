@@ -295,6 +295,7 @@ verify the index, contracts, and their local links.
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
   Use Layer Island for the focused background in both valid and invalid fields.
+- Place editable text directly after a static Input prefix.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
   on an empty indicator and a solid danger fill for selected or mixed states.
   Keep disabled controls neutral.

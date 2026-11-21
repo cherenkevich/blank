@@ -69,7 +69,8 @@ and disabled controls. The chevron uses the same 4 px optical offset toward
 the inline end as a suffix Select. A text field can also use
 [Select](select.md) in `prefixSelect` and
 `suffixSelect`. Give each selector its own accessible name. Use `prefix`
-and `suffix` for static affixes in the secondary content color. A static
+and `suffix` for static affixes in the secondary content color. The editable
+text and placeholder start immediately after a static prefix. A static
 suffix at the field edge gets an additional 4 px of inline padding. If both are supplied on one side, the
 selector takes precedence. Affix selectors use Select’s press feedback and
 open the browser’s native menu. Their tap targets extend into the surrounding

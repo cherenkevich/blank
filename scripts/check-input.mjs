@@ -62,6 +62,15 @@ try {
     const selector = `input[aria-label="${label}"]`
     assert.equal(await run(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).paddingInlineStart`), padding, label)
   }
+  for (const label of ['Website', 'Username', 'Invoice number']) {
+    const gap = await run(`(() => {
+      const control = document.querySelector('input[aria-label="${label}"]')
+      const prefix = control.previousElementSibling.querySelector('.blank-input__affix')
+      return control.getBoundingClientRect().left + parseFloat(getComputedStyle(control).paddingLeft)
+        - prefix.getBoundingClientRect().right
+    })()`)
+    assert.ok(Math.abs(gap) < 0.1, `${label}: expected zero gap after prefix, got ${gap}px`)
+  }
   for (const theme of ['light', 'dark']) {
     await run(`document.documentElement.dataset.theme = '${theme}'`)
     for (const label of [
