@@ -37,7 +37,8 @@ const config: StorybookConfig = {
     ...config,
     plugins: [...(config.plugins ?? []), primitivesWorkspace()],
   }),
-  managerHead: head => `${legacyStoryRedirect}${head}`,
+  managerHead: head => `<link rel="modulepreload" href="./sb-manager/globals-runtime.js" />
+    ${legacyStoryRedirect}${head}`,
   previewHead: head => `${head}
     ${legacyStoryRedirect}
     <style>

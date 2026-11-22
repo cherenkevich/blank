@@ -21,7 +21,11 @@ cp -R dist/. "$bundle/"
 mkdir "$bundle/storybook"
 cp -R storybook-static/. "$bundle/storybook/"
 
-entry_points=(index.html storybook/index.html storybook/iframe.html storybook/index.json)
+entry_points=(
+  index.html storybook/index.html storybook/iframe.html storybook/index.json
+  storybook/sb-manager/globals-runtime.js storybook/sb-manager/runtime.js
+  storybook/sb-addons/common-manager-bundle.js
+)
 for file in "${entry_points[@]}"; do
   test -s "$bundle/$file"
 done
@@ -38,16 +42,19 @@ rsync -rczp --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delay-updates --delete-delay --i
   "$bundle/" "$remote:$live/"
 
 check_file() {
-  curl -fsS --max-time 15 "https://$site/$1" | cmp -s - "$bundle/$2"
+  curl -fsS --compressed --max-time 45 "https://$site/$1" | cmp -s - "$bundle/$2"
 }
 
-if ! { check_file "" index.html &&
-  check_file storybook/ storybook/index.html &&
-  check_file storybook/iframe.html storybook/iframe.html &&
-  check_file storybook/index.json storybook/index.json; }; then
+if ! check_file "" index.html || ! check_file storybook/ storybook/index.html; then
   echo "HTTPS verification failed. Check the live output and rerun deployment." >&2
   exit 1
 fi
+for file in "${entry_points[@]:2}"; do
+  if ! check_file "$file" "$file"; then
+    echo "HTTPS verification failed for $file." >&2
+    exit 1
+  fi
+done
 
 echo "Deployed https://$site/"
 echo "Deployed https://$site/storybook/"

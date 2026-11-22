@@ -13,6 +13,8 @@ Use Node.js 24 and run `npm ci` to install dependencies.
 | `npm run build-storybook` | Build the catalog into `storybook-static/` |
 
 Keep component source and its stories together in `src/`. Storybook configuration lives in `.storybook/`.
+Restart the local Storybook after running `npm ci`. The install replaces
+`node_modules`, including the manager bundle served by the running process.
 
 ## Deploy
 
