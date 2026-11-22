@@ -38,7 +38,15 @@ const config: StorybookConfig = {
     plugins: [...(config.plugins ?? []), primitivesWorkspace()],
   }),
   managerHead: head => `<link rel="modulepreload" href="./sb-manager/globals-runtime.js" />
-    ${legacyStoryRedirect}${head}`,
+    ${legacyStoryRedirect}${head}
+    <style>
+      [role="separator"][aria-label="Addon panel resize handle"][aria-orientation="horizontal"]:focus-visible::after {
+        inline-size: 32px;
+        block-size: 3px;
+        margin-inline: auto;
+        border-radius: 2px;
+      }
+    </style>`,
   previewHead: head => `${head}
     ${legacyStoryRedirect}
     <style>

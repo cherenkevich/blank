@@ -325,7 +325,9 @@ verify the index, contracts, and their local links.
   character count in its own row below the text with the same trailing inset
   as a static Input suffix.
 
-- Give keyboard users a visible focus indicator.
+- Give keyboard users a visible focus indicator. In the Storybook manager,
+  mark the focused horizontal addon resize handle with a short centered
+  indicator so focus reads as belonging to the handle.
 - Use the shared touch-target class when a control needs a 48 px target on
   coarse pointers and its visible bounds must stay compact.
 - Keep loading Button and IconButton available for pointer and keyboard
