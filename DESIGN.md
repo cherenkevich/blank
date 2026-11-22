@@ -203,6 +203,9 @@ verify the index, contracts, and their local links.
   standalone upper-right button on Snackbars without actions. Use a text
   label for Dismiss in the action row. Toast keeps notifications with an action visible until
   acted on or dismissed.
+- Use Notification for in-place updates with an action. Apply the tone color
+  to the leading information icon and convey the meaning in the message copy.
+  Match the icon glyph to the tone.
 - Bring Toast in from the bottom edge of the viewport with a quick ease-out.
   Dismiss it toward the same edge and respect reduced motion.
 - Use Tooltip for a click-open Snackbar anchored to a control. Choose a
@@ -417,6 +420,7 @@ verify the index, contracts, and their local links.
 - [Field](docs/components/field.md) · Associate a form control with its label, hint, and validation message.
 - [Select](docs/components/select.md) · Choose one option from a compact native menu.
 - [Markdown](docs/components/markdown.md) · Apply Blank prose styles to rendered content.
+- [Notification](docs/components/notification.md) · Present an actionable update with a tone-colored leading icon.
 - [Snackbar](docs/components/snackbar.md) · Show an informational surface with optional actions or dismissal.
 - [Tooltip](docs/components/tooltip.md) · Open a Snackbar popover anchored to a button.
 - [Toast](docs/components/toast.md) · Show a transient notification through the shared viewport.

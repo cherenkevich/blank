@@ -219,6 +219,12 @@ Hug keeps actions after the body and sizes the card to its content.
 All layouts use the same GhostButton insets. Horizontal and Hug reserve space
 between the body and actions so the button stays clear of the text. Vertical uses a fixed gap above the action row.
 
+## Compose Notification from Snackbar
+
+Notification shares Snackbar’s layout and actions. The leading glyph and
+message copy convey the status independently of color. Snackbar defaults to
+Island Page for in-place cards, including Notification.
+
 ## Use Tooltip for anchored Snackbar content
 
 The design system calls the visual component Tooltip. Its content can
