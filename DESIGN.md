@@ -67,6 +67,8 @@ components render and behave on the web.
 - Publish static color primitives as CSS `oklch()`. Convert from the
   approved sRGB values with enough precision to preserve their 8-bit
   channels on round-trip.
+- Group static theme roles by use in Static content and Static background.
+  Keep assignments independently editable in each group.
 
 ## Components
 
@@ -310,7 +312,7 @@ verify the index, contracts, and their local links.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
-  Use Field Focus for the focused background in both valid and invalid fields.
+  Use Neutral Secondary Focus for the focused background in both valid and invalid fields.
 - Place editable text directly after a static Input prefix.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
   on an empty indicator and a solid danger fill for selected or mixed states.

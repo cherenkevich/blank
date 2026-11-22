@@ -10,6 +10,10 @@
       "modeId": "414:0"
     }
   ],
+  "legacyRoles": {
+    "color/static/black": ["color/static/content/black", "color/static/bg/black"],
+    "color/static/white": ["color/static/content/white", "color/static/bg/white"]
+  },
   "roles": {
     "color/layer/page": {
       "407:0": {
@@ -249,6 +253,16 @@
       "414:0": {
         "primitive": "color/neutral/500",
         "opacity": 20
+      }
+    },
+    "color/bg/neutral-secondary-focus": {
+      "407:0": {
+        "primitive": "color/base/white",
+        "opacity": null
+      },
+      "414:0": {
+        "primitive": "color/neutral/900",
+        "opacity": null
       }
     },
     "color/bg/neutral-secondary-dark": {
@@ -728,16 +742,6 @@
       },
       "414:0": {
         "primitive": "color/base/white",
-        "opacity": null
-      }
-    },
-    "color/bg/field-focus": {
-      "407:0": {
-        "primitive": "color/base/white",
-        "opacity": null
-      },
-      "414:0": {
-        "primitive": "color/neutral/900",
         "opacity": null
       }
     }

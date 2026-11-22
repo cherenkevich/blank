@@ -313,6 +313,8 @@ Themes lists the color roles and baseline assignments defined in
 The bundled `src/tokens/themes.css` keeps Light and Dark assignments together.
 Each assignment references a primitive so later changes to that primitive
 flow through to components. Opacity is retained when switching primitives.
+Static content and background roles are independently editable. The editor
+groups them by use so matching short names are easy to distinguish.
 Palette swatches paint the opaque primitive directly to keep rounded edges
 free of light fringes in Dark Theme. The selection frame uses the same
 corner smoothing and adds its stroke width to the outer corner radius so
@@ -366,8 +368,9 @@ Page and Floating define the canvas for a screen and a floating panel.
 Island colors are assigned independently for those two contexts so a filled
 region stays visible on either canvas. The page assignment is the fallback
 and Drawer provides the floating assignment to descendants. Scrim dims the
-background when a modal opens. Field Focus preserves the control background
-independently of how the surrounding surfaces are themed.
+background when a modal opens. Neutral Secondary Focus belongs to the Background family. It provides an
+opaque neutral fill for focused controls independently of the surrounding
+surface.
 
 The bundled Island defaults mirror the published neutral assignments.
 Both contexts use Neutral 300 at 20% in Light and Neutral 500 at 10%

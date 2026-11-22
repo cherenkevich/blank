@@ -83,7 +83,7 @@ try {
         control.scrollIntoView({ block: 'center' })
         const { left, top, height } = control.getBoundingClientRect()
         const swatch = document.createElement('span')
-        swatch.style.backgroundColor = 'var(--blank-color-bg-field-focus)'
+        swatch.style.backgroundColor = 'var(--blank-color-bg-neutral-secondary-focus)'
         control.parentElement.append(swatch)
         const expected = getComputedStyle(swatch).backgroundColor
         swatch.remove()

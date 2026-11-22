@@ -20,18 +20,19 @@ import { ThemePreview } from './ThemePreview'
 
 const groups = {
   layer: 'Layers',
-  bg: 'Backgrounds',
-  'bg-active': 'Active backgrounds',
   content: 'Content',
   'content-active': 'Active content',
+  bg: 'Backgrounds',
+  'bg-active': 'Active backgrounds',
   border: 'Borders',
   'border-active': 'Active borders',
-  static: 'Static colors',
+  'static/content': 'Static content',
+  'static/bg': 'Static background',
 }
 
 const sections = Object.entries(groups).map(([group, label]) => ({
   label,
-  tokens: themes.variables.filter(variable => variable.name.split('/')[1] === group),
+  tokens: themes.variables.filter(variable => variable.name.startsWith(`color/${group}/`)),
 }))
 
 function colorLabel(primitive: string) {

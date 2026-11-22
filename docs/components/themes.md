@@ -62,6 +62,12 @@ and Storybook. Publication feedback uses the same top-right Toast as
 Primitives. Reset reloads the saved revision. Local Storybook writes the
 revision and overrides to `src/tokens/themes.css`. The theme editor defines
 role names, available modes, and default aliases in `color-roles.json`.
+Sections appear in this order: Layers, Content, Active content, Backgrounds,
+Active backgrounds, Borders, Active borders, Static content, Static background.
+Static content and Static background each have their own Black and White.
+When loading a revision with shared Black or White assignments, the editor
+copies each shared override to both roles in that mode. Existing overrides
+for individual roles take precedence.
 
 Warning background roles use Orange in both modes. The Warning button uses
 the primary roles. Secondary background roles keep their 10% opacity.
@@ -80,7 +86,10 @@ the primary roles. Secondary background roles keep their 10% opacity.
   Select, Slider, Tabs, Checkbox, and Toggle can change without changing the editor mode.
   Check the five initial Checkbox states in both modes and verify the disabled example stays checked.
 
-- Verify all 71 rows appear once in both modes. Open a row at a narrow
+- Verify all 73 rows appear once in both modes, with one `black` and one
+  `white` in each of Static content and Static background. Change a static
+  content role and check that the corresponding background role keeps its
+  value. Open a row at a narrow
   viewport. Verify that rows and section headings span the panel with their
   standard 24 px internal side insets and both tabs fit above the dock buttons.
   Check that the unbordered preview aligns with the section heading inset. Scroll through the swatches to Base white and select it.
@@ -107,7 +116,7 @@ the primary roles. Secondary background roles keep their 10% opacity.
   from precise entry. Select a swatch and verify the picker stays open.
   Open another row and verify the previous picker closes. Activate the
   open row again and confirm both are closed.
-- Set Static colors → `static/content/inverted-primary` to Base white.
+- Set Static content → `static/content/inverted-primary` to Base white.
   Switch to the other mode and verify its value is unchanged. Check that
   Apply becomes enabled, Cancel keeps the draft, and Reset restores the
   published value. Verify the Danger button uses the saved Light or Dark

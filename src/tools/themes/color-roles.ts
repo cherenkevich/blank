@@ -59,7 +59,16 @@ export function parseThemes(value: unknown, strict = false): SharedThemes {
       if (strict) throw new Error('Invalid theme mode.')
       continue
     }
-    for (const [name, color] of Object.entries(mode) as [string, ThemeColor][]) {
+    const entries = { ...mode } as Record<string, ThemeColor>
+    if (!strict) {
+      for (const [legacy, restoredRoles] of Object.entries(architecture.legacyRoles)) {
+        if (Object.hasOwn(entries, legacy)) {
+          for (const role of restoredRoles) entries[role] ??= entries[legacy]
+          delete entries[legacy]
+        }
+      }
+    }
+    for (const [name, color] of Object.entries(entries)) {
       if (Object.prototype.hasOwnProperty.call(roles, name) && color && typeof color.primitive === 'string'
         && /^color\/(?:base\/(?:black|white)|[a-z0-9]+(?:-[a-z0-9]+)*\/(?:50|[1-9]00|950))$/.test(color.primitive)
         && (color.opacity === null || (Number.isInteger(color.opacity) && color.opacity >= 0 && color.opacity <= 100))) {

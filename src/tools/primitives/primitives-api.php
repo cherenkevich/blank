@@ -73,6 +73,24 @@ function themeValue(object $color, ?object $fallback = null): string
     return $opaque ? $base : 'color-mix(in srgb, ' . $base . ' ' . $color->opacity . '%, transparent)';
 }
 
+function loadThemes(string $file): ?object
+{
+    $themes = loadState($file);
+    if ($themes === null) return null;
+
+    $legacyRoles = colorRoles()->legacyRoles ?? new stdClass();
+    foreach ($themes->colors as $entries) {
+        foreach ($legacyRoles as $legacy => $restoredRoles) {
+            if (!isset($entries->{$legacy})) continue;
+            foreach ($restoredRoles as $role) {
+                $entries->{$role} ??= $entries->{$legacy};
+            }
+            unset($entries->{$legacy});
+        }
+    }
+    return $themes;
+}
+
 function replyCss(?object $palette, ?object $themes): never
 {
     $architecture = colorRoles();
@@ -143,9 +161,9 @@ try {
         if (($_GET['format'] ?? '') === 'css') {
             $lock = fopen(STATE_DIR . '/publish.lock', 'c');
             if (!$lock || !flock($lock, LOCK_SH)) throw new RuntimeException('Cannot read published colors.');
-            replyCss(loadState($paletteFile), loadState(STATE_DIR . '/themes.json'));
+            replyCss(loadState($paletteFile), loadThemes(STATE_DIR . '/themes.json'));
         }
-        reply(200, loadState($file));
+        reply(200, $isThemes ? loadThemes($file) : loadState($file));
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
@@ -164,7 +182,7 @@ try {
     }
     $lock = fopen(STATE_DIR . '/publish.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire publication lock.');
-    $current = loadState($file);
+    $current = $isThemes ? loadThemes($file) : loadState($file);
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
         reply(409, ['error' => $isThemes
             ? 'Themes changed on another device. Reset to load the latest version.'

@@ -46,7 +46,7 @@ The background and border change together as soon as the main control gains
 focus. On desktop, its focus background takes precedence over the press overlay
 while the mouse button is still down.
 
-Focused input, textarea, and select controls use Field Focus in both themes,
+Focused input, textarea, and select controls use Neutral Secondary Focus in both themes,
 including when invalid. The error colors remain on the text, affixes, icons,
 and focus border.
 
