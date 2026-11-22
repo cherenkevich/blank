@@ -12,7 +12,7 @@
   --badge-avatar-inset: calc((var(--badge-height) - var(--badge-avatar-size)) / 2);
   --badge-gap: var(--blank-spacing-4);
   --badge-label-extra-gap: var(--blank-spacing-2);
-  --badge-surface: var(--blank-color-bg-neutral-secondary);
+  --badge-surface: var(--blank-color-bg-neutral-tertiary);
   --badge-ink: var(--blank-color-content-primary);
   --badge-font-size: var(--blank-typography-body-s-font-size);
   --badge-line-height: var(--blank-typography-body-s-line-height);

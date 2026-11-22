@@ -4,6 +4,7 @@ import type { Plugin } from 'vite'
 import { isColorPrimitivePalette } from './color-primitive-palette.ts'
 import { hexToOklchCss } from './engine/palette-engine.js'
 import { colorCssName, parseThemes, publishedThemeCss } from '../themes/color-roles.ts'
+import architecture from '../themes/color-roles.json' with { type: 'json' }
 
 const revisionMarker = '\n/* Blank editor revision: '
 
@@ -97,6 +98,9 @@ export function primitivesWorkspace(): Plugin {
             return reply(409, 'Colors changed in another tab. Reset to load the latest version.')
           }
           if (isThemes) {
+            if (!('roleVersion' in value) || value.roleVersion !== architecture.roleVersion) {
+              return reply(409, 'Theme roles changed. Reload Themes before publishing.')
+            }
             if (!('colors' in value)) return reply(400, 'Invalid theme publication.')
             let saved
             try {
@@ -104,8 +108,9 @@ export function primitivesWorkspace(): Plugin {
             } catch {
               return reply(400, 'Invalid theme colors.')
             }
-            writeCss(file, `${base}${revisionComment(saved)}${publishedThemeCss(saved.colors)}\n`)
-            reply(200, saved)
+            const publication = { ...saved, roleVersion: architecture.roleVersion }
+            writeCss(file, `${base}${revisionComment(publication)}${publishedThemeCss(saved.colors)}\n`)
+            reply(200, publication)
           } else {
             if (!('palette' in value) || !isColorPrimitivePalette(value.palette)
               || !('recipe' in value) || !validRecipe(value.recipe)) {

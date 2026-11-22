@@ -61,6 +61,15 @@ export function parseThemes(value: unknown, strict = false): SharedThemes {
     }
     const entries = { ...mode } as Record<string, ThemeColor>
     if (!strict) {
+      const savedVersion = 'roleVersion' in value && typeof value.roleVersion === 'number' ? value.roleVersion : 0
+      for (const [version, renames] of Object.entries(architecture.roleMigrations)) {
+        if (Number(version) <= savedVersion) continue
+        const saved = { ...entries }
+        for (const name of Object.keys(renames)) delete entries[name]
+        for (const [previous, current] of Object.entries(renames)) {
+          if (Object.hasOwn(saved, previous)) entries[current] = saved[previous]
+        }
+      }
       for (const [legacy, restoredRoles] of Object.entries(architecture.legacyRoles)) {
         if (Object.hasOwn(entries, legacy)) {
           for (const role of restoredRoles) entries[role] ??= entries[legacy]

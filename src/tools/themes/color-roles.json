@@ -10,6 +10,18 @@
       "modeId": "414:0"
     }
   ],
+  "roleVersion": 2,
+  "roleMigrations": {
+    "1": {
+      "color/bg/neutral-secondary": "color/bg/neutral-tertiary",
+      "color/bg/neutral-secondary-dark": "color/bg/neutral-secondary",
+      "color/bg-active/neutral-secondary": "color/bg-active/neutral-tertiary",
+      "color/bg-active/neutral-secondary-dark": "color/bg-active/neutral-secondary"
+    },
+    "2": {
+      "color/bg/neutral-secondary-focus": "color/bg/neutral-focus"
+    }
+  },
   "legacyRoles": {
     "color/static/black": ["color/static/content/black", "color/static/bg/black"],
     "color/static/white": ["color/static/content/white", "color/static/bg/white"]
@@ -247,6 +259,16 @@
     },
     "color/bg/neutral-secondary": {
       "407:0": {
+        "primitive": "color/neutral/950",
+        "opacity": 20
+      },
+      "414:0": {
+        "primitive": "color/neutral/50",
+        "opacity": 20
+      }
+    },
+    "color/bg/neutral-tertiary": {
+      "407:0": {
         "primitive": "color/neutral/300",
         "opacity": 20
       },
@@ -255,7 +277,7 @@
         "opacity": 20
       }
     },
-    "color/bg/neutral-secondary-focus": {
+    "color/bg/neutral-focus": {
       "407:0": {
         "primitive": "color/base/white",
         "opacity": null
@@ -263,16 +285,6 @@
       "414:0": {
         "primitive": "color/neutral/900",
         "opacity": null
-      }
-    },
-    "color/bg/neutral-secondary-dark": {
-      "407:0": {
-        "primitive": "color/neutral/950",
-        "opacity": 20
-      },
-      "414:0": {
-        "primitive": "color/neutral/50",
-        "opacity": 20
       }
     },
     "color/bg/action-primary": {
@@ -297,22 +309,22 @@
     },
     "color/bg-active/neutral-secondary": {
       "407:0": {
+        "primitive": "color/neutral/900",
+        "opacity": 40
+      },
+      "414:0": {
+        "primitive": "color/neutral/900",
+        "opacity": 40
+      }
+    },
+    "color/bg-active/neutral-tertiary": {
+      "407:0": {
         "primitive": "color/neutral/300",
         "opacity": 35
       },
       "414:0": {
         "primitive": "color/neutral/700",
         "opacity": 35
-      }
-    },
-    "color/bg-active/neutral-secondary-dark": {
-      "407:0": {
-        "primitive": "color/neutral/900",
-        "opacity": 40
-      },
-      "414:0": {
-        "primitive": "color/neutral/900",
-        "opacity": 40
       }
     },
     "color/bg-active/action-primary": {

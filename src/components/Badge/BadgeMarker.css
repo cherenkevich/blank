@@ -33,7 +33,7 @@
 }
 
 .blank-badge-marker[data-tone='neutral-primary'] {
-  --indicator-background: var(--blank-color-bg-neutral-secondary);
+  --indicator-background: var(--blank-color-bg-neutral-tertiary);
   --indicator-ink: var(--blank-color-content-primary);
 }
 

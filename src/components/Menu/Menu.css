@@ -1,6 +1,6 @@
 .blank-menu {
   --menu-padding: var(--blank-spacing-4);
-  --menu-highlight: var(--blank-color-bg-active-neutral-secondary);
+  --menu-highlight: var(--blank-color-bg-active-neutral-tertiary);
   box-sizing: border-box;
   inline-size: fit-content;
   max-inline-size: 100%;

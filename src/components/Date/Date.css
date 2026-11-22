@@ -8,7 +8,7 @@
   block-size: 40px;
   border-radius: var(--blank-radius-l);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;

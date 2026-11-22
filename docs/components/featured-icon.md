@@ -27,6 +27,6 @@ Size 72 matches the dimensions of the
 [Image size XL](image.md) and uses a 32 × 32 px Icon.
 The surface disables text selection.
 
-The default uses Background Neutral Secondary and Content Primary, which
+The default uses Background Neutral Tertiary and Content Primary, which
 follow the theme. Pass `black`, `neutral`, or a color from the shared palette
 to use a fixed black or 500 background with a fixed white icon.

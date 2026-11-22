@@ -24,8 +24,11 @@ Use Toggle for an on/off setting such as notifications. Use
 Toggle is Blank's binary setting control. The
 [Figma component](https://www.figma.com/file/5omh9L8ky2tWmx1SDm2MWn?node-id=60%3A1478)
 and the [Storybook examples](https://blank.cherenkevich.com/storybook/?path=/story/blank-components-toggle--variants)
-show the two sizes and on, off, and disabled states. The off track mixes 8% Static Background Black
-into Background Neutral Secondary Dark on hover and press.
+show the two sizes and on, off, and disabled states. The off track uses
+Background Neutral Secondary and mixes in 8% Static Background Black on hover
+and press. A disabled Toggle
+uses Background Neutral Tertiary at full track opacity and renders the thumb
+at 80% opacity in both positions.
 
 | Size | Track | Thumb |
 | --- | --- | --- |

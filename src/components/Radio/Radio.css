@@ -55,7 +55,7 @@
 
 .blank-radio__input:disabled + .blank-radio__indicator {
   --control-stroke-color: transparent;
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
 }
 
 .blank-radio:has(.blank-radio__input:disabled) {

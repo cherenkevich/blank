@@ -376,7 +376,7 @@ Page and Floating define the canvas for a screen and a floating panel.
 Island colors are assigned independently for those two contexts so a filled
 region stays visible on either canvas. The page assignment is the fallback
 and Drawer provides the floating assignment to descendants. Scrim dims the
-background when a modal opens. Neutral Secondary Focus belongs to the Background family. It provides an
+background when a modal opens. Neutral Focus belongs to the Background family. It provides an
 opaque neutral fill for focused controls independently of the surrounding
 surface.
 
@@ -412,3 +412,10 @@ open a second sheet even when focus has moved away from the form. Back returns
 to the form with the draft intact. Don’t save discards the draft and closes
 both drawers.
 Saving stays in the form’s submit and validation flow.
+
+## Name neutral background levels Secondary and Tertiary
+
+In Background and Background Active, Secondary now names the former Secondary
+Dark color and Tertiary names the former Secondary color. Existing assignments
+follow their colors to the new names. Toggle uses Secondary for its enabled
+off track and Tertiary for its disabled track.

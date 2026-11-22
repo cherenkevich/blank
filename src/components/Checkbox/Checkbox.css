@@ -56,7 +56,7 @@
 
 .blank-checkbox__input:disabled + .blank-checkbox__indicator {
   --control-stroke-color: transparent;
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
 }
 
 .blank-checkbox:has(.blank-checkbox__input:disabled) {
@@ -106,7 +106,7 @@
 }
 
 .blank-checkbox .blank-checkbox__input:is(:checked, :indeterminate):disabled + .blank-checkbox__indicator {
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
 }
 
 .blank-checkbox__mark {

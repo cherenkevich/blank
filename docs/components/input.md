@@ -46,7 +46,7 @@ The background and border change together as soon as the main control gains
 focus. On desktop, its focus background takes precedence over the press overlay
 while the mouse button is still down.
 
-Focused input, textarea, and select controls use Neutral Secondary Focus in both themes,
+Focused input, textarea, and select controls use Neutral Focus in both themes,
 including when invalid. The error colors remain on the text, affixes, icons,
 and focus border.
 
@@ -90,7 +90,9 @@ tap target. Adjacent controls retain priority where their targets meet.
 The `tags` slot flows its items and the text entry in order, wrapping
 the entry after the last tag. Trailing actions reserve space in the
 entry row, leaving the full field width available to preceding tag rows. The caller manages tag entry, removal, and validation.
-Disabling the field also disables the native controls inside these slots.
+Disabling the field keeps the entire Input at full opacity, including the
+native control. Its value and placeholder use Content Tertiary. Any native
+controls in the slots are also disabled.
 
 The phone example places the country flag inside the calling-code selector.
 The flag follows the selected code and shares the selector’s tap target.

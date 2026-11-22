@@ -22,14 +22,14 @@
   place-items: center;
   block-size: var(--blank-spacing-40);
   border-radius: var(--blank-radius-m);
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
   color: var(--blank-color-content-primary);
   font-size: max(16px, var(--blank-typography-body-m-font-size));
   pointer-events: none;
 }
 
 .publication-pin:focus-within span[data-current="true"] {
-  background: var(--blank-color-bg-neutral-secondary-focus);
+  background: var(--blank-color-bg-neutral-focus);
   box-shadow: inset 0 0 0 1px var(--blank-color-content-action-primary);
 }
 

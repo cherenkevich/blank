@@ -7,7 +7,7 @@
   --button-background: var(--blank-color-bg-action-primary);
   --button-active: var(--blank-color-bg-active-action-primary);
   --button-ink: var(--blank-color-static-content-inverted-primary);
-  --button-disabled-background: var(--blank-color-bg-neutral-secondary);
+  --button-disabled-background: var(--blank-color-bg-neutral-tertiary);
   --button-disabled-ink: var(--blank-color-content-tertiary);
 
   box-sizing: border-box;
@@ -88,8 +88,8 @@
 }
 
 .blank-button[data-variant='secondary'] {
-  --button-background: var(--blank-color-bg-neutral-secondary);
-  --button-active: var(--blank-color-bg-active-neutral-secondary);
+  --button-background: var(--blank-color-bg-neutral-tertiary);
+  --button-active: var(--blank-color-bg-active-neutral-tertiary);
   --button-ink: var(--blank-color-content-primary);
 }
 

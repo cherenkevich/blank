@@ -4,7 +4,7 @@
   --toggle-thumb-width: 38px;
   --toggle-track-padding: var(--blank-spacing-2);
   --toggle-travel: calc(var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding));
-  --toggle-track-off: var(--blank-color-bg-neutral-secondary-dark);
+  --toggle-track-off: var(--blank-color-bg-neutral-secondary);
   --toggle-track-on: var(--blank-color-bg-positive-primary);
   --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-static-bg-black) 8%);
   --toggle-track-on-hover: var(--blank-color-bg-active-positive-primary);
@@ -116,12 +116,14 @@
 }
 
 .blank-toggle:has(.blank-toggle__input:disabled) {
+  --toggle-track-off: var(--blank-color-bg-neutral-tertiary);
+  --toggle-track-on: var(--toggle-track-off);
   color: var(--blank-color-content-tertiary);
   cursor: default;
 }
 
-.blank-toggle__input:disabled + .blank-toggle__track {
-  opacity: var(--blank-opacity-30);
+.blank-toggle__input:disabled + .blank-toggle__track .blank-toggle__thumb {
+  opacity: var(--blank-opacity-80);
 }
 
 @media (forced-colors: active) {

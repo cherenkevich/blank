@@ -39,7 +39,7 @@ corner smoothing, and existing semantic colors. Labels and displayed values use
 Body S Regular in XS and Body M Regular in S through L. The precise editor
 keeps its 16 px minimum font size. Numeric values
 use Inter with tabular digits; no new design tokens, fonts, or palettes are added.
-The neutral fill uses Background Neutral Secondary Dark in both themes.
+The neutral fill uses Background Neutral Secondary in both themes.
 Dark mixes in 15% Static Background White using existing opacity tokens
 to retain readable text. Invalid ticks and the handle use Content Danger Secondary.
 At rest the fill uses 40% opacity and text stays at 80%. Press, drag, precise

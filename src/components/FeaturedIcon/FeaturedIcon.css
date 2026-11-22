@@ -9,7 +9,7 @@
   block-size: var(--featured-icon-size);
   border-radius: var(--blank-radius-full);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background-color: var(--blank-color-bg-neutral-secondary);
+  background-color: var(--blank-color-bg-neutral-tertiary);
   color: var(--blank-color-content-primary);
   vertical-align: middle;
   -webkit-user-select: none;

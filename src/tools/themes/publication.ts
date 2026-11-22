@@ -48,7 +48,7 @@ export async function publishThemes(colors: ThemeColors, revision: string | null
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ colors, revision, pin }),
+    body: JSON.stringify({ colors, revision, pin, roleVersion: architecture.roleVersion }),
   })
   if (response.status === 401) throw new PublicationPinRequired()
   const saved = await readResponse(response)

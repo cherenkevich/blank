@@ -52,7 +52,7 @@ Pass `indicator` to show a Badge marker next to the label. Its accessible label
 also describes the popup action.
 
 Pass `onClick` to make an item a button. Vertical menu items and Toolbar
-actions use Bg Active/Neutral Secondary at Radius/L on pointer hover and
+actions use Bg Active/Neutral Tertiary at Radius/L on pointer hover and
 visible keyboard focus. Pressing either action dims it to 80% opacity
 with the same bounds. Opacity returns over 160 ms after release or
 cancellation, or immediately with reduced motion.
@@ -86,7 +86,7 @@ use 40 px tall tertiary buttons with Button M typography. Labels stay on one
 line. Labeled actions use 16 px of inline
 padding. Actions with a leading icon use the standard 20 px Button M icon
 and 12 px of start padding. All actions use Radius/L and
-Bg Active/Neutral Secondary for their highlight. The trailing ellipsis opens a vertical submenu with
+Bg Active/Neutral Tertiary for their highlight. The trailing ellipsis opens a vertical submenu with
 secondary actions and any actions that do not fit in the horizontal row.
 It opens above the Toolbar when space allows and flips below when needed.
 Its inline-end edge aligns with the Toolbar surface's outer edge.

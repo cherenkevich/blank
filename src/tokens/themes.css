@@ -23,13 +23,13 @@
   --blank-color-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-content-inverted-action-primary: var(--blank-color-brand-primary-400);
   --blank-color-bg-neutral-primary: var(--blank-color-neutral-950);
-  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
-  --blank-color-bg-neutral-secondary-focus: var(--blank-color-base-white);
-  --blank-color-bg-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-tertiary: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-focus: var(--blank-color-base-white);
   --blank-color-bg-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-bg-active-neutral-primary: var(--blank-color-neutral-900);
-  --blank-color-bg-active-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.35 * 100%), transparent);
-  --blank-color-bg-active-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-900) calc(var(--blank-opacity-40) * 100%), transparent);
+  --blank-color-bg-active-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-900) calc(var(--blank-opacity-40) * 100%), transparent);
+  --blank-color-bg-active-neutral-tertiary: color-mix(in srgb, var(--blank-color-neutral-300) calc(0.35 * 100%), transparent);
   --blank-color-bg-active-action-primary: var(--blank-color-brand-primary-700);
   --blank-color-bg-active-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-300) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-danger-primary: var(--blank-color-red-700);
@@ -99,13 +99,13 @@
   --blank-color-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-950) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-content-inverted-action-primary: var(--blank-color-brand-primary-300);
   --blank-color-bg-neutral-primary: var(--blank-color-neutral-50);
-  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-500) calc(var(--blank-opacity-20) * 100%), transparent);
-  --blank-color-bg-neutral-secondary-focus: var(--blank-color-neutral-900);
-  --blank-color-bg-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-tertiary: color-mix(in srgb, var(--blank-color-neutral-500) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-bg-neutral-focus: var(--blank-color-neutral-900);
   --blank-color-bg-action-primary: var(--blank-color-brand-primary-600);
   --blank-color-bg-active-neutral-primary: var(--blank-color-neutral-200);
-  --blank-color-bg-active-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-700) calc(0.35 * 100%), transparent);
-  --blank-color-bg-active-neutral-secondary-dark: color-mix(in srgb, var(--blank-color-neutral-900) calc(var(--blank-opacity-40) * 100%), transparent);
+  --blank-color-bg-active-neutral-secondary: color-mix(in srgb, var(--blank-color-neutral-900) calc(var(--blank-opacity-40) * 100%), transparent);
+  --blank-color-bg-active-neutral-tertiary: color-mix(in srgb, var(--blank-color-neutral-700) calc(0.35 * 100%), transparent);
   --blank-color-bg-active-action-primary: var(--blank-color-brand-primary-700);
   --blank-color-bg-active-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-400) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-bg-active-danger-primary: var(--blank-color-red-700);
@@ -151,7 +151,7 @@
   --blank-color-static-content-white: var(--blank-color-base-white);
 }
 
-/* Blank editor revision: {"revision":"a933170e-cced-41ee-9ff8-a6ea10ae976f","colors":{"407:0":{"color/bg-active/action-primary":{"primitive":"color/brand-primary/800","opacity":null},"color/bg-active/action-secondary":{"primitive":"color/brand-primary/700","opacity":5},"color/bg/danger-secondary":{"primitive":"color/red/600","opacity":10},"color/bg/action-secondary":{"primitive":"color/brand-primary/600","opacity":10}},"414:0":{"color/bg/neutral-secondary-focus":{"primitive":"color/neutral/800","opacity":null}}}} */
+/* Blank editor revision: {"revision":"a933170e-cced-41ee-9ff8-a6ea10ae976f","roleVersion":2,"colors":{"407:0":{"color/bg-active/action-primary":{"primitive":"color/brand-primary/800","opacity":null},"color/bg-active/action-secondary":{"primitive":"color/brand-primary/700","opacity":5},"color/bg/danger-secondary":{"primitive":"color/red/600","opacity":10},"color/bg/action-secondary":{"primitive":"color/brand-primary/600","opacity":10}},"414:0":{"color/bg/neutral-focus":{"primitive":"color/neutral/800","opacity":null}}}} */
 :root:not([data-theme]), [data-theme="light"] {
   --blank-color-bg-active-action-primary: var(--blank-color-brand-primary-800, var(--blank-color-brand-primary-700));
   --blank-color-bg-active-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-700, var(--blank-color-brand-primary-300)) 5%, transparent);
@@ -159,5 +159,5 @@
   --blank-color-bg-action-secondary: color-mix(in srgb, var(--blank-color-brand-primary-600, var(--blank-color-brand-primary-600)) 10%, transparent);
 }
 [data-theme="dark"] {
-  --blank-color-bg-neutral-secondary-focus: var(--blank-color-neutral-800, var(--blank-color-neutral-900));
+  --blank-color-bg-neutral-focus: var(--blank-color-neutral-800, var(--blank-color-neutral-900));
 }

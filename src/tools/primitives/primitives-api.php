@@ -80,9 +80,23 @@ function loadThemes(string $file): ?object
     $themes = loadState($file);
     if ($themes === null) return null;
 
-    $legacyRoles = colorRoles()->legacyRoles ?? new stdClass();
+    $architecture = colorRoles();
+    $roleVersion = $architecture->roleVersion ?? null;
+    $savedVersion = $themes->roleVersion ?? 0;
+    // Deployment may briefly pair the new API with the previous role catalog.
+    $migrations = $architecture->roleMigrations ?? [1 => $architecture->renamedRoles ?? new stdClass()];
     foreach ($themes->colors as $entries) {
-        foreach ($legacyRoles as $legacy => $restoredRoles) {
+        foreach ($migrations as $version => $renames) {
+            if ((int) $version <= $savedVersion) continue;
+            $saved = clone $entries;
+            foreach (array_keys(get_object_vars($renames)) as $previous) {
+                unset($entries->{$previous});
+            }
+            foreach ($renames as $previous => $role) {
+                if (isset($saved->{$previous})) $entries->{$role} = $saved->{$previous};
+            }
+        }
+        foreach ($architecture->legacyRoles as $legacy => $restoredRoles) {
             if (!isset($entries->{$legacy})) continue;
             foreach ($restoredRoles as $role) {
                 $entries->{$role} ??= $entries->{$legacy};
@@ -90,6 +104,7 @@ function loadThemes(string $file): ?object
             unset($entries->{$legacy});
         }
     }
+    if ($roleVersion !== null) $themes->roleVersion = $roleVersion;
     return $themes;
 }
 
@@ -254,9 +269,13 @@ try {
     }
 
     if ($isThemes) {
+        $roleVersion = colorRoles()->roleVersion ?? null;
+        if ($roleVersion !== null && ($request->roleVersion ?? null) !== $roleVersion) {
+            reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
+        }
         $colors = $request->colors ?? null;
         if (!validThemeColors($colors, loadState($paletteFile), $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
-        $payload = ['colors' => $colors];
+        $payload = ['colors' => $colors, 'roleVersion' => $roleVersion];
     } else {
         $recipe = $request->recipe ?? null;
         $palette = $request->palette ?? null;

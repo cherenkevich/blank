@@ -314,7 +314,7 @@ verify the index, contracts, and their local links.
 
 - In invalid Input fields, use the danger palette for neutral field content
   and preserve the opacity hierarchy of text, affixes, and icons.
-  Use Neutral Secondary Focus for the focused background in both valid and invalid fields.
+  Use Neutral Focus for the focused background in both valid and invalid fields.
 - Place editable text directly after a static Input prefix.
 - Use the danger palette for invalid Checkbox and Radio. Use a danger outline
   on an empty indicator and a solid danger fill for selected or mixed states.
@@ -390,7 +390,7 @@ verify the index, contracts, and their local links.
   compress and 160 ms to return. Skip the scale with reduced motion.
 - Use a subtle opacity change for press feedback on large interactive rows.
   Keep their size and position steady.
-- Use Bg Active/Neutral Secondary for hover and visible keyboard focus
+- Use Bg Active/Neutral Tertiary for hover and visible keyboard focus
   in vertical Menu and Toolbar actions. Dim pressed actions to 80% opacity.
 - Disable text selection in both columns of ListItem.
 - Set `-webkit-tap-highlight-color: transparent` for all interactive Blank

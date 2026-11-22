@@ -23,7 +23,7 @@
   min-block-size: var(--segments-height);
   border-radius: var(--segments-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-bg-neutral-secondary);
+  background: var(--blank-color-bg-neutral-tertiary);
   touch-action: pan-y pinch-zoom;
 }
 
