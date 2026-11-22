@@ -33,22 +33,22 @@
     },
     "color/layer/island-page": {
       "407:0": {
-        "primitive": "color/surface/50",
-        "opacity": null
+        "primitive": "color/neutral/300",
+        "opacity": 20
       },
       "414:0": {
-        "primitive": "color/surface/900",
-        "opacity": null
+        "primitive": "color/neutral/500",
+        "opacity": 10
       }
     },
     "color/layer/island-floating": {
       "407:0": {
-        "primitive": "color/surface/50",
-        "opacity": null
+        "primitive": "color/neutral/300",
+        "opacity": 20
       },
       "414:0": {
-        "primitive": "color/surface/800",
-        "opacity": null
+        "primitive": "color/neutral/500",
+        "opacity": 10
       }
     },
     "color/layer/scrim": {
@@ -876,9 +876,6 @@
     "color/pink/700",
     "color/pink/800",
     "color/pink/900",
-    "color/pink/950",
-    "color/surface/50",
-    "color/surface/800",
-    "color/surface/900"
+    "color/pink/950"
   ]
 }

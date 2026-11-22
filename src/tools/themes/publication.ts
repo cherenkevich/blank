@@ -9,7 +9,7 @@ const legacyStorageKey = 'blank:applied-color-themes'
 
 export function themePalette(published: string[]) {
   const snapshotNames = architecture.primitives
-  const fixedColors = snapshotNames.filter(name => /^color\/(base|surface)\//.test(name))
+  const fixedColors = snapshotNames.filter(name => /^color\/base\//.test(name))
   // Primitives publishes only its active ramps, in display order.
   if (published.length) return [...published, ...fixedColors]
 

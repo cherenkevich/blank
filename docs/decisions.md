@@ -353,6 +353,10 @@ and Drawer provides the floating assignment to descendants. Scrim dims the
 background when a modal opens. Field Focus preserves the control background
 independently of how the surrounding surfaces are themed.
 
+The bundled Island defaults mirror the published neutral assignments.
+Both contexts use Neutral 300 at 20% in Light and Neutral 500 at 10%
+in Dark. Keeping the opacity in the role lets the fill blend with its canvas.
+
 ## Set Island block insets in the composition
 
 Island owns its horizontal padding. The composition sets the start and end

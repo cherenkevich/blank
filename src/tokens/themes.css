@@ -2,8 +2,8 @@
 [data-theme="light"] {
   --blank-color-layer-page: var(--blank-color-base-white);
   --blank-color-layer-floating: var(--blank-color-base-white);
-  --blank-color-layer-island-page: var(--blank-color-surface-50);
-  --blank-color-layer-island-floating: var(--blank-color-surface-50);
+  --blank-color-layer-island-page: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
+  --blank-color-layer-island-floating: color-mix(in srgb, var(--blank-color-neutral-300) calc(var(--blank-opacity-20) * 100%), transparent);
   --blank-color-layer-scrim: color-mix(in srgb, var(--blank-color-base-black) calc(var(--blank-opacity-50) * 100%), transparent);
   --blank-color-bg-field-focus: var(--blank-color-base-white);
   --blank-color-content-primary: var(--blank-color-neutral-950);
@@ -78,8 +78,8 @@
 [data-theme="dark"] {
   --blank-color-layer-page: var(--blank-color-neutral-950);
   --blank-color-layer-floating: var(--blank-color-neutral-900);
-  --blank-color-layer-island-page: var(--blank-color-surface-900);
-  --blank-color-layer-island-floating: var(--blank-color-surface-800);
+  --blank-color-layer-island-page: color-mix(in srgb, var(--blank-color-neutral-500) calc(var(--blank-opacity-10) * 100%), transparent);
+  --blank-color-layer-island-floating: color-mix(in srgb, var(--blank-color-neutral-500) calc(var(--blank-opacity-10) * 100%), transparent);
   --blank-color-layer-scrim: color-mix(in srgb, var(--blank-color-base-black) calc(var(--blank-opacity-50) * 100%), transparent);
   --blank-color-bg-field-focus: var(--blank-color-neutral-900);
   --blank-color-content-primary: var(--blank-color-neutral-50);

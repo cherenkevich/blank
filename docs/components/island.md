@@ -21,6 +21,8 @@ its children. Use `edgeToEdge` for ListItem rows so the Island provides their
 Island uses Radius XXXL and shared corner smoothing. It resolves its fill
 from the surrounding surface context. On a page it uses Island Page.
 Inside Drawer it uses Island Floating. It provides 24 px inline padding.
+Both roles default to Neutral 300 at 20% in Light and Neutral 500 at 10%
+in Dark, matching the published theme.
 Set `paddingBlockStart` and `paddingBlockEnd` independently based on the
 first and last visible content. Both default to 0.
 
@@ -35,6 +37,9 @@ accept 0, 8, and 24. Use the corresponding logical padding in `style` for
 other values.
 
 ## Verification
+
+- In both modes, check that the bundled and published Island roles resolve
+  to the same translucent neutral fills on Page and Floating.
 
 - Check the plain list, Tabs, and Segments in both themes. Confirm that
   changing the selected view changes the rows. Check the 24 px inset above
