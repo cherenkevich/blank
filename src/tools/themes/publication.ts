@@ -1,3 +1,4 @@
+import { PublicationPinRequired } from '../primitives/publication-auth'
 import { BUILT_IN_RAMPS } from '../primitives/engine/palette-engine.js'
 import { refreshPublishedStyles } from '../primitives/published-styles'
 import architecture from './color-roles.json' with { type: 'json' }
@@ -43,12 +44,14 @@ export async function fetchSharedThemes() {
   }
 }
 
-export async function publishThemes(colors: ThemeColors, revision: string | null) {
-  const saved = await readResponse(await fetch(endpoint, {
+export async function publishThemes(colors: ThemeColors, revision: string | null, pin?: string) {
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ colors, revision }),
-  }))
+    body: JSON.stringify({ colors, revision, pin }),
+  })
+  if (response.status === 401) throw new PublicationPinRequired()
+  const saved = await readResponse(response)
   if (import.meta.env.DEV) {
     try {
       localStorage.removeItem(legacyStorageKey)

@@ -1,0 +1,52 @@
+.publication-pin {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, var(--blank-spacing-40));
+  justify-content: center;
+  gap: var(--blank-spacing-8);
+}
+
+.publication-pin input {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  inline-size: calc(4 * var(--blank-spacing-40) + 3 * var(--blank-spacing-8));
+  block-size: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+
+.publication-pin span {
+  display: grid;
+  place-items: center;
+  block-size: var(--blank-spacing-40);
+  border-radius: var(--blank-radius-m);
+  background: var(--blank-color-bg-neutral-secondary);
+  color: var(--blank-color-content-primary);
+  font-size: max(16px, var(--blank-typography-body-m-font-size));
+  pointer-events: none;
+}
+
+.publication-pin:focus-within span[data-current="true"] {
+  background: var(--blank-color-bg-neutral-secondary-focus);
+  box-shadow: inset 0 0 0 1px var(--blank-color-content-action-primary);
+}
+
+.publication-pin input:focus:not([readonly]) ~ span[data-current="true"]::after {
+  content: '';
+  inline-size: 2px;
+  block-size: var(--blank-spacing-16);
+  border-radius: var(--blank-radius-full);
+  background: var(--blank-color-content-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .publication-pin input:focus:not([readonly]) ~ span[data-current="true"]::after {
+    animation: publication-pin-caret 1s step-end infinite;
+  }
+}
+
+@keyframes publication-pin-caret {
+  50% { opacity: 0; }
+}

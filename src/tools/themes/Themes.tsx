@@ -10,6 +10,8 @@ import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { pressFeedback } from '../../components/shared/press-feedback'
+import { PublicationPin } from '../primitives/PublicationPin'
+import { PublicationPinRequired } from '../primitives/publication-auth'
 import { fetchSharedPalette } from '../primitives/publication'
 import { fetchSharedThemes, publishThemes, themePalette } from './publication'
 import { defaultThemeColor, themeColorCss, themePreviewStyles, themes } from './color-roles'
@@ -86,6 +88,7 @@ export function Themes() {
   const [revision, setRevision] = useState<string | null | undefined>(undefined)
   const [openPicker, setOpenPicker] = useState<ReturnType<typeof pickerBaseline> | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [enteringPin, setEnteringPin] = useState(false)
   const [pending, setPending] = useState<'save' | 'reset' | null>(null)
   const [status, setStatus] = useState('')
   const changed = draft !== published
@@ -191,19 +194,36 @@ export function Themes() {
     publicationToast.current = showToast({ title, tone })
   }
 
-  async function save() {
+  async function save(pin?: string) {
     if (revision === undefined || pending) return
     setPending('save')
     try {
-      loadSaved(await publishThemes(draft, revision))
+      loadSaved(await publishThemes(draft, revision, pin))
+      setEnteringPin(false)
+      setConfirming(false)
       notifyPublication('Themes saved.', 'success')
     } catch (error) {
+      if (error instanceof PublicationPinRequired && pin === undefined) {
+        setEnteringPin(true)
+        return
+      }
       notifyPublication(error instanceof Error ? error.message : 'Could not save themes.', 'error')
     } finally {
-      setConfirming(false)
+      if (import.meta.env.DEV) setConfirming(false)
       setPending(null)
     }
   }
+
+  useEffect(() => {
+    if (!confirming || enteringPin || pending) return
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented) setConfirming(false)
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [confirming, enteringPin, pending])
 
   const disabled = revision === undefined || pending !== null || confirming
 
@@ -273,15 +293,16 @@ export function Themes() {
           sharedPanel={renderPanel()} onValueChange={setModeId} />
         <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
         <section className="themes-dock" aria-label="Theme settings">
-          {confirming ? (
-            <div className="primitives-action-pair" onKeyDown={event => {
-              if (event.key === 'Escape' && !pending) setConfirming(false)
-            }}>
-              <Button label="Cancel" size="s" variant="secondary" fullWidth autoFocus disabled={Boolean(pending)} onClick={() => setConfirming(false)} />
+          {enteringPin ? (
+            <PublicationPin pending={Boolean(pending)} onBack={() => setEnteringPin(false)}
+              onPublish={save} />
+          ) : confirming ? (
+            <div key="confirmation" className="primitives-action-pair">
+              <Button label="Cancel" size="s" variant="secondary" fullWidth disabled={Boolean(pending)} onClick={() => setConfirming(false)} />
               <Button label="Publish" size="s" fullWidth loading={pending === 'save'} disabled={Boolean(pending)} onClick={() => void save()} />
             </div>
           ) : (
-            <div className="primitives-action-pair">
+            <div key="actions" className="primitives-action-pair">
               <Button label="Reset" size="s" variant="secondary" fullWidth disabled={Boolean(pending) || (!changed && revision !== undefined)}
                 loading={pending === 'reset'} onClick={() => void reset()} />
               <Button label="Apply" size="s" fullWidth disabled={!changed || disabled} onClick={() => setConfirming(true)} />

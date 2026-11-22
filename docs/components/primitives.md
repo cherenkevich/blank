@@ -39,15 +39,24 @@ immediately, while Save commits the form fields.
   check that Reset and Primary Apply appear side by side. Reset restores
   the latest published recipe. Apply opens Cancel and Publish. Cancel
   keeps the draft. Publish updates `src/tokens/primitives.css` in local
-  Storybook. In deployed Storybook it updates the server revision and stylesheet.
+  Storybook. In deployed Storybook, Publish opens the four-digit PIN field
+  in a browser without a valid publication cookie.
+  Verify that the field opens without focus and accepts click and keyboard
+  focus. Check that the caret blinks in the next empty cell, stays steady
+  with reduced motion, and disappears on blur. Escape returns to confirmation
+  with the draft intact. Check that
+  an incorrect PIN allows a retry, and a correct PIN updates the revision
+  and stylesheet. Reload and verify the same browser can publish from either
+  editor without reentering the PIN. A fresh browser should ask for it.
   Check that both stylesheets emit `oklch()` and that converting a published
   shade back to 8-bit sRGB returns its export HEX.
 - Open and leave both confirmations by pointer. The dock transition
-  should match the editor transition. Check that Escape returns focus
-  immediately and preserves the draft.
+  should match the editor transition. Check that Escape preserves the draft
+  and opening or closing a confirmation leaves focus to the browser.
 - Open and save an existing scale by pointer, then reopen and cancel.
   Confirm that only the dock animates. Repeat with Enter and Escape and
-  check that focus returns to the swatch and the swap is immediate.
+  check that the swap is immediate. Save or Cancel must not focus a swatch
+  or the Add color button.
 
 - Compare adjacent OKLab distances around the base in the default green and
   cyan scales. In particular, compare 500 → 600 and 600 → 700 in Display P3
@@ -60,8 +69,8 @@ immediately, while Save commits the form fields.
   the green, cyan, yellow, and brand scales. With the default recipe, check
   for dots at green 600, cyan 500, yellow 400, and brand 600.
 - Verify the inherited blue scale shows a colored center in its white dot.
-  Open brand and neutral by mouse and keyboard. Check focus returns to
-  the swatch on Cancel and follows the base if it moves after Save.
+  Open brand and neutral by mouse and keyboard. Check that the base dot
+  moves to the correct shade after Save.
 - Change neutral tint and the base color of an existing scale. Check the
   swatches update before Save, Cancel restores the saved colors, and Save
   keeps the previewed colors. Inspect the rounded native color control in
@@ -71,9 +80,8 @@ immediately, while Save commits the form fields.
 - Open an inherited scale to check the back arrow, lock, trash, and
   Save. Verify that existing system and custom scale names are disabled.
   Open the plus button to check the back arrow, editable name, and Add scale.
-  Check focus returns to the original trigger on cancel.
 - Open the trash confirmation and check that only Back and Remove scale
-  appear. Back and Escape restore the editor draft and focus the trash.
+  appear. Back and Escape restore the editor draft without focusing the trash.
 - Select a multi-color harmony and verify that derived names are disabled
   and have no trash action. Check that an old deletion does not hide a
   derived scale. Change Angle with a locked derived color, then unlock it

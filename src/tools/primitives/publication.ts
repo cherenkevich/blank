@@ -1,3 +1,4 @@
+import { PublicationPinRequired } from './publication-auth'
 import { refreshPublishedStyles } from './published-styles'
 import { isColorPrimitivePalette } from './color-primitive-palette'
 import type { ColorPrimitivePalette } from './color-primitive-palette'
@@ -24,12 +25,14 @@ export async function fetchSharedPalette() {
   return readResponse(await fetch(endpoint, { cache: 'no-store' }))
 }
 
-export async function publishColorPrimitives(recipe: object, palette: ColorPrimitivePalette, revision: string | null) {
-  const result = await readResponse(await fetch(endpoint, {
+export async function publishColorPrimitives(recipe: object, palette: ColorPrimitivePalette, revision: string | null, pin?: string) {
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ recipe, palette, revision }),
-  }))
+    body: JSON.stringify({ recipe, palette, revision, pin }),
+  })
+  if (response.status === 401) throw new PublicationPinRequired()
+  const result = await readResponse(response)
   if (!result) throw new Error('The shared palette was not saved.')
   refreshPublishedStyles(true)
   return result

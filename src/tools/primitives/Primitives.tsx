@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { CSSProperties, FormEvent, PointerEvent } from 'react'
 import { Button } from '../../components/Button/Button'
@@ -13,6 +13,8 @@ import { normalizeRampName, suggestRampName, uniqueRampName } from './engine/ram
 import { variableNameFor } from './engine/variable-namespace.js'
 import { calculatePalette, compactDefinition, harmonies, loadRecipe, recipeFingerprint, storageKey } from './palette'
 import type { ColorDefinition, Ramp, Recipe } from './palette'
+import { PublicationPin } from './PublicationPin'
+import { PublicationPinRequired } from './publication-auth'
 import { fetchSharedPalette, publishColorPrimitives } from './publication'
 import './Primitives.css'
 
@@ -74,22 +76,24 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
   const [name, setName] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [confirmingRemove, setConfirmingRemove] = useState(false)
-  const confirmationRef = useRef<HTMLDivElement>(null)
-  const removeId = useId()
   const animateSubmit = useRef(false)
   const visibleName = name ?? ramp?.name ?? uniqueRampName(suggestRampName(hex), otherNames)
   const editableColor = !ramp || ramp.anchorColor !== null
 
-  useLayoutEffect(() => {
-    if (confirmingRemove) confirmationRef.current?.querySelector('button')?.focus()
-  }, [confirmingRemove])
-
   function backFromConfirmation(animate = false) {
-    swapDock(() => {
-      setConfirmingRemove(false)
-      requestAnimationFrame(() => document.getElementById(removeId)?.focus())
-    }, animate)
+    swapDock(() => setConfirmingRemove(false), animate)
   }
+
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      if (confirmingRemove) backFromConfirmation()
+      else onClose(false)
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [confirmingRemove, onClose, swapDock])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -109,13 +113,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
 
   if (confirmingRemove) {
     return (
-      <div className="primitives-action-pair" role="group" aria-label={`Remove ${ramp?.name}`} ref={confirmationRef}
-        onKeyDown={event => {
-          if (event.key === 'Escape') {
-            event.preventDefault()
-            backFromConfirmation()
-          }
-        }}>
+      <div className="primitives-action-pair" role="group" aria-label={`Remove ${ramp?.name}`}>
         <Button label="Back" size="s" variant="secondary" fullWidth onClick={event => backFromConfirmation(event.detail > 0)} />
         <Button label="Remove scale" size="s" variant="danger" fullWidth onClick={event => onRemove(event.detail > 0)} />
       </div>
@@ -143,7 +141,7 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
             aria-label="Lock base color" aria-pressed={locked} title={locked ? 'Unlock base color' : 'Lock base color'}
             size="s" variant="secondary" onClick={() => onLockChange(!locked)} />}
         {canRemoveRamp(ramp) &&
-          <Button id={removeId} icon={<Icon name="trash-can" variant="stroke" />} aria-label="Remove" title="Remove"
+          <Button icon={<Icon name="trash-can" variant="stroke" />} aria-label="Remove" title="Remove"
             size="s" variant="danger" onClick={event => swapDock(() => setConfirmingRemove(true), event.detail > 0)} />}
         <Button label={ramp ? 'Save' : 'Add scale'} size="s" type="submit" fullWidth
           onClick={event => { animateSubmit.current = event.detail > 0 }} />
@@ -155,18 +153,16 @@ function RampEditor({ ramp, hex, locked, otherNames, tint, onColorChange, onTint
 export function Primitives() {
   const dockRef = useRef<HTMLElement>(null)
   const dockTransition = useRef<ViewTransition>(null)
-  const editorRef = useRef<HTMLDivElement>(null)
-  const swatchIdPrefix = useId()
   const applyToast = useRef<ReturnType<typeof showToast>>(undefined)
   const [recipe, setRecipe] = useState(() => loadRecipe())
   const [publishedRecipe, setPublishedRecipe] = useState(recipe)
   const [revision, setRevision] = useState<string | null | undefined>(undefined)
   const [sharedError, setSharedError] = useState('')
   const [publishing, setPublishing] = useState(false)
+  const [enteringPin, setEnteringPin] = useState(false)
   const revisionKey = `${storageKey}:revision`
   const [editor, setEditor] = useState<{
     rampId: string | null
-    trigger: HTMLElement
     hex?: string
     tint?: number
     locksBase?: boolean
@@ -201,10 +197,6 @@ export function Primitives() {
   const [pendingPublication, setPendingPublication] = useState<'publish' | 'reset' | null>(null)
   const applying = pendingPublication !== null
   const editorRampId = editor?.rampId
-
-  useLayoutEffect(() => {
-    if (editorRampId !== undefined) editorRef.current?.focus()
-  }, [editorRampId])
 
   useEffect(() => {
     let active = true
@@ -275,20 +267,12 @@ export function Primitives() {
     })
   }
 
-  function openEditor(rampId: string | null, trigger: HTMLElement, animate: boolean) {
-    swapDock(() => setEditor({ rampId, trigger }), animate)
+  function openEditor(rampId: string | null, animate: boolean) {
+    swapDock(() => setEditor({ rampId }), animate)
   }
 
-  function closeEditor(fallback = false, animate = false) {
-    const trigger = editor?.trigger
-    swapDock(() => {
-      setEditor(null)
-      requestAnimationFrame(() => {
-        const target = fallback ? null : trigger?.isConnected ? trigger : document.getElementById(trigger?.id ?? '')
-        const focusTarget = target ?? document.getElementById('primitives-add')
-        focusTarget?.focus()
-      })
-    }, animate)
+  function closeEditor(animate = false) {
+    swapDock(() => setEditor(null), animate)
   }
 
   function saveRamp(name: string, animate: boolean) {
@@ -303,7 +287,7 @@ export function Primitives() {
         ...(tint !== undefined && { neutralTint: tint }),
       }, editedColor)
     }
-    closeEditor(false, animate)
+    closeEditor(animate)
   }
 
   useEffect(() => () => {
@@ -317,22 +301,20 @@ export function Primitives() {
     applyToast.current = showToast(options)
   }
 
-  function restoreHomeFocus() {
-    requestAnimationFrame(() => {
-      const dock = dockRef.current
-      const target = dock?.querySelector<HTMLElement>('#primitives-apply:enabled')
-        ?? dock?.querySelector<HTMLElement>('#primitives-add:enabled')
-        ?? dock?.querySelector<HTMLElement>('select:enabled')
-      target?.focus()
-    })
+  function closePublish(animate = false) {
+    swapDock(() => setPublishing(false), animate)
   }
 
-  function closePublish(animate = false) {
-    swapDock(() => {
-      setPublishing(false)
-      restoreHomeFocus()
-    }, animate)
-  }
+  useEffect(() => {
+    if (!publishing || enteringPin || applying) return
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented) closePublish()
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [publishing, enteringPin, applying, closePublish])
 
   async function resetPalette() {
     if (!hasChanges || applying) return
@@ -343,7 +325,6 @@ export function Primitives() {
       setPublishedRecipe(published)
       setRecipe(published)
       setRevision(shared?.revision ?? null)
-      restoreHomeFocus()
     } catch {
       notifyApply({ title: 'Could not load the published palette.', tone: 'error' })
     } finally {
@@ -351,22 +332,27 @@ export function Primitives() {
     }
   }
 
-  async function applyPalette(animate: boolean) {
+  async function applyPalette(animate: boolean, pin?: string) {
     if (revision === undefined || !hasChanges || applying) return
     const colors = Object.fromEntries(ramps.flatMap(ramp => ramp.generatedScale.map(shade => [
       variableNameFor(ramp.name, shade.shade), shade.hex,
     ])))
     setPendingPublication('publish')
     try {
-      const shared = await publishColorPrimitives(recipe, colors, revision)
+      const shared = await publishColorPrimitives(recipe, colors, revision, pin)
       setRevision(shared.revision)
       setPublishedRecipe(recipe)
+      setEnteringPin(false)
       closePublish(animate)
       notifyApply({
         title: import.meta.env.DEV ? 'Color primitives applied to the workspace.' : 'Palette published and applied to all components.',
         tone: 'success',
       })
     } catch (error) {
+      if (error instanceof PublicationPinRequired && pin === undefined) {
+        setEnteringPin(true)
+        return
+      }
       notifyApply({
         title: error instanceof Error ? error.message : 'Could not apply color primitives.',
         tone: 'error',
@@ -379,27 +365,24 @@ export function Primitives() {
   return (
     <main className="primitives" aria-label="Primitives">
       <section className="primitives-dock" aria-label="Palette settings" ref={dockRef}>
-        {publishing ? (
-          <div className="primitives-action-pair" role="group" aria-label="Confirm palette publication"
-            onKeyDown={event => {
-              if (event.key === 'Escape' && !applying) closePublish()
-            }}>
-            <Button label="Cancel" size="s" variant="secondary" fullWidth autoFocus disabled={applying}
+        {enteringPin ? (
+          <PublicationPin pending={applying} onBack={() => setEnteringPin(false)}
+            onPublish={pin => applyPalette(false, pin)} />
+        ) : publishing ? (
+          <div className="primitives-action-pair" role="group" aria-label="Confirm palette publication">
+            <Button label="Cancel" size="s" variant="secondary" fullWidth disabled={applying}
               onClick={event => closePublish(event.detail > 0)} />
             <Button label="Publish" size="s" fullWidth loading={pendingPublication === 'publish'} disabled={applying}
               onClick={event => void applyPalette(event.detail > 0)} />
           </div>
         ) : editor ? (
-          <div ref={editorRef} tabIndex={-1} role="group" aria-label={editingRamp ? `Edit ${editingRamp.name}` : 'Add color'}
-            onKeyDown={event => {
-              if (event.key === 'Escape' && !event.defaultPrevented) closeEditor()
-            }}>
+          <div role="group" aria-label={editingRamp ? `Edit ${editingRamp.name}` : 'Add color'}>
             <RampEditor key={editor.rampId ?? 'new'} ramp={editingRamp} hex={hex} locked={locked}
               tint={editingRamp?.type === 'neutral' ? tint ?? recipe.neutralTint : undefined}
               onColorChange={hex => setEditor(current => current && { ...current, hex, locksBase: hex !== editingRamp?.anchorColor })}
               onTintChange={tint => setEditor(current => current && { ...current, tint })}
               otherNames={ramps.filter(ramp => ramp.id !== editor.rampId).map(ramp => ramp.name)}
-              onSave={saveRamp} onClose={animate => closeEditor(false, animate)} swapDock={swapDock}
+              onSave={saveRamp} onClose={closeEditor} swapDock={swapDock}
               onLockChange={locked => {
                 setEditor(current => current && { ...current, locksBase: false })
                 if (editingDefinition) update({}, setColorLock(editingDefinition, locked))
@@ -415,7 +398,7 @@ export function Primitives() {
                     ? recipe.deletedRampIds : [...recipe.deletedRampIds, editingRamp.id],
                   colorRamps: definitions.filter(definition => definition.id !== editingRamp.id).map(compactDefinition),
                 })
-                closeEditor(true, animate)
+                closeEditor(animate)
               }}
             />
           </div>
@@ -436,7 +419,7 @@ export function Primitives() {
             <div className="primitives-actions">
               <Button id="primitives-add" icon={<Icon name="plus-medium" variant="stroke" />} aria-label="Add color" title="Add color"
                 size="s" variant="secondary" disabled={revision === undefined || applying || definitions.length >= 116}
-                onClick={event => openEditor(null, event.currentTarget, event.detail > 0)} />
+                onClick={event => openEditor(null, event.detail > 0)} />
               <div className="primitives-action-pair">
                 {hasChanges && <Button label="Reset" size="s" variant="secondary" fullWidth
                   loading={pendingPublication === 'reset'} disabled={applying}
@@ -473,9 +456,9 @@ export function Primitives() {
                           '--source-color': sourceBase?.css,
                         } as CSSProperties}>
                         {editSwatch && <button {...touchPress} className="primitives-swatch-edit" type="button"
-                          id={`${swatchIdPrefix}-${ramp.id}`} aria-label={label} title={label}
+                          aria-label={label} title={label}
                           aria-expanded={editorRampId === ramp.id} disabled={revision === undefined || applying || publishing}
-                          onClick={event => openEditor(ramp.id, event.currentTarget, event.detail > 0)}>
+                          onClick={event => openEditor(ramp.id, event.detail > 0)}>
                           <span className="primitives-base-dot" aria-hidden="true">
                             {sourceBase && <span className="primitives-source-dot" />}
                           </span>

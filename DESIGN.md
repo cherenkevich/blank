@@ -325,6 +325,14 @@ verify the index, contracts, and their local links.
   character count in its own row below the text with the same trailing inset
   as a static Input suffix.
 
+- Render the publication PIN as four masked cells using the Input S height,
+  radius, and surface. One accessible numeric-keyboard input handles typing
+  and paste. Let the user focus the input. Show a blinking caret in the
+  next empty cell while editing and a steady caret with reduced motion.
+  Submit on the fourth digit and preserve the draft when Escape returns
+  to confirmation.
+- In the Primitives and Themes editors, let the browser manage focus when
+  opening or closing dock panels and after submitting or resetting a draft.
 - Give keyboard users a visible focus indicator. In the Storybook manager,
   mark the focused horizontal addon resize handle with a short centered
   indicator so focus reads as belonging to the handle.

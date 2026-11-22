@@ -57,9 +57,12 @@ when switching themes, resetting, or publishing.
 Draft values are applied to the Themes page as they change. Any component
 that uses a changed semantic color shows the new value, including row
 text, dividers, and surfaces. The active mode controls the preview.
-Apply opens the publication confirmation. Publish applies the draft to Blank
-and Storybook. Publication feedback uses the same top-right Toast as
-Primitives. Reset reloads the saved revision. Local Storybook writes the
+Apply opens the publication confirmation and leaves focus to the browser. In deployed Storybook, Publish
+opens the four-digit PIN field in a browser without a valid publication
+cookie. Escape returns to confirmation with the draft intact. The fourth digit submits the draft. A correct PIN applies
+the draft to Blank and Storybook and remembers the browser for one year.
+An incorrect PIN clears the field for retry. Publication feedback uses the
+same top-right Toast as Primitives. Reset reloads the saved revision. Local Storybook writes the
 revision and overrides to `src/tokens/themes.css`. The theme editor defines
 role names, available modes, and default aliases in `color-roles.json`.
 Sections appear in this order: Layers, Content, Active content, Backgrounds,

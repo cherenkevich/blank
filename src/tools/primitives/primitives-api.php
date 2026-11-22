@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 const STATE_DIR = '/var/lib/blank-primitivo';
 const MAX_BODY = 192000;
+const PUBLICATION_COOKIE = '__Host-blank-publication';
+const PUBLICATION_SESSION_SECONDS = 365 * 24 * 60 * 60;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -153,6 +155,59 @@ function validThemeColors(mixed $colors, ?object $palette, ?object $previous): b
     return true;
 }
 
+function publicationSignature(string $expires, string $pinHash): string
+{
+    return hash_hmac('sha256', PUBLICATION_COOKIE . ':' . $expires, $pinHash);
+}
+
+function hasPublicationSession(string $pinHash, int $now): bool
+{
+    $cookie = $_COOKIE[PUBLICATION_COOKIE] ?? '';
+    if (!is_string($cookie) || !preg_match('/^([0-9]{1,12})\.([a-f0-9]{64})$/D', $cookie, $matches)) {
+        return false;
+    }
+    [, $expires, $signature] = $matches;
+    return (int) $expires > $now && hash_equals(publicationSignature($expires, $pinHash), $signature);
+}
+
+function rememberPublication(string $pinHash, int $now): void
+{
+    $expires = (string) ($now + PUBLICATION_SESSION_SECONDS);
+    setcookie(PUBLICATION_COOKIE, $expires . '.' . publicationSignature($expires, $pinHash), [
+        'expires' => (int) $expires,
+        'path' => '/',
+        'secure' => true,
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+}
+
+function verifyPublicationPin(mixed $pin, string $pinHash, int $now): void
+{
+    if ($pin === null) {
+        reply(401, ['error' => 'Enter the four-digit publication PIN.']);
+    }
+    if (!is_string($pin) || !preg_match('/^[0-9]{4}$/D', $pin)) {
+        reply(403, ['error' => 'Enter the four-digit publication PIN.']);
+    }
+    $attemptsFile = STATE_DIR . '/pin-attempts.json';
+    $attempts = is_file($attemptsFile)
+        ? json_decode(file_get_contents($attemptsFile), true, 8, JSON_THROW_ON_ERROR)
+        : [];
+    $attempts = array_values(array_filter($attempts, static fn(int $attempt): bool => $attempt > $now - 300));
+    if (count($attempts) >= 5) {
+        header('Retry-After: ' . ($attempts[0] + 300 - $now));
+        reply(429, ['error' => 'Too many PIN attempts. Try again in a few minutes.']);
+    }
+    if (!password_verify($pin, $pinHash)) {
+        $attempts[] = $now;
+        if (file_put_contents($attemptsFile, json_encode($attempts, JSON_THROW_ON_ERROR)) === false) {
+            throw new RuntimeException('Cannot record publication PIN attempt.');
+        }
+        reply(403, ['error' => 'Incorrect publication PIN.']);
+    }
+}
+
 try {
     $isThemes = ($_GET['collection'] ?? '') === 'themes';
     $paletteFile = STATE_DIR . '/palette.json';
@@ -182,6 +237,15 @@ try {
     }
     $lock = fopen(STATE_DIR . '/publish.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire publication lock.');
+    $pinHash = trim(@file_get_contents(STATE_DIR . '/publication-pin.hash') ?: '');
+    if ($pinHash === '') {
+        reply(503, ['error' => 'Publication PIN is unavailable.']);
+    }
+    $now = time();
+    $remembered = hasPublicationSession($pinHash, $now);
+    if (!$remembered) {
+        verifyPublicationPin($request->pin ?? null, $pinHash, $now);
+    }
     $current = $isThemes ? loadThemes($file) : loadState($file);
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
         reply(409, ['error' => $isThemes
@@ -213,6 +277,7 @@ try {
     } finally {
         if (is_file($pending)) unlink($pending);
     }
+    if (!$remembered) rememberPublication($pinHash, $now);
     reply(200, $next);
 } catch (Throwable $error) {
     error_log('Blank color tokens: ' . $error->getMessage());

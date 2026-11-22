@@ -322,7 +322,15 @@ its inner edge meets the swatch. The remaining frame corners use Radius XXS
 (4 px). The frame uses Red 500 at 50% opacity on the starting shade
 so it can be selected again after trying other shades.
 The published Themes and Primitives revisions have separate files and
-share a publication lock. The production API serves both revisions together
+share a publication lock. Both production writes accept the same signed, host-only publication
+cookie. The server sets it after a successful PIN-authorized write. It
+expires 365 days after issuance and is marked Secure, HttpOnly, and
+SameSite=Strict. Without a valid cookie, the server checks the publication
+PIN against a hash in the private server state directory. Replacing that
+hash invalidates existing cookies.
+The shared lock protects the failed-attempt window across both editors.
+Published revisions remain publicly readable so colleagues can preview drafts.
+The production API serves both revisions together
 as CSS over the bundled stylesheets. Local publication writes the workspace
 CSS directly. This lets the editors publish without importing Figma variables.
 The Themes editor applies the active draft to its own page through the same
