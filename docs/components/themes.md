@@ -3,8 +3,19 @@
 Open Storybook → Blank → Tools → Themes. It groups the color roles
 from the Themes collection. ListItem and SectionHeader span the panel
 with their default internal insets. The Light Theme and
-Dark Theme tabs sit above the actions in the bottom dock. Each mode has
-its own draft. Switching changes the theme and values on the same list.
+Dark Theme tabs sit above the component previews in the bottom dock.
+The previews form one horizontally scrollable row above the actions,
+with a hidden scrollbar, 12 px gaps and side insets, and 12 px top padding.
+Components are vertically centered. The Inputs use fixed 160 px slots.
+Island and Slider use fixed 200 px slots. Each component fills its slot.
+The Input group includes a disabled field. The row ends with two size M
+Toggles, including a disabled example in the off state. The red sample uses the Attention
+compact-label Badge.
+Both Segments groups use the editor's Light Floating color even when the
+surrounding Storybook is Dark. The Tabs preview has no outer side insets.
+Menu and Toast use the Dark draft in both modes, matching their production
+surfaces. Each mode has its own draft. Switching changes the theme and
+values on the same list.
 The list scroll, open picker, and its horizontal scroll position stay
 in place.
 Each row uses Body S. The final segment of the token path appears on the
@@ -46,6 +57,17 @@ Warning background roles use Orange in both modes. The Warning button uses
 the primary roles. Secondary background roles keep their 10% opacity.
 
 ## Regression checks
+
+- At phone and desktop widths, scroll the preview row to the Toggle. Check
+  that only the preview row scrolls horizontally and the theme tabs and
+  actions stay in place. Switch modes and check that the row keeps its
+  position. With Storybook set to Dark, verify that both active segments
+  are white in the Light editor. Check that the filled email, both Island
+  labels, and the Slider label fit inside their previews. Edit a color role
+  and check its preview before publishing.
+- Focus and clear a filled preview Input. Check that Clear preserves focus.
+  Switch modes and check that the edited value persists. Verify that the nested Segments,
+  Select, Slider, Tabs, and Toggle can change without changing the editor mode.
 
 - Verify all 71 rows appear once in both modes. Open a row at a narrow
   viewport. Verify that rows and section headings span the panel with their

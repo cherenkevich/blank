@@ -22,7 +22,7 @@ export type ToastOptions = {
   layout?: 'vertical' | 'hug'
 }
 
-export function Toast({ title, description, tone = 'neutral', action, layout = 'vertical', onDismiss }: Omit<ToastOptions, 'duration'> & { onDismiss: () => void }) {
+export function Toast({ title, description, tone = 'neutral', action, layout = 'vertical', onDismiss }: Omit<ToastOptions, 'duration'> & { onDismiss?: () => void }) {
   return (
     <Snackbar
       className="blank-toast"
@@ -42,7 +42,7 @@ export function Toast({ title, description, tone = 'neutral', action, layout = '
           hasChevron={false}
           onClick={() => {
             action.onClick()
-            onDismiss()
+            onDismiss?.()
           }}
         />
       )}

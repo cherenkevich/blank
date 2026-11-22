@@ -6,9 +6,14 @@
   color-scheme: light;
 }
 
+/* Storybook can keep a Dark theme above the Light editor. */
+.themes[data-theme='light'] .blank-segments__highlight {
+  background: var(--blank-color-layer-floating);
+}
+
 .themes {
   --themes-dock-inset: var(--blank-spacing-12);
-  grid-template-rows: minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
 }
 
 .themes > [role='tabpanel'] {
@@ -18,7 +23,7 @@
 
 .themes::before {
   content: '';
-  grid-area: 2 / 1 / 4 / 2;
+  grid-area: 2 / 1 / 5 / 2;
   background: var(--blank-color-layer-floating);
   box-shadow: var(--blank-shadow-elevation-xl);
 }
@@ -30,8 +35,69 @@
   margin-block-start: var(--themes-dock-inset);
 }
 
-.themes .themes-dock {
+.themes-preview {
+  position: relative;
   grid-area: 3 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--blank-spacing-12);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding-block-start: var(--blank-spacing-12);
+  padding-left: max(var(--themes-dock-inset), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--themes-dock-inset), env(safe-area-inset-right, 0px));
+  --blank-color-layer-island: var(--blank-color-layer-island-floating);
+}
+
+@supports not (scrollbar-width: none) {
+  .themes-preview::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.themes-preview:focus-visible {
+  outline-offset: -2px;
+}
+
+.themes-preview > * {
+  flex: none;
+}
+
+.themes-preview-brand > .blank-badge {
+  --badge-surface: var(--blank-color-bg-action-primary);
+  --badge-ink: var(--blank-color-static-content-inverted-primary);
+}
+
+.themes-preview > .themes-preview-field {
+  --themes-preview-field-width: 200px;
+  flex: 0 0 var(--themes-preview-field-width);
+  inline-size: var(--themes-preview-field-width);
+  min-inline-size: var(--themes-preview-field-width);
+  max-inline-size: var(--themes-preview-field-width);
+}
+
+.themes-preview > .themes-preview-input {
+  --themes-preview-field-width: 160px;
+}
+
+.themes-preview-field > * {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+.themes-preview-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--blank-spacing-4);
+}
+
+.themes-preview .blank-tabs__list {
+  padding-inline: 0;
+}
+
+.themes .themes-dock {
+  grid-area: 4 / 1;
   background: transparent;
   box-shadow: none;
 }

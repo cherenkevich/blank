@@ -16,6 +16,7 @@ import { defaultThemeColor, themeColorCss, themePreviewStyles, themes } from './
 import type { ThemeColor, ThemeColors } from './color-roles'
 import '../primitives/Primitives.css'
 import './Themes.css'
+import { ThemePreview } from './ThemePreview'
 
 const groups = {
   layer: 'Layers',
@@ -55,6 +56,8 @@ const themeModes = themes.modes.map(mode => ({
   value: mode.modeId,
   label: `${mode.name} Theme`,
 }))
+
+const darkModeId = themes.modes.find(mode => mode.name === 'Dark')?.modeId
 
 export function Themes() {
   const editor = useRef<HTMLElement>(null)
@@ -218,6 +221,7 @@ export function Themes() {
       <main ref={editor} className="themes" aria-label="Themes" style={revision === undefined ? undefined : themePreviewStyles(modeId, draft) as CSSProperties} data-theme={themes.modes.find(mode => mode.modeId === modeId)?.name.toLowerCase()}>
         <Segments label="Theme" size="s" layout="fill" value={modeId} items={themeModes}
           sharedPanel={renderPanel()} onValueChange={setModeId} />
+        <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
         <section className="themes-dock" aria-label="Theme settings">
           {confirming ? (
             <div className="primitives-action-pair" onKeyDown={event => {

@@ -307,6 +307,8 @@ as CSS over the bundled stylesheets. Local publication writes the workspace
 CSS directly. This lets the editors publish without importing Figma variables.
 The Themes editor applies the active draft to its own page through the same
 semantic CSS properties so components preview the changes before publication.
+The bottom dock includes a scrollable component row. Menu and Toast keep
+their production Dark surfaces and resolve colors against the Dark draft.
 See the [Themes checks](components/themes.md).
 
 ## Use the web implementation for design verification
