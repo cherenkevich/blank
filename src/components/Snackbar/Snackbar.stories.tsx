@@ -32,7 +32,7 @@ function Examples() {
   const [dismissed, setDismissed] = useState<string[]>([])
 
   return (
-    <div className="blank-snackbar-demo" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--blank-spacing-24)' }}>
       {layouts.map(layout => (
         <section key={layout} aria-label={layout} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: 'var(--blank-spacing-12)' }}>
           <Snackbar

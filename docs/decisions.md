@@ -209,20 +209,23 @@ Featured Icon reflects its role as a visual accent.
 
 Use Sonner's custom rendering API for transient notifications. Sonner handles
 the stack, timers, swipe dismissal, and announcements. Blank owns the card
-markup through Snackbar. A contextual hint can use the same surface, with
-placement and interaction handled by its caller.
+markup through Snackbar and uses the Floating layer for the toast surface.
+A contextual hint can reuse Snackbar with placement and interaction handled
+by its caller.
 
 ## Keep Snackbar action placement consistent
 
 Hug keeps actions after the body and sizes the card to its content.
 All layouts use the same GhostButton insets. Horizontal and Hug reserve space
 between the body and actions so the button stays clear of the text. Vertical uses a fixed gap above the action row.
+
 ## Use Tooltip for anchored Snackbar content
 
 The design system calls the visual component Tooltip. Its content can
 include buttons, so the web component uses a click-open nonmodal popover
 with focus management. It composes Snackbar to share its layouts and
 chooses the SVG pointer from the resolved placement after collision handling.
+The panel and pointer share the Floating layer in the dark theme.
 
 ## Keep ButtonGroup placement in the screen layout
 

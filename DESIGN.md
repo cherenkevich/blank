@@ -190,9 +190,9 @@ verify the index, contracts, and their local links.
   above a bottom badge or indicator.
 - In ListItem secondary and bottom slot text, match the leading icon
   to the text color and center it on the first line.
-- Use Snackbar for the shared informational surface. Apply elevation in the
-  context that needs it. Toast distinguishes stacked cards with a 0.5 px
-  static white outline at 10% opacity. Use Content Tertiary for
+- Use Snackbar for the shared informational surface on the Island Page layer. Apply
+  elevation in the context that needs it. Toast uses the Floating layer and
+  distinguishes stacked cards with a 0.5 px static white outline at 10% opacity. Use Content Tertiary for
   leading icons in Snackbar and ListItem. Place GhostButton icons after
   the action label.
   Use a 48 × 48 px Image for a square Snackbar lead thumbnail to match
@@ -208,7 +208,7 @@ verify the index, contracts, and their local links.
 - Use Tooltip for a click-open Snackbar anchored to a control. Choose a
   top or bottom SVG pointer at the start, center, or end of the surface.
   Use a centered pointer on the left or right side for horizontal placement.
-  Use the dark theme for the floating surface and match the pointer to it.
+  Use the Floating layer in the dark theme for the surface and pointer.
   Move the pointer to the opposite edge
   if the panel flips to fit the viewport.
 - Place separators between list rows. Omit the separator on the last row.

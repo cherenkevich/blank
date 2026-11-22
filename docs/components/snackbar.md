@@ -25,7 +25,7 @@ notification or [Tooltip](tooltip.md) for a message anchored to a button.
 ## Design and implementation
 
 Snackbar renders an informational surface with a title, optional description,
-accessories, and actions. It uses the Island color. The caller supplies
+accessories, and actions. It uses the Island Page layer color. The caller supplies
 elevation when the context requires it. The title and description use Body M at 16/24 px. The title
 uses Emphasis, and the description uses Regular. GhostButton M uses its
 standard 16/20 px text style.
@@ -66,8 +66,7 @@ accessible `dismissLabel` and control removal through the callback. When
 Toast uses the same surface with a thin outline inside Sonner.
 [Tooltip](tooltip.md) anchors the surface to a trigger and adds a pointer.
 
-The Snackbar story aligns each card at the start of the demo column. In Light mode it uses
-a gray page background. It shows each combination of icon, description, and
+The Snackbar story aligns each card at the start of the demo column. It uses the standard Storybook page background. It shows each combination of icon, description, and
 action, close button, or neither for every layout at Relaxed fit. The close
 button removes its card. The action buttons illustrate the layouts.
 Vertical shows View with a trailing icon alongside a

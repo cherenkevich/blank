@@ -29,7 +29,8 @@ showToast({ title: 'Changes saved', tone: 'success' })
 
 ## Design and implementation
 
-Toast renders a Snackbar with Relaxed fit and defaults to vertical layout.
+Toast renders a Snackbar on the Floating layer with Relaxed fit and defaults
+to vertical layout.
 An inset outline uses Stroke XS and Static Content White at 10% opacity.
 It shows either an action or a close button. The 24 px close button aligns
 with the first text line in the upper-right corner. On coarse pointers its

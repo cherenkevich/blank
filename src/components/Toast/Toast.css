@@ -1,4 +1,5 @@
-.blank-toast {
+.blank-snackbar.blank-toast {
+  background: var(--blank-color-layer-floating);
   outline: var(--blank-stroke-xs) solid
     color-mix(in srgb, var(--blank-color-static-content-white) calc(var(--blank-opacity-10) * 100%), transparent);
   outline-offset: calc(-1 * var(--blank-stroke-xs));

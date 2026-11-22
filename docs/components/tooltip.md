@@ -47,7 +47,7 @@ away from the trigger along the resolved side.
 The six assets come from the Figma [Top Tail](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=350-23561)
 and [Bottom Tail](https://www.figma.com/design/5omh9L8ky2tWmx1SDm2MWn/Blank?node-id=350-23681)
 variants. The floating panel always uses the dark theme, and the SVG masks
-match its Island surface. The corner
+match the Floating layer of its Snackbar. The corner
 masks meet the rounded panel at the SVG shoulder and the center masks
 overlap the panel slightly. The side pointers rotate the top-center SVG.
 A single shadow follows the combined shape with a 1.6 px vertical offset and 14% opacity.
