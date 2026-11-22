@@ -65,6 +65,12 @@ body:has(.primitives) {
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 
+:is(.primitives-dock, .themes-dock) > :is(div, .primitives-status) {
+  inline-size: 100%;
+  max-inline-size: 512px;
+  margin-inline: auto;
+}
+
 .primitives-settings,
 .primitives-harmony-row,
 .primitives-action-pair {

@@ -69,6 +69,8 @@ components render and behave on the web.
   channels on round-trip.
 - Group static theme roles by use in Static content and Static background.
   Keep assignments independently editable in each group.
+- Center the bottom-panel controls in Primitives and Themes in a column
+  up to 512 px wide. Keep the panel's side padding on narrower screens.
 
 ## Components
 

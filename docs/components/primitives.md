@@ -27,6 +27,10 @@ immediately, while Save commits the form fields.
 
 ## Regression checks
 
+- Verify the lower controls stay centered and cap at 512 px in settings,
+  the color editor, and confirmations. At narrow widths, check that the
+  controls fit between the panel's side insets.
+
 - Check that all palette rows fill the space above the dock at short and
   tall viewport sizes. Open the neutral editor and check the rows resize
   to account for the taller dock.

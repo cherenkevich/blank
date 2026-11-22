@@ -102,12 +102,6 @@
   box-shadow: none;
 }
 
-.themes-dock > div {
-  inline-size: 100%;
-  max-inline-size: 512px;
-  margin-inline: auto;
-}
-
 .themes-token .blank-list-item__primary {
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-s-font-size);
@@ -252,9 +246,4 @@
 .themes-opacity {
   padding-block: calc(var(--blank-spacing-12) - var(--themes-swatch-frame)) var(--blank-spacing-12);
   padding-inline: var(--blank-spacing-24);
-}
-
-.themes-dock .primitives-status {
-  max-inline-size: 512px;
-  margin-inline: auto;
 }
