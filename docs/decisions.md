@@ -302,7 +302,11 @@ The bundled `src/tokens/themes.css` keeps Light and Dark assignments together.
 Each assignment references a primitive so later changes to that primitive
 flow through to components. Opacity is retained when switching primitives.
 Palette swatches paint the opaque primitive directly to keep rounded edges
-free of light fringes in Dark Theme.
+free of light fringes in Dark Theme. The selection frame uses the same
+corner smoothing and adds its stroke width to the outer corner radius so
+its inner edge meets the swatch. The remaining frame corners use Radius XXS
+(4 px). The frame uses Red 500 at 50% opacity on the starting shade
+so it can be selected again after trying other shades.
 The published Themes and Primitives revisions have separate files and
 share a publication lock. The production API serves both revisions together
 as CSS over the bundled stylesheets. Local publication writes the workspace

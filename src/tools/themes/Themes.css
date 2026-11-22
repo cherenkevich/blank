@@ -163,6 +163,7 @@
 }
 
 .themes-scale {
+  position: relative;
   display: flex;
   flex: 0 0 100%;
   justify-content: center;
@@ -188,24 +189,55 @@
   border-end-start-radius: var(--blank-radius-m);
 }
 
-.themes-swatch:last-child {
+.themes-swatch:last-of-type {
   border-start-end-radius: var(--blank-radius-m);
   border-end-end-radius: var(--blank-radius-m);
 }
 
-.themes-swatch[aria-pressed='true'] {
+.themes-swatch:is([aria-pressed='true'], [data-original]) {
   position: relative;
   z-index: 1;
 }
 
-.themes-swatch[aria-pressed='true']::after {
+.themes-swatch[aria-pressed='true'] {
+  z-index: 2;
+}
+
+.themes-swatch:is([aria-pressed='true'], [data-original]):where(:not([data-frame-moving]))::after,
+.themes-moving-frame::after {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--themes-swatch-frame));
-  border: var(--themes-swatch-frame) solid var(--blank-color-content-primary);
-  border-radius: inherit;
-  corner-shape: inherit;
+  z-index: -1;
+  background-color: inherit;
+  border: var(--themes-swatch-frame) solid var(--blank-color-red-500);
+  border-radius: var(--blank-radius-xxs);
+  corner-shape: superellipse(var(--blank-corner-smoothing));
   pointer-events: none;
+}
+
+.themes-moving-frame {
+  position: absolute;
+  inset-block: 0;
+  inline-size: calc(100% / 11);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.themes-swatch[data-original]::after {
+  border-color: color-mix(in srgb, var(--blank-color-red-500) calc(var(--blank-opacity-50) * 100%), transparent);
+}
+
+.themes-swatch:first-child::after,
+.themes-moving-frame[data-edge="start"]::after {
+  border-start-start-radius: calc(var(--blank-radius-m) + var(--themes-swatch-frame));
+  border-end-start-radius: calc(var(--blank-radius-m) + var(--themes-swatch-frame));
+}
+
+.themes-swatch:last-of-type::after,
+.themes-moving-frame[data-edge="end"]::after {
+  border-start-end-radius: calc(var(--blank-radius-m) + var(--themes-swatch-frame));
+  border-end-end-radius: calc(var(--blank-radius-m) + var(--themes-swatch-frame));
 }
 
 .themes-swatch:focus-visible {

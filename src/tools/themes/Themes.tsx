@@ -1,5 +1,5 @@
 import { Collapsible } from '@base-ui/react/collapsible'
-import { cloneElement, useEffect, useMemo, useRef, useState } from 'react'
+import { cloneElement, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Badge } from '../../components/Badge/Badge'
 import { Button } from '../../components/Button/Button'
@@ -54,8 +54,19 @@ const themeModes = themes.modes.map(mode => ({
 
 const darkModeId = themes.modes.find(mode => mode.name === 'Dark')?.modeId
 
+function pickerBaseline(name: string, colors: ThemeColors) {
+  return {
+    name,
+    primitives: Object.fromEntries(themes.modes.map(({ modeId }) => [
+      modeId,
+      (colors[modeId]?.[name] ?? defaultThemeColor(name, modeId)).primitive,
+    ])),
+  }
+}
+
 export function Themes() {
   const editor = useRef<HTMLElement>(null)
+  const selectionMotion = useRef<(() => void) | null>(null)
   const publicationToast = useRef<ReturnType<typeof showToast>>(undefined)
   const [modeId, setModeId] = useState(themes.defaultModeId)
   const [published, setPublished] = useState<ThemeColors>({})
@@ -72,7 +83,7 @@ export function Themes() {
     return [...groups]
   }, [palette])
   const [revision, setRevision] = useState<string | null | undefined>(undefined)
-  const [openPicker, setOpenPicker] = useState<string | null>(null)
+  const [openPicker, setOpenPicker] = useState<ReturnType<typeof pickerBaseline> | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState<'save' | 'reset' | null>(null)
   const [status, setStatus] = useState('')
@@ -82,6 +93,7 @@ export function Themes() {
     setPublished(saved.colors)
     setDraft(saved.colors)
     setRevision(saved.revision)
+    setOpenPicker(current => current && pickerBaseline(current.name, saved.colors))
   }
 
   useEffect(() => {
@@ -104,6 +116,42 @@ export function Themes() {
       if (publicationToast.current !== undefined) dismissToast(publicationToast.current)
     }
   }, [])
+
+  useLayoutEffect(() => () => selectionMotion.current?.(), [modeId, openPicker])
+
+  function moveSelection(target: HTMLButtonElement, pointer: boolean) {
+    const scale = target.parentElement
+    const previous = scale?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+    const frame = scale?.querySelector<HTMLSpanElement>('.themes-moving-frame')
+    const from = frame && !frame.hidden ? frame.getBoundingClientRect() : previous?.getBoundingClientRect()
+    if (previous === target) return
+    selectionMotion.current?.()
+    if (!pointer || !scale || !frame || !from || !previous
+      || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+
+    const to = target.getBoundingClientRect()
+    const distance = from.left - to.left
+    if (distance === 0) return
+
+    frame.style.left = `${to.left - scale.getBoundingClientRect().left}px`
+    frame.dataset.edge = target === scale.firstElementChild ? 'start'
+      : target.nextElementSibling === frame ? 'end' : ''
+    frame.hidden = false
+    target.dataset.frameMoving = ''
+    const animation = frame.animate(
+      [{ transform: `translateX(${distance}px)` }, { transform: 'translateX(0)' }],
+      { duration: 160, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+    )
+    const clear = () => {
+      if (selectionMotion.current !== clear) return
+      animation.cancel()
+      frame.hidden = true
+      delete target.dataset.frameMoving
+      selectionMotion.current = null
+    }
+    selectionMotion.current = clear
+    void animation.finished.then(clear, clear)
+  }
 
   function update(token: string, color: ThemeColor) {
     const baseline = defaultThemeColor(token, modeId)
@@ -167,7 +215,8 @@ export function Themes() {
             {tokens.map(({ name }, index) => {
               const color = draft[modeId]?.[name] ?? defaultThemeColor(name, modeId)
               const pickerId = `theme-picker-${name.replaceAll('/', '-')}`
-              const open = openPicker === pickerId
+              const open = openPicker?.name === name
+              const original = open ? openPicker.primitives[modeId] : undefined
               const opacity = color.opacity ?? 100
               const path = name.slice(6)
               const value = `${opacity < 100 ? `${opacity}% · ` : ''}${colorLabel(color.primitive)}`
@@ -177,7 +226,7 @@ export function Themes() {
                     lead={<Badge kind="dot" size="s"
                       style={{ backgroundColor: themeColorCss(color), color: 'transparent' }} />}
                     hasChevron={false} separator={!open && index < tokens.length - 1}
-                    action={{ onClick: () => setOpenPicker(current => current === pickerId ? null : pickerId) }}
+                    action={{ onClick: () => setOpenPicker(current => current?.name === name ? null : pickerBaseline(name, draft)) }}
                     renderAction={button => cloneElement(button, {
                       'aria-labelledby': undefined, 'aria-label': path, 'aria-description': value,
                       'aria-expanded': open, 'aria-controls': open ? pickerId : undefined, disabled,
@@ -190,9 +239,14 @@ export function Themes() {
                           {shades.map(primitive => (
                             <button key={primitive} type="button" className="themes-swatch" {...pressFeedback}
                               aria-label={colorLabel(primitive)} title={colorLabel(primitive)} aria-pressed={color.primitive === primitive}
+                              data-original={original === primitive && color.primitive !== primitive ? '' : undefined}
                               style={{ backgroundColor: themeColorCss({ primitive, opacity: null }) }} disabled={disabled}
-                              onClick={() => update(name, { ...color, primitive })} />
+                              onClick={event => {
+                                moveSelection(event.currentTarget, event.detail > 0)
+                                update(name, { ...color, primitive })
+                              }} />
                           ))}
+                          <span className="themes-moving-frame" aria-hidden="true" hidden />
                         </div>
                       ))}
                     </div>

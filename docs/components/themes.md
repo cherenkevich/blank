@@ -33,7 +33,16 @@ scale centered and the horizontal scrollbar hidden. It snaps to each
 scale’s center. The track reserves 24 px on each side and divides the
 remaining width by eleven to size square swatches. Shades in each scale touch, with Radius M and superellipse on the
 outer corners. Swatches show opaque primitive colors. A 12 px gap separates scales. The selected swatch has a
-2 px frame extending 2 px beyond its edges. Pressed swatches use 90% opacity. The slider sits 12 px below the swatches. Adjust opacity from 0% to 100% in 1%
+2 px Red 500 frame extending 2 px beyond its edges. The frame uses the shared
+superellipse and a 12 px outer radius at the ends of a scale, matching
+the swatch’s 10 px radius at the inner edge. The other frame corners use
+Radius XXS (4 px). After selecting another shade,
+the shade present when the picker opened keeps a Red 500 frame at 50% opacity.
+Pointer selections within a ramp slide the full frame horizontally over
+160 ms. A new selection during the slide starts at the frame’s current
+position. Keyboard selections, moves between ramps, and reduced-motion
+selections update immediately. Each mode tracks its own starting shade. Reopening, Reset, and Publish
+refresh the starting shade. Pressed swatches use 90% opacity. The slider sits 12 px below the swatches. Adjust opacity from 0% to 100% in 1%
 steps with the Slider under the swatches, inset 24 px on each side. Selecting a swatch leaves the picker open and preserves the role's current
 opacity. Opening a row closes the previous picker. Activating the open row
 closes it. Pointer activation expands it
@@ -77,8 +86,13 @@ the primary roles. Secondary background roles keep their 10% opacity.
   directions and check the track settles on the adjacent scale. Check horizontal overflow stays inside the palette and the dock remains
   visible while the list scrolls.
 - In Dark Theme, inspect the rounded ends of the neutral ramp at phone width.
-  Dark swatches should have no light fringe. Select an end swatch and check
-  that its selection frame is visible.
+  Dark swatches should have no light fringe. Select the first and last swatches in turn and check
+  that the selection frame meets the swatch without a light gap at the corners.
+  Pick two different shades and verify the original keeps a 50% frame,
+  the current shade has a full frame, and the intermediate shade clears.
+  Select the original to return to one full frame. Check pointer motion
+  in both directions, rapid reversal, and immediate keyboard and
+  reduced-motion selection.
 - Scroll halfway down the list and switch themes in both directions. Check
   the visible token keeps its vertical position and the same picker stays
   open at its existing horizontal position.
