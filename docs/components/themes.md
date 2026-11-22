@@ -32,7 +32,7 @@ follow the ramps as standalone choices. The swatch strip opens with the current
 scale centered and the horizontal scrollbar hidden. It snaps to each
 scale’s center. The track reserves 24 px on each side and divides the
 remaining width by eleven to size square swatches. Shades in each scale touch, with Radius M and superellipse on the
-outer corners. A 12 px gap separates scales. The selected swatch has a
+outer corners. Swatches show opaque primitive colors. A 12 px gap separates scales. The selected swatch has a
 2 px frame extending 2 px beyond its edges. Pressed swatches use 90% opacity. The slider sits 12 px below the swatches. Adjust opacity from 0% to 100% in 1%
 steps with the Slider under the swatches, inset 24 px on each side. Selecting a swatch leaves the picker open and preserves the role's current
 opacity. Opening a row closes the previous picker. Activating the open row
@@ -76,6 +76,9 @@ the primary roles. Secondary background roles keep their 10% opacity.
   Reopen the row and check the Base group is centered. Swipe in both
   directions and check the track settles on the adjacent scale. Check horizontal overflow stays inside the palette and the dock remains
   visible while the list scrolls.
+- In Dark Theme, inspect the rounded ends of the neutral ramp at phone width.
+  Dark swatches should have no light fringe. Select an end swatch and check
+  that its selection frame is visible.
 - Scroll halfway down the list and switch themes in both directions. Check
   the visible token keeps its vertical position and the same picker stays
   open at its existing horizontal position.

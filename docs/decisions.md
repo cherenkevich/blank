@@ -301,6 +301,8 @@ Themes lists the color roles and baseline assignments defined in
 The bundled `src/tokens/themes.css` keeps Light and Dark assignments together.
 Each assignment references a primitive so later changes to that primitive
 flow through to components. Opacity is retained when switching primitives.
+Palette swatches paint the opaque primitive directly to keep rounded edges
+free of light fringes in Dark Theme.
 The published Themes and Primitives revisions have separate files and
 share a publication lock. The production API serves both revisions together
 as CSS over the bundled stylesheets. Local publication writes the workspace

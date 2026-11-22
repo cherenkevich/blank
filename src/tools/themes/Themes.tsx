@@ -38,11 +38,6 @@ function colorLabel(primitive: string) {
   return primitive.split('/').slice(1).join(' ').replaceAll('-', ' ')
 }
 
-function swatchBackground(color: ThemeColor) {
-  const fill = themeColorCss(color)
-  return `linear-gradient(${fill}, ${fill}), repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 8px 8px`
-}
-
 function centerSelectedScale(track: HTMLDivElement | null) {
   const scale = track?.querySelector('[aria-pressed="true"]')?.closest('.themes-scale')
   if (!scale || !track) return
@@ -195,7 +190,7 @@ export function Themes() {
                           {shades.map(primitive => (
                             <button key={primitive} type="button" className="themes-swatch" {...pressFeedback}
                               aria-label={colorLabel(primitive)} title={colorLabel(primitive)} aria-pressed={color.primitive === primitive}
-                              style={{ background: swatchBackground({ primitive, opacity: null }) }} disabled={disabled}
+                              style={{ backgroundColor: themeColorCss({ primitive, opacity: null }) }} disabled={disabled}
                               onClick={() => update(name, { ...color, primitive })} />
                           ))}
                         </div>
