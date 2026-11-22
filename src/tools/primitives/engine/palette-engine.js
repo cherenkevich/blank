@@ -54,6 +54,12 @@ export function hexToOklch(hex) {
   return linearSrgbToOklch(rgb.map(srgbToLinear));
 }
 
+export function hexToOklchCss(hex) {
+  const { l, c, h } = hexToOklch(hex);
+  const chroma = round(c, 7);
+  return `oklch(${round(l * 100, 5)}% ${chroma} ${chroma ? round(h, 4) % 360 : 0})`;
+}
+
 function srgbToLinear(value) {
   return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }

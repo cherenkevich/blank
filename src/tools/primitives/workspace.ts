@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { isColorPrimitivePalette } from './color-primitive-palette.ts'
+import { hexToOklchCss } from './engine/palette-engine.js'
 import { colorCssName, parseThemes, publishedThemeCss } from '../themes/color-roles.ts'
 
 const revisionMarker = '\n/* Blank editor revision: '
@@ -110,7 +111,9 @@ export function primitivesWorkspace(): Plugin {
               || !('recipe' in value) || !validRecipe(value.recipe)) {
               return reply(400, 'Invalid recipe or color primitives.')
             }
-            const declarations = new Map(Object.entries(value.palette).map(([name, color]) => [colorCssName(name), color]))
+            const declarations = new Map(Object.entries(value.palette).map(([name, color]) => [
+              colorCssName(name), hexToOklchCss(color),
+            ]))
             const css = base.replace(/^(  (--blank-[a-z0-9-]+): )[^;]+;/gm, (line, prefix, name) => {
               const color = declarations.get(name)
               if (!color) return line

@@ -64,6 +64,9 @@ components render and behave on the web.
   white dot without an outline. Use that swatch to open the scale editor.
   For inherited scales, center a smaller dot in the source color inside
   the white marker. Check steps in the preview and exported sRGB values.
+- Publish static color primitives as CSS `oklch()`. Convert from the
+  approved sRGB values with enough precision to preserve their 8-bit
+  channels on round-trip.
 
 ## Components
 

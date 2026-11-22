@@ -36,6 +36,8 @@ immediately, while Save commits the form fields.
   the latest published recipe. Apply opens Cancel and Publish. Cancel
   keeps the draft. Publish updates `src/tokens/primitives.css` in local
   Storybook. In deployed Storybook it updates the server revision and stylesheet.
+  Check that both stylesheets emit `oklch()` and that converting a published
+  shade back to 8-bit sRGB returns its export HEX.
 - Open and leave both confirmations by pointer. The dock transition
   should match the editor transition. Check that Escape returns focus
   immediately and preserves the draft.

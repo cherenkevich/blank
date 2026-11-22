@@ -41,6 +41,28 @@ function cssName(string $name): string
     return '--blank-' . str_replace('/', '-', $name);
 }
 
+function hexToOklchCss(string $hex): string
+{
+    // Keep the CSS conversion in sync with the local workspace's palette engine.
+    [$r, $g, $b] = array_map(static function (string $pair): float {
+        $channel = hexdec($pair) / 255;
+        return $channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+    }, str_split(substr($hex, 1), 2));
+
+    $l = (0.4122214708 * $r + 0.5363325363 * $g + 0.0514459929 * $b) ** (1 / 3);
+    $m = (0.2119034982 * $r + 0.6806995451 * $g + 0.1073969566 * $b) ** (1 / 3);
+    $s = (0.0883024619 * $r + 0.2817188376 * $g + 0.6299787005 * $b) ** (1 / 3);
+    $lightness = 0.2104542553 * $l + 0.793617785 * $m - 0.0040720468 * $s;
+    $a = 1.9779984951 * $l - 2.428592205 * $m + 0.4505937099 * $s;
+    $b = 0.0259040371 * $l + 0.7827717662 * $m - 0.808675766 * $s;
+    $chroma = round(hypot($a, $b), 7);
+    $hue = $chroma ? fmod(round(fmod(rad2deg(atan2($b, $a)) + 360, 360), 4), 360) : 0;
+    $decimal = static fn (float $value, int $places): string =>
+        rtrim(rtrim(number_format($value, $places, '.', ''), '0'), '.');
+
+    return 'oklch(' . $decimal($lightness * 100, 5) . '% ' . $decimal($chroma, 7) . ' ' . $decimal($hue, 4) . ')';
+}
+
 function themeValue(object $color, ?object $fallback = null): string
 {
     $opaque = $color->opacity === null || $color->opacity === 100;
@@ -56,7 +78,7 @@ function replyCss(?object $palette, ?object $themes): never
     $architecture = colorRoles();
     $css = ":root {\n";
     foreach (($palette->palette ?? new stdClass()) as $name => $hex) {
-        $css .= '  ' . cssName($name) . ": $hex;\n";
+        $css .= '  ' . cssName($name) . ': ' . hexToOklchCss($hex) . ";\n";
     }
     $css .= "}\n";
     foreach ($architecture->modes as $mode) {

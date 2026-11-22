@@ -75,7 +75,10 @@ frontend and catalog read that revision. An editor with an older revision
 must reopen before publishing. A same-origin loopback development endpoint
 writes the shared primitive CSS and saves the recipe with its revision.
 Scales omitted from a workspace submission remain in the CSS to preserve
-existing aliases. The workspace stores generated colors as sRGB HEX values.
+existing aliases. Publication state keeps generated sRGB HEX values for
+recipe and revision compatibility. Both local and production CSS serialize
+those values as OKLCH so the published scales expose lightness, chroma,
+and hue while preserving the approved 8-bit sRGB colors.
 Existing scale names are disabled in the editor because Themes and CSS
 reference primitives by name. New scales can be named before saving.
 
