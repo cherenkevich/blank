@@ -49,8 +49,8 @@ Native range pointer behavior alone cannot express that combination. Keep a
 native range for keyboard and assistive technology adjustment and form values,
 then handle only pointer mapping and visual feedback on the outer surface.
 This avoids replacing established range semantics with a custom ARIA slider.
-Use Input dimensions and existing semantic tokens so the new interaction fits
-Blank without introducing a separate visual language.
+Use the shared control height scale and existing semantic tokens. S through L
+match Input, and the 32 px XS matches Button and Segments.
 
 ## Keep three token collections in CSS
 

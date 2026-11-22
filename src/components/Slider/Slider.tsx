@@ -9,7 +9,7 @@ export type SliderProps = Omit<ComponentPropsWithoutRef<'input'>,
   'type' | 'size' | 'min' | 'max' | 'step' | 'value' | 'defaultValue' | 'onChange' | 'children'
 > & {
   label: string
-  size?: 's' | 'm' | 'l'
+  size?: 'xs' | 's' | 'm' | 'l'
   min?: number
   max?: number
   step?: number
@@ -316,7 +316,7 @@ export function Slider({
   }
 
   return (
-    <div className={['blank-slider', size === 's' && 'blank-touch-target', className].filter(Boolean).join(' ')} ref={root}
+    <div className={['blank-slider', (size === 'xs' || size === 's') && 'blank-touch-target', className].filter(Boolean).join(' ')} ref={root}
       data-size={size} data-disabled={unavailable || undefined} data-invalid={ariaInvalid && ariaInvalid !== 'false' || undefined}
       data-editing={editing || undefined} dir={inputProps.dir}
       onKeyDownCapture={event => { delete event.currentTarget.dataset.pointerFocus }}

@@ -23,6 +23,13 @@
   cursor: ew-resize;
 }
 
+.blank-slider[data-size='xs'] {
+  --slider-padding: var(--blank-spacing-6);
+  --slider-radius: var(--blank-radius-s);
+  font-size: var(--blank-typography-body-s-font-size);
+  line-height: var(--blank-typography-body-s-line-height);
+}
+
 .blank-slider[data-size='s'] {
   --slider-padding: var(--blank-spacing-8);
   --slider-radius: var(--blank-radius-m);

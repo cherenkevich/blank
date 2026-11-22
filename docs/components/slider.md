@@ -34,8 +34,10 @@ for a number entered directly as text.
 ## Design and implementation
 
 Slider adapts the full-surface interaction in the supplied Interface Craft lesson
-to Blank. It uses Input's 40/48/56 px S/M/L heights, 16 px text insets, Radius M/L,
-corner smoothing, Body M Regular, and existing semantic colors. Numeric values
+to Blank. It uses 32/40/48/56 px XS/S/M/L heights, 16 px text insets, Radius S/M/L,
+corner smoothing, and existing semantic colors. Labels and displayed values use
+Body S Regular in XS and Body M Regular in S through L. The precise editor
+keeps its 16 px minimum font size. Numeric values
 use Inter with tabular digits; no new design tokens, fonts, or palettes are added.
 The neutral fill uses Background Neutral Secondary Dark in both themes.
 Dark mixes in 15% Static Background White using existing opacity tokens
@@ -46,8 +48,9 @@ at the same opacity as on hover, before the value changes. The fill returns to r
 160 ms (100 ms on press).
 Invalid sliders mix Content Danger Primary at 20% and keep that fill at full
 opacity even at rest, clearly separating it from the unfilled error background.
-On coarse pointers, the shared touch-target class extends S to a 48 px hit
-area around its 40 px surface.
+On coarse pointers, the shared touch-target class extends XS and S to a
+48 px hit area. Themes shows a regular and an invalid Slider side by side
+in its component preview.
 
 The entire surface is a drag target. A pointer click snaps to the nearest round
 mark or selectable endpoint. With no valid marks or with
@@ -112,7 +115,8 @@ CHROMIUM_BIN=/path/to/chromium node scripts/check-slider.mjs http://localhost:60
 Pass the production Storybook base URL to check a release. The check exercises
 native arrows/Home/End, Enter/Escape editing, clamping, round marks and click snapping, precise
 mouse/touch dragging, resistance and cancellation, form submission/reset,
-disabled state, 320/375/1280 px layouts, and reduced motion. It captures both
-themes under `/tmp/blank-slider-{light,dark}.png` for visual review. Physical
+disabled state, all four surface heights, 320/375/1280 px layouts, and reduced
+motion. It captures both themes under `.tmp/blank-slider-{light,dark}.png`
+for visual review. Physical
 iPhone Safari gestures, screen-reader adjustment, and software keyboard still
 require hardware verification; desktop touch emulation is not a substitute.

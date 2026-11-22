@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, rm } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
@@ -9,7 +8,8 @@ const browser = process.env.CHROMIUM_BIN
 if (!browser) throw new Error('Set CHROMIUM_BIN to a Chromium or Chrome executable.')
 const origin = process.argv[2] ?? 'http://localhost:6006'
 const url = new URL('iframe.html?id=blank-components-slider--variants&viewMode=story', origin.replace(/\/?$/, '/'))
-const profile = await mkdtemp(join(tmpdir(), 'blank-slider-check-'))
+await mkdir('.tmp', { recursive: true })
+const profile = await mkdtemp(join('.tmp', 'blank-slider-check-'))
 const chrome = spawn(browser, ['--headless', '--disable-gpu', '--remote-debugging-pipe', `--user-data-dir=${profile}`], {
   stdio: ['ignore', 'ignore', 'inherit', 'pipe', 'pipe'],
 })
@@ -52,10 +52,18 @@ try {
   await page('Page.navigate', { url: url.href })
 
   for (let i = 0; i < 35; i++) {
-    if (await run("document.querySelectorAll('.blank-slider').length === 14").catch(() => false)) break
+    if (await run("document.querySelectorAll('.blank-slider').length === 15").catch(() => false)) break
     await delay(300)
   }
-  assert.equal(await run("document.querySelectorAll('.blank-slider').length"), 14, 'Slider story loaded')
+  assert.equal(await run("document.querySelectorAll('.blank-slider').length"), 15, 'Slider story loaded')
+  for (const [size, height] of [['xs', 32], ['s', 40], ['m', 48], ['l', 56]]) {
+    assert.equal(await run(`document.querySelector('.blank-slider[data-size=${size}]').getBoundingClientRect().height`),
+      height, `${size.toUpperCase()} surface height`)
+  }
+  for (const part of ['label', 'value']) {
+    assert.equal(await run(`getComputedStyle(document.querySelector('.blank-slider[data-size=xs] .blank-slider__${part}')).fontSize`),
+      '14px', `XS ${part} uses Body S`)
+  }
   const control = "document.querySelector('.blank-slider__range')"
   const value = () => run(control + '.valueAsNumber')
   const key = async (key, code, number) => {
@@ -172,11 +180,13 @@ try {
   await resize(375)
   await page('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1})
   assert.ok(await run("matchMedia('(pointer: coarse)').matches"), 'Coarse pointer emulation is active')
-  const smallTrack = "document.querySelector('.blank-slider[data-size=s]')"
-  assert.equal(await run(smallTrack + ".querySelector('.blank-slider__surface').getBoundingClientRect().height"), 40,
-    'S keeps its 40 px visible surface with touch input')
-  assert.equal(await run(`getComputedStyle(${smallTrack}, '::after').height`), '48px',
-    'S keeps a 48 px hit area with touch input')
+  for (const [size, height] of [['xs', 32], ['s', 40]]) {
+    const track = `document.querySelector('.blank-slider[data-size=${size}]')`
+    assert.equal(await run(track + ".querySelector('.blank-slider__surface').getBoundingClientRect().height"), height,
+      `${size.toUpperCase()} retains its surface height with touch input`)
+    assert.equal(await run(`getComputedStyle(${track}, '::after').height`), '48px',
+      `${size.toUpperCase()} has a 48 px touch target`)
+  }
   r=await rect()
   const touch=(type,x,y)=>page('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'||type==='touchCancel'?[]:[{x,y}]})
   await touch('touchStart',r.x+r.width*.3,r.y+r.height/2)
@@ -225,7 +235,7 @@ try {
   assert.equal(await value(),.8,'RTL pointer mapping')
   await page('Page.navigate',{url:url.href})
   for(let i=0;i<35;i++) {
-    if(await run("document.querySelectorAll('.blank-slider').length === 14").catch(()=>false))break
+    if(await run("document.querySelectorAll('.blank-slider').length === 15").catch(()=>false))break
     await delay(100)
   }
   await page('Emulation.setTouchEmulationEnabled',{enabled:false})
@@ -246,9 +256,17 @@ try {
       return ticks===expected && handle===expected;
     })()`),'Invalid ticks and handle use danger tokens')
     const shot=await page('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
-    await writeFile('/tmp/blank-slider-'+theme+'.png',Buffer.from(shot.data,'base64'))
+    await writeFile('.tmp/blank-slider-'+theme+'.png',Buffer.from(shot.data,'base64'))
   }
-  console.log('Slider passed: native keyboard, exact edit/Enter/Escape/clamping, click snap, precise mouse/touch drag, edge resistance, cancellation, form value/reset, disabled, responsive widths and reduced motion.')
+  const themesUrl = new URL('iframe.html?id=blank-tools-themes--default&viewMode=story', url)
+  await page('Page.navigate', { url: themesUrl.href })
+  const invalidPreview = "document.querySelector('.themes-preview .blank-slider[data-invalid] input[aria-invalid=true]')"
+  for (let i = 0; i < 35; i++) {
+    if (await run(`!!${invalidPreview}`).catch(() => false)) break
+    await delay(300)
+  }
+  assert.ok(await run(`!!${invalidPreview}`), 'Themes preview includes an invalid Slider')
+  console.log('Slider passed: surface heights, touch targets, keyboard, exact edit, mouse/touch drag, form reset, responsive widths, reduced motion, and invalid Themes preview.')
 } finally {
   clearTimeout(watchdog)
   chrome.kill()

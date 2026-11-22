@@ -22,6 +22,7 @@ function Examples() {
       <Slider label="Volume" defaultValue={65} formatValue={number => `${number}%`} />
       <Slider label="Brightness" size="s" defaultValue={40} formatValue={number => `${number}%`} />
       <Slider label="Zoom" size="l" min={25} max={200} step={5} defaultValue={100} formatValue={number => `${number}%`} />
+      <Slider label="Balance" size="xs" defaultValue={50} formatValue={number => `${number}%`} />
       <Slider label="Exposure" min={-2} max={2} step={0.1} defaultValue={0} formatValue={number => `${number > 0 ? '+' : ''}${number.toFixed(1)}`} />
       <FieldRow>
         <Slider label="Shadows" defaultValue={25} />

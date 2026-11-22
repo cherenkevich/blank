@@ -8,8 +8,9 @@ The previews form one horizontally scrollable row above the actions,
 with a hidden scrollbar, 12 px gaps and side insets, and 12 px top padding.
 Components are vertically centered. The Inputs use fixed 160 px slots.
 Island and Slider use fixed 200 px slots. Each component fills its slot.
-The Input group includes a disabled field. The row ends with two size M
-Toggles, including a disabled example in the off state. The red sample uses the Attention
+The Input group includes a disabled field. The row shows unchecked, checked,
+invalid checked, invalid unchecked, and disabled checked Checkboxes before
+the two size M Toggles. The disabled Toggle is off. The red sample uses the Attention
 compact-label Badge.
 Both Segments groups use the editor's Light Floating color even when the
 surrounding Storybook is Dark. The Tabs preview has no outer side insets.
@@ -76,7 +77,8 @@ the primary roles. Secondary background roles keep their 10% opacity.
   and check its preview before publishing.
 - Focus and clear a filled preview Input. Check that Clear preserves focus.
   Switch modes and check that the edited value persists. Verify that the nested Segments,
-  Select, Slider, Tabs, and Toggle can change without changing the editor mode.
+  Select, Slider, Tabs, Checkbox, and Toggle can change without changing the editor mode.
+  Check the five initial Checkbox states in both modes and verify the disabled example stays checked.
 
 - Verify all 71 rows appear once in both modes. Open a row at a narrow
   viewport. Verify that rows and section headings span the panel with their

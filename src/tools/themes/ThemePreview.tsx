@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { Badge } from '../../components/Badge/Badge'
 import { Button } from '../../components/Button/Button'
 import type { ButtonVariant } from '../../components/Button/Button'
+import { Checkbox } from '../../components/Checkbox/Checkbox'
 import { Date } from '../../components/Date/Date'
 import { GhostButton } from '../../components/GhostButton/GhostButton'
 import { Icon } from '../../components/Icon/Icon'
@@ -35,7 +36,7 @@ export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
       ))}
       <Button label="Disabled" size="s" disabled />
 
-      <Badge kind="compact-label" value="New" size="s" tone="attention" />
+      <Badge kind="compact-label" value="3" size="s" tone="attention" />
       <span className="themes-preview-brand"><Badge label="Pro" tone="filled" size="s" /></span>
       <Badge label="Draft" tone="filled" size="s" />
       <Badge label="Ready" tone="colored" color="green" size="s" />
@@ -84,6 +85,9 @@ export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
       <div className="themes-preview-field">
         <Slider label="Level" size="s" defaultValue={60} />
       </div>
+      <div className="themes-preview-field">
+        <Slider label="Limit" size="s" defaultValue={80} invalid />
+      </div>
       <Tabs label="Preview tabs" size="s" defaultValue="all" items={[
         { value: 'all', label: 'All', content: null },
         { value: 'saved', label: 'Saved', content: null },
@@ -91,6 +95,11 @@ export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
       <div data-theme="dark" style={darkStyles}>
         <Toast title="Saved" layout="hug" tone="success" />
       </div>
+      <Checkbox aria-label="Unchecked preview checkbox" />
+      <Checkbox aria-label="Checked preview checkbox" defaultChecked />
+      <Checkbox aria-label="Invalid checked preview checkbox" defaultChecked invalid />
+      <Checkbox aria-label="Invalid unchecked preview checkbox" invalid />
+      <Checkbox aria-label="Disabled checked preview checkbox" defaultChecked disabled />
       <Toggle aria-label="Preview toggle" size="m" defaultChecked />
       <Toggle aria-label="Disabled preview toggle" size="m" disabled />
     </section>

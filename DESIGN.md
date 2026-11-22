@@ -269,9 +269,9 @@ verify the index, contracts, and their local links.
 ## Interaction
 
 - Use Slider for a numeric setting whose whole Input-shaped surface is the track.
-  Keep Input's S/M/L dimensions, Body M, semantic neutral/danger colors, and
-  tabular digits. Keep the S surface at 40 px on coarse pointers and extend
-  its hit area to 48 px with the shared touch-target class. Drag precisely;
+  Use 32/40/48/56 px surfaces for XS/S/M/L, Body S for XS and Body M for S
+  through L, semantic neutral/danger colors, and tabular digits. Extend the XS and S hit areas to 48 px on
+  coarse pointers with the shared touch-target class. Drag precisely;
   place marks at round values that the configured step allows, and snap
   pointer clicks to the nearest mark or selectable endpoint.
   Keep keyboard changes immediate and expose precise text editing. Respect
