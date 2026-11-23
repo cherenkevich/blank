@@ -140,7 +140,39 @@
 
 .blank-markdown hr {
   border: 0;
-  border-block-start: var(--blank-stroke-xs) solid var(--blank-color-border-separator);
+  block-size: var(--blank-stroke-xs);
+  background-color: var(--blank-color-border-separator);
+}
+
+.blank-markdown table {
+  font-family: var(--blank-typography-body-s-font-family), sans-serif;
+  font-size: var(--blank-typography-body-s-font-size);
+  line-height: var(--blank-typography-body-s-line-height);
+  font-weight: var(--blank-typography-body-s-font-weight);
+  letter-spacing: var(--blank-typography-body-s-letter-spacing);
+}
+
+.blank-markdown table :where(th, code) {
+  overflow-wrap: break-word;
+}
+
+.blank-markdown table th {
+  font-weight: var(--blank-typography-body-s-font-weight-emphasis);
+}
+
+.blank-markdown table tr {
+  background: linear-gradient(var(--blank-color-border-separator), var(--blank-color-border-separator))
+    bottom / 100% var(--blank-stroke-xs) no-repeat;
+}
+
+@media (forced-colors: active) {
+  .blank-markdown hr {
+    border-block-start: 1px solid CanvasText;
+  }
+
+  .blank-markdown table :is(th, td) {
+    border-block-end: 1px solid CanvasText;
+  }
 }
 
 .blank-markdown img {

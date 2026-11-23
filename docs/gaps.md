@@ -234,3 +234,9 @@ No active gaps.
 - **Previous behavior** The passive popover's Dismiss control draws a separate offset outline on keyboard focus.
 - **Verify** Open a passive Tooltip from the keyboard and focus Dismiss. Check visibility in Light and Dark page modes and forced colors. Verify that interactive popovers retain their separate action targets.
 - **Resolution** The focus and hover treatments tint the passive Dismiss surface and its tail together. Interactive popovers retain their own action targets. See the [Tooltip verification steps](components/Tooltip.md#verification).
+
+### Markdown tables compress prop names on phones
+
+- **Where** [Avatar prop table](components/Avatar.md) in Storybook.
+- **Previous behavior** Body M and the surrounding prose wrap rule let the prop column shrink until identifiers broke across several lines.
+- **Resolution** Tables use Body S and preserve the intrinsic width of headings and inline code. See the [Markdown verification steps](components/Markdown.md#verification).

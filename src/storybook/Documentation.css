@@ -16,6 +16,6 @@
 .blank-documentation :is(th, td) {
   text-align: start;
   vertical-align: top;
-  padding: var(--blank-spacing-8);
-  border-block-end: 1px solid var(--blank-color-border-separator);
+  padding-block: var(--blank-spacing-8);
+  padding-inline: 0 var(--blank-spacing-8);
 }
