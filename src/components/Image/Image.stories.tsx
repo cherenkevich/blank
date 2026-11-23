@@ -19,7 +19,7 @@ const brandStyle = { backgroundColor: '#060606' }
 
 export const Sizes: Story = {
   name: 'Image',
-  args: { src: stillLife, alt: 'Flowers against a dark background', size: 'full-width', ratio: 1 },
+  args: { src: stillLife, alt: 'Flowers against a dark background', size: 'full-width' },
   render: args => (
     <div className="blank-image-demo">
       <div style={{ padding: 'var(--blank-spacing-24)' }}>

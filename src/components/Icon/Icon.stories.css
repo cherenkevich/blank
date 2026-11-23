@@ -50,7 +50,7 @@
 }
 
 .blank-icon-catalog__category > input:focus-visible + .blank-badge {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
+  outline: var(--blank-stroke-xl) solid var(--blank-color-border-action-primary);
   outline-offset: var(--blank-spacing-2);
 }
 

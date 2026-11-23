@@ -49,9 +49,13 @@
   .blank-ghost-button:enabled:hover {
     color: var(--blank-color-content-active-action-primary);
   }
+
+  .blank-ghost-button:enabled:hover .blank-ghost-button__label {
+    text-decoration: underline;
+  }
 }
 
-.blank-ghost-button:enabled:active {
+.blank-ghost-button:enabled:is(:active, :focus-visible) {
   color: var(--blank-color-content-active-action-primary);
 }
 
@@ -67,8 +71,11 @@
 }
 
 .blank-ghost-button:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: 2px;
+  outline: none;
+}
+
+.blank-ghost-button:focus-visible .blank-ghost-button__label {
+  text-decoration: underline;
 }
 
 .blank-ghost-button:disabled {
@@ -77,7 +84,9 @@
 }
 
 @media (forced-colors: active) {
-  .blank-ghost-button:focus-visible {
-    outline-color: Highlight;
+  .blank-ghost-button:enabled:focus-visible {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }

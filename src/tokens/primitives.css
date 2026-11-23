@@ -118,7 +118,9 @@
   --blank-stroke-xs: 0.5px;
   --blank-stroke-s: 1px;
   --blank-stroke-m: 1.5px;
-  --blank-stroke-l: 2px;
+  --blank-stroke-l: 1.75px;
+  --blank-stroke-xl: 2px;
+  --blank-interface-stroke: var(--blank-stroke-l);
   --blank-opacity-0: 0;
   --blank-opacity-5: 0.05;
   --blank-opacity-10: 0.1;

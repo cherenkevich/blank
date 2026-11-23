@@ -88,8 +88,26 @@
 }
 
 .blank-markdown a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  color: var(--markdown-link-active-ink, var(--blank-color-content-active-action-primary));
+  background-color: var(--markdown-link-active-background, transparent);
+  forced-color-adjust: var(--markdown-link-active-adjust, auto);
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-markdown a:hover {
+    color: var(--markdown-link-active-ink, var(--blank-color-content-active-action-primary));
+    background-color: var(--markdown-link-active-background, transparent);
+    forced-color-adjust: var(--markdown-link-active-adjust, auto);
+  }
+}
+
+@media (forced-colors: active) {
+  .blank-markdown {
+    --markdown-link-active-ink: HighlightText;
+    --markdown-link-active-background: Highlight;
+    --markdown-link-active-adjust: none;
+  }
 }
 
 .blank-markdown :where(em, i) {

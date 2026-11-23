@@ -230,12 +230,25 @@
 }
 
 .blank-list-item__action:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: -2px;
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-list-item:has(> :where(a, button:enabled).blank-list-item__action:hover) {
+    background: var(--list-item-action-highlight, var(--blank-color-bg-active-neutral-tertiary));
+  }
+}
+
+.blank-list-item:has(> .blank-list-item__action:focus-visible) {
+  background: var(--list-item-action-highlight, var(--blank-color-bg-active-neutral-tertiary));
 }
 
 @media (forced-colors: active) {
-  .blank-list-item__action:focus-visible {
-    outline-color: Highlight;
+  .blank-list-item:has(> .blank-list-item__action:focus-visible) {
+    --blank-color-content-primary: HighlightText;
+    --blank-color-content-secondary: HighlightText;
+    --blank-color-content-tertiary: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
   }
 }

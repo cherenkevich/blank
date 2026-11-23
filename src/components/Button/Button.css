@@ -129,15 +129,14 @@
   }
 }
 
-.blank-button:enabled:active {
+.blank-button:enabled:is(:active, :focus-visible) {
   color: var(--button-active-ink, var(--button-ink));
   --button-surface-background: var(--button-active);
   --button-surface-shadow: var(--button-active-shadow, none);
 }
 
 .blank-button:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .blank-button:disabled {
@@ -229,5 +228,11 @@
 @media (forced-colors: active) {
   .blank-button { border: 1px solid ButtonText; }
   .blank-button:disabled { border-color: GrayText; }
-  .blank-button:focus-visible { outline-color: Highlight; }
+  .blank-button:enabled:focus-visible {
+    --button-surface-background: Highlight;
+    --button-surface-shadow: none;
+    forced-color-adjust: none;
+    border-color: Highlight;
+    color: HighlightText;
+  }
 }

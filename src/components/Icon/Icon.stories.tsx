@@ -9,7 +9,6 @@ import type { Segment } from '../Segments/Segments'
 import { Icon } from './Icon'
 import type { IconName, IconVariant } from './Icon'
 import catalog from './catalog.json'
-import { defaultIconStrokeWidth } from './iconAssets'
 import './Icon.stories.css'
 
 const meta = {
@@ -40,12 +39,6 @@ const options: readonly Segment[] = [
     value: 'stroke',
     label: 'Stroke',
     panel: null,
-    indicator: {
-      kind: 'count',
-      value: defaultIconStrokeWidth,
-      tone: 'neutral-primary',
-      label: `Default width ${defaultIconStrokeWidth}`,
-    },
   },
   { value: 'fill', label: 'Fill', panel: null },
 ]

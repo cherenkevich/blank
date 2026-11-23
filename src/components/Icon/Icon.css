@@ -10,6 +10,20 @@
   mask-size: contain;
 }
 
+.blank-icon--inline {
+  background: transparent;
+}
+
+.blank-icon--inline > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.blank-icon--inline [stroke]:not([stroke='none']) {
+  stroke-width: var(--icon-stroke-width, var(--blank-interface-stroke));
+}
+
 .blank-icon-action {
   --blank-icon-size: var(--blank-spacing-24);
   display: inline-grid;
@@ -17,6 +31,7 @@
   flex: none;
   padding: 0;
   border: 0;
+  border-radius: var(--blank-radius-full);
   background: transparent;
   color: var(--blank-color-content-tertiary);
   cursor: pointer;
@@ -65,18 +80,31 @@
   opacity: 1;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .blank-icon-action:where(:enabled):hover:not([data-tone='danger']) {
+    background: var(--blank-color-bg-active-neutral-tertiary);
+  }
+
+  .blank-icon-action[data-tone='danger']:where(:enabled):hover::before {
+    background: var(--blank-color-bg-active-danger-primary);
+  }
+}
+
 .blank-icon-action:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: 2px;
+  outline: none;
+}
+
+.blank-icon-action:focus-visible:not([data-tone='danger']) {
+  background: var(--blank-color-bg-active-neutral-tertiary);
+}
+
+.blank-icon-action[data-tone='danger']:focus-visible::before {
+  background: var(--blank-color-bg-active-danger-primary);
 }
 
 @media (forced-colors: active) {
   .blank-icon {
     forced-color-adjust: none;
-  }
-
-  .blank-icon-action:focus-visible {
-    outline-color: Highlight;
   }
 
   .blank-icon-action[data-tone='danger'] {
@@ -86,5 +114,19 @@
   .blank-icon-action[data-tone='danger']::before {
     border: 1px solid ButtonText;
     box-sizing: border-box;
+  }
+
+  .blank-icon-action:focus-visible {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .blank-icon-action:focus-visible:not([data-tone='danger']),
+  .blank-icon-action[data-tone='danger']:focus-visible::before {
+    background: Highlight;
+  }
+
+  .blank-icon-action[data-tone='danger']:focus-visible::before {
+    border-color: Highlight;
   }
 }

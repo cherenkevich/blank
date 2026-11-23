@@ -20,8 +20,9 @@ Restart the local Storybook after running `npm ci`. The install replaces
 
 Run `./scripts/deploy.sh` with SSH access to the production droplet.
 The script builds the frontend and Storybook, then uses rsync to update the
-same production directory. It compares file contents, removes obsolete build
-output, and verifies both sites over HTTPS. The temporary deployment bundle
+same production directory under a server-side deployment lock. It compares file
+contents, removes obsolete build output, and verifies both sites over HTTPS.
+Apache revalidates the Storybook entry pages and story index. The temporary deployment bundle
 lives under the project's ignored `.tmp/` directory and is removed on exit.
 To roll back, deploy the desired
 previous source revision.
@@ -56,6 +57,6 @@ published colors and editor revisions.
 
 ## Documentation
 
-[DESIGN.md](DESIGN.md) records Blank's design and interaction principles.
-The [decision log](docs/decisions.md) and [component notes](docs/components/)
-capture the reasoning and behavior that help with future changes.
+Start at [DESIGN.md](DESIGN.md) for Blank's foundations, component specifications,
+screen composition rules, and verification. Run `npm run docs:check` to check
+catalog coverage and local documentation links and anchors.

@@ -6,8 +6,7 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  inline-size: 390px;
-  max-inline-size: 100%;
+  inline-size: 100%;
   padding: var(--snackbar-inset);
   border-radius: var(--snackbar-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
@@ -65,6 +64,23 @@
 
 .blank-snackbar__accessory:has(+ .blank-snackbar__text) > .blank-icon {
   color: var(--blank-color-content-tertiary);
+}
+
+.blank-snackbar__tone-icon {
+  display: flex;
+  color: var(--snackbar-tone-icon, var(--blank-color-content-tertiary));
+}
+
+.blank-snackbar[data-tone='warning'] {
+  --snackbar-tone-icon: var(--blank-color-content-warning-primary);
+}
+
+.blank-snackbar[data-tone='critical'] {
+  --snackbar-tone-icon: var(--blank-color-content-danger-primary);
+}
+
+.blank-snackbar[data-tone='positive'] {
+  --snackbar-tone-icon: var(--blank-color-content-positive-primary);
 }
 
 .blank-snackbar__title {

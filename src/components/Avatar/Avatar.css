@@ -53,7 +53,7 @@
   border-radius: var(--blank-radius-full);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--blank-color-content-secondary);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--blank-font-family-body), system-ui, sans-serif;
   font-size: var(--avatar-initials-size);
   font-weight: 500;
   line-height: 1;

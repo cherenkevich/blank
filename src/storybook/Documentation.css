@@ -1,0 +1,21 @@
+.blank-documentation {
+  box-sizing: border-box;
+  max-inline-size: 840px;
+  margin-inline: auto;
+  padding: var(--blank-spacing-48) var(--blank-spacing-24);
+}
+
+.blank-documentation-table {
+  overflow-x: auto;
+}
+
+.blank-documentation-table table {
+  border-collapse: collapse;
+}
+
+.blank-documentation :is(th, td) {
+  text-align: start;
+  vertical-align: top;
+  padding: var(--blank-spacing-8);
+  border-block-end: 1px solid var(--blank-color-border-separator);
+}

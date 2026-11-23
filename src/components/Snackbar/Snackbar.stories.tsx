@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon'
 import { Image } from '../Image/Image'
 import cover from '../../storybook/assets/images/poster.png'
 import { Snackbar } from './Snackbar'
+import type { SnackbarTone } from './Snackbar'
 
 const meta = {
   title: 'Blank/Components/Snackbar',
@@ -86,7 +87,48 @@ function Examples() {
   )
 }
 
+const noticeExamples = [
+  { tone: 'neutral', title: 'Maintenance scheduled', description: 'The workspace will be offline Sunday from 02:00 to 03:00.' },
+  { tone: 'warning', title: 'Storage is almost full', description: 'You’ve used 90% of your workspace storage.' },
+  { tone: 'critical', title: 'Backup failed', description: 'Your latest changes haven’t been backed up.' },
+  { tone: 'positive', title: 'Backup complete', description: 'Your latest changes are backed up.' },
+] satisfies { tone: SnackbarTone; title: string; description: string }[]
+
+function InlineNotices() {
+  const [dismissed, setDismissed] = useState<SnackbarTone[]>([])
+  const visible = noticeExamples.filter(({ tone }) => !dismissed.includes(tone))
+
+  return (
+    <section aria-label="Inline notices" style={{ display: 'grid', justifyItems: 'start', gap: 'var(--blank-spacing-12)' }}>
+      {visible.map(({ tone, title, description }) => (
+        <Snackbar
+          key={tone}
+          tone={tone}
+          title={title}
+          description={description}
+          actions={
+            <GhostButton
+              className="blank-touch-target"
+              label="Dismiss"
+              hasChevron={false}
+              onClick={() => setDismissed(current => [...current, tone])}
+            />
+          }
+        />
+      ))}
+      {dismissed.length > 0 && (
+        <GhostButton label="Restore examples" hasChevron={false} onClick={() => setDismissed([])} />
+      )}
+    </section>
+  )
+}
+
 export const Variants: StoryObj<typeof meta> = {
   name: 'Snackbar',
-  render: () => <Examples />,
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--blank-spacing-24)' }}>
+      <InlineNotices />
+      <Examples />
+    </div>
+  ),
 }

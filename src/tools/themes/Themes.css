@@ -117,7 +117,7 @@
 }
 
 .themes-picker {
-  --themes-swatch-frame: var(--blank-stroke-l);
+  --themes-swatch-frame: var(--blank-stroke-xl);
 
   block-size: var(--collapsible-panel-height);
   /* Clip to the animated box without creating an overflow container in WebKit. */

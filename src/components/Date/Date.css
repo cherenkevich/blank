@@ -4,8 +4,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: var(--blank-spacing-40);
+  block-size: var(--blank-spacing-40);
   border-radius: var(--blank-radius-l);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-tertiary);

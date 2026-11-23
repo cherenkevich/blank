@@ -26,7 +26,7 @@ export function GhostButton({
     >
       <span className="blank-ghost-button__content">
         {leadingIcon && <span className="blank-ghost-button__leading" aria-hidden="true">{leadingIcon}</span>}
-        <span>{label}</span>
+        <span className="blank-ghost-button__label">{label}</span>
         {trailingIcon && <span className="blank-ghost-button__trailing" aria-hidden="true">{trailingIcon}</span>}
         {hasChevron && <NavigationChevron />}
       </span>

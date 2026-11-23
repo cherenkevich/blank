@@ -24,7 +24,6 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
   Markdown: {
     description: 'Format longer content with headings, paragraphs, lists, links, and code using Blank typography.',
   },
-  Notification: { description: 'Show an actionable update with a leading icon that reflects its tone.', badge: 'Feedback' },
   Menu: { description: 'Group actions behind a trigger. Use a menu for choices that do not need to stay visible on the page.' },
   'Page Header': { description: 'Introduce a screen with its main title and a short description. Add navigation and related actions above the title.', badge: 'Layout' },
   Payment: { description: 'Show the logo for a payment method or card network.' },

@@ -132,7 +132,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .blank-segments__tab[aria-selected='false']:enabled:hover {
+  .blank-segments__tab:enabled:hover {
     --segments-content-opacity: var(--blank-opacity-80);
   }
 }
@@ -147,9 +147,9 @@
   }
 }
 
-.blank-segments__tab:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: -2px;
+.blank-segments__tab:enabled:focus-visible {
+  --segments-content-opacity: var(--blank-opacity-80);
+  outline: none;
 }
 
 @media (forced-colors: active) {
@@ -162,9 +162,15 @@
     pointer-events: none;
   }
 
-  .blank-segments__tab:focus-visible {
-    outline-color: ButtonText;
-    outline-offset: -4px;
+  .blank-segments__tab:enabled:focus-visible {
+    --segments-content-opacity: 1;
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .blank-segments__tab[aria-selected='true']:focus-visible::after {
+    border-color: HighlightText;
   }
 }
 

@@ -18,16 +18,17 @@ export function Image({ src, alt, size = 's', ratio, fit = 'cover', style }: Ima
   const pixels = typeof resolvedSize === 'number'
     ? resolvedSize
     : resolvedSize === 'full-width' ? undefined : imageSizes[resolvedSize]
-  const framed = resolvedSize === 'full-width' || ratio !== undefined
+  const framed = ratio !== undefined
   const aspectRatio = ratio && Number.isFinite(ratio) && ratio > 0 ? ratio : 1
   const squareSize = framed ? undefined : pixels
+  const customFrameWidth = typeof resolvedSize === 'number' || resolvedSize === 'xl' ? pixels : undefined
 
   return (
     <span
       className="blank-image"
       data-size={resolvedSize}
       data-framed={framed || undefined}
-      style={framed ? { inlineSize: pixels, aspectRatio } : undefined}
+      style={framed ? { inlineSize: customFrameWidth, aspectRatio } : undefined}
     >
       <img
         key={src}

@@ -16,14 +16,16 @@
   --tooltip-tail-center: url('./tails/top-center.svg');
   --tooltip-origin-x: 50%;
   --tooltip-origin-y: calc(-1 * var(--tooltip-tail-outset));
+  --tooltip-surface: var(--blank-color-layer-floating);
+  --tooltip-interaction-surface: color-mix(in srgb, var(--blank-color-layer-floating), var(--blank-color-content-primary) calc(var(--blank-opacity-20) * 100%));
   position: relative;
+  color-scheme: dark;
   filter: drop-shadow(0 1.6px 6px rgb(0 0 0 / 14%));
   transform-origin: var(--tooltip-origin-x) var(--tooltip-origin-y);
 }
 
 .blank-tooltip > .blank-snackbar {
-  background: var(--blank-color-layer-floating);
-  color-scheme: dark;
+  background: var(--tooltip-surface);
 }
 
 .blank-tooltip__surface-dismiss {
@@ -39,8 +41,27 @@
 }
 
 .blank-tooltip__surface-dismiss:focus-visible {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
-  outline-offset: var(--blank-spacing-2);
+  outline: none;
+}
+
+.blank-tooltip:has(> .blank-tooltip__surface-dismiss:focus-visible) {
+  --tooltip-surface: var(--tooltip-interaction-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-tooltip:has(> .blank-tooltip__surface-dismiss:hover) {
+    --tooltip-surface: var(--tooltip-interaction-surface);
+  }
+}
+
+@media (forced-colors: active) {
+  .blank-tooltip:has(> .blank-tooltip__surface-dismiss:focus-visible) {
+    --tooltip-surface: Highlight;
+    --blank-color-content-primary: HighlightText;
+    --blank-color-content-secondary: HighlightText;
+    --blank-color-content-tertiary: HighlightText;
+    forced-color-adjust: none;
+  }
 }
 
 .blank-tooltip:has(> .blank-snackbar :is(
@@ -83,8 +104,8 @@
   inline-size: var(--blank-spacing-24);
   block-size: var(--tooltip-tail-height);
   pointer-events: none;
-  background: var(--blank-color-layer-floating);
-  mask: var(--tooltip-tail-center) center / 390px var(--tooltip-tail-height) no-repeat;
+  background: var(--tooltip-surface);
+  mask: var(--tooltip-tail-center) center / 100% 100% no-repeat;
   /* The SVG exports are vertically mirrored relative to the Figma canvas. */
   transform: scaleY(-1);
 }
@@ -108,23 +129,19 @@
 .blank-tooltip[data-align='start']::before {
   inset-inline-start: 0;
   mask-image: var(--tooltip-tail-left);
-  mask-position: left center;
 }
 
 .blank-tooltip[data-align='end']::before {
   inset-inline-end: 0;
   mask-image: var(--tooltip-tail-right);
-  mask-position: right center;
 }
 
 .blank-tooltip[data-align='start']:dir(rtl)::before {
   mask-image: var(--tooltip-tail-right);
-  mask-position: right center;
 }
 
 .blank-tooltip[data-align='end']:dir(rtl)::before {
   mask-image: var(--tooltip-tail-left);
-  mask-position: left center;
 }
 
 .blank-tooltip:is([data-side='left'], [data-side='right']) {

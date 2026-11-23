@@ -5,3 +5,8 @@
   border-radius: var(--blank-radius-full);
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
+
+.blank-flag[data-default-size] {
+  inline-size: var(--blank-spacing-24);
+  block-size: var(--blank-spacing-24);
+}

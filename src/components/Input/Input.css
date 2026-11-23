@@ -328,7 +328,7 @@
 
 .blank-input [data-input-control]:focus {
   background-color: var(--blank-color-bg-neutral-focus);
-  box-shadow: inset 0 0 0 1px var(--input-focus-border);
+  box-shadow: inset 0 0 0 var(--blank-stroke-s) var(--input-focus-border);
 }
 
 .blank-input__clear > button {

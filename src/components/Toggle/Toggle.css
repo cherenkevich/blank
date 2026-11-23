@@ -6,7 +6,7 @@
   --toggle-travel: calc(var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding));
   --toggle-track-off: var(--blank-color-bg-neutral-secondary);
   --toggle-track-on: var(--blank-color-bg-positive-primary);
-  --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-static-bg-black) 8%);
+  --toggle-track-off-hover: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-content-primary) calc(var(--blank-opacity-20) * 100%));
   --toggle-track-on-hover: var(--blank-color-bg-active-positive-primary);
   --toggle-easing: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -110,9 +110,12 @@
   }
 }
 
-.blank-toggle__input:focus-visible + .blank-toggle__track {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
-  outline-offset: var(--blank-spacing-2);
+.blank-toggle__input:not(:checked):focus-visible + .blank-toggle__track:not([data-dragging]) {
+  background: var(--toggle-track-off-hover);
+}
+
+.blank-toggle__input:checked:focus-visible + .blank-toggle__track:not([data-dragging]) {
+  background: var(--toggle-track-on-hover);
 }
 
 .blank-toggle:has(.blank-toggle__input:disabled) {
@@ -145,5 +148,5 @@
 }
 
 .blank-toggle__track[data-dragging='off'] {
-  background: var(--toggle-track-off-hover);
+  background: color-mix(in srgb, var(--toggle-track-off), var(--blank-color-static-bg-black) 8%);
 }

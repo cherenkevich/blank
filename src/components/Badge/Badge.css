@@ -237,13 +237,40 @@ label:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
 }
 
 button.blank-badge {
+  --badge-action-tint: var(--badge-ink);
+  --badge-action-surface: color-mix(in srgb, var(--badge-surface), var(--badge-action-tint) calc(var(--blank-opacity-20) * 100%));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
+button.blank-badge[data-tone='colored'] {
+  --badge-action-tint: var(--blank-color-static-bg-black);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.blank-badge:enabled:hover {
+    --blank-badge-marker-backing: var(--badge-action-surface);
+    background: var(--badge-action-surface);
+  }
+}
+
 button.blank-badge:focus-visible {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
-  outline-offset: var(--blank-spacing-2);
+  --blank-badge-marker-backing: var(--badge-action-surface);
+  background: var(--badge-action-surface);
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  button.blank-badge:focus-visible {
+    --badge-action-surface: Highlight;
+    forced-color-adjust: none;
+    color: HighlightText;
+    box-shadow: none;
+  }
+
+  button.blank-badge:focus-visible > .blank-badge__dismiss {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

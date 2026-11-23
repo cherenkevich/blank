@@ -1,4 +1,5 @@
 .blank-snackbar.blank-toast {
+  --toast-interaction-surface: color-mix(in srgb, var(--blank-color-layer-floating), var(--blank-color-content-primary) calc(var(--blank-opacity-20) * 100%));
   background: var(--blank-color-layer-floating);
   outline: var(--blank-stroke-xs) solid
     color-mix(in srgb, var(--blank-color-static-content-white) calc(var(--blank-opacity-10) * 100%), transparent);
@@ -35,8 +36,30 @@
 }
 
 .blank-toast-viewport > [data-sonner-toast]:focus-visible {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
-  outline-offset: var(--blank-spacing-2);
+  outline: none;
+  box-shadow: none;
+}
+
+.blank-toast-viewport > [data-sonner-toast]:focus-visible .blank-toast {
+  background: var(--toast-interaction-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-toast-viewport > [data-sonner-toast]:where([data-front='true'], [data-expanded='true']):hover .blank-toast {
+    background: var(--toast-interaction-surface);
+  }
+}
+
+@media (forced-colors: active) {
+  .blank-toast-viewport > [data-sonner-toast]:focus-visible .blank-toast {
+    --blank-color-content-primary: HighlightText;
+    --blank-color-content-secondary: HighlightText;
+    --blank-color-content-tertiary: HighlightText;
+    --blank-color-content-action-primary: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
 }
 
 /* Sonner keeps every toast mounted, including those outside the visible stack. */

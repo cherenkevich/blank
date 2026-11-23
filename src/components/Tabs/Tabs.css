@@ -77,9 +77,15 @@
   cursor: default;
 }
 
-.blank-tabs__tab:focus-visible {
-  outline: 2px solid var(--blank-color-border-action-primary);
-  outline-offset: -2px;
+@media (hover: hover) and (pointer: fine) {
+  .blank-tabs__tab:enabled:hover {
+    background: var(--blank-color-bg-neutral-secondary);
+  }
+}
+
+.blank-tabs__tab:enabled:focus-visible {
+  background: var(--blank-color-bg-neutral-secondary);
+  outline: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -97,7 +103,14 @@
     outline-offset: -4px;
   }
 
-  .blank-tabs__tab:focus-visible {
-    outline-color: Highlight;
+  .blank-tabs__tab:enabled:focus-visible {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .blank-tabs__tab[aria-selected='true']:focus-visible {
+    outline: 2px solid HighlightText;
+    outline-offset: -4px;
   }
 }

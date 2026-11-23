@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite'
+import { documentationIndexers, documentationPages } from './documentation.ts'
 import { primitivesWorkspace } from '../src/tools/primitives/workspace.ts'
 
 // Keep bookmarks working after stories move or change names.
@@ -6,6 +7,7 @@ const legacyStoryRedirect = `<script>
   (() => {
     const url = new URL(window.location.href)
     const aliases = new Map([
+      ['blank-gui--gui', 'blank-documentation-components-md--page'],
       ['blank-welcome--default', 'welcome--welcome'],
       ['blank-primitivo--default', 'blank-tools-primitives--default'],
       ['blank-primitives--default', 'blank-tools-primitives--default'],
@@ -30,12 +32,15 @@ const legacyStoryRedirect = `<script>
 </script>`
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(ts|tsx)'],
+  stories: ['../src/**/*.stories.@(ts|tsx)', '../gui/**/*.md', '../README.md', '../DESIGN.md'],
+  experimental_indexers: documentationIndexers,
   framework: '@storybook/react-vite',
   features: { controls: false, actions: false, interactions: false },
   viteFinal: config => ({
     ...config,
-    plugins: [...(config.plugins ?? []), primitivesWorkspace()],
+    // Storybook cleans the output before copying static files in parallel with Vite.
+    build: { ...config.build, emptyOutDir: false },
+    plugins: [...(config.plugins ?? []), primitivesWorkspace(), documentationPages()],
   }),
   managerHead: head => `<link rel="modulepreload" href="./sb-manager/globals-runtime.js" />
     ${legacyStoryRedirect}${head}

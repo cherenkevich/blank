@@ -7,14 +7,15 @@ export type FlagProps = Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'width' |
   size?: number
 }
 
-export function Flag({ code, size = 24, alt = '', className, ...props }: FlagProps) {
+export function Flag({ code, size, alt = '', className, ...props }: FlagProps) {
   return (
     <img
       {...props}
       className={className ? `blank-flag ${className}` : 'blank-flag'}
       src={getFlagUrl(code)}
-      width={size}
-      height={size}
+      data-default-size={size === undefined || undefined}
+      width={size ?? 24}
+      height={size ?? 24}
       alt={alt}
     />
   )

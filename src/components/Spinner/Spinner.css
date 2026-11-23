@@ -14,6 +14,11 @@
   block-size: 100%;
 }
 
+.blank-spinner__arc,
+.blank-spinner__petals {
+  stroke-width: var(--blank-interface-stroke);
+}
+
 .blank-spinner[data-tone='neutral'] :is(.blank-spinner__arc, .blank-spinner__petals) {
   stroke-opacity: var(--blank-opacity-30);
 }

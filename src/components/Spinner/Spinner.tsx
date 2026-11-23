@@ -34,7 +34,7 @@ export function Spinner({ size = 'm', tone = 'neutral', label = 'Loading', decor
     >
       <svg className="blank-spinner__graphic" viewBox="0 0 24 24" aria-hidden="true">
         {variant === 'petals' ? (
-          <g className="blank-spinner__petals" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+          <g className="blank-spinner__petals" stroke="currentColor" strokeLinecap="round">
             {petalOpacities.map((opacity, index) => (
               <line
                 key={index}
@@ -56,7 +56,6 @@ export function Spinner({ size = 'm', tone = 'neutral', label = 'Loading', decor
             pathLength="4"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.75"
             strokeLinecap="round"
             strokeDasharray="3 1"
           />

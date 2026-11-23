@@ -1,0 +1,85 @@
+# ListItem
+
+## Purpose and when to use
+
+Present a row with primary text, optional supporting information, and accessories. Use it for passive information, navigation, one row-wide action, or a row that activates a native choice control.
+
+## When to choose an alternative
+
+Use [Menu](Menu.md) for a list of commands opened from a trigger. Use [Field](Field.md) when a standalone form control needs a label, hint, or validation message.
+
+## Public API and composition
+
+```tsx
+<ListItem primary="Billing" secondary="Payment methods" action={{ href: '/billing' }} />
+<ListItem primary="Country" trail={<Flag code="cz" />} separator />
+```
+
+| Area | Use |
+| --- | --- |
+| Text | Pass `primary` and optional `secondary`. Use `secondaryFirst` to swap their visual order or `end` for an end-aligned text column. Use `primaryPath` for slash-delimited names. |
+| Text accessories | Use decorative `primaryIcon` or `secondaryIcon`, or pass `indicator` for a [Badge](Badge.md) marker after the primary text. |
+| Body slots | Choose `topSlot` for an Accent label or Badge, or `bottomSlot` for supporting text, a Badge, or a [GhostButton](GhostButton.md). Use `bottomSlotIcon` with plain bottom text. |
+| Row accessories | Use `lead`, `secondLead`, and `trail`. For example, place a [Counter](Counter.md) before an [Avatar](Avatar.md), or use a named [Select](Select.md) as an independent trailing choice. |
+| Row action | Pass `action={{ href }}` for navigation, `action={{ onClick }}` for a native button, or `action={{ controlId }}` to activate an existing native input. Use `renderAction` to compose the supplied button with a Menu trigger and preserve its label and event handlers. |
+
+### Lead and Trail
+
+Both leading slots are optional. `lead` comes first, then `secondLead`, then the text. For a ranked list, put [Counter](Counter.md) M in `lead` and [Avatar](Avatar.md) XL in `secondLead`. The demo shows both filled and text Counter treatments.
+
+| Slot | Compositions shown in the demo |
+| --- | --- |
+| Lead | Decorative [Icon](Icon.md), Avatar XL (including icon status), [FeaturedIcon](FeaturedIcon.md), [Flag](Flag.md) with `size={40}`, [Image](Image.md) S through XL, [Date](Date.md), [Payment](Payment.md), [Spinner](Spinner.md) M, [Checkbox](Checkbox.md), [Radio](Radio.md), and [Bookmark](Bookmark.md). A standalone danger Icon can remove the item. |
+| Trail | Avatar XL, [Avatars](Avatars.md) L, Payment, Spinner M, and static Badge S. Controls include Checkbox, Radio, [Toggle](Toggle.md) M, Bookmark, Select, an info Icon action, an icon-only Button XS, a labeled Button XS, a pair of labeled Button XS actions, and GhostButton M. |
+
+For a trailing GhostButton, turn off its chevron and use only the optional leading icon. For Payment, use empty alt text when the row already names the method. The demo pairs a row-wide action with passive accessories and avoids pairing a lead selection control with a separate trail action or placing a loading spinner at both ends.
+
+### What can be pressed
+
+| Intent | Composition | Hit area |
+| --- | --- | --- |
+| Open or navigate | `action={{ onClick }}` or `action={{ href }}`. Use the row chevron by default. | The whole row, including the text and passive accessories. |
+| Select or switch a value through the row | Place Checkbox, Radio, or Toggle in the lead or trail. Pass its input ID as `action={{ controlId }}`. | Pressing the row or the control activates the same native input. The input is the keyboard stop. |
+| Run an independent accessory action | Omit `action`. Use a named Icon for Help or Remove, a Button or Button pair, a GhostButton, a Bookmark, or a named Select. | Only the accessory's own hit area. Text and passive accessories do not activate it. |
+| Run an independent action below the text | Put GhostButton M in `bottomSlot` with its chevron off. | The button owns its hit area. If the row also has an action, the rest of the row activates that action. |
+| Display information | Omit `action` and use passive content. | The row has no activation. |
+
+### Supporting content
+
+Use at most one of `topSlot` and `bottomSlot`. The demo shows an Accent eyebrow, secondary-style text, and a compact Badge above the body. Below the body it shows plain Body S text with an optional supporting icon, a compact Badge, or a GhostButton. The end column can show a value such as a price. A primary icon can appear alongside a Badge marker after the primary text.
+
+## Anatomy
+
+The grid orders lead, second lead, text body, trail, and optional navigation chevron. The body has a main and optional end column. A row action uses a separate surface over the grid. The [Separator](Separator.md) sits below the row.
+
+## Layout and geometry
+
+Use `compact` by default. `default` uses regular secondary line height and more primary block padding. `regular` uses regular line heights for both text lines and top-aligns the row. Rows grow as text wraps.
+
+Occupied leading slots add `--blank-spacing-12` before the next element. Use matching Image widths within a group to align the text column and separators across square and portrait thumbnails. Row inline padding uses `--blank-spacing-24`. Set `edgeToEdge` when the containing [Island](Island.md) supplies the inset.
+
+Use `--blank-spacing-6` between primary text and its icon or marker. Secondary and plain bottom text use an icon sized by `--blank-spacing-16`, with a `--blank-spacing-4` gap. Top text needs no extra gap below it. A top Badge uses `--blank-spacing-2` below it. Bottom text and actions use `--blank-spacing-8` above them, and a bottom Badge uses `--blank-spacing-10`.
+
+Use `separator` to align the divider with the text column, including when lead slots are present. Pass a Separator variant for fixed insets. Omit the separator on the last row.
+
+## States and behavior
+
+- Text selection is disabled throughout ListItem, including passive rows with an independent accessory action. Revisit this behavior when a concrete use case requires selecting or copying row text.
+- Link and button rows show a chevron by default. Use `hasChevron` to control its visibility. A selection row activates its associated native input.
+- Row-wide press feedback uses `--blank-opacity-80` and returns over 160 ms. Reduced motion makes the return immediate. Independent controls keep their own feedback.
+- A primary path uses a muted prefix through the last slash and the primary foreground for the final segment. Its action name retains the full path.
+- Row links and buttons use the active neutral fill on hover and visible keyboard focus. Forced colors use a system focus fill. Independent accessories keep their own focus treatment.
+
+## Token assignments
+
+Use Body M for primary text and Body S for secondary and plain bottom text. Use compact or regular line-height tokens according to layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. For an eyebrow, use Accent type with a local 1 px tracking value.
+
+## Accessibility
+
+Give the primary text a meaningful name. Links and row buttons reference that text through `aria-labelledby`. For a selection row, supply a unique input ID and give the actual control an accessible name. Keep decorative artwork out of the accessible name and label independent actions by what they do. Place rows in a semantic list when that structure helps users navigate the content.
+
+## Verification
+
+Review the [List Item story](../../src/components/ListItem/ListItem.stories.tsx) in Light and Dark. Check passive, link, button, selection, and independent-action compositions. Compare the Account row-wide action, the independent Help and Details actions, the Currency selector, and the Counter + Avatar rows. Click the text and the control separately in selection and independent-action rows, then verify keyboard activation and accessible names. Compare hover and keyboard focus on link and button rows in both themes. In forced colors, check the row text against its focus fill. Tab to an independent accessory and check that only the accessory shows focus. Compare text wrapping in all densities and divider alignment with one or two leading slots. Include edge-to-edge rows inside Island and verify reduced-motion feedback when interaction changes.
+
+[React implementation](../../src/components/ListItem/ListItem.tsx) · [Styles](../../src/components/ListItem/ListItem.css) · [Shared verification guide](../verification.md)

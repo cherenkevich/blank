@@ -2,9 +2,20 @@ import type { ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
 import type { BadgeLabelProps } from '../Badge/Badge'
 import { Icon } from '../Icon/Icon'
+import type { IconName } from '../Icon/Icon'
 import './Snackbar.css'
 
+export type SnackbarTone = 'neutral' | 'warning' | 'critical' | 'positive'
+
+const toneIcons = {
+  neutral: 'circle-info',
+  warning: 'exclamation-triangle',
+  critical: 'exclamation-triangle',
+  positive: 'circle-check',
+} satisfies Record<SnackbarTone, IconName>
+
 export type SnackbarProps = {
+  tone?: SnackbarTone
   className?: string
   title: ReactNode
   titleBadge?: BadgeLabelProps & { size?: never; onClick?: never; dismiss?: never }
@@ -19,12 +30,18 @@ export type SnackbarProps = {
 }
 
 export function Snackbar({
-  className, title, titleBadge, description, layout = 'vertical', fit = 'relaxed', leading, trailing, onDismiss, dismissLabel = 'Dismiss', actions,
+  className, title, titleBadge, description, layout = 'vertical', fit = 'relaxed', tone, leading, trailing, onDismiss, dismissLabel = 'Dismiss', actions,
 }: SnackbarProps) {
+  const leadingContent = leading ?? (tone && (
+    <span className="blank-snackbar__tone-icon">
+      <Icon name={toneIcons[tone]} variant="stroke" />
+    </span>
+  ))
+
   return (
-    <div className={className ? `blank-snackbar ${className}` : "blank-snackbar"} data-layout={layout} data-fit={fit}>
+    <div className={className ? `blank-snackbar ${className}` : "blank-snackbar"} data-layout={layout} data-fit={fit} data-tone={tone}>
       <div className="blank-snackbar__body">
-        {leading && <div className="blank-snackbar__accessory">{leading}</div>}
+        {leadingContent && <div className="blank-snackbar__accessory">{leadingContent}</div>}
         <div className="blank-snackbar__text">
           <div className="blank-snackbar__title">
             {titleBadge ? (

@@ -71,9 +71,18 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .blank-bookmark:has(> .blank-bookmark__input:where(:enabled):hover) {
+    background: var(--blank-color-bg-active-neutral-tertiary);
+  }
+}
+
 .blank-bookmark:has(> .blank-bookmark__input:focus-visible) {
-  outline: var(--blank-stroke-l) solid var(--blank-color-border-action-primary);
-  outline-offset: var(--blank-spacing-2);
+  background: var(--blank-color-bg-active-neutral-tertiary);
+}
+
+.blank-bookmark__input:focus-visible {
+  outline: none;
 }
 
 @media (forced-colors: active) {
@@ -91,6 +100,11 @@
   }
 
   .blank-bookmark:has(> .blank-bookmark__input:focus-visible) {
-    outline-color: Highlight;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .blank-bookmark__input:focus-visible + .blank-bookmark__artwork :is(.blank-bookmark__outline, .blank-bookmark__fill) {
+    color: HighlightText;
   }
 }

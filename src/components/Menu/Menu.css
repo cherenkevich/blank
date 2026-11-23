@@ -16,6 +16,7 @@
 }
 
 .blank-menu__item {
+  --list-item-action-highlight: transparent;
   --list-item-block-padding: var(--blank-spacing-8);
   --list-item-inline-padding: var(--blank-spacing-12);
   --blank-icon-size: var(--blank-spacing-24);
@@ -175,10 +176,6 @@
 
 .blank-menu__action:has(.blank-button__icon--leading) {
   --button-padding-start: var(--blank-spacing-12);
-}
-
-.blank-menu .blank-menu__action:enabled:focus-visible {
-  --button-surface-background: var(--menu-highlight);
 }
 
 @media (prefers-reduced-motion: no-preference) {
