@@ -5,8 +5,8 @@ import type { Plugin } from 'vite'
 import { documentationExport, documentationSources, documentationTitle } from '../src/storybook/documentation-paths.ts'
 
 const root = join(import.meta.dirname, '..')
-const folder = join(root, 'gui')
-const markdownFile = /[/\\](?:gui[/\\].+|README|DESIGN)\.md$/
+const folder = join(root, 'docs')
+const markdownFile = /[/\\](?:docs[/\\].+|README|DESIGN)\.md$/
 const documentPath = (file: string) => relative(folder, file).replaceAll('\\', '/')
 const rootDocuments = [join(root, 'README.md'), join(root, 'DESIGN.md')]
 

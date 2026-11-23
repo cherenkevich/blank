@@ -2,7 +2,7 @@
 
 ## Where to look
 
-- Start at [DESIGN.md](DESIGN.md) for the design documentation in `gui/`.
+- Start at [DESIGN.md](DESIGN.md) for the design documentation in `docs/`.
   Before changing tokens, components, or interactions, use `rg -n` to find
   and read the relevant rules and specifications. Record reusable rules in
   the applicable guide and keep component decisions with their rationale
@@ -14,7 +14,7 @@
   analog in `/Users/cherenkevich/Downloads/untitled-theme/gui/components/untitled/`
   when available. Read the relevant sections for comparison and verify Blank's
   behavior and token assignments against its own source and stories.
-- When writing `gui` specifications, record gaps in `gui/gaps.md`.
+- When writing `docs` specifications, record gaps in `docs/gaps.md`.
   Create it with the first concrete case, such as a missing component
   capability, an unclear rule, a mismatch with Storybook, or a hardcoded
   design value that may belong in the shared token scale. Record where
@@ -29,7 +29,7 @@
   or when requested.
 - Reuse one local Storybook and existing browser checks in `scripts/` during
   iteration. For Input layout, focus, Clear, or tags, follow the
-  [Input checks](gui/components/Input.md#verification) before and after deployment.
+  [Input checks](docs/components/Input.md#verification) before and after deployment.
   Trailing accessory changes also require tag and focus checks. Report
   physical iPhone Safari verification separately.
 - Group related tweaks into one release. Deploy and verify with

@@ -33,7 +33,7 @@ const legacyStoryRedirect = `<script>
 </script>`
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(ts|tsx)', '../gui/**/*.md', '../README.md', '../DESIGN.md'],
+  stories: ['../src/**/*.stories.@(ts|tsx)', '../docs/**/*.md', '../README.md', '../DESIGN.md'],
   experimental_indexers: documentationIndexers,
   framework: '@storybook/react-vite',
   features: { controls: false, actions: false, interactions: false },

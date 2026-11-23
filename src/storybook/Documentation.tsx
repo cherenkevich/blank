@@ -7,7 +7,7 @@ import { Markdown } from '../components/Markdown/Markdown'
 import { documentationExport, documentationSources, documentationTitle } from './documentation-paths'
 import './Documentation.css'
 
-const folder = '/gui/'
+const folder = '/docs/'
 
 function resolveLink(href: string, path: string) {
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return { href, target: '_blank' }

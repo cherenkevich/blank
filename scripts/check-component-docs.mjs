@@ -3,8 +3,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const gui = join(root, 'gui')
-const catalog = readFileSync(join(gui, 'components.md'), 'utf8')
+const docs = join(root, 'docs')
+const catalog = readFileSync(join(docs, 'components.md'), 'utf8')
 const errors = []
 const expected = new Set()
 
@@ -14,7 +14,7 @@ for (const entry of readdirSync(join(root, 'src/components'), { withFileTypes: t
   if (!entry.isDirectory() || !existsSync(join(root, source))) continue
   expected.add(name)
 
-  const spec = join(gui, 'components', `${name}.md`)
+  const spec = join(docs, 'components', `${name}.md`)
   const prefix = `- [${name}](components/${name}.md) · `
   const rows = catalog.split('\n').filter(line => line.startsWith(prefix))
   if (rows.length !== 1 || !rows[0].slice(prefix.length).trim()) {
@@ -40,7 +40,7 @@ for (const entry of readdirSync(join(root, 'src/components'), { withFileTypes: t
 for (const [, name] of catalog.matchAll(/^[-*] \[[^\]]+\]\(components\/([^/)]+)\.md\)/gm)) {
   if (!expected.has(name)) errors.push(`${name}: unexpected component in catalog`)
 }
-for (const file of readdirSync(join(gui, 'components'))) {
+for (const file of readdirSync(join(docs, 'components'))) {
   if (file.endsWith('.md') && !expected.has(file.slice(0, -3))) {
     errors.push(`${file}: specification has no matching component`)
   }
@@ -66,8 +66,8 @@ function headingIds(file) {
 }
 
 const documents = ['DESIGN.md', 'AGENTS.md', 'README.md'].map(file => join(root, file))
-for (const file of readdirSync(gui, { recursive: true })) {
-  if (file.endsWith('.md')) documents.push(join(gui, file))
+for (const file of readdirSync(docs, { recursive: true })) {
+  if (file.endsWith('.md')) documents.push(join(docs, file))
 }
 for (const file of documents) {
   const contents = markdownBody(readFileSync(file, 'utf8'))
