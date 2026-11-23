@@ -21,13 +21,27 @@ function loadState(string $file): ?object
     return is_file($file) ? json_decode(file_get_contents($file), false, 32, JSON_THROW_ON_ERROR) : null;
 }
 
+function isRetiredPrimitive(string $name): bool
+{
+    return preg_match('~^color/(?:cyan|purple|pink)/~', $name) === 1;
+}
+
+function loadPalette(string $file): ?object
+{
+    $state = loadState($file);
+    foreach (($state->palette ?? new stdClass()) as $name => $hex) {
+        if (isRetiredPrimitive($name)) unset($state->palette->{$name});
+    }
+    return $state;
+}
+
 function validPalette(mixed $palette): bool
 {
     if (!is_object($palette)) return false;
     $colors = get_object_vars($palette);
     if (count($colors) < 1 || count($colors) > 1320) return false;
     foreach ($colors as $name => $hex) {
-        if (!preg_match('~^color/(?!base/)[a-z0-9]+(?:-[a-z0-9]+)*/(?:50|[1-9]00|950)$~D', $name)
+        if (isRetiredPrimitive($name) || !preg_match('~^color/(?!base/)[a-z0-9]+(?:-[a-z0-9]+)*/(?:50|[1-9]00|950)$~D', $name)
             || !is_string($hex) || !preg_match('/^#[a-f0-9]{6}$/iD', $hex)) return false;
     }
     return true;
@@ -102,6 +116,9 @@ function loadThemes(string $file): ?object
                 $entries->{$role} ??= $entries->{$legacy};
             }
             unset($entries->{$legacy});
+        }
+        foreach ($entries as $role => $color) {
+            if (isRetiredPrimitive($color->primitive)) unset($entries->{$role});
         }
     }
     if ($roleVersion !== null) $themes->roleVersion = $roleVersion;
@@ -231,9 +248,9 @@ try {
         if (($_GET['format'] ?? '') === 'css') {
             $lock = fopen(STATE_DIR . '/publish.lock', 'c');
             if (!$lock || !flock($lock, LOCK_SH)) throw new RuntimeException('Cannot read published colors.');
-            replyCss(loadState($paletteFile), loadThemes(STATE_DIR . '/themes.json'));
+            replyCss(loadPalette($paletteFile), loadThemes(STATE_DIR . '/themes.json'));
         }
-        reply(200, $isThemes ? loadThemes($file) : loadState($file));
+        reply(200, $isThemes ? loadThemes($file) : loadPalette($file));
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
@@ -261,7 +278,7 @@ try {
     if (!$remembered) {
         verifyPublicationPin($request->pin ?? null, $pinHash, $now);
     }
-    $current = $isThemes ? loadThemes($file) : loadState($file);
+    $current = $isThemes ? loadThemes($file) : loadPalette($file);
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
         reply(409, ['error' => $isThemes
             ? 'Themes changed on another device. Reset to load the latest version.'
@@ -274,7 +291,7 @@ try {
             reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
         }
         $colors = $request->colors ?? null;
-        if (!validThemeColors($colors, loadState($paletteFile), $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
+        if (!validThemeColors($colors, loadPalette($paletteFile), $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
         $payload = ['colors' => $colors, 'roleVersion' => $roleVersion];
     } else {
         $recipe = $request->recipe ?? null;

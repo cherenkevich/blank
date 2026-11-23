@@ -1,7 +1,7 @@
 import type { PaletteColor } from '../paletteColors'
 
-// Keep the original hash slots. Yellow replaces Amber in its former slot.
-const avatarColors = ['red', 'yellow', 'green', 'blue', 'orange', 'yellow', 'cyan', 'purple', 'pink'] as const satisfies readonly PaletteColor[]
+// Keep the original hash slots so only retired colors are reassigned.
+const avatarColors = ['red', 'yellow', 'green', 'blue', 'orange', 'yellow', 'green', 'blue', 'red'] as const satisfies readonly PaletteColor[]
 
 export function getAvatarColor(initials: string) {
   const letters = initials.trim()

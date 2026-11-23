@@ -1,3 +1,4 @@
+import { RETIRED_RAMP_NAMES } from './engine/recipe-state.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { CSSProperties, FormEvent, PointerEvent } from 'react'
@@ -381,7 +382,7 @@ export function Primitives() {
               tint={editingRamp?.type === 'neutral' ? tint ?? recipe.neutralTint : undefined}
               onColorChange={hex => setEditor(current => current && { ...current, hex, locksBase: hex !== editingRamp?.anchorColor })}
               onTintChange={tint => setEditor(current => current && { ...current, tint })}
-              otherNames={ramps.filter(ramp => ramp.id !== editor.rampId).map(ramp => ramp.name)}
+              otherNames={[...RETIRED_RAMP_NAMES, ...ramps.filter(ramp => ramp.id !== editor.rampId).map(ramp => ramp.name)]}
               onSave={saveRamp} onClose={closeEditor} swapDock={swapDock}
               onLockChange={locked => {
                 setEditor(current => current && { ...current, locksBase: false })

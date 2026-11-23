@@ -1,3 +1,4 @@
+export const RETIRED_RAMP_NAMES: readonly string[]
 import type { Recipe } from '../palette'
 
 type SavedRecipe = Omit<Recipe, 'colorRamps' | 'deletedRampIds' | 'rampOrder'>

@@ -104,6 +104,10 @@ load as locks. Clicking the lock updates the recipe immediately. The form
 keeps name, color, and tint edits in a draft until Save. The palette
 renders the draft color and tint through the same generator as Save.
 
+Cyan, Purple, and Pink were removed from the built-in palette. Saved recipes
+can still load with their remaining scales. Avatar keeps its original hash
+slots and reassigns only initials that selected one of the removed colors.
+
 Chromatic ramps use shared OKLCH lightness targets to make the same numbered
 step more comparable across families. The closest target determines the exact
 base's step. Neighboring lightness values taper from that base to the targets

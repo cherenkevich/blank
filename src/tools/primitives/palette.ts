@@ -1,7 +1,7 @@
 import { generatePalette, isColorLocked } from './engine/palette-engine.js'
 import { HARMONIES } from './engine/harmony-engine.js'
 import { orderRampsForDisplay, withBrandSyncNames } from './engine/palette-presentation.js'
-import { RECIPE_VERSION, restoreRecipeState } from './engine/recipe-state.js'
+import { RECIPE_VERSION, RETIRED_RAMP_NAMES, restoreRecipeState } from './engine/recipe-state.js'
 import { uniqueRampName } from './engine/ramp-naming.js'
 
 type Oklch = { l: number; c: number; h: number }
@@ -91,7 +91,7 @@ export function calculatePalette(recipe: Recipe) {
     gamut: 'p3',
     harmonyAngle: recipe.harmonyAngles[recipe.harmony],
   })
-  const names: string[] = []
+  const names = [...RETIRED_RAMP_NAMES]
   const named = result.ramps.map(ramp => {
     const name = uniqueRampName(recipe.rampNames[ramp.id] ?? ramp.name, names)
     names.push(name)

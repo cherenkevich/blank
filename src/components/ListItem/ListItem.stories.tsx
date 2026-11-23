@@ -40,9 +40,9 @@ type Story = StoryObj<typeof ListItem>
 
 const exampleCount = 200
 const avatarActivity = [
-  { name: 'Alex Carter', src: portrait, status: { kind: 'icon', icon: 'user', color: 'purple', label: 'New follower' } },
-  { name: 'Ari Patel', src: portrait2, status: { kind: 'icon', icon: 'arrow-share-left', color: 'cyan', label: 'Replied to your comment' } },
-  { name: 'Mia Chen', src: portrait3, status: { kind: 'icon', icon: 'heart', color: 'pink', label: 'Liked your post' } },
+  { name: 'Alex Carter', src: portrait, status: { kind: 'icon', icon: 'user', color: 'blue', label: 'New follower' } },
+  { name: 'Ari Patel', src: portrait2, status: { kind: 'icon', icon: 'arrow-share-left', color: 'green', label: 'Replied to your comment' } },
+  { name: 'Mia Chen', src: portrait3, status: { kind: 'icon', icon: 'heart', color: 'red', label: 'Liked your post' } },
 ] satisfies AvatarProps[]
 const leads = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'spinner', 'image', 'date'] as const
 const trails = ['none', 'icon', 'avatar', 'checkbox', 'radio', 'toggle', 'button', 'buttons', 'icon-button', 'ghost-button', 'spinner', 'badge'] as const

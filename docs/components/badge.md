@@ -34,7 +34,7 @@ surface. Always
 Inverted has an outer 0.5 px white outline at 30% opacity in Light and
 12.5% in Dark, where it matches the separator over the page background.
 
-Set `tone="colored"` and pass a `color` from the shared Avatar palette.
+Set `tone="colored"` and pass a `color` from the shared Avatar palette (Red, Green, Blue, Orange, or Yellow).
 Colored badges use shade 500 with white content in both themes. XXS uses
 shade 600, or 700 for yellow, to keep the white icon legible. The
 Storybook example picks a different color for each size on mount and

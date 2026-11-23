@@ -35,6 +35,8 @@ components render and behave on the web.
   revisions are the source of truth for colors. Keep role names and modes in
   code, store assignments as primitive references, and preserve the role's
   opacity when choosing a new color.
+- Use Red, Green, Blue, Orange, and Yellow for the shared Badge and Avatar
+  palette.
 - Maintain typography, spacing, radii, shadows, and other non-color tokens
   in code until they have their own editors.
 - Use the shared opacity tokens for component states.

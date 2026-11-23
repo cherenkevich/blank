@@ -37,10 +37,7 @@ export const BUILT_IN_RAMPS = Object.freeze([
   { id: "orange", name: "orange", type: "system", anchorColor: "#F76B15" },
   { id: "yellow", name: "yellow", type: "system", anchorColor: "#D9BC00" },
   { id: "green", name: "green", type: "system", anchorColor: "#30A46C" },
-  { id: "cyan", name: "cyan", type: "system", anchorColor: "#12A594" },
   { id: "blue", name: "blue", type: "system", anchorColor: "#3E63DD" },
-  { id: "purple", name: "purple", type: "system", anchorColor: "#8E4EC6" },
-  { id: "pink", name: "pink", type: "system", anchorColor: "#D6409F" },
 ]);
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));

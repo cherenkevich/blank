@@ -169,7 +169,7 @@ function Examples() {
       </div>
       <div role="group" aria-label="XXS icon badges" style={rowLayout}>
         <Badge size="xxs" icon={<Icon name="user" variant="fill" />} accessibleLabel="New follower" />
-        <Badge size="xxs" tone="colored" color="pink" icon={<Icon name="heart" variant="fill" />} accessibleLabel="Liked" />
+        <Badge size="xxs" tone="colored" color="red" icon={<Icon name="heart" variant="fill" />} accessibleLabel="Liked" />
       </div>
     </div>
   )

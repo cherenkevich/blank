@@ -59,15 +59,15 @@ immediately, while Save commits the form fields.
   or the Add color button.
 
 - Compare adjacent OKLab distances around the base in the default green and
-  cyan scales. In particular, compare 500 → 600 and 600 → 700 in Display P3
+  blue scales. In particular, compare 500 → 600 and 600 → 700 in Display P3
   and after decoding the exported sRGB hex values.
 - Compare the 800 → 900 and 900 → 950 differences after exporting to sRGB.
 - Confirm that the eleven shade names and the exact brand and custom sRGB
   seeds survive generation. Include light and dark seeds that land at the
   endpoints. Check that lightness decreases across each scale.
 - Open Storybook → Blank → Tools → Primitives and inspect neighboring swatches in
-  the green, cyan, yellow, and brand scales. With the default recipe, check
-  for dots at green 600, cyan 500, yellow 400, and brand 600.
+  the green, yellow, and brand scales. With the default recipe, check
+  for dots at green 600, yellow 400, and brand 600.
 - Verify the inherited blue scale shows a colored center in its white dot.
   Open brand and neutral by mouse and keyboard. Check that the base dot
   moves to the correct shade after Save.

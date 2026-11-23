@@ -1,3 +1,5 @@
+export const RETIRED_RAMP_NAMES = Object.freeze(["cyan", "purple", "pink"]);
+
 export const RECIPE_VERSION = 1;
 export const RECIPE_STORAGE_KEY = "recipe-v1";
 
@@ -48,12 +50,13 @@ export function parseRecipeState(serialized) {
       if (!Array.isArray(value.colorRamps) || value.colorRamps.length > 120) return null;
       const colorIds = new Set();
       colorState.colorRamps = [];
-      const roles = new Set(["brand-primary", "brand-secondary", "brand-tertiary", "brand-quaternary", "red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink"]);
+      const roles = new Set(["brand-primary", "brand-secondary", "brand-tertiary", "brand-quaternary", "red", "orange", "yellow", "green", "blue"]);
       for (const color of value.colorRamps) {
         if (!color || typeof color.id !== "string" || !color.id || colorIds.has(color.id) || !KEBAB.test(color.name)) return null;
         if (!["auto", "manual"].includes(color.mode) || !["brand", "brand-derived", "system", "custom"].includes(color.type)) return null;
-        // Older recipes can contain the retired built-in scale.
-        if (color.id === "amber" && color.autoRole === "amber" && color.type === "system") continue;
+        // Older recipes can contain retired system scales.
+        if (color.type === "system" && (RETIRED_RAMP_NAMES.includes(color.id)
+            || (color.id === "amber" && color.autoRole === "amber"))) continue;
         if (color.autoRole !== undefined && (!roles.has(color.autoRole) || color.autoRole !== color.id)) return null;
         if (color.mode === "auto" && !color.autoRole) return null;
         const saved = { id: color.id, name: color.name, type: color.type, mode: color.mode, ...(color.autoRole ? { autoRole: color.autoRole } : {}), isUserSeed: Boolean(color.isUserSeed) };

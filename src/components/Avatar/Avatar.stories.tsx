@@ -42,9 +42,9 @@ const statuses = [
   { tone: 'attention', label: 'Do not disturb' },
 ] satisfies NonNullable<AvatarProps['status']>[]
 const iconStatuses = [
-  { kind: 'icon', icon: 'user', color: 'purple', label: 'New follower' },
-  { kind: 'icon', icon: 'arrow-share-left', color: 'cyan', label: 'Replied' },
-  { kind: 'icon', icon: 'heart', color: 'pink', label: 'Liked' },
+  { kind: 'icon', icon: 'user', color: 'blue', label: 'New follower' },
+  { kind: 'icon', icon: 'arrow-share-left', color: 'green', label: 'Replied' },
+  { kind: 'icon', icon: 'heart', color: 'red', label: 'Liked' },
 ] satisfies NonNullable<AvatarProps['status']>[]
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const matrixStyle = {
