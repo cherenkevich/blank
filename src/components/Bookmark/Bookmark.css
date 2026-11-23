@@ -52,6 +52,12 @@
   display: grid;
 }
 
+@media (forced-colors: none) {
+  .blank-bookmark__input:disabled:checked + .blank-bookmark__artwork .blank-bookmark__fill {
+    color: var(--blank-color-content-tertiary);
+  }
+}
+
 .blank-bookmark__input:disabled {
   cursor: default;
 }

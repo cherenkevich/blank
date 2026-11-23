@@ -31,6 +31,7 @@ Use `--blank-spacing-24` for both the square hit area and icon size. The root us
 ## States and behavior
 
 - Unchecked shows the stroked bookmark. Checked shows the filled bookmark. Pointer activation and Space change the native checked state.
+- Disabled checked uses a neutral fill in standard color modes.
 - Disabled prevents activation and dims the artwork in standard color modes. Forced colors use the system disabled color.
 - Pointer press dims the artwork. With reduced motion off and keyboard focus styling inactive, it also scales the artwork to 95% in 100 ms, with a 160 ms return. Reduced motion keeps the opacity feedback and skips the scale.
 - Hover and visible keyboard focus add an active neutral fill behind the artwork in both checked states. Forced colors use a system focus fill and foreground. The stroke and fill artwork still identify the checked state.
@@ -40,6 +41,7 @@ Use `--blank-spacing-24` for both the square hit area and icon size. The root us
 | State or part | Assignment |
 | --- | --- |
 | Unchecked artwork | `--blank-color-content-tertiary` |
+| Disabled checked fill | `--blank-color-content-tertiary` |
 | Checked artwork | `--blank-color-content-danger-primary` |
 | Disabled and pressed artwork | `--blank-opacity-60` in standard color modes |
 
