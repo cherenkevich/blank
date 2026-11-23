@@ -1,5 +1,5 @@
 ---
-name: sync-blank-tokens-to-figma
+name: blank-sync-tokens-to-figma
 description: Compare or sync Blank design tokens from the codebase and published Storybook into existing Figma variables. Use for Blank-to-Figma token sync, architecture diffs, and verification. This workflow excludes shadows and reverse sync.
 ---
 
