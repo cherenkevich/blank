@@ -22,7 +22,7 @@ Link color assignments to palette primitives and preserve the role's opacity whe
 
 Connect each project's manually supplied fonts to the Blank typography roles. Use Heading for titles, Body for reading and interface text, and Label where the component calls for it. Apply each text style as a set of font family, size, line height, weight, and tracking. Use the style's emphasis weight where needed. In Markdown, map H1–H4 to Heading L–XS in order.
 
-Use the shared link treatment in [base.css](../src/styles/base.css), including the thin underline, 0.25 em offset, and pressed opacity. Render Accent in uppercase wherever its tracking is applied. Use pretty wrapping by default and preserve deliberate no-wrap, preformatted, and component-specific wrapping behavior.
+Use the shared link treatment in [base.css](../src/styles/base.css), including the thin underline, 0.25 em offset, and pressed opacity. Apply Accent with the shared `blank-text-accent` class in [base.css](../src/styles/base.css). It applies the Accent typography tokens and uppercase transformation together. Set the text color in the consuming component. Use pretty wrapping by default and preserve deliberate no-wrap, preformatted, and component-specific wrapping behavior.
 
 ## Spacing and sizing
 

@@ -8,6 +8,18 @@ import './Drawer.css'
 
 type DrawerActions = (close: () => void, requestClose: () => void) => ReactNode
 
+type DiscardConfirmation = {
+  title: string
+  backLabel: string
+  discardLabel: string
+}
+
+const defaultDiscardConfirmation: DiscardConfirmation = {
+  title: 'Discard changes?',
+  backLabel: 'Back',
+  discardLabel: 'Don’t save',
+}
+
 type DrawerProps = {
   triggerLabel: string
   title: string
@@ -19,6 +31,7 @@ type DrawerProps = {
   footer?: DrawerActions
   formProtection?: {
     isDirty: () => boolean
+    confirmation?: DiscardConfirmation
   }
 }
 
@@ -33,6 +46,7 @@ function focusedField(drawer: HTMLElement | null) {
 
 export function Drawer({ triggerLabel, title, description, header, nested, autoFocus, children, footer, formProtection }: DrawerProps) {
   const Root = nested ? Vaul.NestedRoot : Vaul.Root
+  const confirmation = formProtection?.confirmation ?? defaultDiscardConfirmation
   const focusFirstControl = autoFocus ?? !formProtection
   const [open, setOpen] = useState(false)
   const [hasOverflow, setHasOverflow] = useState(false)
@@ -173,12 +187,12 @@ export function Drawer({ triggerLabel, title, description, header, nested, autoF
               <div className="blank-drawer__handle" data-blank-drawer-drag-header aria-hidden="true" />
               <div className="blank-drawer__body">
                 <div className="blank-drawer__header" data-blank-drawer-drag-header>
-                  <Vaul.Title asChild><span hidden>Discard changes?</span></Vaul.Title>
-                  <PageHeader as="h2" size="s" title="Discard changes?" />
+                  <Vaul.Title asChild><span hidden>{confirmation.title}</span></Vaul.Title>
+                  <PageHeader as="h2" size="s" title={confirmation.title} />
                 </div>
                 <ButtonGroup rows={[[
-                  { label: 'Back', variant: 'secondary', onClick: () => setConfirmOpen(false) },
-                  { label: 'Don’t save', variant: 'danger', onClick: () => {
+                  { label: confirmation.backLabel, variant: 'secondary', onClick: () => setConfirmOpen(false) },
+                  { label: confirmation.discardLabel, variant: 'danger', onClick: () => {
                     discarding.current = true
                     setConfirmOpen(false)
                     close()

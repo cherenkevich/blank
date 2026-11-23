@@ -15,7 +15,7 @@ Use [Icon](Icon.md) for a glyph within text or a control, [Avatar](Avatar.md) to
 <FeaturedIcon name="map-pin" size={56} color="blue" label="Location" />
 ```
 
-Pass a catalog `name`. The `size` accepts `40` (default), `56`, or `72`. Omit `color` for the theme-aware treatment. Use `black`, `neutral`, or `red`, `green`, `blue`, `orange`, or `yellow` for a fixed color treatment.
+Pass a catalog `name`. Use `size={40}` (default), `size={56}`, or `size={80}`. The legacy `size={72}` also selects the 80 px variant. Omit `color` for the theme-aware treatment. Use `black`, `neutral`, or `red`, `green`, `blue`, `orange`, or `yellow` for a fixed color treatment.
 
 ## Anatomy
 
@@ -27,7 +27,7 @@ A nonshrinking square surface centers a filled Icon. The outer shape uses Radius
 | --- | --- | --- |
 | `40` | `--blank-spacing-40` | `--blank-typography-body-s-line-height-compact` |
 | `56` | `--blank-spacing-56` | `--blank-typography-body-l-line-height` |
-| `72` | Local 72 px, matching Image XL | `--blank-spacing-32` |
+| `80` | `--blank-spacing-80` | `--blank-spacing-32` |
 
 ## States and behavior
 
@@ -47,6 +47,6 @@ FeaturedIcon is decorative by default. Supply `label` when the pictogram provide
 
 ## Verification
 
-Review the [Featured Icon story](../../src/components/FeaturedIcon/FeaturedIcon.stories.tsx) in Light and Dark. Check the centering, filled glyph, and foreground contrast at all three sizes. Confirm that the default treatment follows the mode and the explicit palette colors stay fixed. Check the accessible name when a label is supplied and the ListItem lead when changing its geometry.
+Review the [Featured Icon story](../../src/components/FeaturedIcon/FeaturedIcon.stories.tsx) in Light and Dark. Check the centering, filled glyph, and foreground contrast at all three sizes. Confirm that the default treatment follows the mode and the explicit palette colors stay fixed. Check the accessible name when a label is supplied. In the [Separator story](../../src/components/Separator/Separator.stories.tsx), check that the 80 px ListItem lead places the divider 116 px from the start.
 
 [React implementation](../../src/components/FeaturedIcon/FeaturedIcon.tsx) · [Styles](../../src/components/FeaturedIcon/FeaturedIcon.css) · [Shared verification guide](../verification.md)

@@ -21,7 +21,7 @@ export const Variants: Story = {
       <SectionHeader>List Item insets</SectionHeader>
       <ListItem primary="No lead" secondary="24 px from the start" separator />
       <ListItem primary="24 px lead" secondary="60 px from the start" lead={<Icon name="home" variant="stroke" />} separator />
-      {([[40, 76], [56, 92], [72, 108]] as const).map(([size, inset]) => (
+      {([[40, 76], [56, 92], [80, 116]] as const).map(([size, inset]) => (
         <ListItem
           key={size}
           primary={`${size} px lead`}

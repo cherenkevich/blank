@@ -25,18 +25,25 @@ const cities = [
   'Rome', 'Stockholm', 'Vienna', 'Warsaw', 'Zürich',
 ]
 
-function CityPicker() {
+function CityPicker({ localized = false }: { localized?: boolean }) {
   const formId = useId()
   const form = useRef<HTMLFormElement>(null)
   const [saved, setSaved] = useState<FormDataEntryValue[]>(['Prague'])
-  const header = { title: 'Favorite cities', description: 'Choose which cities to save.' }
+  const header = localized
+    ? { title: 'Избранные города', description: 'Выберите города, которые хотите сохранить.' }
+    : { title: 'Favorite cities', description: 'Choose which cities to save.' }
 
   return (
     <Drawer
-      triggerLabel="Long list"
+      triggerLabel={localized ? header.title : 'Long list'}
       {...header}
       header={<PageHeader as="h2" size="s" {...header} />}
       formProtection={{
+        confirmation: localized ? {
+          title: 'Закрыть без сохранения?',
+          backLabel: 'Вернуться',
+          discardLabel: 'Не сохранять',
+        } : undefined,
         isDirty: () => {
           if (!form.current) return false
           const cities = new FormData(form.current).getAll('city')
@@ -45,8 +52,8 @@ function CityPicker() {
       }}
       footer={(_, requestClose) => (
         <ButtonGroup rows={[[
-          { label: 'Cancel', variant: 'secondary', onClick: requestClose },
-          { label: 'Apply', type: 'submit', form: formId },
+          { label: localized ? 'Отмена' : 'Cancel', variant: 'secondary', onClick: requestClose },
+          { label: localized ? 'Применить' : 'Apply', type: 'submit', form: formId },
         ]]} />
       )}
     >
@@ -101,6 +108,7 @@ export const Variants: Story = {
         <ListItem primary="Delivery method" secondary="Standard delivery" />
       </Drawer>
       <CityPicker />
+      <CityPicker localized />
       <ProfileEditor />
       <Drawer
         triggerLabel="Nested drawer"

@@ -1,68 +1,59 @@
 # Design system gaps
 
-Observations reflect the current code and specifications. The resolved entries retain the earlier behavior and regression checks.
+Keep open entries actionable, with evidence and a way to verify the result. For deferred entries, record what would justify revisiting them. Resolved entries retain the decision and links to the specification or checks.
 
-## Open token questions
+## Open
 
-A shared token needs a shared role. Use a concrete design change to establish which values should move together.
+No active gaps.
+
+## Deferred
 
 ### Badge M height is a token candidate
 
-**Status** Open. Evidence for a shared role is incomplete.
+- **Where** [Badge geometry](components/Badge.md#layout-and-geometry) and [Toggle geometry](components/Toggle.md#layout-and-geometry)
+- **Observed** Badge M and the Toggle M track both use a local height of 28 px.
+- **Decision** Keep both heights local for now.
+- **Revisit when** A specific layout or sizing change requires both heights to move together. Compare the two components in that context before adding a shared token.
 
-- **Where** [Badge styles](../src/components/Badge/Badge.css) and [Badge geometry](components/Badge.md#layout-and-geometry)
-- **Need** Decide whether the 28 px height belongs in a shared size scale.
-- **Observed** Badge M sets its height to 28 px directly. The other full badge sizes use spacing tokens or combinations of them.
-- **Evidence needed** The [Toggle M track](../src/components/Toggle/Toggle.css) also has a 28 px height. The [Toggle specification](components/Toggle.md#layout-and-geometry) documents it separately from track width and thumb travel. So far, the two heights match numerically. Identify a shared sizing role and a layout where changing both heights together is intentional.
+## Resolved
+
+### Segments dark highlight mix is a token candidate
+
+- **Where** [Segments highlight styles](../src/components/Segments/Segments.css)
+- **Previous behavior** The Dark highlight mixed 20% Content Primary into Floating.
+- **Resolution** Use Floating with Elevation S for the selected segment in both themes. See the [Segments specification](components/Segments.md#token-assignments).
+- **Verify** In Dark, compare the selected highlight with the track and check that focus alone does not move the highlight.
+
+### ListItem eyebrow tracking is a token candidate
+
+- **Where** [ListItem eyebrow styles](../src/components/ListItem/ListItem.css) and [typography tokens](../src/tokens/typography.css)
+- **Previous behavior** The eyebrow used Accent typography with a local 1 px tracking value.
+- **Resolution** Use the shared Accent tracking token, currently 1.5 px. See the [ListItem specification](components/ListItem.md#token-assignments).
+- **Verify** In the ListItem story, check the computed eyebrow tracking against the Accent token and confirm it follows a theme override.
 
 ### Button M icon offset is a token candidate
-
-**Status** Open. Evidence for a shared role is incomplete.
 
 - **Where** [Button styles](../src/components/Button/Button.css) and [Button geometry](components/Button.md#layout-and-geometry)
 - **Need** Decide whether the M icon offset belongs in a shared scale or should remain local.
 - **Observed** M sets a 3 px offset directly. XS, S, and L use spacing tokens for the corresponding offset.
-- **Verify** Compare M with the other Button sizes and with optical offsets in similar icon-and-label controls. Identify another offset that performs the same alignment and should change with Button M.
+- **Verify** Compare leading and trailing icon alignment across Button sizes in Storybook.
+- **Resolution** Keep the 3 px offset local to Button M. Optical alignment can require different values for different controls. Revisit a shared token when a concrete alignment role needs several offsets to change together. See [Button geometry](components/Button.md#layout-and-geometry).
 
 ### FeaturedIcon and Image XL share a 72 px footprint
 
-**Status** Open. Evidence for a shared role is incomplete.
-
 - **Where** [FeaturedIcon styles](../src/components/FeaturedIcon/FeaturedIcon.css) and [Image size configuration](../src/components/Image/Image.tsx)
 - **Need** Decide whether the matching footprints should share a size token.
-- **Observed** FeaturedIcon sets its largest surface to 72 px in CSS. Image XL sets the same width in its size configuration and uses a square by default.
-- **Verify** Compare [FeaturedIcon 72](components/FeaturedIcon.md#layout-and-geometry) with [Image XL](components/Image.md#layout-and-geometry) in a ListItem lead. Identify a layout or size-scale change where the icon surface and the default square image must resize together. Include Image with a custom ratio to establish which dimension the role covers.
-
-### ListItem eyebrow tracking is a token candidate
-
-**Status** Open. Evidence for a shared role is incomplete.
-
-- **Where** [ListItem eyebrow styles](../src/components/ListItem/ListItem.css) and [typography tokens](../src/tokens/typography.css)
-- **Need** Decide whether the eyebrow should follow the shared Accent tracking or keep its own treatment.
-- **Observed** ListItem uses Accent typography with a local 1 px letter spacing. The shared Accent tracking is 1.5 px. The [specification](components/ListItem.md#token-assignments) describes 1 px as local.
-- **Verify** Compare the eyebrow with other Accent text at the same scale. Determine whether Accent tracking changes should carry through to the row or whether the row needs the tighter setting for its own typography.
-
-### Segments dark highlight mix is a token candidate
-
-**Status** Open. Evidence for a shared role is incomplete.
-
-- **Where** [Segments highlight styles](../src/components/Segments/Segments.css)
-- **Need** Decide whether the highlight mix should follow the shared opacity scale.
-- **Observed** The Dark highlight mixes in Content Primary with a literal 20% weight. The [shared opacity scale](../src/tokens/primitives.css) contains the same value.
-- **Verify** Identify whether the Dark selection tint should change alongside uses of the shared opacity step. Compare selected and unselected contrast in Dark under such a change.
-
-## Open behavior questions
+- **Previous behavior** FeaturedIcon sets its largest surface to 72 px in CSS. Image XL sets the same width in its size configuration and uses a square by default.
+- **Verify** Check the 80 px surface and centered 32 px glyph in the FeaturedIcon story. In the Separator story, check the 116 px divider inset for a ListItem with an 80 px lead.
+- **Resolution** FeaturedIcon’s largest size uses existing `--blank-spacing-80`. Image XL keeps its local width of 72 px. See [FeaturedIcon geometry](components/FeaturedIcon.md#layout-and-geometry) and [Image geometry](components/Image.md#layout-and-geometry).
 
 ### Drawer discard confirmation has fixed English copy
 
-**Status** Open.
-
 - **Where** [Drawer discard confirmation](../src/components/Drawer/Drawer.tsx) and [Drawer specification](components/Drawer.md#states-and-behavior)
 - **Need** Allow protected forms to present the discard prompt in the interface language.
-- **Observed** The confirmation title, Back, and Don’t save labels are set inside Drawer. Its public API supplies only the dirty-state callback for form protection.
+- **Previous behavior** The confirmation title, Back, and Don’t save labels are set inside Drawer. Its public API supplies only the dirty-state callback for form protection.
 - **Verify** Open a dirty form in a localized interface and compare the visible confirmation and accessible dialog name with the interface language.
-
-## Resolved
+- **Resolution** `formProtection.confirmation` accepts localized text for the heading and both actions. The heading also names the dialog. Existing callers use the English defaults. See the [Drawer specification](components/Drawer.md#public-api-and-composition).
 
 ### Shared 1.75 px stroke is a token candidate
 

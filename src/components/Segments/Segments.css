@@ -118,14 +118,6 @@
   box-shadow: var(--blank-shadow-elevation-s);
 }
 
-[data-theme='dark'] .blank-segments__highlight {
-  background: color-mix(
-    in srgb,
-    var(--blank-color-layer-floating),
-    var(--blank-color-content-primary) 20%
-  );
-}
-
 .blank-segments__tab :is(.blank-segments__label, .blank-segments__subline, .blank-segments__icon, .blank-badge-marker) {
   opacity: var(--segments-content-opacity, 1);
   transition: opacity 100ms ease;

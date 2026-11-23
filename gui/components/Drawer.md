@@ -28,13 +28,13 @@ Use [Menu](Menu.md) for commands anchored to a trigger and [Tooltip](Tooltip.md)
 | `footer` | Render persistent actions with the same callbacks. Put actions in the body when they should scroll with the content. |
 | `nested` | Use for a child Drawer rendered inside its parent. A header Back action can call `requestClose`. |
 | `autoFocus` | Defaults to the first focusable control for ordinary sheets and to the dialog itself for protected forms. |
-| `formProtection` | Provide `isDirty` to compare the current draft with its last saved state. Use `requestClose` for Cancel and call `close` after a successful save. The form owns submission and validation. |
+| `formProtection` | Provide `isDirty` to compare the current draft with its last saved state. Use `requestClose` for Cancel and call `close` after a successful save. The form owns submission and validation. Pass an optional `confirmation` with `title`, `backLabel`, and `discardLabel` to localize the confirmation. |
 
 Put `data-vaul-no-drag` on interactive header controls that should own their pointer gestures.
 
 ## Anatomy
 
-A secondary [Button](Button.md) opens the Vaul modal. The portal contains the backdrop and sheet. The shell carries an external grip, the dialog title and optional description, a scrollable body with its header, and an optional footer outside the scrollport. Form protection can open a second sheet with Back and Don’t save actions.
+A secondary [Button](Button.md) opens the Vaul modal. The portal contains the backdrop and sheet. The shell carries an external grip, the dialog title and optional description, a scrollable body with its header, and an optional footer outside the scrollport. Form protection can open a second sheet with Back and Don’t save actions. The default title is “Discard changes?” The configured title supplies both the visible heading and the accessible dialog name.
 
 ## Layout and geometry
 
@@ -106,6 +106,7 @@ Review the [Drawer story](../../src/components/Drawer/Drawer.stories.tsx) in Lig
 - Toggle a city, press Cancel, then choose Don’t save. Reopen to check the
   draft was discarded. Repeat with Back, then Apply, and check the selection
   is retained.
+- Open Избранные города on the Drawer page, change a city and press Отмена. Compare the visible heading and accessible dialog name, then check the Вернуться and Не сохранять actions. Verify that returning preserves the draft and discarding clears it.
 - In Edit profile, check that focus starts on the dialog and that the
   form actions scroll with the fields. Try saving an invalid email, then correct it and save
   with Enter. Reopen to check the saved value.

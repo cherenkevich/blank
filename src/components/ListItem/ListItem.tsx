@@ -78,7 +78,7 @@ function Column({ primary, primaryPath, primaryIcon, indicator, secondary, secon
     <div className={end ? 'blank-list-item__column blank-list-item__column--end' : 'blank-list-item__column blank-list-item__column--start'}>
       {hasTopSlot && (
         <div className="blank-list-item__slot blank-list-item__top">
-          {hasTopText ? <span className="blank-list-item__eyebrow">{topSlot}</span> : topSlot}
+          {hasTopText ? <span className="blank-list-item__eyebrow blank-text-accent">{topSlot}</span> : topSlot}
         </div>
       )}
       {secondaryFirst && detail}

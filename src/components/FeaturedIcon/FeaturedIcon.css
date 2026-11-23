@@ -21,8 +21,8 @@
   --blank-icon-size: var(--blank-typography-body-l-line-height);
 }
 
-.blank-featured-icon[data-size='72'] {
-  --featured-icon-size: 72px;
+.blank-featured-icon:is([data-size='72'], [data-size='80']) {
+  --featured-icon-size: var(--blank-spacing-80);
   --blank-icon-size: var(--blank-spacing-32);
 }
 

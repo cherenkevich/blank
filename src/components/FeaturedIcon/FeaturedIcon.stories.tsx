@@ -34,7 +34,7 @@ function FeaturedIconDemo() {
         <div key={color ?? 'secondary'} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' }}>
           <FeaturedIcon name={names[index]} size={40} color={color} />
           <FeaturedIcon name={names[index]} size={56} color={color} />
-          <FeaturedIcon name={names[index]} size={72} color={color} />
+          <FeaturedIcon name={names[index]} size={80} color={color} />
         </div>
       ))}
     </div>

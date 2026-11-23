@@ -16,6 +16,7 @@ const legacyStoryRedirect = `<script>
       ['blank-components-indicator--variants', 'blank-components-badge--variants'],
       ['blank-components-suggest--variants', 'blank-components-input--variants'],
       ['blank-components-button-stack--variants', 'blank-components-button-group--variants'],
+      ['blank-components-drawer--localized-confirmation', 'blank-components-drawer--variants'],
     ])
     const storyPath = url.searchParams.get('path')
     const pathAlias = storyPath?.startsWith('/story/') && aliases.get(storyPath.slice(7))

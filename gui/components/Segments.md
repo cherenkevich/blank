@@ -50,7 +50,7 @@ Track inset and tab gaps use `--blank-spacing-2`. Hug fits content and can shrin
 
 ## Token assignments
 
-Use Bg Neutral Tertiary for the track and Floating with Elevation S for the active highlight. Dark mixes Floating with Content Primary at a local 20% weight. Use the size-specific track and tab radii with shared corner smoothing. Labels use compact Body XS, S, or M metrics by size. The L subline uses Body XS Compact and Content Secondary when enabled.
+Use Bg Neutral Tertiary for the track and Floating with Elevation S for the active highlight in both themes. Use the size-specific track and tab radii with shared corner smoothing. Labels use compact Body XS, S, or M metrics by size. The L subline uses Body XS Compact and Content Secondary when enabled.
 
 ## Accessibility
 

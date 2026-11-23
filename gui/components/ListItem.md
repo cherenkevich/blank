@@ -72,7 +72,7 @@ Use `separator` to align the divider with the text column, including when lead s
 
 ## Token assignments
 
-Use Body M for primary text and Body S for secondary and plain bottom text. Use compact or regular line-height tokens according to layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. For an eyebrow, use Accent type with a local 1 px tracking value.
+Use Body M for primary text and Body S for secondary and plain bottom text. Use compact or regular line-height tokens according to layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. Use the shared `blank-text-accent` class for the eyebrow with Content Secondary.
 
 ## Accessibility
 

@@ -6,7 +6,7 @@ import './FeaturedIcon.css'
 
 export type FeaturedIconProps = {
   name: IconName
-  size?: 40 | 56 | 72
+  size?: 40 | 56 | 72 | 80
   color?: 'black' | 'neutral' | PaletteColor
   label?: string
 }
