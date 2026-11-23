@@ -25,7 +25,7 @@ A single wrapper styles descendant headings, paragraphs, lists, links, code, rul
 
 ## Layout and geometry
 
-Prose fills the available width and wraps long content. Consecutive top-level blocks use the Body M paragraph spacing token. Headings after the first block use `--blank-spacing-32` above them. The following block uses `--blank-spacing-8` after H1 and H4–H6, `--blank-spacing-6` after H2, or `--blank-spacing-4` after H3.
+Prose fills the available width and wraps long content. Consecutive top-level blocks use the Body M paragraph spacing token. Headings after the first block use `--blank-spacing-32` above them. The following block uses `--blank-spacing-32` after H1, `--blank-spacing-8` after H4–H6, `--blank-spacing-6` after H2, or `--blank-spacing-4` after H3.
 
 Lists use `--blank-spacing-24` at the inline start and `--blank-spacing-4` between sibling items or before a nested list. Images fit the available width while preserving their proportions.
 
@@ -54,7 +54,7 @@ Choose heading levels that fit the surrounding outline. Use semantic links, list
 
 ## Verification
 
-Review the [Markdown story](../../src/components/Markdown/Markdown.stories.tsx) in Light and Dark. Check long headings and paragraphs, heading-to-list spacing, nested lists, link activation and focus, and keyboard scrolling for overflowing code. At a narrow width, compare hover and focus on a link that wraps across lines in Light, Dark, and forced colors. Check contextual code backgrounds on Page and inside Drawer when changing surface assignments.
+Review the [Markdown story](../../src/components/Markdown/Markdown.stories.tsx) in Light and Dark. Check the 32 px gap between H1 and the first paragraph, long headings and paragraphs, heading-to-list spacing, nested lists, link activation and focus, and keyboard scrolling for overflowing code. At a narrow width, compare hover and focus on a link that wraps across lines in Light, Dark, and forced colors. Check contextual code backgrounds on Page and inside Drawer when changing surface assignments.
 
 Open the [Avatar specification](Avatar.md) at phone width. Check that its prop names stay whole, descriptions wrap, and the table uses Body S. Check that any horizontal overflow stays within the documentation table wrapper. Compare its row dividers and the Markdown story's horizontal rule with Separator in Light and Dark. Check that both lines remain visible in forced colors.
 

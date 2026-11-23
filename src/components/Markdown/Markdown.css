@@ -25,6 +25,10 @@
   margin-block-start: var(--blank-spacing-8);
 }
 
+.blank-markdown > :where(h1) + * {
+  margin-block-start: var(--blank-spacing-32);
+}
+
 .blank-markdown > :where(h2) + * {
   margin-block-start: var(--blank-spacing-6);
 }

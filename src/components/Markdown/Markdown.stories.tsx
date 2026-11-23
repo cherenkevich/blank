@@ -14,6 +14,7 @@ export const Variants: Story = {
   name: 'Markdown',
   render: () => (
     <Markdown lang="en">
+      <h1>At the end of the tram line</h1>
       <p>
         On Saturday we hopped on a tram at random and rode it to the end of the line.
         Bakeries and pharmacies flashed past the window, then came the empty warehouses.
