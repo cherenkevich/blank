@@ -2,11 +2,15 @@
 
 ## Where to look
 
-- Start at [DESIGN.md](DESIGN.md) for the design documentation in `docs/`.
-  Before changing tokens, components, or interactions, use `rg -n` to find
-  and read the relevant rules and specifications. Record reusable rules in
-  the applicable guide and keep component decisions with their rationale
-  and verification steps in the affected specification.
+- For a routine change to one component, start with its source, Storybook
+  story, and the relevant sections of its specification in `docs/components/`.
+  Use `rg -n` to locate the affected rules and verification steps. Open a
+  shared guide when the change touches a shared rule or the specification
+  points to it for the affected behavior.
+- Use [DESIGN.md](DESIGN.md) to locate design documentation when the relevant
+  specification is unclear or the change spans components or foundations.
+  Record reusable rules in the applicable guide and keep component decisions
+  with their rationale and verification steps in the affected specification.
 - Update the affected specification when its public API, appearance,
   behavior, accessibility, or verification steps change. For an internal
   refactor, verify that the existing specification still applies.
