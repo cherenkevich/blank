@@ -56,7 +56,7 @@ The grid orders lead, second lead, text body, trail, and optional navigation che
 
 ## Layout and geometry
 
-Use `compact` by default. `default` uses regular secondary line height and more primary block padding. `regular` uses regular line heights for both text lines and top-aligns the row. Rows grow as text wraps. Primary text has 1 px of block padding on each edge in compact and 2 px in default and regular.
+Use `compact` by default. Both `compact` and `default` center the row contents vertically. `default` uses regular secondary line height and more primary block padding. `regular` aligns the row contents to the top and uses regular line heights for both text lines. Rows grow as text wraps. Primary text has 1 px of block padding on each edge in compact and 2 px in default and regular.
 
 Occupied leading slots add `--blank-spacing-12` before the next element. Use matching Image widths within a group to align the text column and separators across square and portrait thumbnails. Standalone rows use `--blank-spacing-24` inline padding. Inside an [Island](Island.md), rows automatically sit 16 px from the island edges when their container spans its content width. The first and last rows keep their own vertical padding and receive 4 px of additional padding from the Island at the adjacent edge.
 
@@ -74,7 +74,7 @@ For a divider between ListItems, use `separator` so its inline start aligns with
 
 ## Token assignments
 
-Use Body M for primary text and Body S for secondary and plain bottom text. Use compact or regular line-height tokens according to layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. Use the shared `blank-text-accent` class for the eyebrow with Content Secondary.
+Use Body M with its regular line height for primary text in top-aligned rows. Use Body M Compact for primary text in vertically centered rows. Use Body S for secondary and plain bottom text, with secondary line height set by the layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. Use the shared `blank-text-accent` class for the eyebrow with Content Secondary.
 
 ## Accessibility
 
