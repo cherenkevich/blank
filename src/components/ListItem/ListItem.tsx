@@ -13,7 +13,7 @@ type TextColumn = {
   primaryPath?: boolean
   primaryIcon?: ReactNode
   indicator?: BadgeMarkerProps
-  secondary?: string
+  secondary?: ReactNode
   secondaryIcon?: ReactNode
   secondaryFirst?: boolean
 }
@@ -69,7 +69,7 @@ function Column({ primary, primaryPath, primaryIcon, indicator, secondary, secon
       {indicator && <Badge {...indicator} size={indicator.kind !== 'dot' ? 's' : indicator.size} />}
     </span>
   )
-  const detail = secondary && <SupportingText icon={secondaryIcon}>{secondary}</SupportingText>
+  const detail = (secondary || secondary === 0) && <SupportingText icon={secondaryIcon}>{secondary}</SupportingText>
   const hasTopSlot = Boolean(topSlot) || topSlot === 0
   const hasTopText = typeof topSlot === 'string' || typeof topSlot === 'number'
   const hasBottomText = typeof bottomSlot === 'string' || typeof bottomSlot === 'number'
@@ -138,6 +138,7 @@ export function ListItem({
       {separator && (
         <Separator
           className={separator === true ? 'blank-list-item__separator blank-list-item__separator--body' : 'blank-list-item__separator'}
+          position="bottom"
           variant={separator === true ? 'no-bleed' : separator}
         />
       )}

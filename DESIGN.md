@@ -12,3 +12,8 @@ Use repository-relative links to specifications, source files, and checks so
 they resolve in the current checkout. Refer to directories by their
 repository-relative paths. Storybook serves linked source files from its own
 build.
+
+## Component composition
+
+- Keep the documented component sizes when composing a screen. [PageHeader toolbar icon buttons](docs/components/PageHeader.md#public-api-and-composition) use Button M in expanded headers and Icon actions in compact headers. Use the layout behavior defined by the component when space is tight.
+  <!-- 2026-11-24: “Откуда у тебя взялась эта интенция поменять размеры? Не делай, пожалуйста, так.” -->

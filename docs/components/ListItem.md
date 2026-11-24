@@ -17,7 +17,7 @@ Use [Menu](Menu.md) for a list of commands opened from a trigger. Use [Field](Fi
 
 | Area | Use |
 | --- | --- |
-| Text | Pass `primary` and optional `secondary`. Use `secondaryFirst` to swap their visual order or `end` for an end-aligned text column. Use `primaryPath` for slash-delimited names. |
+| Text | Pass `primary` and optional `secondary`. Secondary supports inline content such as links. Use `secondaryFirst` to swap their visual order or `end` for an end-aligned text column. Use `primaryPath` for slash-delimited names. |
 | Text accessories | Use decorative `primaryIcon` or `secondaryIcon`, or pass `indicator` for a [Badge](Badge.md) marker after the primary text. |
 | Body slots | Choose `topSlot` for an Accent label or Badge, or `bottomSlot` for supporting text, a Badge, or a [GhostButton](GhostButton.md). Use `bottomSlotIcon` with plain bottom text. |
 | Row accessories | Use `lead`, `secondLead`, and `trail`. For example, place a [Counter](Counter.md) before an [Avatar](Avatar.md), or use a named [Select](Select.md) as an independent trailing choice. |
@@ -44,23 +44,25 @@ For a trailing GhostButton, turn off its chevron and use only the optional leadi
 | Run an independent action below the text | Put GhostButton M in `bottomSlot` with its chevron off. | The button owns its hit area. If the row also has an action, the rest of the row activates that action. |
 | Display information | Omit `action` and use passive content. | The row has no activation. |
 
+For a reorderable list in edit mode, omit the row action and navigation chevron. In [Reminders](../../src/examples/Reminders.stories.tsx), a Remove icon occupies the first lead, the existing icon moves to the second lead, and a named reorder handle occupies the trail. The end value is shown in browsing mode.
+
 ### Supporting content
 
-Use at most one of `topSlot` and `bottomSlot`. The demo shows an Accent eyebrow, secondary-style text, and a compact Badge above the body. Below the body it shows plain Body S text with an optional supporting icon, a compact Badge, or a GhostButton. The end column can show a value such as a price. A primary icon can appear alongside a Badge marker after the primary text.
+Use at most one of `topSlot` and `bottomSlot`. The demo shows an Accent eyebrow, secondary-style text, and a compact Badge above the body. Below the body it shows plain Body S text with an optional supporting icon, a compact Badge, or a GhostButton. The end column can show a value such as a price. A primary icon can appear alongside a Badge marker after the primary text. Inline secondary links remain independently interactive when the row has its own action.
 
 ## Anatomy
 
-The grid orders lead, second lead, text body, trail, and optional navigation chevron. The body has a main and optional end column. A row action uses a separate surface over the grid. The [Separator](Separator.md) sits below the row.
+The grid orders lead, second lead, text body, trail, and optional navigation chevron. The body has a main and optional end column. A row action uses a separate surface over the grid. The [Separator](Separator.md) is the last child and anchors to the bottom edge of the row.
 
 ## Layout and geometry
 
-Use `compact` by default. `default` uses regular secondary line height and more primary block padding. `regular` uses regular line heights for both text lines and top-aligns the row. Rows grow as text wraps.
+Use `compact` by default. `default` uses regular secondary line height and more primary block padding. `regular` uses regular line heights for both text lines and top-aligns the row. Rows grow as text wraps. Primary text has 1 px of block padding on each edge in compact and 2 px in default and regular.
 
-Occupied leading slots add `--blank-spacing-12` before the next element. Use matching Image widths within a group to align the text column and separators across square and portrait thumbnails. Row inline padding uses `--blank-spacing-24`. Set `edgeToEdge` when the containing [Island](Island.md) supplies the inset.
+Occupied leading slots add `--blank-spacing-12` before the next element. Use matching Image widths within a group to align the text column and separators across square and portrait thumbnails. Standalone rows use `--blank-spacing-24` inline padding. Inside an [Island](Island.md), rows automatically sit 16 px from the island edges when their container spans its content width. The first and last rows keep their own vertical padding and receive 4 px of additional padding from the Island at the adjacent edge.
 
 Use `--blank-spacing-6` between primary text and its icon or marker. Secondary and plain bottom text use an icon sized by `--blank-spacing-16`, with a `--blank-spacing-4` gap. Top text needs no extra gap below it. A top Badge uses `--blank-spacing-2` below it. Bottom text and actions use `--blank-spacing-8` above them, and a bottom Badge uses `--blank-spacing-10`.
 
-Use `separator` to align the divider with the text column, including when lead slots are present. Pass a Separator variant for fixed insets. Omit the separator on the last row.
+For a divider between ListItems, use `separator` so its inline start aligns with the start of the primary content column. The row grid accounts for the widths of both occupied lead slots and their gaps, including when the leads change in edit mode. Reserve named variants for compositions that explicitly need a different inset. Omit the separator on the last row.
 
 ## States and behavior
 
@@ -80,6 +82,6 @@ Give the primary text a meaningful name. Links and row buttons reference that te
 
 ## Verification
 
-Review the [List Item story](../../src/components/ListItem/ListItem.stories.tsx) in Light and Dark. Check passive, link, button, selection, and independent-action compositions. Compare the Account row-wide action, the independent Help and Details actions, the Currency selector, and the Counter + Avatar rows. Click the text and the control separately in selection and independent-action rows, then verify keyboard activation and accessible names. Compare hover and keyboard focus on link and button rows in both themes. In forced colors, check the row text against its focus fill. Tab to an independent accessory and check that only the accessory shows focus. Compare text wrapping in all densities and divider alignment with one or two leading slots. Include edge-to-edge rows inside Island and verify reduced-motion feedback when interaction changes.
+Review the [List Item story](../../src/components/ListItem/ListItem.stories.tsx) in Light and Dark. Check passive, link, button, selection, and independent-action compositions. Compare the Account row-wide action, the independent Help and Details actions, the Currency selector, and the Counter + Avatar rows. Click the text and the control separately in selection and independent-action rows, then verify keyboard activation and accessible names. Compare hover and keyboard focus on link and button rows in both themes. In forced colors, check the row text against its focus fill. Tab to an independent accessory and check that only the accessory shows focus. Compare text wrapping in all densities and divider alignment with one or two leading slots. In [Reminders](../../src/examples/ReminderListDetail.tsx), activate a secondary tag link and verify that it leaves the checkbox unchanged. Include edge-to-edge rows inside Island and verify reduced-motion feedback when interaction changes.
 
 [React implementation](../../src/components/ListItem/ListItem.tsx) · [Styles](../../src/components/ListItem/ListItem.css) · [Shared verification guide](../verification.md)

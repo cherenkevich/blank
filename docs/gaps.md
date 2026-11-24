@@ -4,7 +4,27 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Open
 
-No active gaps.
+### PageHeader naming and trailing action
+
+- **Where** [PageHeader specification](components/PageHeader.md) and [Examples → Reminders](../src/examples/Reminders.stories.tsx)
+- **Observed** Reminders uses PageHeader for both My Lists and the Tags section. The name implies a page-level role even though the component can appear several times on one page.
+- **Needed** Consider a name that covers page and section use. Consider an optional icon action on the same row as the expanded title. Reminders currently places the Tags disclosure beside the heading in the example layout.
+- **Verification** Compose a page title and a section heading on the same screen. For the section, verify trailing action alignment, keyboard activation, accessible naming, and wrapping at narrow widths.
+
+### Disabled Badge actions
+
+- **Where** [Badge specification](components/Badge.md) and [Examples → Reminders](../src/examples/Reminders.stories.tsx)
+- **Observed** Interactive tags need a disabled state while lists are being edited. Badge has no shared disabled action state.
+- **Current composition** Reminders renders the badges as static text, disables pointer events on the group, and uses Content Tertiary for the labels.
+- **Needed** Define how an interactive Badge exposes a disabled state, including focus behavior and label color.
+- **Verification** Enter Edit Lists and verify that the tags use Content Tertiary, are skipped by Tab, and cannot activate. Select Done and verify that the tag actions return.
+
+### Checkbox shape for reminder rows
+
+- **Where** [Checkbox specification](components/Checkbox.md) and [Reminders list detail](../src/examples/ReminderListDetail.tsx)
+- **Observed** The reference uses a circular checkbox for task completion. Blank Checkbox has a single shape and the example uses it as supplied.
+- **Needed** Decide whether to support a circular Checkbox for task lists.
+- **Verification** Check the completion control with pointer and keyboard, including unchecked, checked, and focus-visible states inside a ListItem.
 
 ## Deferred
 
@@ -16,6 +36,12 @@ No active gaps.
 - **Revisit when** A specific layout or sizing change requires both heights to move together. Compare the two components in that context before adding a shared token.
 
 ## Resolved
+
+### ListItem insets inside Island
+
+- **Where** [Island layout](components/Island.md#layout-and-geometry)
+- **Observed** The Reminders list inherited Island’s 24 px inline inset. Its rows need 16 px.
+- **Verification** Compare the ListItem and tag islands in Examples → Reminders. Measure 16 px horizontally and 4 px vertically to the row edges, and 16 px on all sides of the tags container.
 
 ### Segments dark highlight mix is a token candidate
 

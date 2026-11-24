@@ -11,13 +11,13 @@ Use ordinary layout when spacing alone gives the group enough separation. Use [S
 ## Public API and composition
 
 ```tsx
-<Island paddingBlockStart={8} paddingBlockEnd={8}>
+<Island paddingBlockStart={4} paddingBlockEnd={4}>
   <ListItem primary="Billing" separator edgeToEdge />
   <ListItem primary="Payment methods" edgeToEdge />
 </Island>
 ```
 
-Pass children and set `paddingBlockStart` and `paddingBlockEnd` independently. Each prop accepts `0`, `8`, or `24` and maps to the matching spacing token. For another value, omit the corresponding prop and set that logical padding through `style`. Use `edgeToEdge` on [ListItem](ListItem.md) rows so Island supplies their inline inset.
+Pass children and set `paddingBlockStart` and `paddingBlockEnd` independently. Each prop accepts `0`, `4`, `8`, or `24` and maps to the matching spacing token. For another value, omit the corresponding prop and set that logical padding through `style`. Island supplies the inline inset for [ListItem](ListItem.md) rows automatically.
 
 ## Anatomy
 
@@ -25,11 +25,11 @@ A single container paints the surface and supplies inline padding. Its children 
 
 ## Layout and geometry
 
-Island uses `--blank-spacing-24` for inline padding and has zero block padding by default. Set the block insets according to the first and last visible content.
+Island uses `--blank-spacing-24` for inline padding and has zero block padding by default. ListItem rows sit `--blank-spacing-16` from each inline edge of Island when their container spans its content width. Set the block insets according to the first and last visible content. When the first or last child is a ListItem, set a 4 px Island inset at that edge in addition to the row’s own vertical padding.
 
 | Adjacent content | Inset |
 | --- | --- |
-| ListItem at either block edge | `--blank-spacing-8` |
+| ListItem at either block edge | `--blank-spacing-4` |
 | [Tabs](Tabs.md) or [Segments](Segments.md) at the start | `--blank-spacing-24` |
 
 ## States and behavior
@@ -47,6 +47,8 @@ Island renders a generic container. Use headings, list semantics, and named cont
 
 ## Verification
 
-Review the [Island story](../../src/components/Island/Island.stories.tsx) in Light and Dark. Compare the plain list, Tabs, and Segments on Page and inside Drawer. Check that the expected surface role applies, block insets match the composition, and rows align without doubled inline padding. Change the selected tab or segment and verify that its content updates while the Island retains its surface treatment.
+Review the [Island story](../../src/components/Island/Island.stories.tsx) in Light and Dark. Compare the plain list, Tabs, and Segments on Page and inside Drawer. Check that the expected surface role applies, block insets match the composition, and ListItem rows have 16 px inline insets and other content follows the 24 px default. Change the selected tab or segment and verify that its content updates while the Island retains its surface treatment.
+
+In [Examples → Reminders](../../src/examples/Reminders.stories.tsx), measure 16 px from each inline edge to the ListItem row and 4 px from the block edges to the first and last row boxes. Check the example’s 16 px inset on all sides of the tag group.
 
 [React implementation](../../src/components/Island/Island.tsx) · [Styles](../../src/components/Island/Island.css) · [Shared verification guide](../verification.md)

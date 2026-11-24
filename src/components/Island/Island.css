@@ -6,3 +6,8 @@
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island, var(--blank-color-layer-island-page));
 }
+
+.blank-island .blank-list-item {
+  margin-inline: calc(var(--blank-spacing-16) - var(--blank-spacing-24));
+  padding-inline: 0;
+}

@@ -44,7 +44,7 @@ export function SectionHeader({
         {trail && <SectionHeaderAccessory item={trail} />}
       </Heading>
       {action && <div className="blank-section-header__action">{action}</div>}
-      {hasSeparator && <Separator />}
+      {hasSeparator && <Separator position="bottom" />}
     </div>
   )
 }

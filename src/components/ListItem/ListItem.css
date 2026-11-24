@@ -184,13 +184,6 @@
   --navigation-chevron-inset: var(--blank-spacing-0);
 }
 
-.blank-list-item__separator {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  pointer-events: none;
-}
-
 .blank-list-item__separator--body {
   grid-column: body-start / -1;
 }
@@ -211,6 +204,11 @@
   position: relative;
   z-index: 2;
   pointer-events: none;
+}
+
+.blank-list-item[data-action] .blank-list-item__secondary a[href] {
+  position: relative;
+  z-index: 2;
 }
 
 .blank-list-item[data-action] .blank-list-item__slot :is(a, button, input, label) {

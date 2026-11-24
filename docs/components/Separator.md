@@ -11,15 +11,20 @@ Use spacing or a [SectionHeader](SectionHeader.md) when the layout or a heading 
 ## Public API and composition
 
 ```tsx
-<Separator variant="no-bleed" />
+<div style={{ position: 'relative' }}>
+  <ListItem primary="Billing" />
+  <Separator variant="no-bleed" position="bottom" />
+</div>
 <ListItem primary="Billing" separator />
 ```
 
-Pass `variant` to choose the standalone insets. The default is `full-width`. Use the [ListItem](ListItem.md) `separator` prop to follow the actual text column, including when the leading assets vary in width. Pass a named variant to override the row's automatic alignment. Omit the divider after the last row in a group.
+Use `position="top"` or `position="bottom"` when the line belongs to a container edge. Render Separator as the last child of that container and give the container `position: relative` or another positioning context. The line is absolutely positioned, takes no layout space, and leaves hit testing to the container. Omit `position` for a standalone line in normal flow.
+
+Pass `variant` to choose the inline insets. The default is `full-width`. Between [ListItems](ListItem.md), use `separator` to align the line to the primary content column. Alignment follows both leading slots and their gaps. Use a named variant only when the composition specifies a different inset. Omit the divider after the last row in a group.
 
 ## Anatomy
 
-One decorative block renders the line. ListItem, SectionHeader, and [Menu](Menu.md) own its placement in their respective layouts.
+One decorative block renders the line. ListItem and SectionHeader anchor it to their bottom edges. [Menu](Menu.md) centers a standalone line in a group-spacing band.
 
 ## Layout and geometry
 
@@ -30,7 +35,7 @@ One decorative block renders the line. ListItem, SectionHeader, and [Menu](Menu.
 | `left-20` | Base inset + `--blank-spacing-24` lead + `--blank-spacing-12` gap | Base inset |
 | `left-36` | Base inset + `--blank-spacing-40` lead + `--blank-spacing-12` gap | Base inset |
 
-The base inset is `--blank-spacing-24`. The named left variants use logical inline start, so their placement mirrors in RTL. ListItem's automatic separator follows the row grid and can account for both leading slots.
+Edge placement anchors the line to the container’s block-start or block-end edge. Use `no-bleed` to span both inline edges. The base inset is `--blank-spacing-24`. The named left variants use logical inline start, so their placement mirrors in RTL. ListItem's automatic separator follows the row grid and can account for both leading slots.
 
 ## States and behavior
 
@@ -46,6 +51,6 @@ Separator is hidden from assistive technology and adds no keyboard stop. Use hea
 
 ## Verification
 
-Review the [Separator story](../../src/components/Separator/Separator.stories.tsx) in Light and Dark. Check that ListItem dividers start at the text column across the lead sizes shown in the demo. When changing standalone insets, verify all four variants in LTR and RTL. Check SectionHeader and Menu placement when changing shared line styles.
+Review the [Separator story](../../src/components/Separator/Separator.stories.tsx) in Light and Dark. Check that ListItem dividers start at the primary content column across the lead sizes shown in the demo. In [Reminders](../../src/examples/Reminders.stories.tsx), compare the single-lead browsing rows and two-lead editing rows. When changing standalone insets, verify all four variants in LTR and RTL. Verify both anchored edges, that the line is 0.5 CSS px tall, and that adding it preserves the container height. Check SectionHeader bottom placement and Menu centering when changing shared line styles. Compare adjacent edge lines for consistent rendering at high device pixel ratios in [Reminders](../../src/examples/ReminderListDetail.tsx).
 
 [React implementation](../../src/components/Separator/Separator.tsx) · [Styles](../../src/components/Separator/Separator.css) · [Shared verification guide](../verification.md)

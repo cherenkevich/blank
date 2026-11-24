@@ -17,7 +17,7 @@ Use [SectionHeader](SectionHeader.md) for a heading inside the screen. Use [Butt
 
 Pass a `title` and optional `description`. Expanded defaults to `as="h1"` and `size="l"`. Choose the heading level from the page outline and the visual size independently. In [Drawer](Drawer.md), use expanded `as="h2"` with `size="s"`.
 
-In expanded mode, supply `toolbarStart` when using `toolbarEnd`. Use the start for back navigation and the end for actions or a [Menu](Menu.md). Use filled Button variants. In compact mode, the two slots are optional and independent. Pass `descriptionIcon` for a decorative glyph before compact secondary text.
+In expanded mode, supply `toolbarStart` when using `toolbarEnd`. Use the start for back navigation and the end for actions or a [Menu](Menu.md). Use filled Button variants at the default M size for icon-only toolbar actions. Let expanded actions wrap when space is tight. In compact mode, the two slots are optional and independent. Use [Icon actions](Icon.md) for icon-only controls, including when the expanded toolbar uses filled Buttons for the same actions. Pass `descriptionIcon` for a decorative glyph before compact secondary text.
 
 Use `badge` for a static text badge. Compact also accepts a dot marker. Use `ScrollPageHeader` for an expanded-to-compact transition on document scroll. Pass the expanded props and the compact presentation's controls, and share handlers and state between them.
 
@@ -29,7 +29,7 @@ Expanded stacks an optional toolbar, a heading with an inline badge, and a descr
 
 Expanded uses `--blank-spacing-24` inline and `--blank-spacing-20` block padding. The toolbar adds `--blank-spacing-4` at the top and sits `--blank-spacing-16` above the title. Actions wrap as needed. The title-to-description gap uses spacing 8, 6, or 4 for L, M, or S. Badge S flows with the final title line.
 
-Compact uses a minimum height of `--blank-spacing-56`, with `--blank-spacing-4` block and `--blank-spacing-8` inline padding. Use one icon action at the start and up to two at the end, or one short trailing [GhostButton](GhostButton.md) within the `--blank-spacing-96` end budget. Controls use a minimum `--blank-spacing-48` target. The title and description truncate independently. The badge and description icon retain their size. Check translated labels at the smallest supported width.
+Compact uses a minimum height of `--blank-spacing-56`, with `--blank-spacing-4` block and `--blank-spacing-8` inline padding. Use one icon action at the start and up to two at the end, or one short trailing [GhostButton](GhostButton.md) within the `--blank-spacing-96` end budget. Icon actions keep a 24 px glyph and a minimum `--blank-spacing-48` target. The title and description truncate independently. The badge and description icon retain their size. Check translated labels at the smallest supported width.
 
 ## States and behavior
 
@@ -53,6 +53,6 @@ Use `as` to keep the heading hierarchy meaningful. Give icon-only controls acces
 
 ## Verification
 
-Review the [PageHeader story](../../src/components/PageHeader/PageHeader.stories.tsx) in Light and Dark. Compare expanded sizes and Drawer composition. At narrow and desktop widths, check wrapping, centered compact text with asymmetric actions, badge visibility, and truncation without overlap. Check Tab order and activation. In ScrollPageHeader, test the threshold, quick scroll reversals, reduced motion, and focus return to the expanded header.
+Review the [PageHeader story](../../src/components/PageHeader/PageHeader.stories.tsx) in Light and Dark. Compare expanded sizes and Drawer composition. At narrow and desktop widths, check wrapping, centered compact text with asymmetric actions, badge visibility, and truncation without overlap. Check Tab order and activation. In ScrollPageHeader, verify that icon-only actions render as filled Buttons when expanded and as Icon actions when compact. Test the threshold, quick scroll reversals, reduced motion, and focus return to the expanded header.
 
 [React implementation](../../src/components/PageHeader/PageHeader.tsx) · [Styles](../../src/components/PageHeader/PageHeader.css) · [ScrollPageHeader](../../src/components/PageHeader/ScrollPageHeader.tsx) · [Shared verification guide](../verification.md)

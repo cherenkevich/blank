@@ -40,9 +40,3 @@
   min-block-size: var(--blank-typography-body-m-line-height);
   margin-inline-start: auto;
 }
-
-.blank-section-header > .blank-separator {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-}

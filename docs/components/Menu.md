@@ -33,7 +33,7 @@ Base UI supplies the root, trigger, portal, positioner, and popup. The vertical 
 
 Menus size to their content within the available space. Vertical menus prefer below the trigger. Toolbar prefers above. Both prefer inline-start alignment, flip side or alignment to fit, and shift within the viewport when necessary. The More options submenu aligns its inline end with the Toolbar surface and prefers the top side. Long vertical menus scroll within the surface.
 
-Vertical items use Default ListItem density, `--blank-spacing-8` block padding, and `--blank-spacing-12` inline padding. In menus with leading assets, reserve an icon-width column plus its gap for rows without an asset. An Avatar XL uses its own width. Neighboring items use `--blank-spacing-4` gaps. Group separators fill an `--blank-spacing-8` band.
+Vertical items use Default ListItem density, `--blank-spacing-8` block padding, and `--blank-spacing-12` inline padding. In menus with leading assets, reserve an icon-width column plus its gap for rows without an asset. An Avatar XL uses its own width. Neighboring items use `--blank-spacing-4` gaps. Group separators center a standalone line in an `--blank-spacing-8` band.
 
 Toolbar uses `--blank-spacing-40` for action height and keeps labels on one line. Labeled actions use `--blank-spacing-16` inline padding, with `--blank-spacing-12` at the start when there is a leading icon. An inline indicator follows the label. The Toolbar measures the available width while reserving space for More options.
 

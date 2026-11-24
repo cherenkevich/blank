@@ -1,0 +1,160 @@
+.blank-reminders-example {
+  max-inline-size: 480px;
+  margin-inline: auto;
+  padding-block-end: var(--blank-spacing-24);
+}
+
+.blank-reminders-example > .blank-island {
+  margin-inline: var(--blank-spacing-24);
+}
+
+.blank-reminders-example__tags-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.blank-reminders-example__tags-heading > .blank-icon-action {
+  margin-inline-end: var(--blank-spacing-24);
+}
+
+.blank-reminders__disclosure-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.blank-reminders-example__tags-island {
+  padding: var(--blank-spacing-16);
+}
+
+.blank-reminders-example__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--blank-spacing-8);
+}
+
+.blank-reminders__disclosure-trigger[aria-expanded='false'] > .blank-icon {
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-reminders__disclosure-trigger > .blank-icon {
+    transition: rotate 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .blank-reminders__disclosure-panel {
+    transition:
+      opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      translate 160ms cubic-bezier(0.23, 1, 0.32, 1),
+      display 160ms allow-discrete;
+  }
+
+  .blank-reminders__disclosure-panel[hidden] {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--blank-spacing-4));
+  }
+
+  @starting-style {
+    .blank-reminders__disclosure-panel:not([hidden]) {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--blank-spacing-4));
+    }
+  }
+}
+
+.blank-reminders-example__reorder.blank-icon-action {
+  cursor: grab;
+  touch-action: none;
+}
+
+.blank-reminders-example__reorder:active {
+  cursor: grabbing;
+}
+
+.blank-reminders-example [data-dragging] {
+  position: relative;
+  z-index: 1;
+}
+
+.blank-reminders-example [data-dragging] > .blank-list-item {
+  opacity: var(--blank-opacity-60);
+}
+
+.blank-reminders-example__tags[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+.blank-reminders-example__tags[aria-disabled='true'] .blank-badge {
+  color: var(--blank-color-content-tertiary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-reminders-example [data-reordering] > :not([data-dragging]) {
+    transition: translate 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+.blank-reminders-detail {
+  --reminders-detail-width: 480px;
+}
+
+.blank-reminders-detail:focus {
+  outline: none;
+}
+
+.blank-reminders-detail .blank-scroll-page-header > .blank-page-header {
+  max-inline-size: var(--reminders-detail-width);
+  margin-inline: auto;
+}
+
+.blank-reminders-detail .blank-list-item {
+  --list-item-primary-padding: var(--blank-spacing-0);
+}
+
+.blank-reminders-detail__tag {
+  color: var(--blank-color-content-action-primary);
+}
+
+.blank-reminders-detail__flag {
+  color: var(--blank-color-content-warning-primary);
+}
+
+.blank-reminders-detail__section {
+  position: relative;
+}
+
+.blank-reminders-tag__results {
+  padding-block-start: var(--blank-spacing-8);
+}
+
+.blank-reminders-detail:has(> .blank-reminders-detail__empty) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  padding-block-end: 0;
+}
+
+.blank-reminders-detail__empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--blank-spacing-12);
+  padding-block-end: var(--blank-spacing-64);
+  padding-inline: var(--blank-spacing-24);
+  text-align: center;
+}
+
+.blank-reminders-detail__empty > p {
+  margin: 0;
+  color: var(--blank-color-content-secondary);
+  font-family: var(--blank-typography-body-m-font-family), system-ui, sans-serif;
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight);
+  line-height: var(--blank-typography-body-m-line-height);
+  letter-spacing: var(--blank-typography-body-m-letter-spacing);
+}

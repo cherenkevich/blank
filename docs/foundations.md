@@ -34,6 +34,8 @@ Use Page for the screen canvas, Floating for a Drawer or floating panel shell, a
 
 Use the shared radius, stroke, and elevation tokens where the treatment calls for them. For rounded elements, use `corner-shape: superellipse(var(--blank-corner-smoothing))` and retain `border-radius` for sizing and browser fallback. Follow the component specification for its edge and elevation treatment.
 
+Anchor a decorative [Separator](components/Separator.md) to a container’s top or bottom edge when the line belongs to that edge. Place it last in the positioned container so the half-pixel line takes no space in the layout.
+
 ## Icons
 
 Use Blank's built-in [Icon component](components/Icon.md). Start with 24 × 24 px for interface icons, 16 × 16 px alongside Body S, and 48 × 48 px for illustrative icons. Use the documented size when a component has its own sizing rule. Stroke Icon, both Spinner shapes, and the empty Checkbox and Radio edges share `--blank-interface-stroke`. It defaults to `--blank-stroke-l` at 1.75 px. Override `--blank-interface-stroke` on the project theme to change all four together. Icon and Spinner scale the stroke from the 24 × 24 viewBox. Checkbox and Radio use the same value as a CSS edge width.

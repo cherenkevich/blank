@@ -28,7 +28,7 @@ Pass one section-level control through `action`. Use [GhostButton](GhostButton.m
 
 ## Anatomy
 
-A native heading contains the optional Lead, title text, and optional Trail. The action is a sibling of the heading, aligned to the inline end. The optional [Separator](Separator.md) sits at the bottom.
+A native heading contains the optional Lead, title text, and optional Trail. The action is a sibling of the heading, aligned to the inline end. The optional [Separator](Separator.md) is the last child and anchors to the bottom edge of the header.
 
 ## Layout and geometry
 
@@ -46,7 +46,7 @@ The heading uses Body M Emphasis and `--blank-color-content-secondary`. The bott
 
 ## Accessibility
 
-Choose the heading level from the screen outline. Keep the action outside the heading and give icon-only actions an accessible name. Give meaningful status markers an accessible label. If the action expands content, keep its expanded state and controlled region associated with the trigger.
+Choose the heading level from the screen outline. Keep the action outside the heading and give icon-only actions an accessible name. Give meaningful status markers an accessible label. If the action expands content, keep its expanded state and controlled region associated with the trigger. When disclosure is the only action, the same button may cover the whole header, as in [Reminders](../../src/examples/ReminderListDetail.tsx). Verify activation over the title and the chevron, with one keyboard stop.
 
 ## Verification
 

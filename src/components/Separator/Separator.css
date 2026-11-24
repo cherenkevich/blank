@@ -16,3 +16,17 @@
 .blank-separator[data-variant="left-36"] {
   margin-inline-start: calc(var(--separator-inset) + var(--blank-spacing-40) + var(--blank-spacing-12));
 }
+
+.blank-separator[data-position] {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.blank-separator[data-position="top"] {
+  inset-block-start: 0;
+}
+
+.blank-separator[data-position="bottom"] {
+  inset-block-end: 0;
+}

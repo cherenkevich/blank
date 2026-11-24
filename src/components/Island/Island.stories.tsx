@@ -60,7 +60,7 @@ const archived = [
 ]
 
 const examples = [
-  { title: 'Places', paddingBlockStart: 8, content: <Rows rows={places} /> },
+  { title: 'Places', paddingBlockStart: 4, content: <Rows rows={places} /> },
   {
     title: 'Events',
     paddingBlockStart: 24,
@@ -99,7 +99,7 @@ export const Variants: StoryObj<typeof meta> = {
     <div className="blank-island-demo">
       {examples.map(({ title, content, paddingBlockStart }) => {
         const island = (
-          <Island paddingBlockStart={paddingBlockStart} paddingBlockEnd={8}>
+          <Island paddingBlockStart={paddingBlockStart} paddingBlockEnd={4}>
             {content}
           </Island>
         )

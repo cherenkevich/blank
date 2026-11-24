@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import './Island.css'
 
-type IslandPadding = 0 | 8 | 24
+type IslandPadding = 0 | 4 | 8 | 24
 
 export type IslandProps = ComponentPropsWithoutRef<'div'> & {
   paddingBlockStart?: IslandPadding
