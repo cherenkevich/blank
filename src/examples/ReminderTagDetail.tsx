@@ -26,6 +26,8 @@ export function ReminderTagDetail({ tag, lists, checked, onCheck, onTagClick, on
 
     const viewport = scroller.getBoundingClientRect()
     const tab = activeTab.getBoundingClientRect()
+    if (tab.left >= viewport.left && tab.right <= viewport.right) return
+
     scroller.scrollBy({ left: tab.left + tab.width / 2 - (viewport.left + viewport.width / 2), behavior: 'instant' })
   }, [])
 

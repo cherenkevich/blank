@@ -2,6 +2,8 @@
 
 ## Where to look
 
+- Before assembling a new screen, read [the default composition rules](DESIGN.md#assemble-with-defaults-first).
+
 - For a routine change to one component, start with its source, Storybook
   story, and the relevant sections of its specification in `docs/components/`.
   Use `rg -n` to locate the affected rules and verification steps. Open a

@@ -38,7 +38,8 @@ Tabs are content-sized and stay on one line. The row scrolls without a visible s
 
 ## States and behavior
 
-- Pointer selection updates the active panel. The shared pill moves and resizes over 160 ms.
+- On entry from another screen with a preselected tab, the screen scrolls the row only if the tab is partly or fully outside the visible area. Center the tab as far as the available horizontal scroll allows.
+- Pointer selection within the screen updates the active panel and preserves the row’s scroll position. The shared pill moves and resizes over 160 ms.
 - Keyboard focus activates the tab, including when moving with the arrow keys. The pill updates immediately on visible keyboard focus or with reduced motion.
 - Enabled tabs use a neutral fill on hover and visible keyboard focus. The fill overlays the active pill on the selected tab. Forced colors use a system focus fill and retain the selected tab’s inset edge.
 - Disabled tabs use tertiary content and are unavailable for activation.
@@ -53,6 +54,6 @@ Give the tablist an accessible name and each tab a clear visible label. Label an
 
 ## Verification
 
-Review the [Tabs story](../../src/components/Tabs/Tabs.stories.tsx) in Light and Dark. Check both sizes, long labels, markers, and scrolling in a narrow container. Verify that arrow navigation skips disabled tabs, activates the focused panel, and keeps the focused tab visible. Compare pointer animation with keyboard and reduced-motion behavior. Compare the selected tab with and without keyboard focus in Light, Dark, and forced colors. Keep the pointer outside the row during keyboard checks. Verify that the focused selected tab still shows the selection treatment.
+Review the [Tabs story](../../src/components/Tabs/Tabs.stories.tsx) in Light and Dark. Check both sizes, long labels, markers, and scrolling in a narrow container. Verify that arrow navigation skips disabled tabs, activates the focused panel, and keeps the focused tab visible. Compare pointer animation with keyboard and reduced-motion behavior. Compare the selected tab with and without keyboard focus in Light, Dark, and forced colors. Keep the pointer outside the row during keyboard checks. Verify that the focused selected tab still shows the selection treatment. In [Reminders](../../src/examples/ReminderTagDetail.tsx), enter from another screen with a visible tag and with a clipped tag. Verify that the row stays at its initial position for the visible tag and centers the clipped tag as far as the scroll bounds allow. Select a different visible tab and verify that the row retains its position.
 
 [React implementation](../../src/components/Tabs/Tabs.tsx) · [Styles](../../src/components/Tabs/Tabs.css) · [Shared verification guide](../verification.md)
