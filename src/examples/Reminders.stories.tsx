@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent } from 'react'
+import { flushSync } from 'react-dom'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import { Badge } from '../components/Badge/Badge'
@@ -37,14 +38,26 @@ type ReminderActions = {
 
 type ReminderList = (typeof initialLists)[number]
 
+type RemindersRoute = {
+  list: ReminderList['name'] | null
+  tag: ReminderTag | null
+}
+
+const overviewRoute: RemindersRoute = { list: null, tag: null }
+
+function readRoute(): RemindersRoute {
+  return window.history.state?.blankReminders ?? overviewRoute
+}
+
 function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, onListToolbarAction, onTagClick }: ReminderActions) {
   const tagsId = useId()
   const [tagsExpanded, setTagsExpanded] = useState(true)
 
   const [editing, setEditing] = useState(false)
   const [lists, setLists] = useState<ReminderList[]>(initialLists)
-  const [selected, setSelected] = useState<ReminderList | null>(null)
-  const [selectedTag, setSelectedTag] = useState<ReminderTag | null>(null)
+  const [route, setRoute] = useState(readRoute)
+  const selected = lists.find(list => list.name === route.list)
+  const selectedTag = route.tag
   const showingTag = selectedTag !== null
   const [checked, setChecked] = useState<ReadonlySet<string>>(() => new Set())
   const overviewPosition = useRef<{ name: ReminderList['name']; scrollY: number } | null>(null)
@@ -52,6 +65,47 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
   const overviewTag = useRef<string | null>(null)
   const main = useRef<HTMLElement>(null)
   const cancelDrag = useRef<(() => void) | null>(null)
+
+  const transition = useRef<ViewTransition | null>(null)
+  const pendingRoute = useRef(route)
+
+  function showRoute(next: RemindersRoute, animate = true) {
+    pendingRoute.current = next
+    transition.current?.skipTransition()
+
+    if (!animate || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRoute(next)
+      return
+    }
+
+    transition.current = document.startViewTransition(() => {
+      if (pendingRoute.current === next) flushSync(() => setRoute(next))
+    })
+  }
+
+  function navigate(next: RemindersRoute, replace = false) {
+    const current = pendingRoute.current
+    if (current.list === next.list && current.tag === next.tag) return
+
+    const state = { ...window.history.state, blankReminders: next }
+    if (replace) window.history.replaceState(state, '')
+    else window.history.pushState(state, '')
+
+    showRoute(next, !replace)
+  }
+
+  useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    const onPopState = (event: PopStateEvent) => showRoute(readRoute(), !event.hasUAVisualTransition)
+
+    window.addEventListener('popstate', onPopState)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      window.history.scrollRestoration = previousRestoration
+      transition.current?.skipTransition()
+    }
+  }, [])
 
   useEffect(() => () => cancelDrag.current?.(), [editing])
 
@@ -83,7 +137,7 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
       if (selected) tagReturnScroll.current = window.scrollY
       else overviewTag.current = tag
     }
-    setSelectedTag(tag)
+    navigate({ list: route.list, tag }, showingTag)
     onTagClick(tag)
   }
 
@@ -100,7 +154,7 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
     const { name, title } = list
     overviewPosition.current = { name, scrollY: window.scrollY }
     onListClick(title)
-    setSelected(list)
+    navigate({ list: name, tag: null })
   }
 
   function moveList(name: ReminderList['name'], to: number) {
@@ -202,7 +256,7 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
           checked={checked}
           onCheck={checkReminder}
           onTagClick={openTag}
-          onBack={() => setSelectedTag(null)}
+          onBack={() => window.history.back()}
           onToolbarAction={onListToolbarAction}
           tagHref={`#${tagsId}`}
         />
@@ -220,7 +274,7 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
           shared={selected.shared}
           checked={checked}
           onCheck={checkReminder}
-          onBack={() => setSelected(null)}
+          onBack={() => window.history.back()}
           onToolbarAction={onListToolbarAction}
           tagHref={`#${tagsId}`}
           onTagClick={openTag}

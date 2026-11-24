@@ -158,3 +158,9 @@
   line-height: var(--blank-typography-body-m-line-height);
   letter-spacing: var(--blank-typography-body-m-letter-spacing);
 }
+
+html:has(.blank-reminders-example)::view-transition-old(root),
+html:has(.blank-reminders-example)::view-transition-new(root) {
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
