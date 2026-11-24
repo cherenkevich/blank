@@ -6,7 +6,7 @@ Apply Blank prose styles to rendered Markdown or semantic React content, such as
 
 ## When to choose an alternative
 
-Use [PageHeader](PageHeader.md) for a screen title with navigation or actions. Use a Markdown renderer when starting with Markdown source, then pass its rendered output to this component.
+Use [Heading](Heading.md) for a screen title with navigation or actions. Use a Markdown renderer when starting with Markdown source, then pass its rendered output to this component.
 
 ## Public API and composition
 

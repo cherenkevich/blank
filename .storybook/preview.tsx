@@ -5,7 +5,7 @@ import '../src/tokens/themes.css'
 import '../src/styles/base.css'
 import type { Preview } from '@storybook/react-vite'
 import { useGlobals } from 'storybook/preview-api'
-import { ComponentPageHeader } from './ComponentPageHeader'
+import { ComponentHeading } from './ComponentHeading'
 import { PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
 import { watchPublishedStyles } from '../src/tools/primitives/published-styles'
@@ -32,7 +32,7 @@ const preview: Preview = {
         <PreviewTheme dark={dark}>
           {componentName ? (
             <>
-              <ComponentPageHeader name={componentName} dark={dark} onThemeChange={onThemeChange} />
+              <ComponentHeading name={componentName} dark={dark} onThemeChange={onThemeChange} />
               <main
                 data-component-demo={parameters.componentDemoPadding ?? 'default'}
                 data-component-demo-full-width={parameters.componentDemoFullWidth || undefined}

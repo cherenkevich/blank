@@ -5,8 +5,8 @@ import { FeaturedIcon } from '../components/FeaturedIcon/FeaturedIcon'
 import type { FeaturedIconProps } from '../components/FeaturedIcon/FeaturedIcon'
 import { Icon } from '../components/Icon/Icon'
 import { ListItem } from '../components/ListItem/ListItem'
-import { ScrollPageHeader } from '../components/PageHeader/ScrollPageHeader'
-import { SectionHeader } from '../components/SectionHeader/SectionHeader'
+import { ScrollHeading } from '../components/Heading/ScrollHeading'
+import { Subheading } from '../components/Subheading/Subheading'
 import { Separator } from '../components/Separator/Separator'
 import { hasReminders, reminderKey, reminderSections } from './reminderLists'
 import type { ReminderListId } from './reminderLists'
@@ -77,8 +77,9 @@ function ReminderGroup({ listId, section, checked, onChange, separator, ...tagLi
 
   return (
     <section className="blank-reminders-detail__section" aria-labelledby={`${id}-heading`}>
-      <SectionHeader
+      <Subheading
         id={`${id}-heading`}
+        typography="body"
         hasSeparator={false}
         action={
           <Icon
@@ -93,7 +94,7 @@ function ReminderGroup({ listId, section, checked, onChange, separator, ...tagLi
         }
       >
         {section.title}
-      </SectionHeader>
+      </Subheading>
       <div
         id={id}
         role="list"
@@ -135,7 +136,7 @@ export function ReminderListDetail({ id, color, title, shared, checked, onCheck,
 
   return (
     <>
-      <ScrollPageHeader
+      <ScrollHeading
         expanded={{
           title,
           toolbarStart: back,

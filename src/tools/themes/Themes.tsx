@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { Badge } from '../../components/Badge/Badge'
 import { Button } from '../../components/Button/Button'
 import { ListItem } from '../../components/ListItem/ListItem'
-import { SectionHeader } from '../../components/SectionHeader/SectionHeader'
+import { Subheading } from '../../components/Subheading/Subheading'
 import { Segments } from '../../components/Segments/Segments'
 import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
@@ -232,7 +232,7 @@ export function Themes() {
       <div className="themes-list">
         {sections.map(({ label, tokens }) => (
           <section key={label} aria-label={label}>
-            <SectionHeader>{label}</SectionHeader>
+            <Subheading>{label}</Subheading>
             {tokens.map(({ name }, index) => {
               const color = draft[modeId]?.[name] ?? defaultThemeColor(name, modeId)
               const pickerId = `theme-picker-${name.replaceAll('/', '-')}`

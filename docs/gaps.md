@@ -4,13 +4,6 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Open
 
-### PageHeader naming and trailing action
-
-- **Where** [PageHeader specification](components/PageHeader.md) and [Examples → Reminders](../src/examples/Reminders.stories.tsx)
-- **Observed** Reminders uses PageHeader for both My Lists and the Tags section. The name implies a page-level role even though the component can appear several times on one page.
-- **Needed** Consider a name that covers page and section use. Consider an optional icon action on the same row as the expanded title. Reminders currently places the Tags disclosure beside the heading in the example layout.
-- **Verification** Compose a page title and a section heading on the same screen. For the section, verify trailing action alignment, keyboard activation, accessible naming, and wrapping at narrow widths.
-
 ### Disabled Badge actions
 
 - **Where** [Badge specification](components/Badge.md) and [Examples → Reminders](../src/examples/Reminders.stories.tsx)
@@ -36,6 +29,12 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 - **Revisit when** A specific layout or sizing change requires both heights to move together. Compare the two components in that context before adding a shared token.
 
 ## Resolved
+
+### Reminders Tags needed a subheading with a disclosure
+
+- **Observed** Reminders used the page heading component for Tags and positioned its disclosure in a separate layout wrapper.
+- **Decision** Use [Heading](components/Heading.md) for My Lists and [Subheading](components/Subheading.md) with an H3 and a trailing icon action for Tags. List-detail sections use the same Subheading with Body typography. Both disclosures cover the full subheading and point down when expanded and right when collapsed.
+- **Verification** In [Examples → Reminders](../src/examples/Reminders.stories.tsx), activate Tags from its title and chevron at a narrow width, then from the keyboard. Open a reminder list and repeat the checks on a section. Verify chevron direction, expanded state, and content visibility in both views.
 
 ### ListItem insets inside Island
 

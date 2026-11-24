@@ -27,10 +27,10 @@ Each specification documents when to use the component, its parts and sizing, it
 - [ListItem](components/ListItem.md) · Present an item in a list, optionally with a row action or independent controls.
 - [Markdown](components/Markdown.md) · Apply Blank prose styles to rendered Markdown or semantic React content.
 - [Menu](components/Menu.md) · Reveal a list of commands from a trigger.
-- [PageHeader](components/PageHeader.md) · Introduce a screen with its title and optional description, back navigation, or actions.
+- [Heading](components/Heading.md) · Introduce a screen with its title and optional description, back navigation, or actions.
 - [Payment](components/Payment.md) · Identify a payment method with its catalog logo.
 - [Radio](components/Radio.md) · Choose one option when all mutually exclusive choices are visible together.
-- [SectionHeader](components/SectionHeader.md) · Label a section or list group and optionally offer a section action.
+- [Subheading](components/Subheading.md) · Label a section or list group and optionally offer a section action.
 - [Segments](components/Segments.md) · Switch between related views in a single segmented track.
 - [Select](components/Select.md) · Choose one value from a compact native menu, including within a list row or field accessory.
 - [Separator](components/Separator.md) · Visually divide adjacent content.

@@ -4,7 +4,7 @@ import type { BadgeLabelProps, BadgeMarkerProps } from '../Badge/Badge'
 import { Icon } from '../Icon/Icon'
 import type { IconProps } from '../Icon/Icon'
 import { Separator } from '../Separator/Separator'
-import './SectionHeader.css'
+import './Subheading.css'
 
 type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 
@@ -13,37 +13,38 @@ type BadgeAccessory = { kind: 'badge'; props: BadgeLabelProps & { onClick?: neve
 type MarkerAccessory = { kind: 'marker'; props: BadgeMarkerProps }
 type Accessory = IconAccessory | BadgeAccessory | MarkerAccessory
 
-export type SectionHeaderAccessories =
+export type SubheadingAccessories =
   | { lead?: MarkerAccessory; trail?: Accessory }
   | { lead: IconAccessory; trail?: BadgeAccessory | MarkerAccessory }
   | { lead: BadgeAccessory; trail?: IconAccessory | MarkerAccessory }
 
-export type SectionHeaderProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'> & {
+export type SubheadingProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'> & {
   as?: HeadingTag
+  typography?: 'body' | 'h2' | 'h3'
   children: string
   action?: ReactNode
   hasSeparator?: boolean
-} & SectionHeaderAccessories
+} & SubheadingAccessories
 
-function SectionHeaderAccessory({ item }: { item: Accessory }) {
+function SubheadingAccessory({ item }: { item: Accessory }) {
   return (
-    <span className="blank-section-header__accessory">
+    <span className="blank-subheading__accessory">
       {item.kind === 'icon' ? <Icon {...item.props} /> : <Badge {...item.props} />}
     </span>
   )
 }
 
-export function SectionHeader({
-  as: Heading = 'h2', children, className, lead, trail, action, hasSeparator = true, ...props
-}: SectionHeaderProps) {
+export function Subheading({
+  as: Heading = 'h2', typography = 'body', children, className, lead, trail, action, hasSeparator = true, ...props
+}: SubheadingProps) {
   return (
-    <div className="blank-section-header">
-      <Heading {...props} className={className ? `blank-section-header__text ${className}` : 'blank-section-header__text'}>
-        {lead && <SectionHeaderAccessory item={lead} />}
-        <span className="blank-section-header__label">{children}</span>
-        {trail && <SectionHeaderAccessory item={trail} />}
+    <div className="blank-subheading" data-typography={typography}>
+      <Heading {...props} className={className ? `blank-subheading__text ${className}` : 'blank-subheading__text'}>
+        {lead && <SubheadingAccessory item={lead} />}
+        <span className="blank-subheading__label">{children}</span>
+        {trail && <SubheadingAccessory item={trail} />}
       </Heading>
-      {action && <div className="blank-section-header__action">{action}</div>}
+      {action && <div className="blank-subheading__action">{action}</div>}
       {hasSeparator && <Separator position="bottom" />}
     </div>
   )

@@ -1,0 +1,20 @@
+.blank-subheading-demo {
+  display: grid;
+  gap: var(--blank-spacing-24);
+}
+
+.blank-subheading-demo__disclosure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.blank-subheading-demo__disclosure[aria-expanded='true'] > .blank-icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-subheading-demo__disclosure > .blank-icon {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}

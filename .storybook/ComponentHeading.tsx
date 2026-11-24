@@ -1,6 +1,6 @@
 import { Button } from '../src/components/Button/Button'
 import { Icon } from '../src/components/Icon/Icon'
-import { ScrollPageHeader } from '../src/components/PageHeader/ScrollPageHeader'
+import { ScrollHeading } from '../src/components/Heading/ScrollHeading'
 import { ThemeButton } from './ThemeButton'
 
 const componentInfo: Record<string, { description: string; badge?: string }> = {
@@ -25,10 +25,10 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
     description: 'Format longer content with headings, paragraphs, lists, links, and code using Blank typography.',
   },
   Menu: { description: 'Group actions behind a trigger. Use a menu for choices that do not need to stay visible on the page.' },
-  'Page Header': { description: 'Introduce a screen with its main title and a short description. Add navigation and related actions above the title.', badge: 'Layout' },
+  'Heading': { description: 'Introduce a screen with its main title and a short description. Add navigation and related actions above the title.', badge: 'Layout' },
   Payment: { description: 'Show the logo for a payment method or card network.' },
   Radio: { description: 'Let people select one option from a group. Use clear labels so the choices can be compared at a glance.', badge: 'Form' },
-  'Section Header': { description: 'Introduce a section on a page. A badge can add context and a trailing action can open related options.' },
+  'Subheading': { description: 'Introduce a section on a page. A badge can add context and a trailing action can open related options.' },
   Segments: { description: 'Switch between a small set of related views or modes. Keep the choices visible and highlight the selection.' },
   Select: { description: 'Choose one value from a compact list of options. The current selection stays visible next to its label.' },
   Separator: { description: 'Divide related rows or sections with a line. Use an inset that aligns with the surrounding content.' },
@@ -41,7 +41,7 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
   Toggle: { description: 'Turn a setting on or off. The switch shows the current state and applies the change immediately.', badge: 'Form' },
 }
 
-export function ComponentPageHeader({
+export function ComponentHeading({
   name, dark, onThemeChange,
 }: { name: string; dark: boolean; onThemeChange: (dark: boolean) => void }) {
   const info = componentInfo[name]
@@ -56,8 +56,8 @@ export function ComponentPageHeader({
   }
 
   return (
-    <div className="blank-component-page-header">
-      <ScrollPageHeader
+    <div className="blank-component-heading">
+      <ScrollHeading
         expanded={{
           title: name,
           description: info?.description,

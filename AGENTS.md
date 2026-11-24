@@ -28,6 +28,14 @@
   When resolved, link the entry to the updated specification or fix.
 - [README.md](README.md) covers local development and deployment.
 
+## Storybook navigation
+
+- Keep component stories in a flat, single-level list within the existing
+  Components section. Each component has one story file and one sidebar entry.
+  Show variants, states, and examples together on that component's page.
+- Ask the user before adding any Storybook folder, nested category, or additional
+  sidebar entry for an existing component.
+
 ## Checks and releases
 
 - For routine tweaks using established Blank patterns, follow the component

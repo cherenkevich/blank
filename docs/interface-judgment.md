@@ -18,7 +18,7 @@ Style read-only dates as metadata and use an established control for editable da
 
 ## Keep persistent controls in the layout
 
-The screen owns fixed positioning for ButtonGroup and compact PageHeader. Reserve room for bottom actions as their rows or disclaimer grow so the final content remains reachable. Keep the expanded PageHeader in flow when the compact presentation appears so the scroll position stays stable. In a Drawer, put actions in the optional footer when they must remain available while scrolling, and in the body when they should follow the fields.
+The screen owns fixed positioning for ButtonGroup and compact Heading. Reserve room for bottom actions as their rows or disclaimer grow so the final content remains reachable. Keep the expanded Heading in flow when the compact presentation appears so the scroll position stays stable. In a Drawer, put actions in the optional footer when they must remain available while scrolling, and in the body when they should follow the fields.
 
 ## Compose list rows around one action
 

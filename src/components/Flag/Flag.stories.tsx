@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SectionHeader } from '../SectionHeader/SectionHeader'
+import { Subheading } from '../Subheading/Subheading'
 import { Flag } from './Flag'
 import { flagCodes } from './flagAssets'
 import './Flag.stories.css'
@@ -26,7 +26,7 @@ export const Variants: Story = {
     <div className="blank-flag-catalog">
       {groups.map(({ label, codes }) => (
         <section key={label}>
-          <SectionHeader hasSeparator={false}>{label}</SectionHeader>
+          <Subheading hasSeparator={false}>{label}</Subheading>
           <ul className="blank-flag-catalog__grid" role="list">
             {codes.map(code => (
               <li key={code}>

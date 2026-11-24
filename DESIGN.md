@@ -25,6 +25,6 @@ build.
 ## Component composition
 
 - Preserve the documented component, size, and variant when composing a screen. Check the source and Storybook example for each presentation state. Use the component’s layout behavior when space is tight.
-- [PageHeader](docs/components/PageHeader.md) uses Button M for icon-only actions when expanded and Icon actions when compact. Check both states at the narrowest supported width.
+- [Heading](docs/components/Heading.md) uses Button M for icon-only actions when expanded and Icon actions when compact. Check both states at the narrowest supported width.
   <!-- 2026-11-24: “Откуда у тебя взялась эта интенция поменять размеры? Не делай, пожалуйста, так.” -->
 - On navigation into a screen with a preselected tab outside the visible row, scroll horizontally toward that tab’s center. Preserve the row position during selection within the screen and keep standard keyboard focus scrolling. See [Tabs](docs/components/Tabs.md#states-and-behavior).

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Button } from '../components/Button/Button'
 import { Icon } from '../components/Icon/Icon'
-import { PageHeader } from '../components/PageHeader/PageHeader'
+import { Heading } from '../components/Heading/Heading'
 import { Tabs } from '../components/Tabs/Tabs'
 import { ReminderRow } from './ReminderListDetail'
 import { hasReminders, reminderKey, reminderSections, reminderTags } from './reminderLists'
@@ -43,7 +43,7 @@ export function ReminderTagDetail({ tag, lists, checked, onCheck, onTagClick, on
 
   return (
     <>
-      <PageHeader
+      <Heading
         title={tag}
         toolbarStart={
           <Button variant="secondary" aria-label="Back" onClick={onBack}

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Drawer as Vaul } from 'vaul'
 import { Button } from '../Button/Button'
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
-import { PageHeader } from '../PageHeader/PageHeader'
+import { Heading } from '../Heading/Heading'
 import './Drawer.css'
 
 type DrawerActions = (close: () => void, requestClose: () => void) => ReactNode
@@ -188,7 +188,7 @@ export function Drawer({ triggerLabel, title, description, header, nested, autoF
               <div className="blank-drawer__body">
                 <div className="blank-drawer__header" data-blank-drawer-drag-header>
                   <Vaul.Title asChild><span hidden>{confirmation.title}</span></Vaul.Title>
-                  <PageHeader as="h2" size="s" title={confirmation.title} />
+                  <Heading as="h2" size="s" title={confirmation.title} />
                 </div>
                 <ButtonGroup rows={[[
                   { label: confirmation.backLabel, variant: 'secondary', onClick: () => setConfirmOpen(false) },

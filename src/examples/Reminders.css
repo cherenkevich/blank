@@ -8,17 +8,6 @@
   margin-inline: var(--blank-spacing-24);
 }
 
-.blank-reminders-example__tags-heading {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.blank-reminders-example__tags-heading > .blank-icon-action {
-  margin-inline-end: var(--blank-spacing-24);
-}
-
 .blank-reminders__disclosure-trigger::after {
   content: '';
   position: absolute;
@@ -105,7 +94,7 @@
   outline: none;
 }
 
-.blank-reminders-detail .blank-scroll-page-header > .blank-page-header {
+.blank-reminders-detail .blank-scroll-heading > .blank-heading {
   max-inline-size: var(--reminders-detail-width);
   margin-inline: auto;
 }

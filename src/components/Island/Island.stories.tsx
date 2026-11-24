@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Drawer } from '../Drawer/Drawer'
 import { ListItem } from '../ListItem/ListItem'
-import { PageHeader } from '../PageHeader/PageHeader'
+import { Heading } from '../Heading/Heading'
 import { Segments } from '../Segments/Segments'
 import { Tabs } from '../Tabs/Tabs'
 import { Island, type IslandProps } from './Island'
@@ -111,7 +111,7 @@ export const Variants: StoryObj<typeof meta> = {
               <Drawer
                 triggerLabel={`Open ${title} in Drawer`}
                 title={title}
-                header={<PageHeader as="h2" size="s" title={title} />}
+                header={<Heading as="h2" size="s" title={title} />}
               >
                 <div className="blank-island-demo__drawer">
                   {island}

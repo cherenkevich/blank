@@ -20,7 +20,7 @@ import { FeaturedIcon } from '../FeaturedIcon/FeaturedIcon'
 import { Image } from '../Image/Image'
 import stillLife from '../../storybook/assets/images/poster.png'
 import { Payment, paymentNames } from '../Payment/Payment'
-import { SectionHeader } from '../SectionHeader/SectionHeader'
+import { Subheading } from '../Subheading/Subheading'
 import { Radio } from '../Radio/Radio'
 import { Select } from '../Select/Select'
 import { Spinner } from '../Spinner/Spinner'
@@ -228,7 +228,7 @@ function Examples() {
 
   return (
     <div>
-      <SectionHeader>Featured examples</SectionHeader>
+      <Subheading>Featured examples</Subheading>
       {showDownloadedReport && (
         <ListItem
           primary="Downloaded report"
@@ -377,7 +377,7 @@ function Examples() {
           separator={index < 2}
         />
       ))}
-      <SectionHeader>Payment methods</SectionHeader>
+      <Subheading>Payment methods</Subheading>
       {([
         ['ApplePay', 'lead'],
         ['GooglePay', 'lead'],
@@ -391,12 +391,12 @@ function Examples() {
           separator={index < methods.length - 1}
         />
       ))}
-      <SectionHeader>Without leading content</SectionHeader>
+      <Subheading>Without leading content</Subheading>
       {withoutLead}
-      <SectionHeader>Small leading content</SectionHeader>
+      <Subheading>Small leading content</Subheading>
       <ListItem primary="Reading list" indicator={newIndicator} lead={<Bookmark aria-label="Bookmark reading list" />} separator />
       {smallLead}
-      <SectionHeader>Medium leading content</SectionHeader>
+      <Subheading>Medium leading content</Subheading>
       {avatarActivity.map(({ name, src, status }) => (
         <ListItem
           key={name}
@@ -410,10 +410,10 @@ function Examples() {
       <ListItem primary="Portrait thumbnail" secondary="3:4 · 40 × 53⅓ px" lead={<Image src={stillLife} alt="" size="m" ratio={3 / 4} />} separator />
       <ListItem primary="Portrait thumbnail" secondary="2:3 · 40 × 60 px" lead={<Image src={stillLife} alt="" size="m" ratio={2 / 3} />} separator />
       {mediumLead}
-      <SectionHeader>Large leading content</SectionHeader>
+      <Subheading>Large leading content</Subheading>
       <ListItem primary="Square thumbnail" secondary="1:1 · 56 × 56 px" lead={<Image src={stillLife} alt="" size="l" />} separator={largeLead.length > 0} />
       {largeLead}
-      <SectionHeader>Extra-large leading content</SectionHeader>
+      <Subheading>Extra-large leading content</Subheading>
       <ListItem primary="Square thumbnail" secondary="1:1 · 72 × 72 px" lead={<Image src={stillLife} alt="" size="xl" />} separator />
       <ListItem primary="Portrait thumbnail" secondary="3:4 · 72 × 96 px" lead={<Image src={stillLife} alt="" size="xl" ratio={3 / 4} />} separator />
       <ListItem primary="Portrait thumbnail" secondary="2:3 · 72 × 108 px" lead={<Image src={stillLife} alt="" size="xl" ratio={2 / 3} />} separator={extraLargeLead.length > 0} />

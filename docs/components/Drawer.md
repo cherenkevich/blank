@@ -14,7 +14,7 @@ Use [Menu](Menu.md) for commands anchored to a trigger and [Tooltip](Tooltip.md)
 <Drawer
   triggerLabel="View delivery details"
   title="Delivery details"
-  header={<PageHeader as="h2" size="s" title="Delivery details" />}
+  header={<Heading as="h2" size="s" title="Delivery details" />}
   footer={close => <ButtonGroup primary={{ label: 'Done', onClick: close }} />}
 >
   <DeliveryDetails />
@@ -24,7 +24,7 @@ Use [Menu](Menu.md) for commands anchored to a trigger and [Tooltip](Tooltip.md)
 | Prop | Use |
 | --- | --- |
 | `triggerLabel`, `title`, `description` | Name the trigger and dialog. Supply a description when opening the sheet should announce a short summary. |
-| `header`, `children` | Provide content or a render function that receives `(close, requestClose)`. Use an expanded [PageHeader](PageHeader.md) with `as="h2"` and `size="s"` for a visible heading. |
+| `header`, `children` | Provide content or a render function that receives `(close, requestClose)`. Use an expanded [Heading](Heading.md) with `as="h2"` and `size="s"` for a visible heading. |
 | `footer` | Render persistent actions with the same callbacks. Put actions in the body when they should scroll with the content. |
 | `nested` | Use for a child Drawer rendered inside its parent. A header Back action can call `requestClose`. |
 | `autoFocus` | Defaults to the first focusable control for ordinary sheets and to the dialog itself for protected forms. |
@@ -99,7 +99,7 @@ Review the [Drawer story](../../src/components/Drawer/Drawer.stories.tsx) in Lig
   while pulling upward. Resize the viewport to add and remove overflow.
 - In the expanded short list, check that the supplied header starts
   at the panel’s top edge, with 20 px of vertical and 24 px of horizontal
-  padding in PageHeader. Check the grip is
+  padding in Heading. Check the grip is
   centered 8 px above the sheet edge and moves with the shell when dragged.
 - Open Long list and check focus starts on the dialog. Swipe down from the
   grip immediately and check that the untouched drawer closes.

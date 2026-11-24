@@ -5,14 +5,14 @@ import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import { MenuItem, MenuPopup, MenuRoot, MenuTrigger } from '../Menu/Menu'
 import { Separator } from '../Separator/Separator'
-import { PageHeader } from './PageHeader'
+import { Heading } from './Heading'
 
 const meta = {
-  title: 'Blank/Components/Page Header',
-  id: 'blank-components-page-header',
-  component: PageHeader,
+  title: 'Blank/Components/Heading',
+  id: 'blank-components-heading',
+  component: Heading,
   parameters: { layout: 'padded', componentDemoPadding: 'none', componentDemoFullWidth: true, controls: { disable: true } },
-} satisfies Meta<typeof PageHeader>
+} satisfies Meta<typeof Heading>
 
 export default meta
 
@@ -24,7 +24,7 @@ function CollectionHeader({ title }: { title: string }) {
   if (!showCollection) {
     return (
       <div>
-        <PageHeader as="h2" title="Collections" description="Browse and organize your design references." />
+        <Heading as="h2" title="Collections" description="Browse and organize your design references." />
         <div style={{ paddingInline: 'var(--blank-spacing-24)' }}>
           <Button label="Open collection" onClick={() => setShowCollection(true)} />
         </div>
@@ -33,7 +33,7 @@ function CollectionHeader({ title }: { title: string }) {
   }
 
   return (
-    <PageHeader
+    <Heading
       as="h2"
       title={title}
       description="Examples, notes, and patterns to revisit before the next release."
@@ -79,7 +79,7 @@ function ActivityHeader() {
   if (!showActivity) {
     return (
       <div>
-        <PageHeader as="h2" size="m" title="Project" />
+        <Heading as="h2" size="m" title="Project" />
         <div style={{ paddingInline: 'var(--blank-spacing-24)' }}>
           <Button label="Open release activity" onClick={() => setShowActivity(true)} />
         </div>
@@ -88,7 +88,7 @@ function ActivityHeader() {
   }
 
   return (
-    <PageHeader
+    <Heading
       as="h2"
       size="m"
       title="Release activity"
@@ -109,26 +109,26 @@ function CompactHeaders() {
   const [message, setMessage] = useState('')
 
   return (
-    <section aria-label="Compact page headers">
-      <PageHeader compact as="h2" title="Settings" />
+    <section aria-label="Compact headings">
+      <Heading compact as="h2" title="Settings" />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Release activity" description="November 2026"
         toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to project" onClick={() => setMessage('Back to project')} />}
       />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Profile"
         toolbarEnd={<GhostButton label="Edit" hasChevron={false} onClick={() => setMessage('Edit profile')} />}
       />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Edit profile" description="Personal details"
         toolbarStart={<Icon name="cross-medium" variant="stroke" aria-label="Close editor" onClick={() => setMessage('Editor closed')} />}
         toolbarEnd={<GhostButton label="Done" hasChevron={false} onClick={() => setMessage('Profile saved')} />}
       />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Design references for the next release"
         description="Shared with the Product Design team"
         descriptionIcon={<Icon name="people-group-2" variant="stroke" />}
@@ -141,16 +141,16 @@ function CompactHeaders() {
         }
       />
       <Separator variant="no-bleed" />
-      <PageHeader compact as="h2" title="Activity" badge={{ label: 'New' }} />
+      <Heading compact as="h2" title="Activity" badge={{ label: 'New' }} />
       <Separator variant="no-bleed" />
-      <PageHeader compact as="h2" title="Inbox" badge={{ kind: 'dot', label: 'Unread messages' }} />
+      <Heading compact as="h2" title="Inbox" badge={{ kind: 'dot', label: 'Unread messages' }} />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Release notes" description="November 2026"
         descriptionIcon={<Icon name="calendar-1" variant="stroke" />}
       />
       <Separator variant="no-bleed" />
-      <PageHeader
+      <Heading
         compact as="h2" title="Design references for the next release"
         badge={{ label: 'Draft', tone: 'filled' }}
         toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to collections" onClick={() => setMessage('Back to collections')} />}
@@ -162,26 +162,26 @@ function CompactHeaders() {
 }
 
 export const Variants: StoryObj<typeof meta> = {
-  name: 'Page Header',
+  name: 'Heading',
   args: { title: 'Design references for the next release' },
   render: ({ title }) => (
     <>
       <div style={{ maxInlineSize: 'var(--component-demo-max-width)', marginInline: 'auto' }}>
         <CollectionHeader title={title} />
-        <PageHeader as="h2" title="Workspace settings" />
-        <PageHeader as="h2" size="s" title="Notifications" badge={{ label: 'New' }} />
+        <Heading as="h2" title="Workspace settings" />
+        <Heading as="h2" size="s" title="Notifications" badge={{ label: 'New' }} />
         <ActivityHeader />
-        <PageHeader
+        <Heading
           as="h2"
           size="m"
           title="Files shared with your team"
           description="Find designs and documents you can access."
           badge={{ label: 'Team' }}
         />
-        <PageHeader as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
-        <PageHeader as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
+        <Heading as="h2" size="s" title="Privacy and access" description="Choose who can view this workspace." />
+        <Heading as="h2" title="Product roadmap" badge={{ label: 'Draft' }} />
         {(['l', 'm', 's'] as const).map(size => (
-          <PageHeader
+          <Heading
             key={size}
             as="h2"
             size={size}

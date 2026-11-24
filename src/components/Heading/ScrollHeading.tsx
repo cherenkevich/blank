@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { PageHeader } from './PageHeader'
-import type { PageHeaderProps } from './PageHeader'
-import './ScrollPageHeader.css'
+import { Heading } from './Heading'
+import type { HeadingProps } from './Heading'
+import './ScrollHeading.css'
 
-type ScrollPageHeaderProps = {
-  expanded: Extract<PageHeaderProps, { compact?: false }>
-  compact: Omit<Extract<PageHeaderProps, { compact: true }>, 'compact' | 'title' | 'as'>
+type ScrollHeadingProps = {
+  expanded: Extract<HeadingProps, { compact?: false }>
+  compact: Omit<Extract<HeadingProps, { compact: true }>, 'compact' | 'title' | 'as'>
   threshold?: number
 }
 
-export function ScrollPageHeader({ expanded, compact, threshold = 50 }: ScrollPageHeaderProps) {
+export function ScrollHeading({ expanded, compact, threshold = 50 }: ScrollHeadingProps) {
   const expandedRef = useRef<HTMLDivElement>(null)
   const compactRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
@@ -43,10 +43,10 @@ export function ScrollPageHeader({ expanded, compact, threshold = 50 }: ScrollPa
   return (
     <>
       <div ref={expandedRef} tabIndex={-1}>
-        <PageHeader {...expanded} />
+        <Heading {...expanded} />
       </div>
-      <div ref={compactRef} className="blank-scroll-page-header" data-visible={visible} inert={!visible}>
-        <PageHeader {...compact} as={expanded.as} compact title={expanded.title} />
+      <div ref={compactRef} className="blank-scroll-heading" data-visible={visible} inert={!visible}>
+        <Heading {...compact} as={expanded.as} compact title={expanded.title} />
       </div>
     </>
   )

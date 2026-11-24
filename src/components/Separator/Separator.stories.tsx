@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Icon } from '../Icon/Icon'
 import { FeaturedIcon } from '../FeaturedIcon/FeaturedIcon'
 import { ListItem } from '../ListItem/ListItem'
-import { SectionHeader } from '../SectionHeader/SectionHeader'
+import { Subheading } from '../Subheading/Subheading'
 import { Separator } from './Separator'
 
 const meta = {
@@ -18,7 +18,7 @@ export const Variants: Story = {
   name: 'Separator',
   render: () => (
     <>
-      <SectionHeader hasSeparator={false}>Container edges</SectionHeader>
+      <Subheading hasSeparator={false}>Container edges</Subheading>
       <div style={{ position: 'relative' }}>
         <ListItem primary="Top edge" />
         <Separator variant="no-bleed" position="top" />
@@ -27,7 +27,7 @@ export const Variants: Story = {
         <ListItem primary="Bottom edge" />
         <Separator variant="no-bleed" position="bottom" />
       </div>
-      <SectionHeader>List Item insets</SectionHeader>
+      <Subheading>List Item insets</Subheading>
       <ListItem primary="No lead" secondary="24 px from the start" separator />
       <ListItem primary="24 px lead" secondary="60 px from the start" lead={<Icon name="home" variant="stroke" />} separator />
       {([[40, 76], [56, 92], [80, 116]] as const).map(([size, inset]) => (

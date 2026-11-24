@@ -26,7 +26,7 @@ body.sb-show-main > #storybook-root:has(> [data-component-demo]) {
   padding: 0;
 }
 
-.blank-component-page-header,
+.blank-component-heading,
 [data-component-demo] {
   box-sizing: border-box;
   inline-size: 100%;

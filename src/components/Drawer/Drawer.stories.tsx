@@ -7,7 +7,7 @@ import { Field } from '../Field/Field'
 import { Icon } from '../Icon/Icon'
 import { Input } from '../Input/Input'
 import { ListItem } from '../ListItem/ListItem'
-import { PageHeader } from '../PageHeader/PageHeader'
+import { Heading } from '../Heading/Heading'
 import { Segments, type Segment } from '../Segments/Segments'
 import { Drawer } from './Drawer'
 
@@ -37,7 +37,7 @@ function CityPicker({ localized = false }: { localized?: boolean }) {
     <Drawer
       triggerLabel={localized ? header.title : 'Long list'}
       {...header}
-      header={<PageHeader as="h2" size="s" {...header} />}
+      header={<Heading as="h2" size="s" {...header} />}
       formProtection={{
         confirmation: localized ? {
           title: 'Закрыть без сохранения?',
@@ -89,7 +89,7 @@ export const Variants: Story = {
         triggerLabel="Message"
         title="Changes saved"
         description="Your preferences are up to date."
-        header={<PageHeader as="h2" size="s" title="Changes saved" description="Your preferences are up to date." />}
+        header={<Heading as="h2" size="s" title="Changes saved" description="Your preferences are up to date." />}
         footer={close => (
           <div style={{ padding: '0 var(--blank-spacing-24) var(--blank-spacing-24)' }}>
             <Button label="OK" fullWidth onClick={close} />
@@ -101,7 +101,7 @@ export const Variants: Story = {
       <Drawer
         triggerLabel="Short list"
         title="Delivery details"
-        header={<PageHeader as="h2" size="s" title="Delivery details" description="Your shipment is on its way." />}
+        header={<Heading as="h2" size="s" title="Delivery details" description="Your shipment is on its way." />}
         footer={close => <ButtonGroup primary={{ label: 'Done', onClick: close }} />}
       >
         <ListItem primary="Estimated arrival" secondary="Thursday, 26 November" separator />
@@ -113,7 +113,7 @@ export const Variants: Story = {
       <Drawer
         triggerLabel="Nested drawer"
         title="Order details"
-        header={<PageHeader as="h2" size="s" title="Order details" />}
+        header={<Heading as="h2" size="s" title="Order details" />}
       >
         <div style={{ padding: '0 var(--blank-spacing-24) var(--blank-spacing-24)' }}>
           <Drawer
@@ -121,7 +121,7 @@ export const Variants: Story = {
             triggerLabel="View delivery address"
             title="Delivery address"
             header={(_, requestClose) => (
-              <PageHeader
+              <Heading
                 as="h2"
                 size="s"
                 title="Delivery address"
@@ -181,7 +181,7 @@ function ProfileEditor() {
     <Drawer
       triggerLabel={header.title}
       {...header}
-      header={<PageHeader as="h2" size="s" {...header} />}
+      header={<Heading as="h2" size="s" {...header} />}
       formProtection={{
         isDirty: () => {
           if (!form.current) return false

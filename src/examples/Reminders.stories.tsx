@@ -7,11 +7,12 @@ import { Badge } from '../components/Badge/Badge'
 import { Button } from '../components/Button/Button'
 import { FeaturedIcon } from '../components/FeaturedIcon/FeaturedIcon'
 import type { FeaturedIconProps } from '../components/FeaturedIcon/FeaturedIcon'
+import { Heading } from '../components/Heading/Heading'
 import { Icon } from '../components/Icon/Icon'
 import { Island } from '../components/Island/Island'
 import { ListItem } from '../components/ListItem/ListItem'
 import { MenuItem, MenuPopup, MenuRoot, MenuTrigger } from '../components/Menu/Menu'
-import { PageHeader } from '../components/PageHeader/PageHeader'
+import { Subheading } from '../components/Subheading/Subheading'
 import { ReminderListDetail } from './ReminderListDetail'
 import { ReminderTagDetail } from './ReminderTagDetail'
 import { reminderTags } from './reminderLists'
@@ -285,7 +286,7 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
 
   return (
     <main ref={main} className="blank-reminders-example">
-      <PageHeader
+      <Heading
         title="My Lists"
         toolbarStart={<></>}
         toolbarEnd={editing ? (
@@ -364,18 +365,24 @@ function RemindersExample({ onAddList, onEditLists, onTemplates, onListClick, on
         })}
       </Island>
 
-      <div className="blank-reminders-example__tags-heading">
-        <PageHeader title="Tags" as="h3" size="s" />
-        <Icon
-          className="blank-reminders__disclosure-trigger"
-          name="chevron-down-medium"
-          variant="stroke"
-          aria-label="Tags"
-          aria-expanded={tagsExpanded}
-          aria-controls={tagsId}
-          onClick={() => setTagsExpanded(expanded => !expanded)}
-        />
-      </div>
+      <Subheading
+        as="h3"
+        typography="h3"
+        hasSeparator={false}
+        action={
+          <Icon
+            className="blank-reminders__disclosure-trigger"
+            name="chevron-down-medium"
+            variant="stroke"
+            aria-label="Tags"
+            aria-expanded={tagsExpanded}
+            aria-controls={tagsId}
+            onClick={() => setTagsExpanded(expanded => !expanded)}
+          />
+        }
+      >
+        Tags
+      </Subheading>
       <Island
         id={tagsId}
         hidden={!tagsExpanded}

@@ -6,7 +6,7 @@ Add a decorative horizontal rule between rows or groups when a visible edge help
 
 ## When to choose an alternative
 
-Use spacing or a [SectionHeader](SectionHeader.md) when the layout or a heading can clarify the grouping. Use a native `hr` when the break itself carries meaning in prose.
+Use spacing or a [Subheading](Subheading.md) when the layout or a heading can clarify the grouping. Use a native `hr` when the break itself carries meaning in prose.
 
 ## Public API and composition
 
@@ -24,7 +24,7 @@ Pass `variant` to choose the inline insets. The default is `full-width`. Between
 
 ## Anatomy
 
-One decorative block renders the line. ListItem and SectionHeader anchor it to their bottom edges. [Menu](Menu.md) centers a standalone line in a group-spacing band.
+One decorative block renders the line. ListItem and Subheading anchor it to their bottom edges. [Menu](Menu.md) centers a standalone line in a group-spacing band.
 
 ## Layout and geometry
 
@@ -51,6 +51,6 @@ Separator is hidden from assistive technology and adds no keyboard stop. Use hea
 
 ## Verification
 
-Review the [Separator story](../../src/components/Separator/Separator.stories.tsx) in Light and Dark. Check that ListItem dividers start at the primary content column across the lead sizes shown in the demo. In [Reminders](../../src/examples/Reminders.stories.tsx), compare the single-lead browsing rows and two-lead editing rows. When changing standalone insets, verify all four variants in LTR and RTL. Verify both anchored edges, that the line is 0.5 CSS px tall, and that adding it preserves the container height. Check SectionHeader bottom placement and Menu centering when changing shared line styles. Compare adjacent edge lines for consistent rendering at high device pixel ratios in [Reminders](../../src/examples/ReminderListDetail.tsx).
+Review the [Separator story](../../src/components/Separator/Separator.stories.tsx) in Light and Dark. Check that ListItem dividers start at the primary content column across the lead sizes shown in the demo. In [Reminders](../../src/examples/Reminders.stories.tsx), compare the single-lead browsing rows and two-lead editing rows. When changing standalone insets, verify all four variants in LTR and RTL. Verify both anchored edges, that the line is 0.5 CSS px tall, and that adding it preserves the container height. Check Subheading bottom placement and Menu centering when changing shared line styles. Compare adjacent edge lines for consistent rendering at high device pixel ratios in [Reminders](../../src/examples/ReminderListDetail.tsx).
 
 [React implementation](../../src/components/Separator/Separator.tsx) · [Styles](../../src/components/Separator/Separator.css) · [Shared verification guide](../verification.md)

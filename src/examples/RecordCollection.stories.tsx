@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../components/Badge/Badge'
 import { Icon } from '../components/Icon/Icon'
-import { PageHeader } from '../components/PageHeader/PageHeader'
+import { Heading } from '../components/Heading/Heading'
 import { RecordCard } from './RecordCard'
 
 const records = [
@@ -19,7 +19,7 @@ const records = [
 function RecordCollection() {
   return (
     <main className="record-collection">
-      <PageHeader title="Record Collection" />
+      <Heading title="Record Collection" />
       <ul className="record-collection__grid" role="list">
         {records.map(({ title, details, format, edition }, index) => (
           <li key={title}>
@@ -43,7 +43,8 @@ function RecordCollection() {
 }
 
 const meta = {
-  title: 'Blank/Examples/Record Collection',
+  title: 'Blank/Examples/Grid',
+  id: 'blank-examples-record-collection',
   component: RecordCollection,
   parameters: { layout: 'fullscreen', showPreviewTheme: false },
 } satisfies Meta<typeof RecordCollection>

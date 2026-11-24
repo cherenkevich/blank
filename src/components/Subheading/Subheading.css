@@ -1,0 +1,82 @@
+.blank-subheading {
+  --subheading-color: var(--blank-color-content-secondary);
+  --subheading-font-family: var(--blank-typography-body-m-font-family);
+  --subheading-font-size: var(--blank-typography-body-m-font-size);
+  --subheading-font-weight: var(--blank-typography-body-m-font-weight-emphasis);
+  --subheading-line-height: var(--blank-typography-body-m-line-height);
+  --subheading-letter-spacing: var(--blank-typography-body-m-letter-spacing);
+
+  position: relative;
+  display: flex;
+  align-items: first baseline;
+  gap: var(--blank-spacing-12);
+  padding-block: var(--blank-spacing-24) var(--blank-spacing-12);
+  padding-inline: var(--blank-spacing-24);
+}
+
+.blank-subheading:is([data-typography="h2"], [data-typography="h3"]) {
+  --subheading-color: var(--blank-color-content-primary);
+}
+
+.blank-subheading[data-typography="h2"] {
+  --subheading-font-family: var(--blank-typography-heading-m-font-family);
+  --subheading-font-size: var(--blank-typography-heading-m-font-size);
+  --subheading-font-weight: var(--blank-typography-heading-m-font-weight-emphasis);
+  --subheading-line-height: var(--blank-typography-heading-m-line-height);
+  --subheading-letter-spacing: var(--blank-typography-heading-m-letter-spacing);
+}
+
+.blank-subheading[data-typography="h3"] {
+  --subheading-font-family: var(--blank-typography-heading-s-font-family);
+  --subheading-font-size: var(--blank-typography-heading-s-font-size);
+  --subheading-font-weight: var(--blank-typography-heading-s-font-weight-emphasis);
+  --subheading-line-height: var(--blank-typography-heading-s-line-height);
+  --subheading-letter-spacing: var(--blank-typography-heading-s-letter-spacing);
+}
+
+.blank-subheading__text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--blank-spacing-8);
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--subheading-color);
+  font-family: var(--subheading-font-family), system-ui, sans-serif;
+  font-size: var(--subheading-font-size);
+  font-weight: var(--subheading-font-weight);
+  line-height: var(--subheading-line-height);
+  letter-spacing: var(--subheading-letter-spacing);
+}
+
+.blank-subheading__label {
+  align-self: first baseline;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.blank-subheading__accessory {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--subheading-line-height);
+}
+
+.blank-subheading__action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--subheading-line-height);
+  margin-inline-start: auto;
+}
+
+.blank-subheading__action:has(> .blank-icon-action) {
+  align-self: flex-start;
+}
+
+.blank-subheading__action .blank-ghost-button__content {
+  align-items: first baseline;
+}
+
+.blank-subheading__action .blank-ghost-button__content > :not(.blank-ghost-button__label) {
+  align-self: center;
+}

@@ -2,7 +2,7 @@
 
 ## Purpose and when to use
 
-Run a compact text action in a row, message, or section header. Use it where the surrounding content provides the context for the action.
+Run a compact text action in a row, message, or subheading. Use it where the surrounding content provides the context for the action.
 
 ## When to choose an alternative
 
