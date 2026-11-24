@@ -24,7 +24,7 @@ function RecordCollection() {
         {records.map(({ title, details, format, edition }, index) => (
           <li key={title}>
             <RecordCard
-              coverSrc={new URL(`./record-covers/${index + 1}.jpg`, import.meta.url).href}
+              coverSrc={new URL(`./record-cover-${index + 1}.jpg`, import.meta.url).href}
               coverAlt=""
               title={title}
               details={details}
