@@ -1,0 +1,60 @@
+.record-collection {
+  max-inline-size: 880px;
+  margin-inline: auto;
+}
+
+.record-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--blank-spacing-24) var(--blank-spacing-12);
+  margin: 0;
+  padding: 0 var(--blank-spacing-24) var(--blank-spacing-32);
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .record-collection__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--blank-spacing-16);
+  }
+}
+
+.record-card__cover {
+  position: relative;
+}
+
+.record-card__badges {
+  position: absolute;
+  inset-inline: var(--blank-spacing-8);
+  inset-block-end: var(--blank-spacing-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--blank-spacing-4);
+}
+
+.record-card__title,
+.record-card__details {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.record-card__title {
+  margin-block-start: var(--blank-spacing-8);
+  color: var(--blank-color-content-primary);
+  font-family: var(--blank-typography-body-m-font-family);
+  font-size: var(--blank-typography-body-m-font-size);
+  font-weight: var(--blank-typography-body-m-font-weight-emphasis);
+  line-height: var(--blank-typography-body-m-line-height-compact);
+  letter-spacing: var(--blank-typography-body-m-letter-spacing);
+}
+
+.record-card__details {
+  margin-block-start: var(--blank-spacing-2);
+  color: var(--blank-color-content-secondary);
+  font-family: var(--blank-typography-body-s-font-family);
+  font-size: var(--blank-typography-body-s-font-size);
+  font-weight: var(--blank-typography-body-s-font-weight);
+  line-height: var(--blank-typography-body-s-line-height);
+  letter-spacing: var(--blank-typography-body-s-letter-spacing);
+}
