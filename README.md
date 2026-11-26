@@ -19,13 +19,16 @@ Restart the local Storybook after running `npm ci`. The install replaces
 ## Deploy
 
 Run `./scripts/deploy.sh` with SSH access to the production droplet.
-The script builds the frontend and Storybook, then uses rsync to update the
-same production directory under a server-side deployment lock. It compares file
-contents, removes obsolete build output, and verifies both sites over HTTPS.
-Apache revalidates the Storybook entry pages and story index. The temporary deployment bundle
-lives under the project's ignored `.tmp/` directory and is removed on exit.
-To roll back, deploy the desired
-previous source revision.
+The script reuses the dependency install when its fingerprint matches,
+builds the frontend and Storybook in parallel, and publishes both with one
+locked rsync transfer. It sends the Primitivo API and color roles in the
+same transfer when their contents differ. After publishing, check the
+changed page or story over HTTPS. Run `npm run docs:check` for changes to
+documentation or paths it references.
+
+The temporary bundle lives in the project's ignored `.tmp/` directory
+and is removed on exit. To roll back, deploy the desired previous source
+revision.
 
 - Frontend at https://blank.cherenkevich.com/
 - Storybook at https://blank.cherenkevich.com/storybook/

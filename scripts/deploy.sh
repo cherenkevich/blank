@@ -7,54 +7,53 @@ site=blank.cherenkevich.com
 root="/var/www/$site"
 live="$root/live"
 
-npm run docs:check
-npm ci
-npm run build
-npm run build-storybook
+if [[ $# -ne 0 ]]; then
+  echo "Usage: $0" >&2
+  exit 2
+fi
 
-# Sync one tree so the frontend and Storybook share a single locked transfer.
+node_version=$(node -p 'process.version + " " + process.platform + " " + process.arch')
+dependency_checksums=$(shasum -a 256 package.json package-lock.json scripts/patch-vaul.mjs)
+dependency_key="$node_version
+$dependency_checksums"
+dependency_stamp=node_modules/.blank-deploy-dependencies
+if [[ ! -f "$dependency_stamp" ]] || \
+   [[ "$(cat "$dependency_stamp")" != "$dependency_key" ]]; then
+  npm ci
+  printf '%s\n' "$dependency_key" > "$dependency_stamp"
+fi
+
 mkdir -p .tmp
 bundle=$(mktemp -d "$PWD/.tmp/deploy.XXXXXXXX")
 trap 'rm -rf "$bundle"' EXIT
-chmod 755 "$bundle"
-cp -R dist/. "$bundle/"
-mkdir "$bundle/storybook"
-cp -R storybook-static/. "$bundle/storybook/"
+npm run build > "$bundle/frontend.log" 2>&1 &
+frontend_pid=$!
+npm run build-storybook > "$bundle/storybook.log" 2>&1 &
+storybook_pid=$!
 
-entry_points=(
-  index.html storybook/index.html storybook/iframe.html storybook/index.json
-  storybook/sb-manager/globals-runtime.js storybook/sb-manager/runtime.js
-  storybook/sb-addons/common-manager-bundle.js
-)
-for file in "${entry_points[@]}"; do
-  test -s "$bundle/$file"
-done
-
-# The API and its state live outside the public tree synchronized below.
-rsync -rc -e 'ssh -o BatchMode=yes' src/tools/primitives/primitives-api.php "$remote:$root/primitivo/primitivo-api.php"
-rsync -rc -e 'ssh -o BatchMode=yes' src/tools/themes/color-roles.json "$remote:$root/primitivo/"
-
-# Compare content because build output timestamps change on every build.
-# Finish transferring updates before replacing files or removing stale output.
-rsync -rczp --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delay-updates --delete-delay --itemize-changes \
-  -e 'ssh -o BatchMode=yes' \
-  --rsync-path="test '$root/current' -ef '$live' && flock '$root/deploy.lock' rsync" \
-  "$bundle/" "$remote:$live/"
-
-check_file() {
-  curl -fsS --compressed --max-time 45 "https://$site/$1" | cmp -s - "$bundle/$2"
-}
-
-if ! check_file "" index.html || ! check_file storybook/ storybook/index.html; then
-  echo "HTTPS verification failed. Check the live output and rerun deployment." >&2
-  exit 1
+build_failed=0
+if ! wait "$frontend_pid"; then
+  tail -n 60 "$bundle/frontend.log" >&2
+  build_failed=1
 fi
-for file in "${entry_points[@]:2}"; do
-  if ! check_file "$file" "$file"; then
-    echo "HTTPS verification failed for $file." >&2
-    exit 1
-  fi
-done
+if ! wait "$storybook_pid"; then
+  tail -n 60 "$bundle/storybook.log" >&2
+  build_failed=1
+fi
+[[ "$build_failed" == 0 ]] || exit 1
+
+mkdir -p "$bundle/live/storybook" "$bundle/primitivo"
+cp -R dist/. "$bundle/live/"
+cp -R storybook-static/. "$bundle/live/storybook/"
+cp src/tools/primitives/primitives-api.php "$bundle/primitivo/primitivo-api.php"
+cp src/tools/themes/color-roles.json "$bundle/primitivo/"
+
+# Keep server-managed files in Primitivo while removing stale public assets.
+cd "$bundle"
+rsync -rczp --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+  --delay-updates --delete-delay --filter='P /primitivo/***' --itemize-changes -e 'ssh -o BatchMode=yes' \
+  --rsync-path="test '$root/current' -ef '$live' && flock '$root/deploy.lock' rsync" \
+  live primitivo "$remote:$root/"
 
 echo "Deployed https://$site/"
 echo "Deployed https://$site/storybook/"

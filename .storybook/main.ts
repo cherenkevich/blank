@@ -12,6 +12,8 @@ const legacyStoryRedirect = `<script>
       ['blank-primitivo--default', 'blank-tools-primitives--default'],
       ['blank-primitives--default', 'blank-tools-primitives--default'],
       ['blank-themes--default', 'blank-tools-themes--default'],
+      ['blank-tool-primitives--default', 'blank-tools-primitives--default'],
+      ['blank-tool-themes--default', 'blank-tools-themes--default'],
       ['blank-components-list-subheading--variants', 'blank-components-subheading--variants'],
       ['blank-components-page-header--variants', 'blank-components-heading--variants'],
       ['blank-components-section-header--variants', 'blank-components-subheading--variants'],

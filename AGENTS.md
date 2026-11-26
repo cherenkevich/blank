@@ -46,11 +46,10 @@
   [Input checks](docs/components/Input.md#verification) before and after deployment.
   Trailing accessory changes also require tag and focus checks. Report
   physical iPhone Safari verification separately.
-- Group related tweaks into one release. Deploy and verify with
-  `scripts/deploy.sh` unless the user requests local work or the change only
-  affects agent instructions. Deploy intermediate revisions when production
-  verification requires it or the user requests it. The script builds both
-  targets. Run separate builds for diagnosis, build changes, or local verification.
+- Publish each requested round with `scripts/deploy.sh` so the result is
+  available on a phone. Group related tweaks from the same request into one
+  deployment. Skip deployment for local-only requests and agent instructions.
+  Run `npm run docs:check` when changing documentation or moving files it references.
 - For a routine CSS tweak, run one focused browser check on the deployed
   change. Run additional checks when the component specifications require them or
   when the change or a failure calls for broader verification.
