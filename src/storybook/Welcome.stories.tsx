@@ -12,7 +12,7 @@ export const Welcome: StoryObj<typeof meta> = {
   name: 'Blank',
   render: () => (
     <main className="blank-welcome">
-      <h2>Blank</h2>
+      <h2>Blank.</h2>
     </main>
   ),
 }
