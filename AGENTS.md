@@ -43,16 +43,15 @@
   or when requested.
 - Reuse one local Storybook and existing browser checks in `scripts/` during
   iteration. For Input layout, focus, Clear, or tags, follow the
-  [Input checks](docs/components/Input.md#verification) before and after deployment.
+  [Input checks](docs/components/Input.md#verification) locally before deployment.
   Trailing accessory changes also require tag and focus checks. Report
   physical iPhone Safari verification separately.
 - Publish each requested round with `scripts/deploy.sh` so the result is
   available on a phone. Group related tweaks from the same request into one
   deployment. Skip deployment for local-only requests and agent instructions.
   Run `npm run docs:check` when changing documentation or moving files it references.
-- For a routine CSS tweak, run one focused browser check on the deployed
-  change. Run additional checks when the component specifications require them or
-  when the change or a failure calls for broader verification.
+- For a routine CSS tweak, run one focused local browser check. Follow the
+  applicable component checks locally. Check production only when the user asks.
 
 ## Context
 

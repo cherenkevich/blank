@@ -22,8 +22,8 @@ Run `./scripts/deploy.sh` with SSH access to the production droplet.
 The script reuses the dependency install when its fingerprint matches,
 builds the frontend and Storybook in parallel, and publishes both with one
 locked rsync transfer. It sends the Primitivo API and color roles in the
-same transfer when their contents differ. After publishing, check the
-changed page or story over HTTPS. Run `npm run docs:check` for changes to
+same transfer when their contents differ. Verify changes locally before
+publishing. Check production only on request. Run `npm run docs:check` for changes to
 documentation or paths it references.
 
 The default deploy skips the icon, flag, and payment catalogs. Run

@@ -10,7 +10,7 @@
 
 ## Match the check to the change
 
-For a routine CSS tweak, run one focused browser check on the deployed change. When behavior changes, exercise the affected interaction and follow the component's regression checks. For Input changes to layout, focus, Clear, or tags, run the [Input regression checks](components/Input.md#verification) before and after deployment. For trailing accessory changes, include tag and focus checks.
+For a routine CSS tweak, run one focused local browser check. When behavior changes, exercise the affected interaction and follow the component's regression checks locally. For Input changes to layout, focus, Clear, or tags, run the [Input regression checks](components/Input.md#verification) locally before deployment. For trailing accessory changes, include tag and focus checks. Check production only on request.
 
 ## Check the result where it appears
 

@@ -61,7 +61,7 @@ Name the native control with an associated label or `aria-label`. Give each inte
 
 ## Verification
 
-Review the [Input story](../../src/components/Input/Input.stories.tsx) in Light and Dark. Run these checks before and after deployment for layout, focus, Clear, or tag changes. Include tag and focus checks when changing trailing accessories.
+Review the [Input story](../../src/components/Input/Input.stories.tsx) in Light and Dark. Run these checks locally before deployment for layout, focus, Clear, or tag changes. Include tag and focus checks when changing trailing accessories.
 
 With Storybook running, use Node 24 and a local Chromium or Chrome executable.
 
