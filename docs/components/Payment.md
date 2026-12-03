@@ -41,4 +41,4 @@ The default alt text is the payment method's display name. Use `alt=""` when adj
 
 Review the [Payment catalog story](../../src/components/Payment/Payment.stories.tsx) in Light and Dark. Check that each supported key loads the corresponding SVG and retains its original proportions. Verify default and decorative alt text. When changing the footprint, check alignment in both the lead and trail of a ListItem.
 
-[React implementation](../../src/components/Payment/Payment.tsx) · [Styles](../../src/components/Payment/Payment.css) · SVG catalog (`public/payment/`) · [Shared verification guide](../verification.md)
+[React implementation](../../src/components/Payment/Payment.tsx) · [Styles](../../src/components/Payment/Payment.css) · SVG catalog (`public/payments/`) · [Shared verification guide](../verification.md)

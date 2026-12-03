@@ -29,6 +29,8 @@ The image sets equal `width` and `height` attributes and stays at its assigned s
 
 Codes are trimmed and matched case-insensitively. An unrecognized code resolves to the catalog's `xx` asset. The browser handles image loading. The flag is static, and a surrounding control owns any interaction.
 
+The [Square Flags 1.5.3 SVG catalog](../../public/flags/) is served from `flags/` under the application's base URL. Update the source SVGs and license when updating the catalog, then run a full deploy.
+
 ## Token assignments
 
 The shape uses `--blank-radius-full` and the shared corner smoothing token. The SVG supplies the artwork colors. The default footprint uses `--blank-spacing-24` on both axes.

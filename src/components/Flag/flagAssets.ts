@@ -1,16 +1,12 @@
-const assetPrefix = '/node_modules/@kapowaz/square-flags/flags-original/'
-const assets = import.meta.glob<string>('/node_modules/@kapowaz/square-flags/flags-original/**/*.svg', {
-  eager: true,
-  import: 'default',
-  query: '?url&no-inline',
-})
-
-const flagUrls = new Map(
-  Object.entries(assets).map(([path, url]) => [path.slice(assetPrefix.length, -4), url]),
+const assetPrefix = '/public/flags/'
+const assets = Object.keys(
+  import.meta.glob('/public/flags/**/*.svg'),
 )
 
-export const flagCodes = [...flagUrls.keys()].sort()
+export const flagCodes = assets.map(path => path.slice(assetPrefix.length, -4)).sort()
+const knownCodes = new Set(flagCodes)
 
 export function getFlagUrl(code: string) {
-  return flagUrls.get(code.trim().toLowerCase()) ?? flagUrls.get('xx')
+  const normalized = code.trim().toLowerCase()
+  return `${import.meta.env.BASE_URL}flags/${knownCodes.has(normalized) ? normalized : 'xx'}.svg`
 }

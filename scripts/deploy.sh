@@ -7,14 +7,37 @@ site=blank.cherenkevich.com
 root="/var/www/$site"
 live="$root/live"
 
-if [[ $# -ne 0 ]]; then
-  echo "Usage: $0" >&2
+mode=${1:-default}
+if [[ $# -gt 1 || ! "$mode" =~ ^(default|all|storybook|icons)$ ]]; then
+  echo "Usage: $0 [all|storybook|icons]" >&2
   exit 2
 fi
 
+remote_rsync="test '$root/current' -ef '$live' && flock '$root/deploy.lock' rsync"
+rsync_options=(-rczp --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r
+  --delay-updates --delete-delay --itemize-changes -e 'ssh -o BatchMode=yes')
+static_directories=(icons flags payments fonts)
+if [[ "$mode" == icons ]]; then
+  for target in "$live/icons/" "$live/storybook/icons/"; do
+    rsync "${rsync_options[@]}" --rsync-path="$remote_rsync" public/icons/ "$remote:$target"
+  done
+  echo "Deployed icon catalog to https://$site/storybook/icons/"
+  exit 0
+fi
+
 node_version=$(node -p 'process.version + " " + process.platform + " " + process.arch')
-dependency_checksums=$(shasum -a 256 package.json package-lock.json scripts/patch-vaul.mjs)
+install_manifest=$(node <<'NODE'
+const { scripts = {}, ...manifest } = require('./package.json')
+const lifecycle = ['preinstall', 'install', 'postinstall', 'prepublish', 'preprepare', 'prepare', 'postprepare']
+manifest.scripts = Object.fromEntries(lifecycle.map(name => [name, scripts[name]]))
+console.log(JSON.stringify(manifest))
+NODE
+)
+install_files=(package-lock.json scripts/patch-vaul.mjs)
+if [[ -f .npmrc ]]; then install_files+=(.npmrc); fi
+dependency_checksums=$(shasum -a 256 "${install_files[@]}")
 dependency_key="$node_version
+$install_manifest
 $dependency_checksums"
 dependency_stamp=node_modules/.blank-deploy-dependencies
 if [[ ! -f "$dependency_stamp" ]] || \
@@ -26,9 +49,34 @@ fi
 mkdir -p .tmp
 bundle=$(mktemp -d "$PWD/.tmp/deploy.XXXXXXXX")
 trap 'rm -rf "$bundle"' EXIT
-npm run build > "$bundle/frontend.log" 2>&1 &
+
+if [[ "$mode" == storybook ]]; then
+  if ! BLANK_SKIP_STORYBOOK_STATIC=1 STORYBOOK_OUTPUT_DIR="$bundle/storybook" \
+    npm run build-storybook > "$bundle/storybook.log" 2>&1; then
+    tail -n 60 "$bundle/storybook.log" >&2
+    exit 1
+  fi
+  static_excludes=()
+  for directory in "${static_directories[@]}"; do static_excludes+=("--exclude=/$directory/"); done
+  rsync "${rsync_options[@]}" "${static_excludes[@]}" \
+    --rsync-path="$remote_rsync" "$bundle/storybook/" "$remote:$live/storybook/"
+  echo "Deployed https://$site/storybook/"
+  exit 0
+fi
+
+mkdir -p "$bundle/frontend"
+(
+  shopt -s dotglob nullglob
+  for asset in public/*; do
+    case "${asset##*/}" in icons|flags|payments|fonts) continue ;; esac
+    cp -R "$asset" "$bundle/frontend/"
+  done
+)
+BLANK_STAGE_FRONTEND_PUBLIC=1 npm run build -- --outDir "$bundle/frontend" --emptyOutDir false \
+  > "$bundle/frontend.log" 2>&1 &
 frontend_pid=$!
-npm run build-storybook > "$bundle/storybook.log" 2>&1 &
+BLANK_SKIP_STORYBOOK_STATIC=1 STORYBOOK_OUTPUT_DIR="$bundle/storybook" \
+  npm run build-storybook > "$bundle/storybook.log" 2>&1 &
 storybook_pid=$!
 
 build_failed=0
@@ -42,17 +90,33 @@ if ! wait "$storybook_pid"; then
 fi
 [[ "$build_failed" == 0 ]] || exit 1
 
-mkdir -p "$bundle/live/storybook" "$bundle/primitivo"
-cp -R dist/. "$bundle/live/"
-cp -R storybook-static/. "$bundle/live/storybook/"
+# Build into sibling directories so neither builder can clean the other's output.
+mkdir -p "$bundle/primitivo"
+mv "$bundle/frontend" "$bundle/live"
+mv "$bundle/storybook" "$bundle/live/storybook"
+static_excludes=()
+for directory in "${static_directories[@]}"; do
+  if [[ "$mode" == default && "$directory" != fonts ]]; then
+    static_excludes+=("--exclude=/live/$directory/" "--exclude=/live/storybook/$directory/")
+    continue
+  fi
+  test -d "$PWD/public/$directory"
+  ln -s "$PWD/public/$directory" "$bundle/live/$directory"
+  ln -s "$PWD/public/$directory" "$bundle/live/storybook/$directory"
+done
 cp src/tools/primitives/primitives-api.php "$bundle/primitivo/primitivo-api.php"
 cp src/tools/themes/color-roles.json "$bundle/primitivo/"
 
 # Keep server-managed files in Primitivo while removing stale public assets.
 cd "$bundle"
-rsync -rczp --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
-  --delay-updates --delete-delay --filter='P /primitivo/***' --itemize-changes -e 'ssh -o BatchMode=yes' \
-  --rsync-path="test '$root/current' -ef '$live' && flock '$root/deploy.lock' rsync" \
+if [[ "$mode" == default ]]; then
+  echo "Skipping icons, flags, and payments"
+else
+  echo "Syncing icons, flags, and payments"
+fi
+# Follow the staged catalog links locally so production receives ordinary files.
+rsync "${rsync_options[@]}" ${static_excludes[@]+"${static_excludes[@]}"} --copy-links \
+  --filter='P /primitivo/***' --rsync-path="$remote_rsync" \
   live primitivo "$remote:$root/"
 
 echo "Deployed https://$site/"

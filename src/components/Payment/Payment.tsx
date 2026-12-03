@@ -35,7 +35,7 @@ export function Payment({ method, alt = paymentNames[method], className, ...prop
     <img
       {...props}
       className={className ? `blank-payment ${className}` : 'blank-payment'}
-      src={`${import.meta.env.BASE_URL}payment/${method}.svg`}
+      src={`${import.meta.env.BASE_URL}payments/${method}.svg`}
       width={36}
       height={24}
       alt={alt}

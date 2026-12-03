@@ -43,11 +43,13 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)', '../docs/**/*.md', '../README.md', '../DESIGN.md'],
   experimental_indexers: documentationIndexers,
   framework: '@storybook/react-vite',
+  core: { disableTelemetry: true },
+  typescript: { reactDocgen: false },
   features: { controls: false, actions: false, interactions: false },
   viteFinal: config => ({
     ...config,
     // Storybook cleans the output before copying static files in parallel with Vite.
-    build: { ...config.build, emptyOutDir: false },
+    build: { ...config.build, emptyOutDir: false, copyPublicDir: false, reportCompressedSize: false },
     plugins: [...(config.plugins ?? []), primitivesWorkspace(), documentationPages()],
   }),
   managerHead: head => `<link rel="modulepreload" href="./sb-manager/globals-runtime.js" />
@@ -69,9 +71,11 @@ const config: StorybookConfig = {
     <link rel="preload" href="./fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />`,
   staticDirs: [
     { from: '../public/LICENSE.square-flags.md', to: '/LICENSE.square-flags.md' },
-    { from: '../public/icons', to: '/icons' },
-    { from: '../public/payment', to: '/payment' },
-    { from: '../public/fonts', to: '/fonts' },
+    ...(process.env.BLANK_SKIP_STORYBOOK_STATIC === '1' ? [] :
+      ['icons', 'flags', 'payments', 'fonts'].map(directory => ({
+        from: `../public/${directory}`,
+        to: `/${directory}`,
+      }))),
   ],
 }
 

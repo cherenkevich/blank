@@ -26,6 +26,16 @@ same transfer when their contents differ. After publishing, check the
 changed page or story over HTTPS. Run `npm run docs:check` for changes to
 documentation or paths it references.
 
+The default deploy skips the icon, flag, and payment catalogs. Run
+`./scripts/deploy.sh all` after changing those catalogs. Standalone local
+builds include all catalogs.
+
+Use `./scripts/deploy.sh storybook` for Storybook-only changes. It reuses
+the published icons, flags, fonts, and payment logos.
+Use `./scripts/deploy.sh all` when those assets change.
+Use `./scripts/deploy.sh icons` after changing
+`public/icons/` to publish the catalog without a build.
+
 The temporary bundle lives in the project's ignored `.tmp/` directory
 and is removed on exit. To roll back, deploy the desired previous source
 revision.
