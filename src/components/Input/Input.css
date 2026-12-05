@@ -339,6 +339,7 @@
 @media (hover: hover) and (pointer: fine) {
   .blank-input__clear > .blank-icon-action:enabled:hover:not(:focus-visible) {
     background: transparent;
+    color: var(--input-affix-color);
   }
 }
 
@@ -392,6 +393,10 @@
 .blank-input select[data-input-control] {
   appearance: none;
   text-overflow: ellipsis;
+}
+
+.blank-input select[data-input-control]:enabled {
+  cursor: pointer;
 }
 
 .blank-input__chevron {

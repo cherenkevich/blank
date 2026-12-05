@@ -30,7 +30,7 @@ Island uses `--blank-spacing-16` for inline padding and has zero block padding b
 | Adjacent content | Inset |
 | --- | --- |
 | ListItem at either block edge | `--blank-spacing-4` |
-| [Tabs](Tabs.md) or [Segments](Segments.md) at the start | `--blank-spacing-24` |
+| [Tabs](Tabs.md) or [Segments](Segments.md) at the start in the Island story | `--blank-spacing-16` |
 
 ## States and behavior
 

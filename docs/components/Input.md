@@ -46,6 +46,7 @@ Textarea grows with the content and keeps its leading icon and Clear on the firs
 ## States and behavior
 
 - Focus applies Neutral Focus even when invalid. On desktop the focus background takes precedence over the press overlay while the pointer is still down. Input uses an inset focus edge sized by `--blank-stroke-s`, with the action or danger color for the field state. Forced colors use a system focus outline.
+- Enabled full-field selects use a pointer cursor over the value and chevron.
 - Clear appears when an editable native control has a value. By default it empties the value and dispatches a bubbling input event. A pointer press preserves focus if the main control was already focused. Tag fields retain Clear's space on the entry row. Clear is unavailable for select, disabled, and read-only controls.
 - The caller owns tag entry and removal. In the Storybook pattern, Enter adds a nonempty tag, and a separate Backspace on an empty draft removes the last tag without removing more through key repeat.
 - Disabled controls use tertiary text and placeholder colors while retaining full opacity. Native interactive accessories inherit disabled behavior from the enclosing fieldset. Loading adds a decorative spinner and sets `aria-busy` on the main control.
@@ -61,7 +62,7 @@ Name the native control with an associated label or `aria-label`. Give each inte
 
 ## Verification
 
-Hover a visible Clear control and check that its button background stays transparent. Verify that keyboard focus remains visible.
+Hover a visible Clear control and check that its glyph goes from 30% to 50% ink while the button background stays transparent. Verify that keyboard focus remains visible. Check for the pointer cursor over both the value and chevron of an enabled full-field select.
 
 Review the [Input story](../../src/components/Input/Input.stories.tsx) in Light and Dark. Run these checks locally before deployment for layout, focus, Clear, or tag changes. Include tag and focus checks when changing trailing accessories.
 

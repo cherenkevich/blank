@@ -60,10 +60,10 @@ const archived = [
 ]
 
 const examples = [
-  { title: 'Places', paddingBlockStart: 4, content: <Rows rows={places} /> },
+  { title: 'Places', paddingBlockStart: 'var(--blank-spacing-4)', content: <Rows rows={places} /> },
   {
     title: 'Events',
-    paddingBlockStart: 24,
+    paddingBlockStart: 'var(--blank-spacing-16)',
     content: (
       <Tabs
         label="Events"
@@ -77,7 +77,7 @@ const examples = [
   },
   {
     title: 'Collection',
-    paddingBlockStart: 24,
+    paddingBlockStart: 'var(--blank-spacing-16)',
     content: (
       <Segments
         label="Collection"
@@ -91,7 +91,7 @@ const examples = [
       />
     ),
   },
-] satisfies { title: string; content: IslandProps['children']; paddingBlockStart: IslandProps['paddingBlockStart'] }[]
+] satisfies { title: string; content: IslandProps['children']; paddingBlockStart: string }[]
 
 export const Variants: StoryObj<typeof meta> = {
   name: 'Island',
@@ -99,7 +99,7 @@ export const Variants: StoryObj<typeof meta> = {
     <div className="blank-island-demo">
       {examples.map(({ title, content, paddingBlockStart }) => {
         const island = (
-          <Island paddingBlockStart={paddingBlockStart} paddingBlockEnd={4}>
+          <Island style={{ paddingBlockStart }} paddingBlockEnd={4}>
             {content}
           </Island>
         )
