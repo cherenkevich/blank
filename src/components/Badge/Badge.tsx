@@ -54,8 +54,7 @@ function LabelBadge(props: BadgeLabelProps) {
   const size = props.size ?? 'm'
   const avatarSize = size === 'xl' ? 'l' : size === 'l' ? 'm' : 's'
   const iconOnly = 'accessibleLabel' in props
-  const action = props.dismiss?.onDismiss ?? props.onClick
-  const accessibleLabel = props.dismiss?.label ?? (iconOnly ? props.accessibleLabel : undefined)
+  const accessibleLabel = iconOnly ? props.accessibleLabel : undefined
   const appearance = {
     className: 'blank-badge',
     'data-size': size,
@@ -89,16 +88,20 @@ function LabelBadge(props: BadgeLabelProps) {
     </>
   )
 
-  return action ? (
-    <button {...appearance} type="button" aria-label={accessibleLabel} onClick={action}>
+  return props.onClick ? (
+    <button {...appearance} type="button" aria-label={accessibleLabel} onClick={props.onClick}>
       {content}
-      {props.dismiss && (
-        <span className="blank-badge__icon blank-badge__dismiss" aria-hidden="true">
-          {props.dismiss.icon ?? <Icon name="circle-x" variant="fill" />}
-        </span>
-      )}
     </button>
   ) : (
-    <span {...appearance} role={iconOnly ? 'img' : undefined} aria-label={accessibleLabel}>{content}</span>
+    <span {...appearance} role={iconOnly && !props.dismiss ? 'img' : undefined} aria-label={props.dismiss ? undefined : accessibleLabel}>
+      {iconOnly && props.dismiss ? <span className="blank-badge__compact-content" role="img" aria-label={accessibleLabel}>{content}</span> : content}
+      {props.dismiss && (
+        <button className="blank-badge__dismiss" type="button" aria-label={props.dismiss.label} onClick={props.dismiss.onDismiss}>
+          <span className="blank-badge__icon" aria-hidden="true">
+            {props.dismiss.icon ?? <Icon name="circle-x" variant="fill" />}
+          </span>
+        </button>
+      )}
+    </span>
   )
 }

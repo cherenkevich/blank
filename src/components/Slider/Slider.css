@@ -5,7 +5,7 @@
   --slider-fill: var(--blank-color-bg-neutral-secondary);
   --slider-marker: var(--blank-color-content-tertiary);
   --slider-focus: var(--blank-color-content-action-primary);
-  --slider-hover-background: color-mix(in srgb, var(--slider-background), var(--blank-color-content-primary) calc(var(--blank-opacity-10) * 100%));
+  --slider-focus-background: color-mix(in srgb, var(--slider-background), var(--blank-color-content-primary) calc(var(--blank-opacity-10) * 100%));
   position: relative;
   isolation: isolate;
   min-inline-size: 0;
@@ -164,7 +164,7 @@
 }
 
 .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) {
-  --slider-surface-background: var(--slider-hover-background);
+  --slider-surface-background: var(--slider-focus-background);
 }
 
 .blank-slider__value:focus-visible {
@@ -219,15 +219,6 @@
     --slider-handle-opacity: 1;
   }
 
-  .blank-slider:not([data-disabled], [data-pressed], [data-dragging], [data-editing]):hover {
-    --slider-surface-background: var(--slider-hover-background);
-  }
-
-  .blank-slider__value:enabled:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
   .blank-slider:not([data-disabled]):hover .blank-slider__handle > span {
     opacity: 1;
     transform: scaleX(1);
@@ -236,8 +227,6 @@
   .blank-slider:not([data-disabled]):hover .blank-slider__ticks {
     opacity: var(--blank-opacity-50);
   }
-
-
 }
 
 .blank-slider .blank-slider__handle[data-over-text] > span {
@@ -309,7 +298,7 @@
   .blank-slider__fill { background: Highlight; forced-color-adjust: none; opacity: var(--blank-opacity-30); }
   .blank-slider__handle > span { background: CanvasText; opacity: 1; }
   .blank-slider {
-    --slider-hover-background: color-mix(in srgb, Canvas, Highlight 20%);
+    --slider-focus-background: color-mix(in srgb, Canvas, Highlight 20%);
   }
 
   .blank-slider__editor {

@@ -70,7 +70,7 @@ For a divider between ListItems, use `separator` so its inline start aligns with
 - Link and button rows show a chevron by default. Use `hasChevron` to control its visibility. A selection row activates its associated native input.
 - Row-wide press feedback uses `--blank-opacity-80` and returns over 160 ms. Reduced motion makes the return immediate. Independent controls keep their own feedback.
 - A primary path uses a muted prefix through the last slash and the primary foreground for the final segment. Its action name retains the full path.
-- Row links and buttons use the active neutral fill on hover and visible keyboard focus. Forced colors use a system focus fill. Independent accessories keep their own focus treatment.
+- Row links and buttons use a pointer cursor on hover. Visible keyboard focus uses the active neutral fill. Forced colors use a system focus fill. Independent accessories keep their own focus treatment. Trailing Icon actions keep their resting background on hover.
 
 ## Token assignments
 

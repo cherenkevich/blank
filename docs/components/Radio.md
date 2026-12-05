@@ -28,7 +28,7 @@ A wrapping label contains a native radio input, a decorative circular indicator,
 
 ## Layout and geometry
 
-The nonshrinking control area uses `--blank-spacing-24` on both axes. The indicator uses `--blank-spacing-20`; the selected dot uses `--blank-spacing-8` and sits out of flow. Both use Radius Full to remain circular. The Body M label top-aligns with the control and uses `--blank-spacing-8` for the gap. The empty indicator uses `--blank-interface-stroke` for its inset edge, matching the [base icon stroke](../foundations.md#icons).
+The nonshrinking control area uses `--blank-spacing-24` on both axes. The indicator uses `--blank-spacing-20`; the selected dot uses `--blank-spacing-8` and sits out of flow. Both use Radius Full to remain circular. The Body M label top-aligns with the control and uses `--blank-spacing-8` for the gap. The empty indicator uses a 1.5 px border using `--blank-stroke-m`.
 
 ## States and behavior
 
@@ -41,7 +41,7 @@ The nonshrinking control area uses `--blank-spacing-24` on both axes. The indica
 
 | State or part | Assignment |
 | --- | --- |
-| Label and empty edge | Content Primary label, Content Tertiary resting edge, and Border Active Neutral Primary edge on hover, press, or keyboard focus. Hover and keyboard focus also fill the empty indicator with Bg Active Neutral Tertiary, or Bg Danger Secondary when invalid. |
+| Label and empty edge | Content Primary label, Content Tertiary resting edge, and Border Active Neutral Primary edge on hover, press, or keyboard focus. Keyboard focus also fills the empty indicator with Bg Active Neutral Tertiary, or Bg Danger Secondary when invalid. |
 | Selected | Bg Action Primary at rest and Bg Active Action Primary on hover, press, or keyboard focus, with a Static Bg White dot. |
 | Invalid and enabled | Danger Primary label, danger edges when unchecked, and danger fills when selected. |
 | Disabled | Content Tertiary label. Unchecked uses Bg Neutral Tertiary. Selected uses Static Bg Neutral Secondary and a Static Content Tertiary dot. |
@@ -52,6 +52,6 @@ Use a native fieldset and legend to name the group. Give each option a visible l
 
 ## Verification
 
-Review the [Radio story](../../src/components/Radio/Radio.stories.tsx) in Light and Dark. Check selected, unchecked, invalid, and disabled combinations. Compare the focused indicator with the hovered indicator for each enabled state. For interaction changes, verify label activation, arrow-key navigation, group exclusivity, and form submission. Check visible focus, reduced motion, and the native indicator in forced colors. When changing row composition, exercise both the Radio and the surrounding ListItem hit area.
+Review the [Radio story](../../src/components/Radio/Radio.stories.tsx) in Light and Dark. Check selected, unchecked, invalid, and disabled combinations. Check that the unchecked border has even weight on all sides and changes color over a transparent center on hover. Check the fill on keyboard focus. For interaction changes, verify label activation, arrow-key navigation, group exclusivity, and form submission. Check visible focus, reduced motion, and the native indicator in forced colors. When changing row composition, exercise both the Radio and the surrounding ListItem hit area.
 
 [React implementation](../../src/components/Radio/Radio.tsx) · [Styles](../../src/components/Radio/Radio.css) · [Shared verification guide](../verification.md)

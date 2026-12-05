@@ -49,10 +49,6 @@
   .blank-ghost-button:enabled:hover {
     color: var(--blank-color-content-active-action-primary);
   }
-
-  .blank-ghost-button:enabled:hover .blank-ghost-button__label {
-    text-decoration: underline;
-  }
 }
 
 .blank-ghost-button:enabled:is(:active, :focus-visible) {

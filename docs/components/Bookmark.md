@@ -34,7 +34,8 @@ Use `--blank-spacing-24` for both the square hit area and icon size. The root us
 - Disabled checked uses a neutral fill in standard color modes.
 - Disabled prevents activation and dims the artwork in standard color modes. Forced colors use the system disabled color.
 - Pointer press dims the artwork. With reduced motion off and keyboard focus styling inactive, it also scales the artwork to 95% in 100 ms, with a 160 ms return. Reduced motion keeps the opacity feedback and skips the scale.
-- Hover and visible keyboard focus add an active neutral fill behind the artwork in both checked states. Forced colors use a system focus fill and foreground. The stroke and fill artwork still identify the checked state.
+- On hover, the enabled outline uses Content Secondary and the red fill shifts toward Red 700.
+- Visible keyboard focus adds an active neutral fill behind the artwork in both checked states. Forced colors use a system focus fill and foreground. The stroke and fill artwork still identify the checked state.
 
 ## Token assignments
 

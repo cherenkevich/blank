@@ -5,7 +5,6 @@
   --badge-icon-size: var(--blank-spacing-16);
   --badge-icon-gap: 3px;
   --badge-icon-offset: var(--blank-spacing-2);
-  --badge-dismiss-offset: var(--badge-icon-gap);
   --badge-marker-size: var(--blank-spacing-16);
   --badge-label-gap: calc(var(--blank-spacing-4) + var(--blank-spacing-1));
   --badge-marker-gap: calc(var(--badge-label-gap) + var(--blank-spacing-1));
@@ -65,7 +64,6 @@
 
 .blank-badge[data-size='s'] {
   --badge-icon-offset: var(--blank-spacing-1);
-  --badge-dismiss-offset: 3px;
   --badge-label-gap: var(--blank-spacing-4);
   --badge-height: var(--blank-spacing-24);
   --badge-padding: var(--blank-spacing-8);
@@ -220,14 +218,61 @@
   margin-inline-end: calc(-1 * var(--badge-icon-offset));
 }
 
+.blank-badge[data-dismissible] {
+  --badge-dismiss-size: var(--badge-icon-size);
+  --badge-dismiss-inset: calc(var(--badge-padding) - var(--badge-icon-gap));
+
+  padding-inline-end: 0;
+}
+
+.blank-badge[data-dismissible][data-size='l'] {
+  --badge-dismiss-size: 18px;
+}
+
+.blank-badge__compact-content {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
 .blank-badge__dismiss {
-  margin-inline-start: calc(var(--badge-icon-gap) - var(--badge-gap));
-  margin-inline-end: calc(-1 * var(--badge-dismiss-offset));
+  display: inline-grid;
+  flex: none;
+  align-items: center;
+  justify-items: end;
+  box-sizing: border-box;
+  inline-size: var(--badge-height);
+  block-size: var(--badge-height);
+  /* Take the original glyph's space in the row while the button extends over the badge. */
+  margin-inline-start: calc(var(--badge-icon-gap) - var(--badge-gap) + var(--badge-dismiss-size) + var(--badge-dismiss-inset) - var(--badge-height));
+  padding-block: 0;
+  padding-inline: 0 var(--badge-dismiss-inset);
+  border: 0;
+  border-radius: var(--blank-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-badge__dismiss > .blank-badge__icon {
+  --blank-icon-size: var(--badge-dismiss-size);
   opacity: var(--blank-opacity-30);
 }
 
-.blank-badge[data-size='l'] > .blank-badge__dismiss {
-  --blank-icon-size: 18px;
+@media (hover: hover) and (pointer: fine) {
+  .blank-badge__dismiss:hover:not(:focus-visible, :active) > .blank-badge__icon {
+    opacity: var(--blank-opacity-50);
+  }
+}
+
+.blank-badge__dismiss:focus-visible {
+  outline: var(--blank-stroke-xl) solid currentColor;
+  outline-offset: calc(-1 * var(--blank-stroke-xl));
+}
+
+.blank-badge__dismiss:is(:focus-visible, :active) > .blank-badge__icon {
+  opacity: 1;
 }
 
 button.blank-badge,
@@ -247,13 +292,6 @@ button.blank-badge[data-tone='colored'] {
   --badge-action-tint: var(--blank-color-static-bg-black);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  button.blank-badge:enabled:hover {
-    --blank-badge-marker-backing: var(--badge-action-surface);
-    background: var(--badge-action-surface);
-  }
-}
-
 button.blank-badge:focus-visible {
   --blank-badge-marker-backing: var(--badge-action-surface);
   background: var(--badge-action-surface);
@@ -268,12 +306,14 @@ button.blank-badge:focus-visible {
     box-shadow: none;
   }
 
-  button.blank-badge:focus-visible > .blank-badge__dismiss {
-    opacity: 1;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .blank-badge__dismiss > .blank-badge__icon {
+    transition: opacity 100ms ease-out;
+  }
+
+
   button.blank-badge,
   label:has(> input:is([type='radio'], [type='checkbox'])) > .blank-badge {
     transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);

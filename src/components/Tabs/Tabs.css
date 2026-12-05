@@ -77,12 +77,6 @@
   cursor: default;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .blank-tabs__tab:enabled:hover {
-    background: var(--blank-color-bg-neutral-secondary);
-  }
-}
-
 .blank-tabs__tab:enabled:focus-visible {
   background: var(--blank-color-bg-neutral-secondary);
   outline: none;

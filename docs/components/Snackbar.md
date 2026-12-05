@@ -40,7 +40,7 @@ The text block adds `--blank-spacing-4` on each inline side. The gap from the le
 
 ## States and behavior
 
-The caller owns visibility and action outcomes. With `onDismiss` and no actions, Snackbar reserves room for the corner button so it stays clear of the first line. The message uses normal browser wrapping. Toast and Tooltip can reuse the surface while supplying their own lifecycle and placement.
+The caller owns visibility and action outcomes. With `onDismiss` and no actions, Snackbar reserves room for the corner button so it stays clear of the first line. Hover fades the Close glyph from 20% to full opacity over 100 ms. Reduced motion switches opacity immediately. The message uses normal browser wrapping. Toast and Tooltip can reuse the surface while supplying their own lifecycle and placement.
 
 ## Token assignments
 
@@ -65,6 +65,6 @@ Convey the status in text so it is clear independently of the icon or its color.
 
 ## Verification
 
-Review the [Snackbar story](../../src/components/Snackbar/Snackbar.stories.tsx) in Light and Dark. Check the four inline notice tones, icon and foreground, and dismissal. Check all three layouts with and without accessories, description, actions, and Close. Verify that actions suppress Close, Close removes only its own card, and title badges and actions remain legible at narrow widths. Check keyboard activation, wrapping, and coarse-pointer targets when changing the action area.
+Review the [Snackbar story](../../src/components/Snackbar/Snackbar.stories.tsx) in Light and Dark. Check the four inline notice tones, icon and foreground, and dismissal. Check all three layouts with and without accessories, description, actions, and Close. Verify that actions suppress Close, Close removes only its own card, and title badges and actions remain legible at narrow widths. Check keyboard activation, wrapping, and coarse-pointer targets when changing the action area. Hover Close and verify that only the glyph changes opacity.
 
 [React implementation](../../src/components/Snackbar/Snackbar.tsx) · [Styles](../../src/components/Snackbar/Snackbar.css) · [Shared verification guide](../verification.md)

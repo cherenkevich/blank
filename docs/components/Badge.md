@@ -28,7 +28,7 @@ For a native radio or checkbox, place a static label badge inside the input's wr
 
 ## Anatomy
 
-A full label badge can contain an Avatar, a leading icon, text, a marker, a trailing icon, and a dismiss glyph, in that order. An icon-only badge centers its single asset. A marker is its own compact surface with text or a dot. The dismiss glyph belongs to the whole badge's remove action.
+A full label badge can contain an Avatar, a leading icon, text, a marker, a trailing icon, and a dismiss glyph, in that order. An icon-only badge centers its single asset. A marker is its own compact surface with text or a dot. A trailing native button contains the dismiss glyph.
 
 ## Layout and geometry
 
@@ -47,7 +47,7 @@ Use the full radius and shared corner smoothing. Where an Avatar leads or a mark
 
 - XS and XS Large markers show a solid dot even when given a text value. S and M show text for text kinds and draw a contrasting center for the dot kind.
 - Format compact values such as `99+` at the call site, where the meaning and full count are known.
-- Actionable badges render native buttons. A dismissible badge uses the entire badge as its remove target. Press feedback scales to 97%, with 100 ms to compress and 160 ms to return. Reduced motion skips the scale. Hover and visible keyboard focus tint the button surface without changing its size. Colored badges darken the surface to preserve contrast with white artwork. Forced colors use a system focus fill.
+- An `onClick` badge renders as a native button. Press scales it to 97%, with 100 ms to compress and 160 ms to return. Visible keyboard focus tints its surface. The dismiss button occupies a square at the trailing edge with sides equal to the badge height. The position of the glyph follows the same accessory spacing and trailing inset as before the square target was introduced. Hover fades the glyph from 30% to 50% opacity over 100 ms. Visible keyboard focus outlines the square and shows the glyph at full opacity. Reduced motion skips both transitions.
 
 ## Token assignments
 
@@ -65,6 +65,6 @@ Give informational dots a localized `label`, and use the label to add context to
 
 ## Verification
 
-Review the [Badge story](../../src/components/Badge/Badge.stories.tsx) in Light and Dark. Check full and compact layouts, embedded markers, and color treatments. For action changes, compare the hover and keyboard focus surface on clickable and dismissible badges in Light, Dark, and forced colors. Verify keyboard activation, the whole-badge dismiss target, and reduced motion. Verify accessible names for icon-only badges, informational dots, and text rendered as a dot.
+Review the [Badge story](../../src/components/Badge/Badge.stories.tsx) in Light and Dark. Check full and compact layouts, embedded markers, and color treatments. For action changes, verify that the trailing square matches the badge height at every size and that clicking elsewhere on a dismissible badge leaves it in place. Move the pointer from the label into the square and check that only the glyph changes opacity. Verify keyboard activation and focus in Light, Dark, and forced colors, and check reduced motion. Verify accessible names for icon-only badges, informational dots, and text rendered as a dot.
 
 [React implementation](../../src/components/Badge/Badge.tsx) · [Shared verification guide](../verification.md)

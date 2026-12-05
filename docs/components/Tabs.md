@@ -41,12 +41,12 @@ Tabs are content-sized and stay on one line. The row scrolls without a visible s
 - On entry from another screen with a preselected tab, the screen scrolls the row only if the tab is partly or fully outside the visible area. Center the tab as far as the available horizontal scroll allows.
 - Pointer selection within the screen updates the active panel and preserves the row’s scroll position. The shared pill moves and resizes over 160 ms.
 - Keyboard focus activates the tab, including when moving with the arrow keys. The pill updates immediately on visible keyboard focus or with reduced motion.
-- Enabled tabs use a neutral fill on hover and visible keyboard focus. The fill overlays the active pill on the selected tab. Forced colors use a system focus fill and retain the selected tab’s inset edge.
+- Enabled tabs use a neutral fill on visible keyboard focus. The fill overlays the active pill on the selected tab. Forced colors use a system focus fill and retain the selected tab’s inset edge.
 - Disabled tabs use tertiary content and are unavailable for activation.
 
 ## Token assignments
 
-Use Body S Emphasis or Body M Emphasis according to size. Tabs use Content Primary on a transparent background. The active pill uses `--blank-color-bg-active-neutral-tertiary`. Hover and visible keyboard focus use `--blank-color-bg-neutral-secondary`. Tab buttons and the pill use Radius Full and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
+Use Body S Emphasis or Body M Emphasis according to size. Tabs use Content Primary on a transparent background. The active pill uses `--blank-color-bg-active-neutral-tertiary`. Visible keyboard focus uses `--blank-color-bg-neutral-secondary`. Tab buttons and the pill use Radius Full and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 
 ## Accessibility
 

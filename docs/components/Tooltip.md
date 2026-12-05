@@ -35,7 +35,7 @@ Six individually cropped SVG files provide top and bottom corner and center shap
 - Activating the trigger toggles the popover. Escape and outside interaction dismiss it. Interactive content can receive keyboard focus.
 - With no actions or close callback, clicking the passive surface dismisses it. When the Snackbar includes a focusable control, the surface-wide Dismiss overlay is hidden and that control owns its interaction.
 - Panel and tail move together using the shared floating-panel transition. The transform origin follows the tail. Reduced motion keeps the opacity treatment.
-- Hover and visible keyboard focus on the surface-wide Dismiss control tint the panel and tail together. Forced colors use a system focus fill.
+- Visible keyboard focus on the surface-wide Dismiss control tints the panel and tail together. The surface and its message text use the text cursor, including when a message has a separate action. The surface keeps its resting color on hover. Forced colors use a system focus fill.
 
 ## Token assignments
 
@@ -47,6 +47,6 @@ Give the trigger its own accessible name and provide a meaningful Snackbar title
 
 ## Verification
 
-Review the [Tooltip story](../../src/components/Tooltip/Tooltip.stories.tsx). Check all eight placements, including the rotated side tails, side flips near viewport edges, and RTL corner placement. Check the seam between mask and panel at narrow widths and verify that both share the same surface color at rest, on hover, and during keyboard focus in Light, Dark, and forced colors. Exercise pointer and keyboard opening, Escape, outside dismissal, passive-surface dismissal, and a Snackbar with actions. Check focus return and reduced motion.
+Review the [Tooltip story](../../src/components/Tooltip/Tooltip.stories.tsx). Check all eight placements, including the rotated side tails, side flips near viewport edges, and RTL corner placement. Check the seam between mask and panel at narrow widths and verify that both share the same surface color at rest, on hover, and during keyboard focus in Light, Dark, and forced colors. Move the pointer over the letters in both the title-only example and a description with an action. Verify the text cursor in both examples. Exercise pointer and keyboard opening, Escape, outside dismissal, passive-surface dismissal, and a Snackbar with actions. Check focus return and reduced motion.
 
 [React implementation](../../src/components/Tooltip/Tooltip.tsx) · [Styles](../../src/components/Tooltip/Tooltip.css) · Tail assets (`src/components/Tooltip/tails/`) · [Shared verification guide](../verification.md)

@@ -38,7 +38,7 @@ The separate chevron uses its shared default width in S. XS subtracts `--blank-s
 
 - Hover on a fine pointer and pointer press use the active action foreground. Disabled uses the tertiary foreground and prevents activation.
 - Pointer press scales the content to 97% over 100 ms and returns over 160 ms. The scale is skipped when keyboard focus styling is active or reduced motion is requested. Color feedback remains available on press.
-- Keyboard activation follows native button behavior. Hover and visible keyboard focus use the active foreground and underline the label. Forced colors use a system focus fill and foreground.
+- Keyboard activation follows native button behavior. Visible keyboard focus uses the active foreground and underlines the label. Hover changes the foreground only. Forced colors use a system focus fill and foreground.
 
 ## Token assignments
 

@@ -17,7 +17,7 @@
   --control-active-stroke: var(--blank-color-border-active-danger-primary);
   --control-checked-background: var(--blank-color-bg-danger-primary);
   --control-active-checked-background: var(--blank-color-bg-active-danger-primary);
-  --control-hover-background: var(--blank-color-bg-danger-secondary);
+  --control-focus-background: var(--blank-color-bg-danger-secondary);
 
   color: var(--blank-color-content-danger-primary);
 }
@@ -49,7 +49,7 @@
   box-sizing: border-box;
   inline-size: var(--blank-spacing-20);
   block-size: var(--blank-spacing-20);
-  box-shadow: inset 0 0 0 var(--blank-interface-stroke) var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
+  border: var(--blank-stroke-m) solid var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
   border-radius: var(--blank-radius-full);
 }
 
@@ -65,7 +65,7 @@
 
 .blank-radio__input:focus-visible + .blank-radio__indicator {
   --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
-  background: var(--control-hover-background, var(--blank-color-bg-active-neutral-tertiary));
+  background: var(--control-focus-background, var(--blank-color-bg-active-neutral-tertiary));
 }
 
 .blank-radio:active .blank-radio__input:enabled + .blank-radio__indicator {
@@ -86,7 +86,6 @@
 @media (hover: hover) and (pointer: fine) {
   .blank-radio:hover .blank-radio__input:enabled + .blank-radio__indicator {
     --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
-    background: var(--control-hover-background, var(--blank-color-bg-active-neutral-tertiary));
   }
 }
 
@@ -101,7 +100,7 @@
 }
 
 .blank-radio .blank-radio__input:checked + .blank-radio__indicator {
-  box-shadow: none;
+  border-color: transparent;
   background: var(--control-checked-background, var(--blank-color-bg-action-primary));
 }
 

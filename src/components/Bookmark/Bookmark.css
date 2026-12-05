@@ -77,9 +77,13 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .blank-bookmark:has(> .blank-bookmark__input:where(:enabled):hover) {
-    background: var(--blank-color-bg-active-neutral-tertiary);
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .blank-bookmark__input:enabled:hover + .blank-bookmark__artwork .blank-bookmark__outline {
+    color: var(--blank-color-content-secondary);
+  }
+
+  .blank-bookmark__input:enabled:hover + .blank-bookmark__artwork .blank-bookmark__fill {
+    color: color-mix(in oklch, var(--blank-color-content-danger-primary), var(--blank-color-red-700) 25%);
   }
 }
 

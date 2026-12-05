@@ -30,6 +30,12 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Resolved
 
+### Checkbox and Radio outlines render unevenly
+
+- **Where** Unchecked Checkbox and Radio in desktop Storybook.
+- **Observed** The fractional inset shadow could make the top and left edges look heavier. An unchecked indicator needs a consistent outline and a transparent center on pointer hover.
+- **Resolution** Both indicators use the existing 1.5 px border token and change the border color on hover. See the [Checkbox verification steps](components/Checkbox.md#verification) and [Radio verification steps](components/Radio.md#verification).
+
 ### Reminders Tags needed a subheading with a disclosure
 
 - **Observed** Reminders used the page heading component for Tags and positioned its disclosure in a separate layout wrapper.

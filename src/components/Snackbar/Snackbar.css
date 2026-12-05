@@ -161,8 +161,32 @@
 }
 
 .blank-snackbar .blank-snackbar__dismiss {
-  color: color-mix(in srgb, var(--blank-color-content-primary) calc(var(--blank-opacity-20) * 100%), transparent);
+  color: var(--blank-color-content-primary);
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+.blank-snackbar__dismiss > .blank-icon {
+  opacity: var(--blank-opacity-20);
+}
+
+.blank-snackbar .blank-snackbar__dismiss:focus-visible > .blank-icon {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blank-snackbar .blank-snackbar__dismiss:enabled:hover:not(:focus-visible) {
+    background: transparent;
+  }
+
+  .blank-snackbar .blank-snackbar__dismiss:enabled:hover > .blank-icon {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blank-snackbar__dismiss > .blank-icon {
+    transition: opacity 100ms ease-out;
+  }
 }
