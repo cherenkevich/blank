@@ -2,8 +2,11 @@ import type { CSSProperties } from 'react'
 import './BadgeMarker.css'
 
 export type BadgeMarkerProps = {
+  /** @default 'm' */
   size?: 'xs' | 'xs-large' | 's' | 'm'
+  /** @default 'attention' */
   tone?: 'attention' | 'action-primary' | 'neutral-primary' | 'positive'
+  /** @default false */
   hasBorder?: boolean
   label?: string
   style?: CSSProperties

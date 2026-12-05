@@ -1,0 +1,197 @@
+{
+  "name": "Drawer",
+  "source": "src/components/Drawer/Drawer.tsx",
+  "spec": "docs/components/Drawer.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "defaultExpression": "!formProtection",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode | DrawerActions",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(close: () => void, requestClose: () => void): ReactNode"
+      ],
+      "slot": true
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "footer",
+      "type": "DrawerActions",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(close: () => void, requestClose: () => void): ReactNode"
+      ],
+      "slot": false
+    },
+    {
+      "name": "formProtection",
+      "type": "{\n    isDirty: () => boolean\n    confirmation?: DiscardConfirmation\n  }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "forms": [
+        {
+          "required": [
+            "isDirty"
+          ],
+          "forbidden": [],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "isDirty",
+              "type": "() => boolean",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [
+                "(): boolean"
+              ],
+              "slot": false
+            },
+            {
+              "name": "confirmation",
+              "type": "DiscardConfirmation",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false,
+              "forms": [
+                {
+                  "required": [
+                    "backLabel",
+                    "discardLabel",
+                    "title"
+                  ],
+                  "forbidden": [],
+                  "discriminants": {},
+                  "props": [
+                    {
+                      "name": "title",
+                      "type": "string",
+                      "required": true,
+                      "allowedValues": null,
+                      "default": null,
+                      "description": null,
+                      "callbacks": [],
+                      "slot": false
+                    },
+                    {
+                      "name": "backLabel",
+                      "type": "string",
+                      "required": true,
+                      "allowedValues": null,
+                      "default": null,
+                      "description": null,
+                      "callbacks": [],
+                      "slot": false
+                    },
+                    {
+                      "name": "discardLabel",
+                      "type": "string",
+                      "required": true,
+                      "allowedValues": null,
+                      "default": null,
+                      "description": null,
+                      "callbacks": [],
+                      "slot": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "header",
+      "type": "ReactNode | DrawerActions",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(close: () => void, requestClose: () => void): ReactNode"
+      ],
+      "slot": true
+    },
+    {
+      "name": "nested",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-scrollable",
+      "data-state",
+      "data-vaul-drawer",
+      "data-vaul-overlay"
+    ]
+  }
+}

@@ -4,6 +4,14 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Open
 
+### Generated props reference and documented compositions
+
+- **Where** [Generated API index](api/index.json), [generator](../scripts/generate-api.mjs), and the [Menu](components/Menu.md) and [Toast](components/Toast.md) specifications.
+- **Observed** Each generated file describes the same-named export. The Menu and Toast pages also describe companion exports such as `MenuItem` and `showToast`. Defaults are read from source annotations. Native forwarding is derived from intrinsic React types with source annotations for separately routed props. CSS hooks and unknown-prop warnings use explicit documentation patterns.
+- **Needed** Add structured sources when tooling needs companion exports, defaults applied through unannotated helpers, or caller hooks and props currently described only in free-form prose. Nested object alternatives are expanded where their properties resolve to Blank declarations. Collection element types retain their written aliases.
+- **Verification** Compare the generated files with the component signatures and CSS, run `npm run docs:check`, and verify new structured entries against the relevant public examples.
+
+
 ### Disabled Badge actions
 
 - **Where** [Badge specification](components/Badge.md) and [Examples → Reminders](../src/examples/Reminders.stories.tsx)

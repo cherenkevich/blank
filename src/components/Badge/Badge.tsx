@@ -11,6 +11,7 @@ import './Badge.css'
 export type { BadgeMarkerProps, EmbeddedBadgeMarkerProps } from './BadgeMarker'
 
 type BadgeAppearance = BadgeTone & {
+  /** @default 'm' */
   size?: 'xs' | 's' | 'm' | 'l' | 'xl'
 }
 
@@ -33,6 +34,15 @@ export type BadgeLabelProps = BadgeAppearance & BadgeAction & { kind?: 'label' }
   | { icon?: never; avatar: Omit<AvatarProps, 'size'> }
 ))
 
+/**
+ * @apiForm label label
+ * @apiForm icon-only icon !size=xxs
+ * @apiForm avatar-only avatar !label
+ * @apiForm marker kind=count
+ * @apiForm marker kind=compact-label
+ * @apiForm marker kind=dot
+ * @apiForm xxs size=xxs
+ */
 export type BadgeProps = BadgeLabelProps | BadgeMarkerProps | BadgeXXSProps
 
 export function Badge(props: BadgeProps) {

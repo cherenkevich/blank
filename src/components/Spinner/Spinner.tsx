@@ -14,9 +14,13 @@ export function SpinnerProvider({ variant, children }: { variant: SpinnerVariant
 }
 
 export type SpinnerProps = {
+  /** @default 'm' */
   size?: SpinnerSize
+  /** @default 'neutral' */
   tone?: 'default' | 'neutral' | 'inherit'
+  /** @default 'Loading' */
   label?: string
+  /** @default false */
   decorative?: boolean
 }
 

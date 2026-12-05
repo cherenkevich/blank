@@ -19,10 +19,13 @@ export type SubheadingAccessories =
   | { lead: BadgeAccessory; trail?: IconAccessory | MarkerAccessory }
 
 export type SubheadingProps = Omit<ComponentPropsWithoutRef<'h2'>, 'children'> & {
+  /** @default 'h2' */
   as?: HeadingTag
+  /** @default 'body' */
   typography?: 'body' | 'h2' | 'h3'
   children: string
   action?: ReactNode
+  /** @default true */
   hasSeparator?: boolean
 } & SubheadingAccessories
 

@@ -1,0 +1,33 @@
+{
+  "name": "Date",
+  "source": "src/components/Date/Date.tsx",
+  "spec": "docs/components/Date.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "day",
+      "type": "number",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": []
+  }
+}

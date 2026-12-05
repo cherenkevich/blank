@@ -1,0 +1,70 @@
+{
+  "name": "Spinner",
+  "source": "src/components/Spinner/Spinner.tsx",
+  "spec": "docs/components/Spinner.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": "Loading",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "size",
+      "type": "SpinnerSize",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s",
+        "xl",
+        "xs",
+        "xxs"
+      ],
+      "default": "m",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "tone",
+      "type": "'default' | 'neutral' | 'inherit'",
+      "required": false,
+      "allowedValues": [
+        "default",
+        "inherit",
+        "neutral"
+      ],
+      "default": "neutral",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-tone",
+      "data-variant"
+    ]
+  }
+}

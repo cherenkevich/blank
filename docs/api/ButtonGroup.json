@@ -1,0 +1,191 @@
+{
+  "name": "ButtonGroup",
+  "source": "src/components/ButtonGroup/ButtonGroup.tsx",
+  "spec": "docs/components/ButtonGroup.md",
+  "forms": [
+    {
+      "id": "form-1",
+      "required": [
+        "rows"
+      ],
+      "forbidden": [
+        "layout",
+        "primary",
+        "secondary"
+      ],
+      "discriminants": {},
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "rows"
+          ],
+          "forbidden": [
+            "layout",
+            "primary",
+            "secondary"
+          ],
+          "discriminants": {}
+        }
+      ]
+    },
+    {
+      "id": "form-2",
+      "required": [
+        "primary"
+      ],
+      "forbidden": [
+        "rows"
+      ],
+      "discriminants": {},
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "primary"
+          ],
+          "forbidden": [
+            "rows"
+          ],
+          "discriminants": {}
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "background",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "disclaimer",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "elevated",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "layout",
+      "type": "'vertical' | 'horizontal'",
+      "required": false,
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical",
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "'vertical' | 'horizontal'",
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "vertical"
+        }
+      }
+    },
+    {
+      "name": "listItem",
+      "type": "ListItemProps",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "primary",
+      "type": "GroupAction & { variant?: Exclude<GroupRowAction['variant'], 'secondary'> }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": true,
+          "type": "GroupAction & { variant?: Exclude<GroupRowAction['variant'], 'secondary'> }",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "rows",
+      "type": "GroupRows",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": true,
+          "type": "GroupRows",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "secondary",
+      "type": "GroupAction",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "GroupAction",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-background",
+      "data-elevated",
+      "data-full-row",
+      "data-list-item"
+    ]
+  }
+}

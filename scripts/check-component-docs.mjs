@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { generateApi } from './generate-api.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const docs = join(root, 'docs')
@@ -82,6 +83,27 @@ for (const file of documents) {
       errors.push(`${relative(root, file)}: missing heading at ${target}`)
     }
   }
+}
+
+try {
+  const { files, warnings } = generateApi()
+  const directory = join(docs, 'api')
+  for (const [file, contents] of files) {
+    const path = join(directory, file)
+    if (!existsSync(path)) {
+      errors.push(`docs/api/${file}: missing generated API. Run npm run docs:api.`)
+    } else if (readFileSync(path, 'utf8') !== contents) {
+      errors.push(`docs/api/${file}: stale generated API. Run npm run docs:api.`)
+    }
+  }
+  if (existsSync(directory)) {
+    for (const file of readdirSync(directory)) {
+      if (file.endsWith('.json') && !files.has(file)) errors.push(`docs/api/${file}: unexpected generated API`)
+    }
+  }
+  for (const warning of warnings) console.warn(`Warning: ${warning}`)
+} catch (error) {
+  errors.push(error.message)
 }
 
 if (errors.length) {

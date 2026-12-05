@@ -12,6 +12,7 @@ export type FieldControlProps = {
 export type FieldProps = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   label?: ReactNode
   controlId?: string
+  /** @default false */
   required?: boolean
   hint?: ReactNode
   hintIcon?: ReactNode

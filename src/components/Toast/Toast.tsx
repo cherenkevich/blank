@@ -16,9 +16,11 @@ const statusIcons = {
 export type ToastOptions = {
   title: string
   description?: string
+  /** @default 'neutral' */
   tone?: 'neutral' | keyof typeof statusIcons
   action?: { label: string; onClick: () => void }
   duration?: number
+  /** @default 'vertical' */
   layout?: 'vertical' | 'hug'
 }
 

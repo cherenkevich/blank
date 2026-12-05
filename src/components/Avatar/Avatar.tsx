@@ -17,9 +17,13 @@ export type AvatarProps = {
   name: string
   src?: string
   initials?: string
+  /** @default 'xl' */
   size?: 's' | 'm' | 'l' | 'xl'
+  /** @default 'default' */
   tone?: 'auto' | 'default' | 'always-inverted' | PaletteColor
+  /** @default false */
   decorative?: boolean
+  /** @default false */
   hasBorder?: boolean
   style?: CSSProperties
   status?: AvatarStatus

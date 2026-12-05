@@ -1,0 +1,80 @@
+{
+  "name": "Tabs",
+  "source": "src/components/Tabs/Tabs.tsx",
+  "spec": "docs/components/Tabs.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "defaultValue",
+      "type": "TabsTab.Value | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "The default value. Use when the component is not controlled.\nWhen the value is `null`, no Tab will be active.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "items",
+      "type": "readonly Tab[]",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "onValueChange",
+      "type": "((value: TabsTab.Value, eventDetails: TabsRoot.ChangeEventDetails) => void) | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Callback invoked when new value is being set.\n\nThe event `reason` is `'none'` for user-initiated changes, such as a click\nor keyboard navigation; `'initial'` for the first automatic selection or\nfallback in uncontrolled roots when `defaultValue` is omitted or\n`undefined`, including when the implicit initial value is disabled or\nmissing; `'disabled'` for automatic fallback when the selected tab becomes\ndisabled in uncontrolled roots; or `'missing'` for automatic fallback when\nthe selected tab is removed, or when an explicit `defaultValue` never\nmatches a mounted tab in uncontrolled roots.\n\nFor automatic changes, the selected value can be `null` when no enabled Tab\nis available as a fallback.\n\nAutomatic changes cannot be canceled; calling `eventDetails.cancel()` for\n`'initial'`, `'disabled'`, or `'missing'` has no effect.",
+      "callbacks": [
+        "(value: BaseTabs.Tab.Value, eventDetails: BaseTabs.Root.ChangeEventDetails): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'm'",
+      "required": false,
+      "allowedValues": [
+        "m",
+        "s"
+      ],
+      "default": "m",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "value",
+      "type": "TabsTab.Value | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "The value of the currently active `Tab`. Use when the component is controlled.\nWhen the value is `null`, no Tab will be active.",
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-size"
+    ]
+  }
+}

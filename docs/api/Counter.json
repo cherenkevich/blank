@@ -1,0 +1,52 @@
+{
+  "name": "Counter",
+  "source": "src/components/Counter/Counter.tsx",
+  "spec": "docs/components/Counter.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "size",
+      "type": "'m' | 'l'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m"
+      ],
+      "default": "m",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "variant",
+      "type": "'filled' | 'text'",
+      "required": false,
+      "allowedValues": [
+        "filled",
+        "text"
+      ],
+      "default": "filled",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-size",
+      "data-variant"
+    ]
+  }
+}

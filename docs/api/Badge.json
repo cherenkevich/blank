@@ -1,0 +1,1899 @@
+{
+  "name": "Badge",
+  "source": "src/components/Badge/Badge.tsx",
+  "spec": "docs/components/Badge.md",
+  "forms": [
+    {
+      "id": "label",
+      "required": [
+        "label"
+      ],
+      "forbidden": [
+        "icon"
+      ],
+      "discriminants": {
+        "kind": {
+          "values": [
+            "label"
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "label"
+          ],
+          "forbidden": [
+            "color",
+            "dismiss",
+            "icon"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-4",
+          "required": [
+            "dismiss",
+            "label"
+          ],
+          "forbidden": [
+            "color",
+            "icon",
+            "onClick"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-7",
+          "required": [
+            "color",
+            "label",
+            "tone"
+          ],
+          "forbidden": [
+            "dismiss",
+            "icon"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-10",
+          "required": [
+            "color",
+            "dismiss",
+            "label",
+            "tone"
+          ],
+          "forbidden": [
+            "icon",
+            "onClick"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "icon-only",
+      "required": [
+        "accessibleLabel",
+        "icon"
+      ],
+      "forbidden": [
+        "avatar",
+        "label"
+      ],
+      "discriminants": {
+        "kind": {
+          "values": [
+            "label"
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "accessibleLabel",
+            "icon"
+          ],
+          "forbidden": [
+            "avatar",
+            "color",
+            "dismiss",
+            "label"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-5",
+          "required": [
+            "accessibleLabel",
+            "dismiss",
+            "icon"
+          ],
+          "forbidden": [
+            "avatar",
+            "color",
+            "label",
+            "onClick"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-8",
+          "required": [
+            "accessibleLabel",
+            "color",
+            "icon",
+            "tone"
+          ],
+          "forbidden": [
+            "avatar",
+            "dismiss",
+            "label"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-11",
+          "required": [
+            "accessibleLabel",
+            "color",
+            "dismiss",
+            "icon",
+            "tone"
+          ],
+          "forbidden": [
+            "avatar",
+            "label",
+            "onClick"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-only",
+      "required": [
+        "accessibleLabel",
+        "avatar"
+      ],
+      "forbidden": [
+        "icon",
+        "label"
+      ],
+      "discriminants": {
+        "kind": {
+          "values": [
+            "label"
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-3",
+          "required": [
+            "accessibleLabel",
+            "avatar"
+          ],
+          "forbidden": [
+            "color",
+            "dismiss",
+            "icon",
+            "label"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-6",
+          "required": [
+            "accessibleLabel",
+            "avatar",
+            "dismiss"
+          ],
+          "forbidden": [
+            "color",
+            "icon",
+            "label",
+            "onClick"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-9",
+          "required": [
+            "accessibleLabel",
+            "avatar",
+            "color",
+            "tone"
+          ],
+          "forbidden": [
+            "dismiss",
+            "icon",
+            "label"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        },
+        {
+          "id": "variant-12",
+          "required": [
+            "accessibleLabel",
+            "avatar",
+            "color",
+            "dismiss",
+            "tone"
+          ],
+          "forbidden": [
+            "icon",
+            "label",
+            "onClick"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "required": [
+        "kind"
+      ],
+      "forbidden": [],
+      "discriminants": {
+        "kind": {
+          "values": [
+            "count",
+            "compact-label",
+            "dot"
+          ],
+          "required": true
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-13",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "forbidden": [],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "count"
+              ],
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "variant-14",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "forbidden": [],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "compact-label"
+              ],
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "variant-15",
+          "required": [
+            "kind"
+          ],
+          "forbidden": [
+            "value"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "dot"
+              ],
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xxs",
+      "required": [
+        "accessibleLabel",
+        "icon",
+        "size"
+      ],
+      "forbidden": [
+        "avatar",
+        "dismiss",
+        "label",
+        "leadingIcon",
+        "marker",
+        "onClick",
+        "trailingIcon"
+      ],
+      "discriminants": {
+        "kind": {
+          "values": [
+            "label"
+          ],
+          "required": false
+        },
+        "size": {
+          "values": [
+            "xxs"
+          ],
+          "required": true
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-16",
+          "required": [
+            "accessibleLabel",
+            "icon",
+            "size"
+          ],
+          "forbidden": [
+            "avatar",
+            "color",
+            "dismiss",
+            "label",
+            "leadingIcon",
+            "marker",
+            "onClick",
+            "trailingIcon"
+          ],
+          "discriminants": {
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            },
+            "size": {
+              "values": [
+                "xxs"
+              ],
+              "required": true
+            }
+          }
+        },
+        {
+          "id": "variant-17",
+          "required": [
+            "accessibleLabel",
+            "color",
+            "icon",
+            "size",
+            "tone"
+          ],
+          "forbidden": [
+            "avatar",
+            "dismiss",
+            "label",
+            "leadingIcon",
+            "marker",
+            "onClick",
+            "trailingIcon"
+          ],
+          "discriminants": {
+            "tone": {
+              "values": [
+                "colored"
+              ],
+              "required": true
+            },
+            "kind": {
+              "values": [
+                "label"
+              ],
+              "required": false
+            },
+            "size": {
+              "values": [
+                "xxs"
+              ],
+              "required": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "accessibleLabel",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-5": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-6": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-8": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-9": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-11": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-12": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-16": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-17": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "Omit<AvatarProps, 'size'>",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": true,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-4": {
+          "required": false,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-6": {
+          "required": true,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-9": {
+          "required": true,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": false,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-12": {
+          "required": true,
+          "type": "Omit<AvatarProps, 'size'>",
+          "allowedValues": null,
+          "default": null
+        }
+      },
+      "forms": [
+        {
+          "required": [
+            "name"
+          ],
+          "forbidden": [],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "initials",
+              "type": "string",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "tone",
+              "type": "'auto' | 'default' | 'always-inverted' | PaletteColor",
+              "required": false,
+              "allowedValues": [
+                "always-inverted",
+                "auto",
+                "blue",
+                "default",
+                "green",
+                "orange",
+                "red",
+                "yellow"
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "required": false,
+              "allowedValues": [
+                false,
+                true
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "hasBorder",
+              "type": "boolean",
+              "required": false,
+              "allowedValues": [
+                false,
+                true
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "status",
+              "type": "AvatarStatus",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "type": "PaletteColor",
+      "required": false,
+      "allowedValues": [
+        "blue",
+        "green",
+        "orange",
+        "red",
+        "yellow"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-7": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-8": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-9": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-10": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-11": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-12": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        },
+        "variant-17": {
+          "required": true,
+          "type": "PaletteColor",
+          "allowedValues": [
+            "blue",
+            "green",
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "dismiss",
+      "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-4": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-5": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-6": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-11": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-12": {
+          "required": true,
+          "type": "{ label: string; icon?: ReactNode; onDismiss: () => void }",
+          "allowedValues": null,
+          "default": null
+        }
+      },
+      "forms": [
+        {
+          "required": [
+            "label",
+            "onDismiss"
+          ],
+          "forbidden": [],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            },
+            {
+              "name": "onDismiss",
+              "type": "() => void",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [
+                "(): void"
+              ],
+              "slot": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hasBorder",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-13": {
+          "required": false,
+          "type": "boolean",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "variant-14": {
+          "required": false,
+          "type": "boolean",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": false
+        },
+        "variant-15": {
+          "required": false,
+          "type": "boolean",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "default": false
+        }
+      }
+    },
+    {
+      "name": "icon",
+      "type": "ReactElement | ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-2": {
+          "required": true,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-5": {
+          "required": true,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-8": {
+          "required": true,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-11": {
+          "required": true,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-16": {
+          "required": true,
+          "type": "ReactElement",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-17": {
+          "required": true,
+          "type": "ReactElement",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "kind",
+      "type": "'compact-label' | 'count' | 'dot' | 'label'",
+      "required": false,
+      "allowedValues": [
+        "compact-label",
+        "count",
+        "dot",
+        "label"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-2": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-3": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-4": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-5": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-6": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-8": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-9": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-10": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-11": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-12": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-13": {
+          "required": true,
+          "type": "'count'",
+          "allowedValues": [
+            "count"
+          ],
+          "default": null
+        },
+        "variant-14": {
+          "required": true,
+          "type": "'compact-label'",
+          "allowedValues": [
+            "compact-label"
+          ],
+          "default": null
+        },
+        "variant-15": {
+          "required": true,
+          "type": "'dot'",
+          "allowedValues": [
+            "dot"
+          ],
+          "default": null
+        },
+        "variant-16": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        },
+        "variant-17": {
+          "required": false,
+          "type": "'label'",
+          "allowedValues": [
+            "label"
+          ],
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-4": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-13": {
+          "required": false,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-14": {
+          "required": false,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-15": {
+          "required": false,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "leadingIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-4": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "marker",
+      "type": "EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-4": {
+          "required": false,
+          "type": "EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": false,
+          "type": "EmbeddedBadgeMarkerProps & { kind: 'count' | 'dot' }",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(): void"
+      ],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-2": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-8": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-9": {
+          "required": false,
+          "type": "() => void",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 's' | 'm' | 'l' | 'xl' | 'xs' | 'xs-large' | 's' | 'm' | 'xxs'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s",
+        "xl",
+        "xs",
+        "xs-large",
+        "xxs"
+      ],
+      "default": "m",
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-2": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-3": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-4": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-5": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-6": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-7": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-8": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-9": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-10": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-11": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-12": {
+          "required": false,
+          "type": "'xs' | 's' | 'm' | 'l' | 'xl'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s",
+            "xl",
+            "xs"
+          ],
+          "default": "m"
+        },
+        "variant-13": {
+          "required": false,
+          "type": "'xs' | 'xs-large' | 's' | 'm'",
+          "allowedValues": [
+            "m",
+            "s",
+            "xs",
+            "xs-large"
+          ],
+          "default": "m"
+        },
+        "variant-14": {
+          "required": false,
+          "type": "'xs' | 'xs-large' | 's' | 'm'",
+          "allowedValues": [
+            "m",
+            "s",
+            "xs",
+            "xs-large"
+          ],
+          "default": "m"
+        },
+        "variant-15": {
+          "required": false,
+          "type": "'xs' | 'xs-large' | 's' | 'm'",
+          "allowedValues": [
+            "m",
+            "s",
+            "xs",
+            "xs-large"
+          ],
+          "default": "m"
+        },
+        "variant-16": {
+          "required": true,
+          "type": "'xxs'",
+          "allowedValues": [
+            "xxs"
+          ],
+          "default": null
+        },
+        "variant-17": {
+          "required": true,
+          "type": "'xxs'",
+          "allowedValues": [
+            "xxs"
+          ],
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-13": {
+          "required": false,
+          "type": "CSSProperties",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-14": {
+          "required": false,
+          "type": "CSSProperties",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-15": {
+          "required": false,
+          "type": "CSSProperties",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "tone",
+      "type": "'attention' | 'action-primary' | 'neutral-primary' | 'positive' | 'colored' | 'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+      "required": false,
+      "allowedValues": [
+        "action-primary",
+        "always-inverted",
+        "attention",
+        "colored",
+        "default",
+        "filled",
+        "inverted",
+        "light",
+        "neutral-primary",
+        "positive"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-2": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-3": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-4": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-5": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-6": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-7": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-8": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-9": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-10": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-11": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-12": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        },
+        "variant-13": {
+          "required": false,
+          "type": "'attention' | 'action-primary' | 'neutral-primary' | 'positive'",
+          "allowedValues": [
+            "action-primary",
+            "attention",
+            "neutral-primary",
+            "positive"
+          ],
+          "default": "attention"
+        },
+        "variant-14": {
+          "required": false,
+          "type": "'attention' | 'action-primary' | 'neutral-primary' | 'positive'",
+          "allowedValues": [
+            "action-primary",
+            "attention",
+            "neutral-primary",
+            "positive"
+          ],
+          "default": "attention"
+        },
+        "variant-15": {
+          "required": false,
+          "type": "'attention' | 'action-primary' | 'neutral-primary' | 'positive'",
+          "allowedValues": [
+            "action-primary",
+            "attention",
+            "neutral-primary",
+            "positive"
+          ],
+          "default": "attention"
+        },
+        "variant-16": {
+          "required": false,
+          "type": "'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'",
+          "allowedValues": [
+            "always-inverted",
+            "default",
+            "filled",
+            "inverted",
+            "light"
+          ],
+          "default": "default"
+        },
+        "variant-17": {
+          "required": true,
+          "type": "'colored'",
+          "allowedValues": [
+            "colored"
+          ],
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "trailingIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-4": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-7": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-10": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "value",
+      "type": "string | string | number",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-13": {
+          "required": true,
+          "type": "string | number",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-14": {
+          "required": true,
+          "type": "string",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [
+      "--blank-badge-marker-backing"
+    ],
+    "dataAttributes": [
+      "data-bordered",
+      "data-dismissible",
+      "data-kind",
+      "data-layout",
+      "data-size",
+      "data-theme",
+      "data-tone"
+    ]
+  }
+}

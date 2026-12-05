@@ -2,7 +2,9 @@ import './Counter.css'
 
 export type CounterProps = {
   value: number
+  /** @default 'm' */
   size?: 'm' | 'l'
+  /** @default 'filled' */
   variant?: 'filled' | 'text'
 }
 

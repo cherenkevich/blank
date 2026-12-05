@@ -6,6 +6,7 @@ import './Select.css'
 export type SelectSize = 'xs' | 's' | 'm'
 
 export type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'multiple' | 'size'> & {
+  /** @default 'm' */
   size?: SelectSize
   leadingIcon?: ReactNode
 }

@@ -1,0 +1,339 @@
+{
+  "name": "Heading",
+  "source": "src/components/Heading/Heading.tsx",
+  "spec": "docs/components/Heading.md",
+  "forms": [
+    {
+      "id": "form-1",
+      "required": [
+        "compact",
+        "title"
+      ],
+      "forbidden": [
+        "size"
+      ],
+      "discriminants": {
+        "compact": {
+          "values": [
+            true
+          ],
+          "required": true
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "compact",
+            "title"
+          ],
+          "forbidden": [
+            "size"
+          ],
+          "discriminants": {
+            "compact": {
+              "values": [
+                true
+              ],
+              "required": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "form-2",
+      "required": [
+        "title"
+      ],
+      "forbidden": [
+        "descriptionIcon",
+        "toolbarEnd",
+        "toolbarStart"
+      ],
+      "discriminants": {
+        "compact": {
+          "values": [
+            false
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "title"
+          ],
+          "forbidden": [
+            "descriptionIcon",
+            "toolbarEnd",
+            "toolbarStart"
+          ],
+          "discriminants": {
+            "compact": {
+              "values": [
+                false
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "form-3",
+      "required": [
+        "title",
+        "toolbarStart"
+      ],
+      "forbidden": [
+        "descriptionIcon"
+      ],
+      "discriminants": {
+        "compact": {
+          "values": [
+            false
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-3",
+          "required": [
+            "title",
+            "toolbarStart"
+          ],
+          "forbidden": [
+            "descriptionIcon"
+          ],
+          "discriminants": {
+            "compact": {
+              "values": [
+                false
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "as",
+      "type": "'h1' | 'h2' | 'h3'",
+      "required": false,
+      "allowedValues": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "default": "h1",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "badge",
+      "type": "HeadingBadge | HeadingBadge | HeadingDot",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "HeadingBadge | HeadingDot",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-2": {
+          "required": false,
+          "type": "HeadingBadge",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": false,
+          "type": "HeadingBadge",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "compact",
+      "type": "false | true",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": true,
+          "type": "true",
+          "allowedValues": [
+            true
+          ],
+          "default": null
+        },
+        "variant-2": {
+          "required": false,
+          "type": "false",
+          "allowedValues": [
+            false
+          ],
+          "default": null
+        },
+        "variant-3": {
+          "required": false,
+          "type": "false",
+          "allowedValues": [
+            false
+          ],
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "descriptionIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'm' | 'l'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s"
+      ],
+      "default": "l",
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "'s' | 'm' | 'l'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s"
+          ],
+          "default": "l"
+        },
+        "variant-3": {
+          "required": false,
+          "type": "'s' | 'm' | 'l'",
+          "allowedValues": [
+            "l",
+            "m",
+            "s"
+          ],
+          "default": "l"
+        }
+      }
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "toolbarEnd",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "toolbarStart",
+      "type": "NonNullable<ReactNode> | ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-3": {
+          "required": true,
+          "type": "NonNullable<ReactNode>",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-size",
+      "data-tone",
+      "data-visible"
+    ]
+  }
+}

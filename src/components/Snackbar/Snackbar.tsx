@@ -20,11 +20,14 @@ export type SnackbarProps = {
   title: ReactNode
   titleBadge?: BadgeLabelProps & { size?: never; onClick?: never; dismiss?: never }
   description?: ReactNode
+  /** @default 'vertical' */
   layout?: 'vertical' | 'horizontal' | 'hug'
+  /** @default 'relaxed' */
   fit?: 'relaxed' | 'normal' | 'tight'
   leading?: ReactNode
   trailing?: ReactNode
   onDismiss?: () => void
+  /** @default 'Dismiss' */
   dismissLabel?: string
   actions?: ReactNode
 }

@@ -6,8 +6,11 @@ type Person = Pick<AvatarProps, 'name' | 'src' | 'initials' | 'tone'> & { id: st
 
 export type AvatarsProps = {
   people: readonly Person[]
+  /** @default 'xl' */
   size?: AvatarProps['size']
+  /** @default 'People' */
   label?: string
+  /** @default count => `${count} more people` */
   formatRemainingLabel?: (count: number) => string
 }
 

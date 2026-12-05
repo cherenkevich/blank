@@ -15,6 +15,7 @@ type Tab = {
 export type TabsProps = {
   items: readonly Tab[]
   label: string
+  /** @default 'm' */
   size?: 's' | 'm'
 } & Pick<BaseTabs.Root.Props, 'value' | 'defaultValue' | 'onValueChange'>
 

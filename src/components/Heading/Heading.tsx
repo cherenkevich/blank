@@ -7,6 +7,7 @@ type HeadingBadge = Extract<BadgeLabelProps, { label: string }> & { size?: never
 type HeadingDot = Extract<BadgeMarkerProps, { kind: 'dot' }> & { size?: never }
 
 export type HeadingProps = {
+  /** @default 'h1' */
   as?: 'h1' | 'h2' | 'h3'
   title: string
   description?: string
@@ -30,6 +31,9 @@ export type HeadingProps = {
     ))
 )
 
+/**
+ * @default size 'l'
+ */
 export function Heading({
   as: HeadingTag = 'h1', compact, size = 'l', title, description, descriptionIcon, badge, toolbarStart, toolbarEnd,
 }: HeadingProps) {

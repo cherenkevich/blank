@@ -14,6 +14,7 @@ export type InputAffixSelect = Pick<SelectProps, 'name' | 'value' | 'defaultValu
 }
 
 type InputAppearance = {
+  /** @default 'm' */
   size?: InputSize
   invalid?: boolean
   leadingIcon?: ReactNode
@@ -25,10 +26,14 @@ type InputAppearance = {
   tags?: ReactNode
   help?: ReactNode
   loading?: boolean
+  /** @default { label: 'Clear text' } */
   clearAction?: false | { label: string; onClear?: () => void }
 }
 
-type TextInputProps = { as?: 'input' } & Omit<ComponentPropsWithRef<'input'>, 'size' | 'prefix' | 'children'>
+type TextInputProps = {
+  /** @default 'input' */
+  as?: 'input'
+} & Omit<ComponentPropsWithRef<'input'>, 'size' | 'prefix' | 'children'>
 type SelectInputProps = { as: 'select' } & Omit<ComponentPropsWithRef<'select'>, 'size' | 'prefix' | 'multiple'>
 
 type TextareaAppearance = Pick<InputAppearance, 'size' | 'invalid' | 'leadingIcon' | 'clearAction'>
@@ -120,6 +125,11 @@ function useInputLayout(hasTags: boolean) {
   return { layout, start, end, tagEntry }
 }
 
+/**
+ * @default aria-invalid invalid || undefined
+ * @default rows[textarea] 3
+ * @nativeHandled className
+ */
 export function Input({
   size = 'm',
   invalid,

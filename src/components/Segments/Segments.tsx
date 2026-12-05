@@ -23,6 +23,7 @@ export type IconSegment = Omit<Segment, 'subline' | 'indicator'> & {
 
 export type SegmentsProps = {
   label: string
+  /** @default 'm' */
   size?: 'xs' | 's' | 'm' | 'l'
   value?: string
   defaultValue?: string
@@ -87,6 +88,10 @@ function placeHighlight(plate: HTMLSpanElement, tab: HTMLButtonElement, animate:
   ], { duration: 160, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' })
 }
 
+/**
+ * @default iconOnly false
+ * @default layout 'hug'
+ */
 export function Segments({
   label, items, size = 'm', iconOnly = false, layout: requestedLayout = 'hug', value, defaultValue, sharedPanel, onValueChange,
 }: SegmentsProps) {

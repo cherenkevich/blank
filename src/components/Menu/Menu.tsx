@@ -36,7 +36,9 @@ export type MenuItemProps = {
 )
 
 type MenuSurfaceProps = ComponentPropsWithRef<'div'> & {
+  /** @default false */
   popup?: boolean
+  /** @default false */
   scrollable?: boolean
 }
 

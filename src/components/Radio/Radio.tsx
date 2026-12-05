@@ -8,6 +8,10 @@ export type RadioProps = { name: string; value: string; invalid?: boolean } & Pi
   | { label?: never; 'aria-label': string }
 )
 
+/**
+ * @default aria-invalid invalid || undefined
+ * @nativeForwarded aria-label
+ */
 export function Radio({ label, invalid, 'aria-invalid': ariaInvalid = invalid || undefined, ...inputProps }: RadioProps) {
   return (
     <label className="blank-radio">

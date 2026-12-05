@@ -1,0 +1,131 @@
+{
+  "name": "Toast",
+  "source": "src/components/Toast/Toast.tsx",
+  "spec": "docs/components/Toast.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "action",
+      "type": "{ label: string; onClick: () => void }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "forms": [
+        {
+          "required": [
+            "label",
+            "onClick"
+          ],
+          "forbidden": [],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "onClick",
+              "type": "() => void",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [
+                "(): void"
+              ],
+              "slot": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "layout",
+      "type": "'vertical' | 'hug'",
+      "required": false,
+      "allowedValues": [
+        "hug",
+        "vertical"
+      ],
+      "default": "vertical",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | keyof typeof statusIcons",
+      "required": false,
+      "allowedValues": [
+        "error",
+        "info",
+        "neutral",
+        "success",
+        "warning"
+      ],
+      "default": "neutral",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-expanded",
+      "data-front",
+      "data-layout",
+      "data-mounted",
+      "data-removed",
+      "data-sonner-toast",
+      "data-sonner-toaster",
+      "data-swipe-out",
+      "data-swiping",
+      "data-visible",
+      "data-x-position",
+      "data-y-position"
+    ]
+  }
+}

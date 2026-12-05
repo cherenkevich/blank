@@ -10,6 +10,11 @@ export type CheckboxProps = { indeterminate?: boolean; invalid?: boolean } & Pic
   | { label?: never; 'aria-label': string }
 )
 
+/**
+ * @default indeterminate false
+ * @default aria-invalid invalid || undefined
+ * @nativeForwarded aria-label
+ */
 export function Checkbox({ label, indeterminate = false, invalid, 'aria-invalid': ariaInvalid = invalid || undefined, onChange, ...inputProps }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 

@@ -3,6 +3,7 @@ import './Separator.css'
 export type SeparatorVariant = 'no-bleed' | 'full-width' | 'left-20' | 'left-36'
 
 export type SeparatorProps = {
+  /** @default 'full-width' */
   variant?: SeparatorVariant
   position?: 'top' | 'bottom'
   className?: string

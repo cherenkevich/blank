@@ -1,0 +1,132 @@
+{
+  "name": "Avatar",
+  "source": "src/components/Avatar/Avatar.tsx",
+  "spec": "docs/components/Avatar.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "hasBorder",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "initials",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'm' | 'l' | 'xl'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s",
+        "xl"
+      ],
+      "default": "xl",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "status",
+      "type": "AvatarStatus",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "tone",
+      "type": "'auto' | 'default' | 'always-inverted' | PaletteColor",
+      "required": false,
+      "allowedValues": [
+        "always-inverted",
+        "auto",
+        "blue",
+        "default",
+        "green",
+        "orange",
+        "red",
+        "yellow"
+      ],
+      "default": "default",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [
+      "--blank-avatar-status-backing"
+    ],
+    "dataAttributes": [
+      "data-bordered",
+      "data-initials-tone",
+      "data-loaded",
+      "data-photo",
+      "data-size",
+      "data-tone"
+    ]
+  }
+}

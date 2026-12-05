@@ -26,6 +26,7 @@ type DrawerProps = {
   description?: string
   header?: ReactNode | DrawerActions
   nested?: boolean
+  /** @default !formProtection */
   autoFocus?: boolean
   children: ReactNode | DrawerActions
   footer?: DrawerActions

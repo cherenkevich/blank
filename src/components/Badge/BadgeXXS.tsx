@@ -3,7 +3,11 @@ import type { PaletteColor } from '../paletteColors'
 import './Badge.css'
 
 export type BadgeTone =
-  | { tone?: 'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'; color?: never }
+  | {
+      /** @default 'default' */
+      tone?: 'default' | 'filled' | 'light' | 'inverted' | 'always-inverted'
+      color?: never
+    }
   | { tone: 'colored'; color: PaletteColor }
 
 export type BadgeXXSProps = BadgeTone & {

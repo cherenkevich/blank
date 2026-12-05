@@ -26,14 +26,23 @@ const indicatorSizes = {
 } satisfies Record<ButtonSize, BadgeMarkerProps['size']>
 
 export type ButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> & ButtonContent & {
+  /** @default 'primary' */
   variant?: ButtonVariant
+  /** @default 'm' */
   size?: ButtonSize
+  /** @default false */
   loading?: boolean
+  /** @default false */
   fullWidth?: boolean
+  /** @default 'corner' */
   indicatorPlacement?: 'corner' | 'inline'
   indicator?: ButtonIndicator
 }
 
+/**
+ * @default disabled false
+ * @default type 'button'
+ */
 export function Button({
   label, icon, leadingIcon, trailingIcon, size = 'm', variant = 'primary',
   loading = false, fullWidth = false, disabled = false, type = 'button', className, indicator, indicatorPlacement = 'corner', ...props

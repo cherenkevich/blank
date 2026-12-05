@@ -30,6 +30,9 @@ export type PaymentProps = Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'width
   method: PaymentMethod
 }
 
+/**
+ * @default alt paymentNames[method]
+ */
 export function Payment({ method, alt = paymentNames[method], className, ...props }: PaymentProps) {
   return (
     <img

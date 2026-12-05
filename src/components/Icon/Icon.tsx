@@ -21,6 +21,7 @@ export type IconProps = {
   strokeWidth?: number
 } & (IconAction | { onClick?: never; className?: never; tone?: never })
 
+/** @nativeForwarded onClick aria-label */
 export function Icon({ name, variant, strokeWidth, ...action }: IconProps) {
   const url = getIconUrl({ name, variant })
   const id = useId()

@@ -1,0 +1,167 @@
+{
+  "name": "Image",
+  "source": "src/components/Image/Image.tsx",
+  "spec": "docs/components/Image.md",
+  "forms": [
+    {
+      "id": "form-1",
+      "required": [
+        "alt",
+        "src"
+      ],
+      "forbidden": [
+        "ratio"
+      ],
+      "discriminants": {
+        "size": {
+          "values": [
+            "s"
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "alt",
+            "src"
+          ],
+          "forbidden": [
+            "ratio"
+          ],
+          "discriminants": {
+            "size": {
+              "values": [
+                "s"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "form-2",
+      "required": [
+        "alt",
+        "size",
+        "src"
+      ],
+      "forbidden": [],
+      "discriminants": {},
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "alt",
+            "size",
+            "src"
+          ],
+          "forbidden": [],
+          "discriminants": {}
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "alt",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "fit",
+      "type": "'cover' | 'scale-down'",
+      "required": false,
+      "allowedValues": [
+        "cover",
+        "scale-down"
+      ],
+      "default": "cover",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "ratio",
+      "type": "number",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "number",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": "'s' | Exclude<keyof typeof imageSizes, 's'> | 'full-width' | number",
+      "required": false,
+      "allowedValues": null,
+      "default": "s",
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "'s'",
+          "allowedValues": [
+            "s"
+          ],
+          "default": "s"
+        },
+        "variant-2": {
+          "required": true,
+          "type": "Exclude<keyof typeof imageSizes, 's'> | 'full-width' | number",
+          "allowedValues": null,
+          "default": "s"
+        }
+      }
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-failed",
+      "data-fit",
+      "data-framed",
+      "data-loaded",
+      "data-size"
+    ]
+  }
+}

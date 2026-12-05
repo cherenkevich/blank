@@ -1,0 +1,3634 @@
+{
+  "name": "Markdown",
+  "source": "src/components/Markdown/Markdown.tsx",
+  "spec": "docs/components/Markdown.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "about",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "accessKey",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-activedescendant",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-atomic",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-autocomplete",
+      "type": "\"none\" | \"inline\" | \"list\" | \"both\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "both",
+        "inline",
+        "list",
+        "none"
+      ],
+      "default": null,
+      "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-braillelabel",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a string value that labels the current element, which is intended to be converted into Braille.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-brailleroledescription",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a human-readable, author-localized abbreviated description for the role of an element, which is intended to be converted into Braille.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-busy",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-checked",
+      "type": "boolean | \"false\" | \"mixed\" | \"true\" | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        "mixed",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the current \"checked\" state of checkboxes, radio buttons, and other widgets.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-colcount",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the total number of columns in a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-colindex",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-colindextext",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a human readable text alternative of aria-colindex.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-colspan",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-controls",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-current",
+      "type": "boolean | \"false\" | \"true\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "date",
+        false,
+        "false",
+        "location",
+        "page",
+        "step",
+        "time",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the element that represents the current item within a container or set of related elements.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the element (or elements) that describes the object.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-description",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a string value that describes or annotates the current element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-details",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the element that provides a detailed, extended description for the object.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-disabled",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-dropeffect",
+      "type": "\"none\" | \"copy\" | \"execute\" | \"link\" | \"move\" | \"popup\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "copy",
+        "execute",
+        "link",
+        "move",
+        "none",
+        "popup"
+      ],
+      "default": null,
+      "description": "Indicates what functions can be performed when a dragged object is released on the drop target.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-errormessage",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the element that provides an error message for the object.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-expanded",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-flowto",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,\nallows assistive technology to override the general default of reading in document source order.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-grabbed",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates an element's \"grabbed\" state in a drag-and-drop operation.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-haspopup",
+      "type": "boolean | \"false\" | \"true\" | \"menu\" | \"listbox\" | \"tree\" | \"grid\" | \"dialog\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "dialog",
+        false,
+        "false",
+        "grid",
+        "listbox",
+        "menu",
+        "tree",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-hidden",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates whether the element is exposed to an accessibility API.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-invalid",
+      "type": "boolean | \"false\" | \"true\" | \"grammar\" | \"spelling\" | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        "grammar",
+        "spelling",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the entered value does not conform to the format expected by the application.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-keyshortcuts",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-label",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a string value that labels the current element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies the element (or elements) that labels the current element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-level",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the hierarchical level of an element within a structure.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-live",
+      "type": "\"off\" | \"assertive\" | \"polite\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "assertive",
+        "off",
+        "polite"
+      ],
+      "default": null,
+      "description": "Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-modal",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates whether an element is modal when displayed.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-multiline",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates whether a text box accepts multiple lines of input or only a single line.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-multiselectable",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates that the user may select more than one item from the current selectable descendants.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-orientation",
+      "type": "\"horizontal\" | \"vertical\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": null,
+      "description": "Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-owns",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship\nbetween DOM elements where the DOM hierarchy cannot be used to represent the relationship.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-placeholder",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.\nA hint could be a sample value or a brief description of the expected format.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-posinset",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-pressed",
+      "type": "boolean | \"false\" | \"mixed\" | \"true\" | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        "mixed",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the current \"pressed\" state of toggle buttons.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-readonly",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates that the element is not editable, but is otherwise operable.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-relevant",
+      "type": "| \"additions\"\n            | \"additions removals\"\n            | \"additions text\"\n            | \"all\"\n            | \"removals\"\n            | \"removals additions\"\n            | \"removals text\"\n            | \"text\"\n            | \"text additions\"\n            | \"text removals\"\n            | undefined",
+      "required": false,
+      "allowedValues": [
+        "additions",
+        "additions removals",
+        "additions text",
+        "all",
+        "removals",
+        "removals additions",
+        "removals text",
+        "text",
+        "text additions",
+        "text removals"
+      ],
+      "default": null,
+      "description": "Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-required",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates that user input is required on the element before a form may be submitted.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-roledescription",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a human-readable, author-localized description for the role of an element.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-rowcount",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the total number of rows in a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-rowindex",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-rowindextext",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines a human readable text alternative of aria-rowindex.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-rowspan",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-selected",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": "Indicates the current \"selected\" state of various widgets.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-setsize",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-sort",
+      "type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "ascending",
+        "descending",
+        "none",
+        "other"
+      ],
+      "default": null,
+      "description": "Indicates if items in a table or grid are sorted in ascending or descending order.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-valuemax",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the maximum allowed value for a range widget.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-valuemin",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the minimum allowed value for a range widget.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-valuenow",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the current value for a range widget.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "aria-valuetext",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Defines the human readable text alternative of aria-valuenow for a range widget.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "autoCapitalize",
+      "type": "\"off\" | \"none\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined | (string & {})",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "autoCorrect",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "autoSave",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "children",
+      "type": "ReactNode | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "className",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "color",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "content",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "contentEditable",
+      "type": "Booleanish | \"inherit\" | \"plaintext-only\" | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        "inherit",
+        "plaintext-only",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "contextMenu",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "dangerouslySetInnerHTML",
+      "type": "{\n            // Should be InnerHTML['innerHTML'].\n            // But unfortunately we're mixing renderer-specific type declarations.\n            __html: string | TrustedHTML;\n        } | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "datatype",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | number | readonly string[] | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "dir",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "draggable",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "enterKeyHint",
+      "type": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "done",
+        "enter",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "exportparts",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "hidden",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "id",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "inert",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "inlist",
+      "type": "any",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "inputMode",
+      "type": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "decimal",
+        "email",
+        "none",
+        "numeric",
+        "search",
+        "tel",
+        "text",
+        "url"
+      ],
+      "default": null,
+      "description": "Hints at the type of data that might be entered by the user while editing the element or its contents",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "is",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Specify that a standard HTML element should behave like a defined custom built-in element",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "itemID",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "itemProp",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "itemRef",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "itemScope",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "itemType",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "key",
+      "type": "Key | null | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "lang",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "nonce",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "onAbort",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAbortCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationEnd",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationEndCapture",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationIteration",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationIterationCapture",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationStart",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAnimationStartCapture",
+      "type": "AnimationEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").AnimationEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAuxClick",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onAuxClickCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onBeforeInput",
+      "type": "InputEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").InputEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onBeforeInputCapture",
+      "type": "InputEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").InputEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onBeforeToggle",
+      "type": "ToggleEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ToggleEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onBlur",
+      "type": "FocusEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").FocusEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onBlurCapture",
+      "type": "FocusEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").FocusEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCanPlay",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCanPlayCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCanPlayThrough",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCanPlayThroughCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onChange",
+      "type": "ChangeEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ChangeEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onChangeCapture",
+      "type": "ChangeEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ChangeEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onClick",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onClickCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionEnd",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionEndCapture",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionStart",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionStartCapture",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionUpdate",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCompositionUpdateCapture",
+      "type": "CompositionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").CompositionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onContextMenu",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onContextMenuCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCopy",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCopyCapture",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCut",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onCutCapture",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDoubleClick",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDoubleClickCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDrag",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragEnd",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragEndCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragEnter",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragEnterCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragExit",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragExitCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragLeave",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragLeaveCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragOver",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragOverCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragStart",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDragStartCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDrop",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDropCapture",
+      "type": "DragEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").DragEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDurationChange",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onDurationChangeCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEmptied",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEmptiedCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEncrypted",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEncryptedCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEnded",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onEndedCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onError",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onErrorCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onFocus",
+      "type": "FocusEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").FocusEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onFocusCapture",
+      "type": "FocusEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").FocusEvent<HTMLDivElement, Element>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onGotPointerCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onGotPointerCaptureCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onInput",
+      "type": "InputEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").InputEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onInputCapture",
+      "type": "InputEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").InputEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onInvalid",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onInvalidCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyDown",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyDownCapture",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyPress",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyPressCapture",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyUp",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onKeyUpCapture",
+      "type": "KeyboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").KeyboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoad",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadStart",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadStartCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadedData",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadedDataCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadedMetadata",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLoadedMetadataCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLostPointerCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onLostPointerCaptureCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseDown",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseDownCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseEnter",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseLeave",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseMove",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseMoveCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseOut",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseOutCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseOver",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseOverCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseUp",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onMouseUpCapture",
+      "type": "MouseEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").MouseEvent<HTMLDivElement, MouseEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPaste",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPasteCapture",
+      "type": "ClipboardEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ClipboardEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPause",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPauseCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPlay",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPlayCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPlaying",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPlayingCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerCancel",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerCancelCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerDown",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerDownCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerEnter",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerLeave",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerMove",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerMoveCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerOut",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerOutCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerOver",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerOverCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerUp",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onPointerUpCapture",
+      "type": "PointerEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").PointerEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onProgress",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onProgressCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onRateChange",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onRateChangeCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onReset",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onResetCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onScroll",
+      "type": "UIEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").UIEvent<HTMLDivElement, UIEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onScrollCapture",
+      "type": "UIEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").UIEvent<HTMLDivElement, UIEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onScrollEnd",
+      "type": "UIEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").UIEvent<HTMLDivElement, UIEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onScrollEndCapture",
+      "type": "UIEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").UIEvent<HTMLDivElement, UIEvent>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSeeked",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSeekedCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSeeking",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSeekingCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSelect",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSelectCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onStalled",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onStalledCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSubmit",
+      "type": "SubmitEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SubmitEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSubmitCapture",
+      "type": "SubmitEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SubmitEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSuspend",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onSuspendCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTimeUpdate",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTimeUpdateCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onToggle",
+      "type": "ToggleEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").ToggleEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchCancel",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchCancelCapture",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchEnd",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchEndCapture",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchMove",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchMoveCapture",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchStart",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTouchStartCapture",
+      "type": "TouchEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TouchEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionCancel",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionCancelCapture",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionEnd",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionEndCapture",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionRun",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionRunCapture",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionStart",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onTransitionStartCapture",
+      "type": "TransitionEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").TransitionEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onVolumeChange",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onVolumeChangeCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onWaiting",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onWaitingCapture",
+      "type": "ReactEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").SyntheticEvent<HTMLDivElement, Event>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onWheel",
+      "type": "WheelEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").WheelEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "onWheelCapture",
+      "type": "WheelEventHandler<T> | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(event: import(\"react\").WheelEvent<HTMLDivElement>): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "part",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "popover",
+      "type": "\"\" | \"auto\" | \"manual\" | \"hint\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "",
+        "auto",
+        "hint",
+        "manual"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "popoverTarget",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "popoverTargetAction",
+      "type": "\"toggle\" | \"show\" | \"hide\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "hide",
+        "show",
+        "toggle"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "prefix",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "property",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "radioGroup",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "rel",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "resource",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "results",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "rev",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "role",
+      "type": "AriaRole | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "security",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "slot",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "spellCheck",
+      "type": "Booleanish | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        "false",
+        true,
+        "true"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "suppressContentEditableWarning",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "suppressHydrationWarning",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "tabIndex",
+      "type": "number | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "title",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "translate",
+      "type": "\"yes\" | \"no\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "no",
+        "yes"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "typeof",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "unselectable",
+      "type": "\"on\" | \"off\" | undefined",
+      "required": false,
+      "allowedValues": [
+        "off",
+        "on"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "vocab",
+      "type": "string | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [
+    {
+      "element": "div",
+      "type": "ComponentPropsWithoutRef<'div'>",
+      "forwarded": [
+        "about",
+        "accessKey",
+        "aria-activedescendant",
+        "aria-atomic",
+        "aria-autocomplete",
+        "aria-braillelabel",
+        "aria-brailleroledescription",
+        "aria-busy",
+        "aria-checked",
+        "aria-colcount",
+        "aria-colindex",
+        "aria-colindextext",
+        "aria-colspan",
+        "aria-controls",
+        "aria-current",
+        "aria-describedby",
+        "aria-description",
+        "aria-details",
+        "aria-disabled",
+        "aria-dropeffect",
+        "aria-errormessage",
+        "aria-expanded",
+        "aria-flowto",
+        "aria-grabbed",
+        "aria-haspopup",
+        "aria-hidden",
+        "aria-invalid",
+        "aria-keyshortcuts",
+        "aria-label",
+        "aria-labelledby",
+        "aria-level",
+        "aria-live",
+        "aria-modal",
+        "aria-multiline",
+        "aria-multiselectable",
+        "aria-orientation",
+        "aria-owns",
+        "aria-placeholder",
+        "aria-posinset",
+        "aria-pressed",
+        "aria-readonly",
+        "aria-relevant",
+        "aria-required",
+        "aria-roledescription",
+        "aria-rowcount",
+        "aria-rowindex",
+        "aria-rowindextext",
+        "aria-rowspan",
+        "aria-selected",
+        "aria-setsize",
+        "aria-sort",
+        "aria-valuemax",
+        "aria-valuemin",
+        "aria-valuenow",
+        "aria-valuetext",
+        "autoCapitalize",
+        "autoCorrect",
+        "autoFocus",
+        "autoSave",
+        "children",
+        "className",
+        "color",
+        "content",
+        "contentEditable",
+        "contextMenu",
+        "dangerouslySetInnerHTML",
+        "datatype",
+        "defaultChecked",
+        "defaultValue",
+        "dir",
+        "draggable",
+        "enterKeyHint",
+        "exportparts",
+        "hidden",
+        "id",
+        "inert",
+        "inlist",
+        "inputMode",
+        "is",
+        "itemID",
+        "itemProp",
+        "itemRef",
+        "itemScope",
+        "itemType",
+        "key",
+        "lang",
+        "nonce",
+        "onAbort",
+        "onAbortCapture",
+        "onAnimationEnd",
+        "onAnimationEndCapture",
+        "onAnimationIteration",
+        "onAnimationIterationCapture",
+        "onAnimationStart",
+        "onAnimationStartCapture",
+        "onAuxClick",
+        "onAuxClickCapture",
+        "onBeforeInput",
+        "onBeforeInputCapture",
+        "onBeforeToggle",
+        "onBlur",
+        "onBlurCapture",
+        "onCanPlay",
+        "onCanPlayCapture",
+        "onCanPlayThrough",
+        "onCanPlayThroughCapture",
+        "onChange",
+        "onChangeCapture",
+        "onClick",
+        "onClickCapture",
+        "onCompositionEnd",
+        "onCompositionEndCapture",
+        "onCompositionStart",
+        "onCompositionStartCapture",
+        "onCompositionUpdate",
+        "onCompositionUpdateCapture",
+        "onContextMenu",
+        "onContextMenuCapture",
+        "onCopy",
+        "onCopyCapture",
+        "onCut",
+        "onCutCapture",
+        "onDoubleClick",
+        "onDoubleClickCapture",
+        "onDrag",
+        "onDragCapture",
+        "onDragEnd",
+        "onDragEndCapture",
+        "onDragEnter",
+        "onDragEnterCapture",
+        "onDragExit",
+        "onDragExitCapture",
+        "onDragLeave",
+        "onDragLeaveCapture",
+        "onDragOver",
+        "onDragOverCapture",
+        "onDragStart",
+        "onDragStartCapture",
+        "onDrop",
+        "onDropCapture",
+        "onDurationChange",
+        "onDurationChangeCapture",
+        "onEmptied",
+        "onEmptiedCapture",
+        "onEncrypted",
+        "onEncryptedCapture",
+        "onEnded",
+        "onEndedCapture",
+        "onError",
+        "onErrorCapture",
+        "onFocus",
+        "onFocusCapture",
+        "onGotPointerCapture",
+        "onGotPointerCaptureCapture",
+        "onInput",
+        "onInputCapture",
+        "onInvalid",
+        "onInvalidCapture",
+        "onKeyDown",
+        "onKeyDownCapture",
+        "onKeyPress",
+        "onKeyPressCapture",
+        "onKeyUp",
+        "onKeyUpCapture",
+        "onLoad",
+        "onLoadCapture",
+        "onLoadStart",
+        "onLoadStartCapture",
+        "onLoadedData",
+        "onLoadedDataCapture",
+        "onLoadedMetadata",
+        "onLoadedMetadataCapture",
+        "onLostPointerCapture",
+        "onLostPointerCaptureCapture",
+        "onMouseDown",
+        "onMouseDownCapture",
+        "onMouseEnter",
+        "onMouseLeave",
+        "onMouseMove",
+        "onMouseMoveCapture",
+        "onMouseOut",
+        "onMouseOutCapture",
+        "onMouseOver",
+        "onMouseOverCapture",
+        "onMouseUp",
+        "onMouseUpCapture",
+        "onPaste",
+        "onPasteCapture",
+        "onPause",
+        "onPauseCapture",
+        "onPlay",
+        "onPlayCapture",
+        "onPlaying",
+        "onPlayingCapture",
+        "onPointerCancel",
+        "onPointerCancelCapture",
+        "onPointerDown",
+        "onPointerDownCapture",
+        "onPointerEnter",
+        "onPointerLeave",
+        "onPointerMove",
+        "onPointerMoveCapture",
+        "onPointerOut",
+        "onPointerOutCapture",
+        "onPointerOver",
+        "onPointerOverCapture",
+        "onPointerUp",
+        "onPointerUpCapture",
+        "onProgress",
+        "onProgressCapture",
+        "onRateChange",
+        "onRateChangeCapture",
+        "onReset",
+        "onResetCapture",
+        "onScroll",
+        "onScrollCapture",
+        "onScrollEnd",
+        "onScrollEndCapture",
+        "onSeeked",
+        "onSeekedCapture",
+        "onSeeking",
+        "onSeekingCapture",
+        "onSelect",
+        "onSelectCapture",
+        "onStalled",
+        "onStalledCapture",
+        "onSubmit",
+        "onSubmitCapture",
+        "onSuspend",
+        "onSuspendCapture",
+        "onTimeUpdate",
+        "onTimeUpdateCapture",
+        "onToggle",
+        "onTouchCancel",
+        "onTouchCancelCapture",
+        "onTouchEnd",
+        "onTouchEndCapture",
+        "onTouchMove",
+        "onTouchMoveCapture",
+        "onTouchStart",
+        "onTouchStartCapture",
+        "onTransitionCancel",
+        "onTransitionCancelCapture",
+        "onTransitionEnd",
+        "onTransitionEndCapture",
+        "onTransitionRun",
+        "onTransitionRunCapture",
+        "onTransitionStart",
+        "onTransitionStartCapture",
+        "onVolumeChange",
+        "onVolumeChangeCapture",
+        "onWaiting",
+        "onWaitingCapture",
+        "onWheel",
+        "onWheelCapture",
+        "part",
+        "popover",
+        "popoverTarget",
+        "popoverTargetAction",
+        "prefix",
+        "property",
+        "radioGroup",
+        "rel",
+        "resource",
+        "results",
+        "rev",
+        "role",
+        "security",
+        "slot",
+        "spellCheck",
+        "style",
+        "suppressContentEditableWarning",
+        "suppressHydrationWarning",
+        "tabIndex",
+        "title",
+        "translate",
+        "typeof",
+        "unselectable",
+        "vocab"
+      ],
+      "handled": [],
+      "omitted": [
+        "ref"
+      ],
+      "variants": []
+    }
+  ],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": []
+  }
+}

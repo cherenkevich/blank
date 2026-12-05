@@ -16,17 +16,21 @@ type GroupActions =
       rows: GroupRows
       primary?: never
       secondary?: never
+      /** @default 'vertical' */
       layout?: never
     }
   | {
       rows?: never
       primary: GroupAction & { variant?: Exclude<GroupRowAction['variant'], 'secondary'> }
       secondary?: GroupAction
+      /** @default 'vertical' */
       layout?: 'vertical' | 'horizontal'
     }
 
 export type ButtonGroupProps = GroupActions & {
+  /** @default false */
   background?: boolean
+  /** @default false */
   elevated?: boolean
   listItem?: ListItemProps
   disclaimer?: ReactNode

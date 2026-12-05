@@ -13,6 +13,9 @@ Use Node.js 24 and run `npm ci` to install dependencies.
 | `npm run build-storybook` | Build the catalog into `storybook-static/` |
 
 Keep component source and its stories together in `src/`. Storybook configuration lives in `.storybook/`.
+The generated [component API files](docs/api/index.json) refresh while Vite or
+Storybook is running and before `npm run build`. `npm run docs:check` checks the
+files without rewriting them.
 Restart the local Storybook after running `npm ci`. The install replaces
 `node_modules`, including the manager bundle served by the running process.
 

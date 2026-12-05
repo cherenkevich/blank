@@ -1,0 +1,54 @@
+{
+  "name": "Separator",
+  "source": "src/components/Separator/Separator.tsx",
+  "spec": "docs/components/Separator.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "position",
+      "type": "'top' | 'bottom'",
+      "required": false,
+      "allowedValues": [
+        "bottom",
+        "top"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "variant",
+      "type": "SeparatorVariant",
+      "required": false,
+      "allowedValues": [
+        "full-width",
+        "left-20",
+        "left-36",
+        "no-bleed"
+      ],
+      "default": "full-width",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-position",
+      "data-variant"
+    ]
+  }
+}

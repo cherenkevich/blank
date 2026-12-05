@@ -9,17 +9,24 @@ export type SliderProps = Omit<ComponentPropsWithoutRef<'input'>,
   'type' | 'size' | 'min' | 'max' | 'step' | 'value' | 'defaultValue' | 'onChange' | 'children'
 > & {
   label: string
+  /** @default 'm' */
   size?: 'xs' | 's' | 'm' | 'l'
+  /** @default 0 */
   min?: number
+  /** @default 100 */
   max?: number
+  /** @default 1 */
   step?: number
   value?: number
   defaultValue?: number
   onValueChange?: (value: number) => void
   onValueCommit?: (value: number) => void
   formatValue?: (value: number) => string
+  /** @default true */
   editable?: boolean
+  /** @default true */
   snapOnClick?: boolean
+  /** @default true */
   ticks?: boolean
   invalid?: boolean
 }
@@ -58,6 +65,10 @@ function getRoundMarks(min: number, max: number, step: number, normalize: (value
   return []
 }
 
+/**
+ * @default aria-invalid invalid || undefined
+ * @nativeHandled className aria-valuetext
+ */
 export function Slider({
   label, size = 'm', min: requestedMin = 0, max: requestedMax = 100, step: requestedStep = 1,
   value, defaultValue, onValueChange, onValueCommit, formatValue,

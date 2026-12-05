@@ -31,16 +31,20 @@ type BodySlots =
 
 export type ListItemProps = TextColumn & BodySlots & {
   end?: EndColumn
+  /** @default false */
   edgeToEdge?: boolean
   lead?: ReactNode
   secondLead?: ReactNode
   trail?: ReactNode
+  /** @default 'compact' */
   layout?: 'default' | 'compact' | 'regular'
   action?: RowAction
   className?: string
   render?: (element: ReactElement<ComponentProps<'div'>>) => ReactNode
   renderAction?: (button: ReactElement<ComponentProps<'button'>>) => ReactNode
+  /** @default action?.href !== undefined || action?.onClick !== undefined */
   hasChevron?: boolean
+  /** @default false */
   separator?: boolean | SeparatorVariant
 }
 

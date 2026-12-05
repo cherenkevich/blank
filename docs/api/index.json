@@ -1,0 +1,144 @@
+{
+  "components": [
+    {
+      "name": "Avatar",
+      "path": "docs/api/Avatar.json"
+    },
+    {
+      "name": "Avatars",
+      "path": "docs/api/Avatars.json"
+    },
+    {
+      "name": "Badge",
+      "path": "docs/api/Badge.json"
+    },
+    {
+      "name": "Bookmark",
+      "path": "docs/api/Bookmark.json"
+    },
+    {
+      "name": "Button",
+      "path": "docs/api/Button.json"
+    },
+    {
+      "name": "ButtonGroup",
+      "path": "docs/api/ButtonGroup.json"
+    },
+    {
+      "name": "Checkbox",
+      "path": "docs/api/Checkbox.json"
+    },
+    {
+      "name": "Counter",
+      "path": "docs/api/Counter.json"
+    },
+    {
+      "name": "Date",
+      "path": "docs/api/Date.json"
+    },
+    {
+      "name": "Drawer",
+      "path": "docs/api/Drawer.json"
+    },
+    {
+      "name": "FeaturedIcon",
+      "path": "docs/api/FeaturedIcon.json"
+    },
+    {
+      "name": "Field",
+      "path": "docs/api/Field.json"
+    },
+    {
+      "name": "Flag",
+      "path": "docs/api/Flag.json"
+    },
+    {
+      "name": "GhostButton",
+      "path": "docs/api/GhostButton.json"
+    },
+    {
+      "name": "Heading",
+      "path": "docs/api/Heading.json"
+    },
+    {
+      "name": "Icon",
+      "path": "docs/api/Icon.json"
+    },
+    {
+      "name": "Image",
+      "path": "docs/api/Image.json"
+    },
+    {
+      "name": "Input",
+      "path": "docs/api/Input.json"
+    },
+    {
+      "name": "Island",
+      "path": "docs/api/Island.json"
+    },
+    {
+      "name": "ListItem",
+      "path": "docs/api/ListItem.json"
+    },
+    {
+      "name": "Markdown",
+      "path": "docs/api/Markdown.json"
+    },
+    {
+      "name": "Menu",
+      "path": "docs/api/Menu.json"
+    },
+    {
+      "name": "Payment",
+      "path": "docs/api/Payment.json"
+    },
+    {
+      "name": "Radio",
+      "path": "docs/api/Radio.json"
+    },
+    {
+      "name": "Segments",
+      "path": "docs/api/Segments.json"
+    },
+    {
+      "name": "Select",
+      "path": "docs/api/Select.json"
+    },
+    {
+      "name": "Separator",
+      "path": "docs/api/Separator.json"
+    },
+    {
+      "name": "Slider",
+      "path": "docs/api/Slider.json"
+    },
+    {
+      "name": "Snackbar",
+      "path": "docs/api/Snackbar.json"
+    },
+    {
+      "name": "Spinner",
+      "path": "docs/api/Spinner.json"
+    },
+    {
+      "name": "Subheading",
+      "path": "docs/api/Subheading.json"
+    },
+    {
+      "name": "Tabs",
+      "path": "docs/api/Tabs.json"
+    },
+    {
+      "name": "Toast",
+      "path": "docs/api/Toast.json"
+    },
+    {
+      "name": "Toggle",
+      "path": "docs/api/Toggle.json"
+    },
+    {
+      "name": "Tooltip",
+      "path": "docs/api/Tooltip.json"
+    }
+  ]
+}

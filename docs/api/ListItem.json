@@ -1,0 +1,408 @@
+{
+  "name": "ListItem",
+  "source": "src/components/ListItem/ListItem.tsx",
+  "spec": "docs/components/ListItem.md",
+  "forms": [
+    {
+      "id": "form-1",
+      "required": [
+        "primary"
+      ],
+      "forbidden": [
+        "bottomSlot",
+        "bottomSlotIcon"
+      ],
+      "discriminants": {},
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "primary"
+          ],
+          "forbidden": [
+            "bottomSlot",
+            "bottomSlotIcon"
+          ],
+          "discriminants": {}
+        }
+      ]
+    },
+    {
+      "id": "form-2",
+      "required": [
+        "primary"
+      ],
+      "forbidden": [
+        "topSlot"
+      ],
+      "discriminants": {},
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "primary"
+          ],
+          "forbidden": [
+            "topSlot"
+          ],
+          "discriminants": {}
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "action",
+      "type": "RowAction",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "forms": [
+        {
+          "required": [
+            "href"
+          ],
+          "forbidden": [
+            "controlId",
+            "onClick"
+          ],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            }
+          ]
+        },
+        {
+          "required": [
+            "onClick"
+          ],
+          "forbidden": [
+            "controlId",
+            "href"
+          ],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "onClick",
+              "type": "() => void",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [
+                "(): void"
+              ],
+              "slot": false
+            }
+          ]
+        },
+        {
+          "required": [
+            "controlId"
+          ],
+          "forbidden": [
+            "href",
+            "onClick"
+          ],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "controlId",
+              "type": "string",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bottomSlot",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "bottomSlotIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-2": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "edgeToEdge",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "end",
+      "type": "EndColumn",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "hasChevron",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "defaultExpression": "action?.href !== undefined || action?.onClick !== undefined",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "indicator",
+      "type": "BadgeMarkerProps",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "layout",
+      "type": "'default' | 'compact' | 'regular'",
+      "required": false,
+      "allowedValues": [
+        "compact",
+        "default",
+        "regular"
+      ],
+      "default": "compact",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "lead",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "primary",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "primaryIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "primaryPath",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "render",
+      "type": "(element: ReactElement<ComponentProps<'div'>>) => ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(element: ReactElement<ComponentProps<\"div\">>): ReactNode"
+      ],
+      "slot": false
+    },
+    {
+      "name": "renderAction",
+      "type": "(button: ReactElement<ComponentProps<'button'>>) => ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(button: ReactElement<ComponentProps<\"button\">>): ReactNode"
+      ],
+      "slot": false
+    },
+    {
+      "name": "secondLead",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "secondary",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "secondaryFirst",
+      "type": "boolean",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "secondaryIcon",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "separator",
+      "type": "boolean | SeparatorVariant",
+      "required": false,
+      "allowedValues": [
+        false,
+        "full-width",
+        "left-20",
+        "left-36",
+        "no-bleed",
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "topSlot",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "ReactNode",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "trail",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-action",
+      "data-edge-to-edge",
+      "data-layout",
+      "data-pressed",
+      "data-tone"
+    ]
+  }
+}

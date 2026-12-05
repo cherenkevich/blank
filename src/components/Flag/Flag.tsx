@@ -7,6 +7,9 @@ export type FlagProps = Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'width' |
   size?: number
 }
 
+/**
+ * @default alt ''
+ */
 export function Flag({ code, size, alt = '', className, ...props }: FlagProps) {
   return (
     <img

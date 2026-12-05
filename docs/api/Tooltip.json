@@ -1,0 +1,242 @@
+{
+  "name": "Tooltip",
+  "source": "src/components/Tooltip/Tooltip.tsx",
+  "spec": "docs/components/Tooltip.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "defaultOpen",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": "Whether the popover is initially open.\n\nTo render a controlled popover, use the `open` prop instead.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "onOpenChange",
+      "type": "((open: boolean, eventDetails: PopoverRoot.ChangeEventDetails) => void) | undefined",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": "Event handler called when the popover is opened or closed.",
+      "callbacks": [
+        "(open: boolean, eventDetails: Popover.Root.ChangeEventDetails): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "open",
+      "type": "boolean | undefined",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": null,
+      "description": "Whether the popover is currently open.",
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "snackbar",
+      "type": "SnackbarProps",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "forms": [
+        {
+          "required": [
+            "title"
+          ],
+          "forbidden": [],
+          "discriminants": {},
+          "props": [
+            {
+              "name": "tone",
+              "type": "SnackbarTone",
+              "required": false,
+              "allowedValues": [
+                "critical",
+                "neutral",
+                "positive",
+                "warning"
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "title",
+              "type": "ReactNode",
+              "required": true,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            },
+            {
+              "name": "titleBadge",
+              "type": "BadgeLabelProps & { size?: never; onClick?: never; dismiss?: never }",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            },
+            {
+              "name": "layout",
+              "type": "'vertical' | 'horizontal' | 'hug'",
+              "required": false,
+              "allowedValues": [
+                "horizontal",
+                "hug",
+                "vertical"
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "fit",
+              "type": "'relaxed' | 'normal' | 'tight'",
+              "required": false,
+              "allowedValues": [
+                "normal",
+                "relaxed",
+                "tight"
+              ],
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "leading",
+              "type": "ReactNode",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            },
+            {
+              "name": "trailing",
+              "type": "ReactNode",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            },
+            {
+              "name": "onDismiss",
+              "type": "() => void",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [
+                "(): void"
+              ],
+              "slot": false
+            },
+            {
+              "name": "dismissLabel",
+              "type": "string",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": false
+            },
+            {
+              "name": "actions",
+              "type": "ReactNode",
+              "required": false,
+              "allowedValues": null,
+              "default": null,
+              "description": null,
+              "callbacks": [],
+              "slot": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tail",
+      "type": "TooltipTail",
+      "required": true,
+      "allowedValues": [
+        "bottom-center",
+        "bottom-left",
+        "bottom-right",
+        "left-center",
+        "right-center",
+        "top-center",
+        "top-left",
+        "top-right"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "trigger",
+      "type": "ReactElement",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-align",
+      "data-anchor-hidden",
+      "data-ending-style",
+      "data-open",
+      "data-side"
+    ]
+  }
+}

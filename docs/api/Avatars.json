@@ -1,0 +1,63 @@
+{
+  "name": "Avatars",
+  "source": "src/components/Avatars/Avatars.tsx",
+  "spec": "docs/components/Avatars.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "formatRemainingLabel",
+      "type": "(count: number) => string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "defaultExpression": "count => `${count} more people`",
+      "description": null,
+      "callbacks": [
+        "(count: number): string"
+      ],
+      "slot": false
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": "People",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "people",
+      "type": "readonly Person[]",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "size",
+      "type": "AvatarProps['size']",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s",
+        "xl"
+      ],
+      "default": "xl",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-size"
+    ]
+  }
+}

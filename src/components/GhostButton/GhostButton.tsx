@@ -8,12 +8,17 @@ export type GhostButtonSize = 'xs' | 's' | 'm'
 
 export type GhostButtonProps = Omit<ComponentPropsWithoutRef<'button'>, 'children'> & {
   label: string
+  /** @default 'm' */
   size?: GhostButtonSize
   leadingIcon?: ReactNode
   trailingIcon?: ReactNode
+  /** @default true */
   hasChevron?: boolean
 }
 
+/**
+ * @default type 'button'
+ */
 export function GhostButton({
   label, size = 'm', leadingIcon, trailingIcon, hasChevron = true, type = 'button', className, ...props
 }: GhostButtonProps) {

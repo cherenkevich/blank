@@ -9,12 +9,14 @@ type ToggleInputProps = Pick<ComponentPropsWithoutRef<'input'>,
 >
 
 export type ToggleProps = ToggleInputProps & {
+  /** @default 'm' */
   size?: 's' | 'm'
 } & (
   | { label: string; 'aria-label'?: never }
   | { label?: never; 'aria-label': string }
 )
 
+/** @nativeForwarded aria-label */
 export function Toggle({ label, size = 'm', disabled, ...inputProps }: ToggleProps) {
   const trackRef = useRef<HTMLSpanElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)

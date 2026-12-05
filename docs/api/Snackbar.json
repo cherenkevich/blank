@@ -1,0 +1,152 @@
+{
+  "name": "Snackbar",
+  "source": "src/components/Snackbar/Snackbar.tsx",
+  "spec": "docs/components/Snackbar.md",
+  "forms": [],
+  "props": [
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": "Dismiss",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "fit",
+      "type": "'relaxed' | 'normal' | 'tight'",
+      "required": false,
+      "allowedValues": [
+        "normal",
+        "relaxed",
+        "tight"
+      ],
+      "default": "relaxed",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "layout",
+      "type": "'vertical' | 'horizontal' | 'hug'",
+      "required": false,
+      "allowedValues": [
+        "horizontal",
+        "hug",
+        "vertical"
+      ],
+      "default": "vertical",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "titleBadge",
+      "type": "BadgeLabelProps & { size?: never; onClick?: never; dismiss?: never }",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "tone",
+      "type": "SnackbarTone",
+      "required": false,
+      "allowedValues": [
+        "critical",
+        "neutral",
+        "positive",
+        "warning"
+      ],
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "trailing",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-fit",
+      "data-layout",
+      "data-tone"
+    ]
+  }
+}

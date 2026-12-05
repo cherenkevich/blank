@@ -1,0 +1,254 @@
+{
+  "name": "Segments",
+  "source": "src/components/Segments/Segments.tsx",
+  "spec": "docs/components/Segments.md",
+  "forms": [
+    {
+      "id": "form-1",
+      "required": [
+        "items",
+        "label"
+      ],
+      "forbidden": [],
+      "discriminants": {
+        "iconOnly": {
+          "values": [
+            false
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-1",
+          "required": [
+            "items",
+            "label"
+          ],
+          "forbidden": [],
+          "discriminants": {
+            "iconOnly": {
+              "values": [
+                false
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "form-2",
+      "required": [
+        "iconOnly",
+        "items",
+        "label"
+      ],
+      "forbidden": [],
+      "discriminants": {
+        "iconOnly": {
+          "values": [
+            true
+          ],
+          "required": true
+        },
+        "layout": {
+          "values": [
+            "hug"
+          ],
+          "required": false
+        }
+      },
+      "variants": [
+        {
+          "id": "variant-2",
+          "required": [
+            "iconOnly",
+            "items",
+            "label"
+          ],
+          "forbidden": [],
+          "discriminants": {
+            "iconOnly": {
+              "values": [
+                true
+              ],
+              "required": true
+            },
+            "layout": {
+              "values": [
+                "hug"
+              ],
+              "required": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "iconOnly",
+      "type": "false | true",
+      "required": false,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "false",
+          "allowedValues": [
+            false
+          ],
+          "default": false
+        },
+        "variant-2": {
+          "required": true,
+          "type": "true",
+          "allowedValues": [
+            true
+          ],
+          "default": false
+        }
+      }
+    },
+    {
+      "name": "items",
+      "type": "readonly IconSegment[] | readonly Segment[]",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": true,
+          "type": "readonly Segment[]",
+          "allowedValues": null,
+          "default": null
+        },
+        "variant-2": {
+          "required": true,
+          "type": "readonly IconSegment[]",
+          "allowedValues": null,
+          "default": null
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "layout",
+      "type": "'hug' | 'hug' | 'fill'",
+      "required": false,
+      "allowedValues": [
+        "fill",
+        "hug"
+      ],
+      "default": "hug",
+      "description": null,
+      "callbacks": [],
+      "slot": false,
+      "variants": {
+        "variant-1": {
+          "required": false,
+          "type": "'hug' | 'fill'",
+          "allowedValues": [
+            "fill",
+            "hug"
+          ],
+          "default": "hug"
+        },
+        "variant-2": {
+          "required": false,
+          "type": "'hug'",
+          "allowedValues": [
+            "hug"
+          ],
+          "default": "hug"
+        }
+      }
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [
+        "(value: string): void"
+      ],
+      "slot": false
+    },
+    {
+      "name": "sharedPanel",
+      "type": "ReactNode",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": true
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 's' | 'm' | 'l'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "m",
+        "s",
+        "xs"
+      ],
+      "default": "m",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "allowedValues": null,
+      "default": null,
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    }
+  ],
+  "native": [],
+  "cssHooks": {
+    "customProperties": [],
+    "dataAttributes": [
+      "data-icon-only",
+      "data-layout",
+      "data-size"
+    ]
+  }
+}
