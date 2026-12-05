@@ -40,7 +40,7 @@ The text block adds `--blank-spacing-4` on each inline side. The gap from the le
 
 ## States and behavior
 
-The caller owns visibility and action outcomes. With `onDismiss` and no actions, Snackbar reserves room for the corner button so it stays clear of the first line. Hover fades the Close glyph from 20% to full opacity over 100 ms. Reduced motion switches opacity immediately. The message uses normal browser wrapping. Toast and Tooltip can reuse the surface while supplying their own lifecycle and placement.
+The caller owns visibility and action outcomes. With `onDismiss` and no actions, Snackbar reserves room for the corner button so it stays clear of the first line. Hover fades the Close glyph from 20% to 40% opacity over 100 ms. Reduced motion switches opacity immediately. The message uses normal browser wrapping. Toast and Tooltip can reuse the surface while supplying their own lifecycle and placement.
 
 ## Token assignments
 
@@ -50,7 +50,7 @@ The caller owns visibility and action outcomes. With `onDismiss` and no actions,
 | Normal | `--blank-spacing-12` | `--blank-spacing-8` | XXL |
 | Tight | `--blank-spacing-8` | `--blank-spacing-4` | XL |
 
-Use Island Page and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Tertiary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary mixed with transparency using `--blank-opacity-20`. The caller supplies elevation as needed.
+Use Island Page and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Tertiary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
 
 | Tone | Default leading icon | Foreground |
 | --- | --- | --- |

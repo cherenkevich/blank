@@ -142,6 +142,16 @@
   color: var(--blank-color-content-primary);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .blank-heading--compact .blank-icon-action:enabled:hover:not([data-tone='danger'], :focus-visible) {
+    background: transparent;
+  }
+
+  .blank-heading--compact .blank-icon-action[data-tone='danger']:enabled:hover:not(:active, :focus-visible)::before {
+    background: var(--blank-color-bg-danger-primary);
+  }
+}
+
 .blank-heading__compact-text {
   grid-column: 2;
   min-inline-size: 0;

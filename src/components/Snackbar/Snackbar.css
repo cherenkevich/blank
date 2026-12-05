@@ -180,8 +180,8 @@
     background: transparent;
   }
 
-  .blank-snackbar .blank-snackbar__dismiss:enabled:hover > .blank-icon {
-    opacity: 1;
+  .blank-snackbar .blank-snackbar__dismiss:enabled:hover:not(:focus-visible, :active) > .blank-icon {
+    opacity: var(--blank-opacity-40);
   }
 }
 

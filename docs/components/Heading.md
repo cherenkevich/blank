@@ -29,7 +29,7 @@ Expanded stacks an optional toolbar, a heading with an inline badge, and a descr
 
 Expanded uses `--blank-spacing-24` inline and `--blank-spacing-20` block padding. The toolbar adds `--blank-spacing-4` at the top and sits `--blank-spacing-16` above the title. Actions wrap as needed. The title-to-description gap uses spacing 8, 6, or 4 for L, M, or S. Badge S flows with the final title line.
 
-Compact uses a minimum height of `--blank-spacing-56`, with `--blank-spacing-4` block and `--blank-spacing-8` inline padding. Use one icon action at the start and up to two at the end, or one short trailing [GhostButton](GhostButton.md) within the `--blank-spacing-96` end budget. Icon actions keep a 24 px glyph and a minimum `--blank-spacing-48` target. The title and description truncate independently. The badge and description icon retain their size. Check translated labels at the smallest supported width.
+Compact uses a minimum height of `--blank-spacing-56`, with `--blank-spacing-4` block and `--blank-spacing-8` inline padding. Use one icon action at the start and up to two at the end, or one short trailing [GhostButton](GhostButton.md) within the `--blank-spacing-96` end budget. Icon actions keep a 24 px glyph and a minimum `--blank-spacing-48` target. Their background stays at its resting treatment on hover, with a separate visible keyboard focus state. The title and description truncate independently. The badge and description icon retain their size. Check translated labels at the smallest supported width.
 
 ## States and behavior
 

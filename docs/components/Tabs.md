@@ -34,7 +34,7 @@ A horizontal scroller contains the Base UI tablist, native tab buttons, and one 
 | S | `--blank-spacing-32` | `--blank-spacing-12` | `--blank-spacing-4` |
 | M | `--blank-spacing-40` | `--blank-spacing-16` | `--blank-spacing-6` |
 
-Tabs are content-sized and stay on one line. The row scrolls without a visible scrollbar and uses `--blank-spacing-24` at each inline edge. The active pill matches the active tab's measured position and width.
+Tabs are content-sized and stay on one line. The row scrolls without a visible scrollbar and uses `--blank-spacing-24` at each inline edge. Inside [Island](Island.md), the row uses the containing Island’s 16 px inset. The active pill matches the active tab's measured position and width.
 
 ## States and behavior
 

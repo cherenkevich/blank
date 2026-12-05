@@ -336,6 +336,12 @@
   touch-action: manipulation;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .blank-input__clear > .blank-icon-action:enabled:hover:not(:focus-visible) {
+    background: transparent;
+  }
+}
+
 .blank-input__clear > button::before {
   content: '';
   position: absolute;

@@ -17,7 +17,7 @@ Use ordinary layout when spacing alone gives the group enough separation. Use [S
 </Island>
 ```
 
-Pass children and set `paddingBlockStart` and `paddingBlockEnd` independently. Each prop accepts `0`, `4`, `8`, or `24` and maps to the matching spacing token. For another value, omit the corresponding prop and set that logical padding through `style`. Island supplies the inline inset for [ListItem](ListItem.md) rows automatically.
+Pass children and set `paddingBlockStart` and `paddingBlockEnd` independently. Each prop accepts `0`, `4`, `8`, or `24` and maps to the matching spacing token. For another value, omit the corresponding prop and set that logical padding through `style`. Island supplies the inline inset for its content, including [ListItem](ListItem.md), [Tabs](Tabs.md), and [Segments](Segments.md).
 
 ## Anatomy
 
@@ -25,7 +25,7 @@ A single container paints the surface and supplies inline padding. Its children 
 
 ## Layout and geometry
 
-Island uses `--blank-spacing-24` for inline padding and has zero block padding by default. ListItem rows sit `--blank-spacing-16` from each inline edge of Island when their container spans its content width. Set the block insets according to the first and last visible content. When the first or last child is a ListItem, set a 4 px Island inset at that edge in addition to the row’s own vertical padding.
+Island uses `--blank-spacing-16` for inline padding and has zero block padding by default. ListItem rows and Tabs omit their own row padding inside Island so their outer edges align with the Segments track and the rest of the content. Set the block insets according to the first and last visible content. When the first or last child is a ListItem, set a 4 px Island inset at that edge in addition to the row’s own vertical padding.
 
 | Adjacent content | Inset |
 | --- | --- |
@@ -47,7 +47,7 @@ Island renders a generic container. Use headings, list semantics, and named cont
 
 ## Verification
 
-Review the [Island story](../../src/components/Island/Island.stories.tsx) in Light and Dark. Compare the plain list, Tabs, and Segments on Page and inside Drawer. Check that the expected surface role applies, block insets match the composition, and ListItem rows have 16 px inline insets and other content follows the 24 px default. Change the selected tab or segment and verify that its content updates while the Island retains its surface treatment.
+Review the [Island story](../../src/components/Island/Island.stories.tsx) in Light and Dark. Compare the plain list, Tabs, and Segments on Page and inside Drawer. Check that the expected surface role applies, block insets match the composition, and ListItem rows, the first tab, and the Segments track start at the shared 16 px inline inset. Change the selected tab or segment and verify that its content updates while the Island retains its surface treatment.
 
 In [Examples → Reminders](../../src/examples/Reminders.stories.tsx), measure 16 px from each inline edge to the ListItem row and 4 px from the block edges to the first and last row boxes. Check the example’s 16 px inset on all sides of the tag group.
 

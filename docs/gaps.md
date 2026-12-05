@@ -45,7 +45,8 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 ### ListItem insets inside Island
 
 - **Where** [Island layout](components/Island.md#layout-and-geometry)
-- **Observed** The Reminders list inherited Island’s 24 px inline inset. Its rows need 16 px.
+- **Observed** Rows needed 16 px inline insets. Tabs and Segments used the Island’s previous 24 px inset.
+- **Resolution** Island provides the [shared 16 px inline inset](components/Island.md#layout-and-geometry).
 - **Verification** Compare the ListItem and tag islands in Examples → Reminders. Measure 16 px horizontally and 4 px vertically to the row edges, and 16 px on all sides of the tags container.
 
 ### Segments dark highlight mix is a token candidate
