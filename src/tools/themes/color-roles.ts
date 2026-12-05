@@ -36,17 +36,6 @@ export function themePreviewStyles(modeId: string, colors: ThemeColors) {
   }))
 }
 
-export function publishedThemeCss(colors: ThemeColors) {
-  return themes.modes.map(({ name, modeId }) => {
-    const theme = `[data-theme="${name.toLowerCase()}"]`
-    const selector = modeId === themes.defaultModeId ? `:root:not([data-theme]), ${theme}` : theme
-    const rules = Object.entries(colors[modeId] ?? {}).map(([role, color]) =>
-      `  ${colorCssName(role)}: ${themeColorCss(color, defaultThemeColor(role, modeId))};`,
-    )
-    return `${selector} {\n${rules.join('\n')}\n}`
-  }).join('\n')
-}
-
 export function parseThemes(value: unknown, strict = false): SharedThemes {
   if (value === null) return empty
   if (!value || typeof value !== 'object' || !('revision' in value) || typeof value.revision !== 'string'

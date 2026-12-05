@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 const STATE_DIR = '/var/lib/blank-primitivo';
+const PUBLICATION_FILE = STATE_DIR . '/publication.json';
 const MAX_BODY = 192000;
 const PUBLICATION_COOKIE = '__Host-blank-publication';
 const PUBLICATION_SESSION_SECONDS = 365 * 24 * 60 * 60;
@@ -26,9 +27,8 @@ function isRetiredPrimitive(string $name): bool
     return preg_match('~^color/(?:cyan|purple|pink)/~', $name) === 1;
 }
 
-function loadPalette(string $file): ?object
+function normalizePalette(?object $state): ?object
 {
-    $state = loadState($file);
     foreach (($state->palette ?? new stdClass()) as $name => $hex) {
         if (isRetiredPrimitive($name)) unset($state->palette->{$name});
     }
@@ -89,9 +89,8 @@ function themeValue(object $color, ?object $fallback = null): string
     return $opaque ? $base : 'color-mix(in srgb, ' . $base . ' ' . $color->opacity . '%, transparent)';
 }
 
-function loadThemes(string $file): ?object
+function normalizeThemes(?object $themes): ?object
 {
-    $themes = loadState($file);
     if ($themes === null) return null;
 
     $architecture = colorRoles();
@@ -125,7 +124,7 @@ function loadThemes(string $file): ?object
     return $themes;
 }
 
-function replyCss(?object $palette, ?object $themes): never
+function publishedCss(?object $palette, ?object $themes): string
 {
     $architecture = colorRoles();
     $css = ":root {\n";
@@ -145,10 +144,16 @@ function replyCss(?object $palette, ?object $themes): never
         $css .= "}\n";
     }
 
+    return $css;
+}
+
+function replyCss(?object $publication): never
+{
+    $css = $publication->css ?? '';
     header('Content-Type: text/css; charset=utf-8');
     header('Cache-Control: no-cache');
     header('X-Content-Type-Options: nosniff');
-    $hash = hash('sha256', $css);
+    $hash = $publication->hash ?? hash('sha256', '');
     header('ETag: "' . $hash . '"');
     header('Vary: Accept-Encoding');
     foreach (explode(',', $_SERVER['HTTP_IF_NONE_MATCH'] ?? '') as $clientTag) {
@@ -240,17 +245,48 @@ function verifyPublicationPin(mixed $pin, string $pinHash, int $now): void
     }
 }
 
+function savePublication(?object $palette, ?object $themes): void
+{
+    $css = publishedCss($palette, $themes);
+    $snapshot = ['palette' => $palette, 'themes' => $themes, 'css' => $css, 'hash' => hash('sha256', $css)];
+    $pending = tempnam(STATE_DIR, 'publish-');
+    if ($pending === false) throw new RuntimeException('Cannot create publication file.');
+    try {
+        if (file_put_contents($pending, json_encode($snapshot, JSON_THROW_ON_ERROR)) === false
+            || !rename($pending, PUBLICATION_FILE)) {
+            throw new RuntimeException('Cannot save publication file.');
+        }
+    } finally {
+        if (is_file($pending)) unlink($pending);
+    }
+}
+
+function publicationLock()
+{
+    $lock = fopen(STATE_DIR . '/publish.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire publication lock.');
+    return $lock;
+}
+
+if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
+    // Bootstrap the snapshot once when upgrading from the two legacy state files.
+    $lock = publicationLock();
+    if (!is_file(PUBLICATION_FILE)) {
+        $palette = normalizePalette(loadState(STATE_DIR . '/palette.json'));
+        $themes = normalizeThemes(loadState(STATE_DIR . '/themes.json'));
+        if ($palette !== null || $themes !== null) savePublication($palette, $themes);
+    }
+    exit;
+}
+
 try {
     $isThemes = ($_GET['collection'] ?? '') === 'themes';
-    $paletteFile = STATE_DIR . '/palette.json';
-    $file = $isThemes ? STATE_DIR . '/themes.json' : $paletteFile;
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        if (($_GET['format'] ?? '') === 'css') {
-            $lock = fopen(STATE_DIR . '/publish.lock', 'c');
-            if (!$lock || !flock($lock, LOCK_SH)) throw new RuntimeException('Cannot read published colors.');
-            replyCss(loadPalette($paletteFile), loadThemes(STATE_DIR . '/themes.json'));
-        }
-        reply(200, $isThemes ? loadThemes($file) : loadPalette($file));
+        $publication = loadState(PUBLICATION_FILE);
+        if (($_GET['format'] ?? '') === 'css') replyCss($publication);
+        reply(200, $isThemes
+            ? normalizeThemes($publication->themes ?? null)
+            : normalizePalette($publication->palette ?? null));
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
@@ -267,8 +303,7 @@ try {
     } catch (JsonException) {
         reply(400, ['error' => 'Invalid request.']);
     }
-    $lock = fopen(STATE_DIR . '/publish.lock', 'c');
-    if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot acquire publication lock.');
+    $lock = publicationLock();
     $pinHash = trim(@file_get_contents(STATE_DIR . '/publication-pin.hash') ?: '');
     if ($pinHash === '') {
         reply(503, ['error' => 'Publication PIN is unavailable.']);
@@ -278,7 +313,10 @@ try {
     if (!$remembered) {
         verifyPublicationPin($request->pin ?? null, $pinHash, $now);
     }
-    $current = $isThemes ? loadThemes($file) : loadPalette($file);
+    $publication = loadState(PUBLICATION_FILE);
+    $previousPalette = normalizePalette($publication->palette ?? null);
+    $previousThemes = normalizeThemes($publication->themes ?? null);
+    $current = $isThemes ? $previousThemes : $previousPalette;
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
         reply(409, ['error' => $isThemes
             ? 'Themes changed on another device. Reset to load the latest version.'
@@ -291,7 +329,7 @@ try {
             reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
         }
         $colors = $request->colors ?? null;
-        if (!validThemeColors($colors, loadPalette($paletteFile), $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
+        if (!validThemeColors($colors, $previousPalette, $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
         $payload = ['colors' => $colors, 'roleVersion' => $roleVersion];
     } else {
         $recipe = $request->recipe ?? null;
@@ -303,16 +341,7 @@ try {
     }
 
     $next = ['revision' => bin2hex(random_bytes(16))] + $payload;
-    $pending = tempnam(STATE_DIR, 'publish-');
-    if ($pending === false) throw new RuntimeException('Cannot create publication file.');
-    try {
-        if (file_put_contents($pending, json_encode($next, JSON_THROW_ON_ERROR)) === false
-            || !rename($pending, $file)) {
-            throw new RuntimeException('Cannot save publication file.');
-        }
-    } finally {
-        if (is_file($pending)) unlink($pending);
-    }
+    savePublication($isThemes ? $previousPalette : (object) $next, $isThemes ? (object) $next : $previousThemes);
     if (!$remembered) rememberPublication($pinHash, $now);
     reply(200, $next);
 } catch (Throwable $error) {

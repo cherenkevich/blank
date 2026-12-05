@@ -58,15 +58,18 @@ Themes to assign colors by mode.
 The editors' published revisions are the source of truth for those values.
 Maintain other tokens in code.
 Apply opens the publication confirmation. In local Storybook, Publish writes
-to the corresponding workspace stylesheet. Commit the CSS changes to carry
-them into the next build. The editors keep the publication revision with the
-local CSS so Reset and concurrent-tab checks use the same state.
+to the corresponding workspace stylesheet. Themes updates declarations in the
+existing Light and Dark blocks and keeps the editor revision and fallback
+values with the CSS. Commit the CSS changes to carry them into the next
+build. Reset and concurrent-tab checks use the saved revision.
 
-In published Storybook, Publish saves a revision on the server. The frontend
-and Storybook load the published CSS from `/api/primitivo/palette?format=css`
-over the bundled defaults. The API runs in Blank's Apache vhost and dedicated
-PHP-FPM pool. Keep `/var/lib/blank-primitivo` across deployments to preserve
-published colors and editor revisions.
+In published Storybook, Publish generates CSS and saves it together with
+both editor revisions in one atomic publication. The frontend and Storybook
+read the saved CSS from `/api/primitivo/palette?format=css` over the bundled
+defaults. The API runs in Blank's Apache vhost and dedicated PHP-FPM pool.
+Keep `/var/lib/blank-primitivo` across deployments to preserve published
+colors and editor revisions. The first deployment upgrades the existing color
+state once. Subsequent deployments reuse the saved publication.
 
 ## Documentation
 

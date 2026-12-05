@@ -3,7 +3,7 @@ import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { isColorPrimitivePalette } from './color-primitive-palette.ts'
 import { hexToOklchCss } from './engine/palette-engine.js'
-import { colorCssName, parseThemes, publishedThemeCss } from '../themes/color-roles.ts'
+import { colorCssName, defaultThemeColor, parseThemes, themeColorCss, themes, type ThemeColors } from '../themes/color-roles.ts'
 import architecture from '../themes/color-roles.json' with { type: 'json' }
 
 const revisionMarker = '\n/* Blank editor revision: '
@@ -16,6 +16,37 @@ function readPublication(file: string) {
 function revisionComment(saved: object) {
   const metadata = JSON.stringify(saved).replaceAll('*', '\\u002a')
   return `${revisionMarker}${metadata} */\n`
+}
+
+type ThemeDefaults = Record<string, Record<string, string>>
+
+function updateThemeCss(css: string, colors: ThemeColors, previous: ThemeDefaults = {}) {
+  const defaults: ThemeDefaults = {}
+  for (const { name, modeId } of themes.modes) {
+    const selector = `[data-theme="${name.toLowerCase()}"] {`
+    const start = css.indexOf(selector)
+    const end = css.indexOf('\n}', start)
+    if (start < 0 || end < 0) throw new Error(`Missing ${name} declarations`)
+
+    const oldDefaults = previous[modeId] ?? {}
+    const modeDefaults: Record<string, string> = {}
+    const changes = new Map(Object.entries(colors[modeId] ?? {}).map(([role, color]) => [
+      colorCssName(role), themeColorCss(color, defaultThemeColor(role, modeId)),
+    ]))
+    const block = css.slice(start, end).replace(/^(  (--blank-[a-z0-9-]+): )([^;]+);/gm,
+      (line, prefix: string, token: string, value: string) => {
+        const original = oldDefaults[token] ?? value
+        const changed = changes.get(token)
+        if (changed === undefined) return original === value ? line : `${prefix}${original};`
+        changes.delete(token)
+        modeDefaults[token] = original
+        return `${prefix}${changed};`
+      })
+    if (changes.size) throw new Error(`Missing ${name} color roles: ${[...changes.keys()].join(', ')}`)
+    if (Object.keys(modeDefaults).length) defaults[modeId] = modeDefaults
+    css = css.slice(0, start) + block + css.slice(end)
+  }
+  return { css, defaults }
 }
 
 function validRecipe(recipe: unknown) {
@@ -90,7 +121,13 @@ export function primitivesWorkspace(): Plugin {
           const directory = `${server.config.root}/src/tokens`
           const file = `${directory}/${isThemes ? 'themes' : 'primitives'}.css`
           const { base, saved: current } = readPublication(file)
-          if (read) return reply(200, current)
+          if (read) {
+            if (isThemes && current) {
+              const { revision, colors, roleVersion } = current
+              return reply(200, { revision, colors, roleVersion })
+            }
+            return reply(200, current)
+          }
           if (!value || typeof value !== 'object' || !('revision' in value)) {
             return reply(400, 'Invalid publication.')
           }
@@ -109,7 +146,8 @@ export function primitivesWorkspace(): Plugin {
               return reply(400, 'Invalid theme colors.')
             }
             const publication = { ...saved, roleVersion: architecture.roleVersion }
-            writeCss(file, `${base}${revisionComment(publication)}${publishedThemeCss(saved.colors)}\n`)
+            const { css, defaults } = updateThemeCss(base, saved.colors, current?.defaults)
+            writeCss(file, css + revisionComment({ ...publication, defaults }))
             reply(200, publication)
           } else {
             if (!('palette' in value) || !isColorPrimitivePalette(value.palette)

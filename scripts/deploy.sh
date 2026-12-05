@@ -119,5 +119,9 @@ rsync "${rsync_options[@]}" ${static_excludes[@]+"${static_excludes[@]}"} --copy
   --filter='P /primitivo/***' --rsync-path="$remote_rsync" \
   live primitivo "$remote:$root/"
 
+# Import the legacy color state once. Later deploys reuse the saved publication.
+ssh -o BatchMode=yes "$remote" \
+  "sudo -n -u blank-primitivo php '$root/primitivo/primitivo-api.php' --migrate-publication"
+
 echo "Deployed https://$site/"
 echo "Deployed https://$site/storybook/"
