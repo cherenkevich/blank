@@ -1383,7 +1383,7 @@
     },
     {
       "name": "size",
-      "type": "'xs' | 's' | 'm' | 'l' | 'xl' | 'xs' | 'xs-large' | 's' | 'm' | 'xxs'",
+      "type": "'xs' | 's' | 'm' | 'l' | 'xl' | 'xs-large' | 'xxs'",
       "required": false,
       "allowedValues": [
         "l",
@@ -1858,7 +1858,7 @@
     },
     {
       "name": "value",
-      "type": "string | string | number",
+      "type": "string | number",
       "required": false,
       "allowedValues": null,
       "default": null,

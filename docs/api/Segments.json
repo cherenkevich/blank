@@ -164,7 +164,7 @@
     },
     {
       "name": "layout",
-      "type": "'hug' | 'hug' | 'fill'",
+      "type": "'hug' | 'fill'",
       "required": false,
       "allowedValues": [
         "fill",

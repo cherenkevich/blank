@@ -888,7 +888,7 @@
     },
     {
       "name": "autoComplete",
-      "type": "HTMLInputAutoCompleteAttribute | undefined | string | undefined",
+      "type": "HTMLInputAutoCompleteAttribute | undefined | string",
       "required": false,
       "allowedValues": null,
       "default": null,
@@ -2414,7 +2414,7 @@
     },
     {
       "name": "onChange",
-      "type": "ChangeEventHandler<T, HTMLInputElement> | undefined | ChangeEventHandler<T, HTMLSelectElement> | undefined | ChangeEventHandler<T, HTMLTextAreaElement> | undefined",
+      "type": "ChangeEventHandler<T, HTMLInputElement> | undefined | ChangeEventHandler<T, HTMLSelectElement> | ChangeEventHandler<T, HTMLTextAreaElement>",
       "required": false,
       "allowedValues": null,
       "default": null,

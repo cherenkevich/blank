@@ -5760,7 +5760,7 @@
     },
     {
       "name": "trail",
-      "type": "Accessory | BadgeAccessory | MarkerAccessory | IconAccessory | MarkerAccessory",
+      "type": "Accessory | BadgeAccessory | MarkerAccessory | IconAccessory",
       "required": false,
       "allowedValues": null,
       "default": null,

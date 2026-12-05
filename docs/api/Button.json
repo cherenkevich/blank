@@ -412,7 +412,7 @@
     },
     {
       "name": "aria-label",
-      "type": "string & string | undefined | string | undefined",
+      "type": "string & string | undefined | string",
       "required": false,
       "allowedValues": null,
       "default": null,

@@ -37,6 +37,25 @@ const allowed = type => {
 }
 
 
+function aggregateType(definitions) {
+  const types = sorted(definitions.map(prop => prop.type))
+  if (types.length === 1) return types[0]
+
+  const members = new Set()
+  for (const type of types) {
+    const file = ts.createSourceFile('prop.ts', `type Prop = ${type}`, ts.ScriptTarget.Latest)
+    const expression = file.statements[0].type
+    const alternatives = ts.isUnionTypeNode(expression) ? expression.types : [expression]
+    for (const member of alternatives) {
+      const text = member.getText(file)
+      const needsParens = ts.isFunctionTypeNode(member) || ts.isConstructorTypeNode(member) ||
+        ts.isConditionalTypeNode(member)
+      members.add(needsParens ? `(${text})` : text)
+    }
+  }
+  return [...members].join(' | ')
+}
+
 function defaultValue(expression) {
   if (expression === null) return { default: null }
   const file = ts.createSourceFile('default.ts', `(${expression})`, ts.ScriptTarget.Latest)
@@ -267,7 +286,7 @@ export function generateApi() {
         JSON.stringify(prop) === JSON.stringify(definitions[0]))
       return {
         name: key,
-        type: sorted(definitions.map(prop => prop.type)).join(' | '),
+        type: aggregateType(definitions),
         required: definitions.length === branches.length && definitions.every(prop => prop.required),
         allowedValues: values.every(Boolean) ? sortedLiterals(values.flat()) : null,
         ...defaultValue(defaultValues.length === 1 ? defaultValues[0] : null),

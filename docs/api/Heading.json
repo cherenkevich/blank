@@ -137,7 +137,7 @@
     },
     {
       "name": "badge",
-      "type": "HeadingBadge | HeadingBadge | HeadingDot",
+      "type": "HeadingBadge | HeadingDot",
       "required": false,
       "allowedValues": null,
       "default": null,
