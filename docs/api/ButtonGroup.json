@@ -176,6 +176,19 @@
           "default": null
         }
       }
+    },
+    {
+      "name": "size",
+      "type": "'s' | 'l'",
+      "required": false,
+      "allowedValues": [
+        "l",
+        "s"
+      ],
+      "default": "l",
+      "description": null,
+      "callbacks": [],
+      "slot": false
     }
   ],
   "native": [],
@@ -185,7 +198,8 @@
       "data-background",
       "data-elevated",
       "data-full-row",
-      "data-list-item"
+      "data-list-item",
+      "data-size"
     ]
   }
 }

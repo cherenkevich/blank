@@ -2,7 +2,6 @@ import { Collapsible } from '@base-ui/react/collapsible'
 import { cloneElement, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Badge } from '../../components/Badge/Badge'
-import { Button } from '../../components/Button/Button'
 import { ListItem } from '../../components/ListItem/ListItem'
 import { Subheading } from '../../components/Subheading/Subheading'
 import { Segments } from '../../components/Segments/Segments'
@@ -10,7 +9,7 @@ import { Slider } from '../../components/Slider/Slider'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { pressFeedback } from '../../components/shared/press-feedback'
-import { PublicationPin } from '../primitives/PublicationPin'
+import { PublicationActions } from '../primitives/PublicationActions'
 import { PublicationPinRequired } from '../primitives/publication-auth'
 import { fetchSharedPalette } from '../primitives/publication'
 import { fetchSharedThemes, publishThemes, themePalette } from './publication'
@@ -214,17 +213,6 @@ export function Themes() {
     }
   }
 
-  useEffect(() => {
-    if (!confirming || enteringPin || pending) return
-
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !event.defaultPrevented) setConfirming(false)
-    }
-
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
-  }, [confirming, enteringPin, pending])
-
   const disabled = revision === undefined || pending !== null || confirming
 
   function renderPanel() {
@@ -293,22 +281,9 @@ export function Themes() {
           sharedPanel={renderPanel()} onValueChange={setModeId} />
         <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
         <section className="themes-dock" aria-label="Theme settings">
-          {enteringPin ? (
-            <PublicationPin pending={Boolean(pending)} onBack={() => setEnteringPin(false)}
-              onPublish={save} />
-          ) : confirming ? (
-            <div key="confirmation" className="primitives-action-pair">
-              <Button label="Cancel" size="s" variant="secondary" fullWidth disabled={Boolean(pending)} onClick={() => setConfirming(false)} />
-              <Button label="Publish" size="s" fullWidth loading={pending === 'save'} disabled={Boolean(pending)} onClick={() => void save()} />
-            </div>
-          ) : (
-            <div key="actions" className="primitives-action-pair">
-              <Button label="Reset" size="s" variant="secondary" fullWidth disabled={Boolean(pending) || (!changed && revision !== undefined)}
-                loading={pending === 'reset'} onClick={() => void reset()} />
-              <Button label="Apply" size="s" fullWidth disabled={!changed || disabled} onClick={() => setConfirming(true)} />
-            </div>
-          )}
-          <p className="primitives-status" role="status">{status}</p>
+          <PublicationActions loaded={revision !== undefined} changed={changed} confirming={confirming}
+            enteringPin={enteringPin} pending={pending} status={status} onConfirm={setConfirming}
+            onBack={() => setEnteringPin(false)} reset={reset} save={save} />
         </section>
       </main>
       <ToastViewport position="top-right" />

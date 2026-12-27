@@ -28,6 +28,8 @@ type GroupActions =
     }
 
 export type ButtonGroupProps = GroupActions & {
+  /** @default 'l' */
+  size?: 's' | 'l'
   /** @default false */
   background?: boolean
   /** @default false */
@@ -47,7 +49,7 @@ function getRows(props: GroupActions): GroupRows {
 }
 
 export function ButtonGroup(props: ButtonGroupProps) {
-  const { background = false, elevated = false, listItem, disclaimer } = props
+  const { size = 'l', background = false, elevated = false, listItem, disclaimer } = props
   const rows = getRows(props)
   const [first, second] = rows[0]
   const primaryFirst = (first.variant ?? 'primary') === 'primary'
@@ -61,6 +63,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
   return (
     <div
       className="blank-button-group"
+      data-size={size}
       data-list-item={listItem ? true : undefined}
       data-background={background || undefined}
       data-elevated={elevated || undefined}
@@ -71,7 +74,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
           <Button
             key={index}
             {...action}
-            size="l"
+            size={size}
             fullWidth
             data-full-row={fullRow || undefined}
           />

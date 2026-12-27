@@ -89,6 +89,9 @@ function Examples() {
           <ButtonGroup {...props} />
         </Fragment>
       ))}
+      <div style={{ padding: 'var(--blank-spacing-12)' }}>
+        <ButtonGroup size="s" layout="horizontal" primary={{ label: 'Apply' }} secondary={{ label: 'Reset' }} />
+      </div>
       <div ref={fixedRef} className="blank-button-group-demo__fixed">
         <ButtonGroup
           primary={{ label: 'Place order' }}

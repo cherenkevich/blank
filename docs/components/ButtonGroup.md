@@ -19,6 +19,7 @@ Use [Button](Button.md) for an action within the content. For a modal action are
 
 | Prop | Use |
 | --- | --- |
+| `size` | `l` (default) for screen actions or `s` for a compact group inside a padded toolbar. |
 | `rows` | One or two rows, each with one or two labeled Button actions. Variants are `primary` (default), `secondary`, `warning`, and `danger`. |
 | `primary`, `secondary`, `layout` | Shorthand for a primary action and optional secondary action. Defaults to separate rows. Use `layout="horizontal"` to put the pair in one row. |
 | `listItem` | Optional [ListItem](ListItem.md) above the actions, with emphasized primary text. |
@@ -27,13 +28,15 @@ Use [Button](Button.md) for an action within the content. For a modal action are
 
 ## Anatomy
 
-The group renders optional ListItem content, a grid of size L [Buttons](Button.md), and an optional disclaimer, in that order. Each action retains its own native button semantics.
+The group renders optional ListItem content, a grid of equally sized [Buttons](Button.md), and an optional disclaimer, in that order. Each action retains its own native button semantics.
 
 ## Layout and geometry
 
 A single action spans its row. Two actions share the width evenly. The grid uses `--blank-spacing-12` for row and column gaps. The actions and disclaimer use `--blank-spacing-24` inline margins. The ListItem uses its own insets.
 
-The group uses `--blank-spacing-16` at the top by default. With a ListItem, it uses `--blank-spacing-4` above the item and between the item and actions. The bottom inset is `--blank-spacing-24`, or `--blank-spacing-16` with a disclaimer. The disclaimer wraps and sits `--blank-spacing-12` below the actions.
+The compact S group uses the parent’s insets and retains the 12 px gap. Its buttons are 40 px high.
+
+The L group uses `--blank-spacing-16` at the top by default. With a ListItem, it uses `--blank-spacing-4` above the item and between the item and actions. The bottom inset is `--blank-spacing-24`, or `--blank-spacing-16` with a disclaimer. The disclaimer wraps and sits `--blank-spacing-12` below the actions.
 
 The screen owns placement. For persistent actions in a viewport-height layout, put the group in an auto-sized row after the scrollable content. Reserve its full height, including a wrapping disclaimer.
 
@@ -53,6 +56,6 @@ Label each action by what it does. Keep keyboard order aligned with visual order
 
 ## Verification
 
-Review the [ButtonGroup story](../../src/components/ButtonGroup/ButtonGroup.stories.tsx) for single actions, equal pairs, and multirow groups. Verify Tab order for a single-row pair with one Primary action. Check the raised Floating surface in Light and Dark. At a narrow viewport, confirm that a wrapping disclaimer fits and the action area leaves enough room to reach the end of the scrollable content.
+Review the [ButtonGroup story](../../src/components/ButtonGroup/ButtonGroup.stories.tsx) for single actions, equal pairs, and multirow groups. Verify Tab order for a single-row pair with one Primary action. Check that compact Reset and Apply share the available width equally. Check the raised Floating surface in Light and Dark. At a narrow viewport, confirm that a wrapping disclaimer fits and the action area leaves enough room to reach the end of the scrollable content.
 
 [React implementation](../../src/components/ButtonGroup/ButtonGroup.tsx) · [Styles](../../src/components/ButtonGroup/ButtonGroup.css) · [Shared verification guide](../verification.md)
