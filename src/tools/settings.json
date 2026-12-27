@@ -1,0 +1,138 @@
+{
+  "primitives": {
+    "recipe": {
+      "version": 1,
+      "brand": "#00989A",
+      "harmony": "monochromatic",
+      "harmonyAngles": {
+        "analogous": 25,
+        "split-complementary": 37,
+        "triadic": 131,
+        "tetradic": 97
+      },
+      "neutralTint": 47,
+      "customRamps": [],
+      "rampNames": {
+        "brand-primary": "brand-primary",
+        "red": "red",
+        "orange": "orange",
+        "yellow": "yellow",
+        "amber": "amber",
+        "green": "green",
+        "blue": "blue",
+        "purple": "purple",
+        "pink": "pink",
+        "cyan": "cyan"
+      },
+      "colorRamps": [
+        {
+          "id": "brand-primary",
+          "name": "brand-primary",
+          "type": "brand",
+          "mode": "manual",
+          "isUserSeed": true,
+          "anchorColor": "#6A00C0"
+        },
+        {
+          "id": "red",
+          "name": "red",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "red",
+          "isUserSeed": false,
+          "anchorColor": "#DE0000"
+        },
+        {
+          "id": "orange",
+          "name": "orange",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "orange",
+          "isUserSeed": false,
+          "anchorColor": "#FB9600"
+        },
+        {
+          "id": "yellow",
+          "name": "yellow",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "yellow",
+          "isUserSeed": false,
+          "anchorColor": "#FFE900"
+        },
+        {
+          "id": "green",
+          "name": "green",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "green",
+          "isUserSeed": false,
+          "anchorColor": "#009D00"
+        },
+        {
+          "id": "cyan",
+          "name": "cyan",
+          "type": "system",
+          "mode": "auto",
+          "locked": false,
+          "autoRole": "cyan"
+        },
+        {
+          "id": "blue",
+          "name": "blue",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "blue",
+          "isUserSeed": false,
+          "anchorColor": "#0061FE"
+        },
+        {
+          "id": "purple",
+          "name": "purple",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "purple",
+          "isUserSeed": false,
+          "anchorColor": "#982ABC"
+        },
+        {
+          "id": "pink",
+          "name": "pink",
+          "type": "system",
+          "mode": "manual",
+          "locked": false,
+          "autoRole": "pink",
+          "isUserSeed": false,
+          "anchorColor": "#B92D5D"
+        }
+      ],
+      "deletedRampIds": [],
+      "rampOrder": [
+        "red",
+        "orange",
+        "amber",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "purple",
+        "pink"
+      ]
+    },
+    "activeRamps": [
+      "brand-primary",
+      "neutral",
+      "red",
+      "orange",
+      "yellow",
+      "green",
+      "blue"
+    ]
+  }
+}

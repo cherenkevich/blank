@@ -10,3 +10,4 @@ export function isColorLocked(color: ColorDefinition): boolean
 export function editColorBase(color: ColorDefinition, anchorColor: string): ColorDefinition
 export function setColorLock(color: ColorDefinition, locked: boolean): ColorDefinition
 export function hexToOklchCss(hex: string): string
+export function oklchToHex(color: { l: number; c: number; h: number }): string
