@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { paletteColors } from '../paletteColors'
@@ -62,6 +62,16 @@ const markerGrid = {
 function MarkerExamples() {
   return (
     <>
+      <div style={rowLayout}>
+        {(['s', 'm'] as const).map(size => (
+          <Fragment key={size}>
+            <Badge kind="count" value={1} size={size} />
+            <Badge kind="count" value="3" size={size} />
+            <Badge kind="count" value={99} size={size} />
+            <Badge kind="count" value="99+" size={size} />
+          </Fragment>
+        ))}
+      </div>
       {[false, true].map(hasBorder => (
         <div
           key={String(hasBorder)}

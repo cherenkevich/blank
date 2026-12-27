@@ -29,6 +29,7 @@ export function BadgeMarker({ kind, value, size: visualSize = 'm', tone = 'atten
       data-size={visualSize}
       data-tone={tone}
       data-kind={isText ? 'text' : 'dot'}
+      data-single-digit={(kind === 'count' && !isCompact && /^\p{Nd}$/u.test(String(value))) || undefined}
       data-bordered={hasBorder || undefined}
       style={style}
       role={accessibleLabel ? 'img' : undefined}

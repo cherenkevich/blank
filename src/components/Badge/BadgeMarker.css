@@ -1,5 +1,5 @@
 .blank-badge-marker {
-  --indicator-size: var(--blank-spacing-20);
+  --indicator-size: var(--blank-size-20);
   --indicator-padding: var(--blank-spacing-6);
   --indicator-background: var(--blank-color-bg-danger-primary);
   --indicator-ink: var(--blank-color-static-content-white);
@@ -10,7 +10,8 @@
   justify-content: center;
   min-inline-size: var(--indicator-size);
   block-size: var(--indicator-size);
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--indicator-size);
+  border-radius: var(--blank-shape-badge-marker, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--indicator-ink);
   background: var(--indicator-background);
@@ -21,7 +22,7 @@
 }
 
 .blank-badge-marker[data-size='s'] {
-  --indicator-size: var(--blank-spacing-16);
+  --indicator-size: var(--blank-size-16);
 }
 
 .blank-badge-marker[data-tone='action-primary'] {
@@ -56,16 +57,20 @@
 }
 
 .blank-badge-marker[data-kind='text'][data-size='s'] {
-  block-size: auto;
-  padding-block: var(--blank-spacing-1);
+  --indicator-size: calc(var(--blank-size-16) + var(--blank-spacing-2));
+}
+
+.blank-badge-marker[data-single-digit] {
+  inline-size: var(--indicator-size);
+  --indicator-padding: 0px;
 }
 
 .blank-badge-marker[data-size='xs-large'] {
-  --indicator-size: var(--blank-spacing-12);
+  --indicator-size: var(--blank-size-12);
 }
 
 .blank-badge-marker[data-size='xs'] {
-  --indicator-size: var(--blank-spacing-6);
+  --indicator-size: var(--blank-size-6);
 }
 
 .blank-badge-marker[data-bordered] {
