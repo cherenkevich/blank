@@ -26,7 +26,7 @@ A native checkbox fills the root. Decorative [Icon](Icon.md) artwork renders a s
 
 ## Layout and geometry
 
-Use `--blank-spacing-24` for both the square hit area and icon size. The root uses `--blank-radius-l` with [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). Press motion scales the artwork and keeps the hit area steady.
+Use `--blank-spacing-24` for both the square hit area and icon size. The hit area stays transparent with no corner radius. Press motion scales the artwork and keeps the hit area steady.
 
 ## States and behavior
 
@@ -35,9 +35,11 @@ Use `--blank-spacing-24` for both the square hit area and icon size. The root us
 - Disabled prevents activation and dims the artwork in standard color modes. Forced colors use the system disabled color.
 - Pointer press dims the artwork. With reduced motion off and keyboard focus styling inactive, it also scales the artwork to 95% in 100 ms, with a 160 ms return. Reduced motion keeps the opacity feedback and skips the scale.
 - On hover, the enabled outline uses Content Secondary and the red fill shifts toward Red 700.
-- Visible keyboard focus adds an active neutral fill behind the artwork in both checked states. Forced colors use a system focus fill and foreground. The stroke and fill artwork still identify the checked state.
+- Visible keyboard focus uses an offset outline in both states. Forced colors use Highlight for the outline. The stroke and fill artwork still identify the checked state.
 
 ## Token assignments
+
+Only the artwork changes with selection. Bookmark is excluded from Tools → Radii.
 
 | State or part | Assignment |
 | --- | --- |

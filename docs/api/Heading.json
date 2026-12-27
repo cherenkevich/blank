@@ -332,7 +332,6 @@
     "customProperties": [],
     "dataAttributes": [
       "data-size",
-      "data-tone",
       "data-visible"
     ]
   }

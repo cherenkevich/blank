@@ -19,26 +19,28 @@ Pass a catalog `name` and choose `variant="stroke"` or `variant="fill"`. Use `st
 
 ## Anatomy
 
-A decorative span uses the catalog SVG as a mask and `currentColor` as its paint. The action form wraps the artwork in a native button. The danger action adds a circular background behind the glyph.
+A decorative span uses the catalog SVG as a mask and `currentColor` as its paint. The action form wraps the artwork in a native button. The hit area stays transparent for both tones.
 
 ## Layout and geometry
 
-The glyph is square and nonshrinking. It uses the nearest `--blank-icon-size` with `--blank-spacing-24` as the default. Set the size on the surrounding element or use a component slot that already supplies it. Standalone actions use a square target sized by `--blank-spacing-24`. The danger circle and glyph use `--blank-spacing-20` within that target.
+The glyph is square and nonshrinking. It uses the nearest `--blank-icon-size` with `--blank-spacing-24` as the default. Set the size on the surrounding element or use a component slot that already supplies it. Standalone actions use a square target sized by `--blank-spacing-24`. The danger glyph uses `--blank-spacing-20` within that target.
 
 ## States and behavior
 
 - Inline stroke artwork uses `--blank-interface-stroke` on the 24-unit viewBox. The artwork and stroke scale together. An explicit `strokeWidth` overrides the theme for that icon. The source mask is available while the inline artwork loads. Fill artwork uses its original mask.
 - The shared stroke grabber used by Input and Select is imported at build time and rendered as inline SVG on first paint.
-- A neutral action dims its artwork on press. A danger action keeps the glyph opaque on press and changes the background. Disabled actions dim their glyph and use native disabled behavior.
-- Hover and visible keyboard focus fill the neutral action target or change the danger circle to its active color. Forced colors use a system focus fill behind each glyph.
+- Both tones dim the artwork on press. Disabled actions dim their glyph and use native disabled behavior.
+- Neutral hover uses Content Secondary. Visible keyboard focus uses an offset outline, with Highlight in forced colors.
 
 ## Token assignments
+
+Icon actions have no background or corner radius and are excluded from Tools → Radii.
 
 | Treatment | Assignment |
 | --- | --- |
 | Decorative | Inherits `currentColor` and the host's `--blank-icon-size` when supplied. |
 | Standalone action | `--blank-color-content-tertiary` and `--blank-opacity-60` for pressed or disabled artwork. |
-| Danger action | `--blank-color-static-content-white` on `--blank-color-bg-danger-primary`, switching to `--blank-color-bg-active-danger-primary` on press. |
+| Danger action | `--blank-color-content-danger-primary` with the same press opacity as neutral actions. |
 
 The [catalog metadata](../../src/components/Icon/catalog.json) and the original fill (`public/icons/fill/`) and stroke (`public/icons/stroke/`) assets share the same lowercase kebab-case names. Keep them in sync when changing the catalog.
 

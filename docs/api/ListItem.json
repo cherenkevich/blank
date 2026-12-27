@@ -401,8 +401,7 @@
       "data-action",
       "data-edge-to-edge",
       "data-layout",
-      "data-pressed",
-      "data-tone"
+      "data-pressed"
     ]
   }
 }
