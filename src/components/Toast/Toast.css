@@ -44,12 +44,6 @@
   background: var(--toast-interaction-surface);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .blank-toast-viewport > [data-sonner-toast]:where([data-front='true'], [data-expanded='true']):hover .blank-toast {
-    background: var(--toast-interaction-surface);
-  }
-}
-
 @media (forced-colors: active) {
   .blank-toast-viewport > [data-sonner-toast]:focus-visible .blank-toast {
     --blank-color-content-primary: HighlightText;
