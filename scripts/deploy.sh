@@ -105,6 +105,7 @@ for directory in "${static_directories[@]}"; do
   ln -s "$PWD/public/$directory" "$bundle/live/storybook/$directory"
 done
 cp src/tools/primitives/primitives-api.php "$bundle/primitivo/primitivo-api.php"
+cp src/tools/radii/defaults.json "$bundle/primitivo/radii-defaults.json"
 cp src/tools/themes/color-roles.json "$bundle/primitivo/"
 
 # Keep server-managed files in Primitivo while removing stale public assets.

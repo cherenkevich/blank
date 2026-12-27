@@ -1,0 +1,17 @@
+{
+  "avatar": "full",
+  "badge": "full",
+  "badge-marker": "full",
+  "button": "full",
+  "counter": "full",
+  "date": "auto",
+  "featured-icon": "full",
+  "flag": "full",
+  "image": "auto",
+  "input": "auto",
+  "menu-action": "auto",
+  "segments": "auto",
+  "slider": "auto",
+  "tabs": "full",
+  "toggle": "full"
+}

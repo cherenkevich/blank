@@ -38,6 +38,26 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Resolved
 
+### Single-digit Badge marker proportions
+
+The S count in Radii measured 19.53 × 18 px for 3 because text padding widened it. [Badge](components/Badge.md) now reserves a square for one digit. Compare S and M with 99 and 99+ to verify expansion.
+
+### Compact tool actions
+
+Themes and Radii needed equal S buttons in an already padded toolbar. ButtonGroup previously required L and added screen insets. The [compact ButtonGroup](components/ButtonGroup.md) now supports both editors. Check Reset / Apply and Cancel / Publish at 320 px.
+
+### Glyph-only actions in Radii
+
+The editor painted an extra surface behind [Icon actions](components/Icon.md) and [Bookmark](components/Bookmark.md). Both now retain transparent hit areas and use keyboard outlines. Check both tones, both bookmark states and the absence of these entries in Tools → Radii.
+
+### Radii preview interactions and Menu geometry
+
+Inert previews prevented testing controls and the single primary button misrepresented horizontal Menu actions. The preview grid also collapsed Input. Check [Radii interactions](foundations.md#component-radii) and [concentric Toolbar corners](components/Menu.md#verification) at narrow and wide widths.
+
+### Component corner modes
+
+Fixed family radii prevented project-level shape changes. Named and numeric Image widths could also select different radii at 24 px. [Component radii](foundations.md#component-radii) documents the shared scale and Tools checks. Compare numeric 24 and Image S in Auto. Both use 6 px.
+
 ### Checkbox and Radio outlines render unevenly
 
 - **Where** Unchecked Checkbox and Radio in desktop Storybook.

@@ -1,0 +1,218 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Avatar } from '../../components/Avatar/Avatar'
+import { Badge } from '../../components/Badge/Badge'
+import { Button } from '../../components/Button/Button'
+import { Counter } from '../../components/Counter/Counter'
+import { Date } from '../../components/Date/Date'
+import { FeaturedIcon } from '../../components/FeaturedIcon/FeaturedIcon'
+import { Flag } from '../../components/Flag/Flag'
+import { Icon } from '../../components/Icon/Icon'
+import { Image } from '../../components/Image/Image'
+import { Input } from '../../components/Input/Input'
+import { Menu } from '../../components/Menu/Menu'
+import { Segments } from '../../components/Segments/Segments'
+import { Slider } from '../../components/Slider/Slider'
+import { Tabs } from '../../components/Tabs/Tabs'
+import { Toggle } from '../../components/Toggle/Toggle'
+import { BadgeMarker } from '../../components/Badge/BadgeMarker'
+import poster from '../../storybook/assets/images/poster.png'
+import { PublicationActions } from '../primitives/PublicationActions'
+import { ToastViewport } from '../../components/Toast/Toast'
+import { dismissToast, showToast } from '../../components/Toast/notifications'
+import { PublicationPinRequired } from '../primitives/publication-auth'
+import { refreshPublishedStyles } from '../primitives/published-styles'
+import defaults from './defaults.json'
+import { declarations, families, validShapes, validSmoothing, type Family, type Publication, type Shapes } from './model'
+import './Radii.css'
+
+const modes = [{ value: 'none', label: 'None' }, { value: 'auto', label: 'Auto' }, { value: 'full', label: 'Full' }]
+const items = ['Day', 'Week', 'Month'].map(label => ({ label, value: label, content: null }))
+const controls = ['xs', 's', 'm', 'l'] as const
+const small = ['s', 'm'] as const
+
+function PreviewButton({ size }: { size: typeof controls[number] }) {
+  const [pressed, setPressed] = useState(false)
+  return <Button size={size} label="Save" aria-label={`Save ${size.toUpperCase()}`} variant={pressed ? 'secondary' : 'primary'}
+    aria-pressed={pressed} onClick={() => setPressed(!pressed)} />
+}
+
+function PreviewToolbar() {
+  const [selected, setSelected] = useState('Left')
+  return (
+    <Menu popup aria-orientation="horizontal" role="group" aria-label="Alignment">
+      {['Left', 'Center', 'Right'].map(label => (
+        <Button key={label} className="blank-menu__action" label={label} variant="tertiary"
+          aria-pressed={selected === label} onClick={() => setSelected(label)} />
+      ))}
+    </Menu>
+  )
+}
+
+const examples: Record<Family, { name: string; example: ReactNode }> = {
+  avatar: { name: 'Avatar', example: (['s', 'm', 'l', 'xl'] as const).map(size =>
+    <Avatar key={size} size={size} name="Sam Lee" />) },
+  badge: { name: 'Badge', example: <>
+    <Badge size="xxs" tone="filled" icon={<Icon name="heart" variant="fill" />} accessibleLabel="Liked" />
+    {(['xs', 's', 'm', 'l', 'xl'] as const).map(size => <Badge key={size} size={size} label="New" tone="filled" />)}
+  </> },
+  'badge-marker': { name: 'Badge marker', example: <>
+    <BadgeMarker kind="dot" size="xs" />
+    <BadgeMarker kind="dot" size="xs-large" />
+    {small.map(size => <BadgeMarker key={size} size={size} kind="count" value={3} />)}
+  </> },
+  button: { name: 'Button', example: controls.map(size => <PreviewButton key={size} size={size} />) },
+  counter: { name: 'Counter', example: <>
+    <Counter value={5} /><Counter size="l" value={5} />
+  </> },
+  date: { name: 'Date', example: <Date day={18} month="Jun" /> },
+  'featured-icon': { name: 'Featured icon', example: ([40, 56, 80] as const).map(size =>
+    <FeaturedIcon key={size} size={size} name="user" />) },
+  flag: { name: 'Flag', example: [16, 20, 24, 32, 40].map(size => <Flag key={size} size={size} code="cz" />) },
+  image: { name: 'Image', example: <>
+    {(['s', 'm', 'l', 'xl'] as const).map(size => <Image key={size} size={size} src={poster} alt="" />)}
+    <Image size="full-width" ratio={3 / 2} src={poster} alt="" />
+  </> },
+  input: { name: 'Input', example: (['s', 'm', 'l'] as const).map(size =>
+    <Input key={size} size={size} aria-label={`Name ${size}`} placeholder={`Name · ${size.toUpperCase()}`} />) },
+  'menu-action': { name: 'Menu action', example: <PreviewToolbar /> },
+  segments: { name: 'Segments', example: controls.map(size =>
+    <div key={size}><Segments size={size} label={`Period ${size}`} layout="fill" items={items} /></div>) },
+  slider: { name: 'Slider', example: controls.map(size =>
+    <Slider key={size} size={size} label={`Zoom · ${size.toUpperCase()}`} defaultValue={60} />) },
+  tabs: { name: 'Tabs', example: small.map(size =>
+    <Tabs key={size} size={size} label={`View ${size}`} items={items} defaultValue="Day" />) },
+  toggle: { name: 'Toggle', example: small.map(size =>
+    <Toggle key={size} size={size} aria-label={`Enabled ${size}`} defaultChecked />) },
+}
+
+async function request(publication?: Publication, pin?: string): Promise<Publication> {
+  const response = await fetch('/api/primitivo/palette?collection=radii', publication ? {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...publication, pin }),
+  } : { cache: 'no-store' })
+  if (response.status === 401) throw new PublicationPinRequired()
+  const data = await response.json()
+  if (!response.ok) throw new Error(data?.error ?? 'Could not access radii.')
+  const root = getComputedStyle(document.documentElement)
+  const smoothing = data?.smoothing ?? Number(root.getPropertyValue('--blank-corner-smoothing'))
+  if (!validSmoothing(smoothing)) throw new Error('Invalid corner smoothing.')
+  if (data === null && !publication) {
+    const shapes = { ...defaults } as Shapes
+    for (const key of families) {
+      const radius = root.getPropertyValue(`--blank-shape-${key}`).trim()
+      shapes[key] = !radius ? 'auto' : radius === '0px' ? 'none' : 'full'
+    }
+    return { revision: null, shapes, smoothing }
+  }
+  // Ignore retired entries when loading a previous publication.
+  if (data?.shapes && typeof data.shapes === 'object') {
+    for (const key of ['bookmark', 'icon-action', 'checkbox', 'radio']) delete data.shapes[key]
+  }
+  if (!validShapes(data?.shapes) || typeof data.revision !== 'string') throw new Error('Invalid radii. Reload to try again.')
+  return { revision: data.revision, shapes: data.shapes, smoothing }
+}
+
+export function Radii() {
+  const [saved, setSaved] = useState<Publication>()
+  const [draft, setDraft] = useState<Shapes>(defaults as Shapes)
+  const [smoothing, setSmoothing] = useState(1.25)
+  const [pending, setPending] = useState<'load' | 'reset' | 'save' | null>('load')
+  const [confirming, setConfirming] = useState(false)
+  const publicationToast = useRef<ReturnType<typeof showToast>>(undefined)
+  useEffect(() => () => {
+    if (publicationToast.current !== undefined) dismissToast(publicationToast.current)
+  }, [])
+
+  function notify(title: string, tone: 'success' | 'error') {
+    if (publicationToast.current !== undefined) dismissToast(publicationToast.current)
+    publicationToast.current = showToast({ title, tone })
+  }
+
+  const [enterPin, setEnterPin] = useState(false)
+  const [message, setMessage] = useState('')
+  const [reload, setReload] = useState(0)
+  useEffect(() => {
+    let active = true
+    request().then(data => {
+      if (active) {
+        setSaved(data)
+        setDraft(data.shapes)
+        setSmoothing(data.smoothing)
+      }
+    }).catch(error => {
+      if (active) setMessage(error.message)
+    }).finally(() => { if (active) setPending(null) })
+    return () => { active = false }
+  }, [reload])
+
+  async function publish(pin?: string) {
+    if (!saved || pending) return
+    setPending('save')
+    setMessage('')
+    try {
+      const data = await request({ revision: saved.revision, shapes: draft, smoothing }, pin)
+      setSaved(data)
+      setDraft(data.shapes)
+      setEnterPin(false)
+      setConfirming(false)
+      notify('Radii saved.', 'success')
+      refreshPublishedStyles(true)
+    } catch (error) {
+      if (error instanceof PublicationPinRequired && pin === undefined) setEnterPin(true)
+      else notify(error instanceof Error ? error.message : 'Could not publish radii.', 'error')
+    } finally {
+      setPending(null)
+    }
+  }
+
+  const changed = Boolean(saved && (saved.smoothing !== smoothing || families.some(key => saved.shapes[key] !== draft[key])))
+  const disabled = Boolean(pending) || !saved || confirming
+  const style = declarations(draft) as CSSProperties
+  return (
+    <>
+      <main className="radii" data-component-demo="default" style={{ '--blank-corner-smoothing': smoothing } as CSSProperties}>
+        <div className="radii-smoothing" inert={disabled}>
+          <div className="radii-limits"><span>1 · Round</span><span>2 · Squircle</span></div>
+          <Slider label="Corner smoothing" min={1} max={2} step={0.01} value={smoothing}
+            formatValue={value => value.toFixed(2)}
+            onValueChange={value => {
+              setSmoothing(value)
+              setMessage('')
+            }} />
+        </div>
+        <div className="radii-scale" aria-label="Size and automatic radius in pixels">
+          {[16, 20, 24, 28, 32, 36, 40, 48, 56].map(size =>
+            <span key={size}><i className="radii-sample" style={{ '--blank-shape-size': size + 'px' } as CSSProperties} />
+              {size} → {Math.min(12, Math.ceil(size / 8) * 2)}
+            </span>)}
+        </div>
+        <div inert={disabled}>
+          {families.map(key => {
+            const { name, example } = examples[key]
+            return (
+              <section key={key} data-family={key} className="radii-row">
+                <h2>{name}</h2>
+                <Segments label={name + ' radius'} items={modes} size="xs" value={draft[key]}
+                  onValueChange={value => {
+                    setDraft(current => ({ ...current, [key]: value }))
+                    setMessage('')
+                  }} />
+                <div className="radii-preview" style={style}>{example}</div>
+              </section>
+            )
+          })}
+        </div>
+      </main>
+      <section className="radii-dock" aria-label="Radii settings">
+        <PublicationActions loaded={Boolean(saved)} changed={changed} confirming={confirming}
+          enteringPin={enterPin} pending={pending} status={message} onConfirm={setConfirming}
+          onBack={() => setEnterPin(false)} save={publish} reset={() => {
+            setPending('reset')
+            setMessage('')
+            setReload(n => n + 1)
+          }} />
+      </section>
+      <ToastViewport position="top-right" />
+    </>
+  )
+}

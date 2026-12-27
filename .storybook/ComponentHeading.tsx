@@ -27,6 +27,7 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
   Menu: { description: 'Group actions behind a trigger. Use a menu for choices that do not need to stay visible on the page.' },
   'Heading': { description: 'Introduce a screen with its main title and a short description. Add navigation and related actions above the title.', badge: 'Layout' },
   Payment: { description: 'Show the logo for a payment method or card network.' },
+  Radii: { description: 'None keeps corners square. Auto uses a quarter of the size, rounded up to an even pixel and capped at 12 px. Full rounds the ends completely.' },
   Radio: { description: 'Let people select one option from a group. Use clear labels so the choices can be compared at a glance.', badge: 'Form' },
   'Subheading': { description: 'Introduce a section on a page. A badge can add context and a trailing action can open related options.' },
   Segments: { description: 'Switch between a small set of related views or modes. Keep the choices visible and highlight the selection.' },

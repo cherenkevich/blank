@@ -245,10 +245,19 @@ function verifyPublicationPin(mixed $pin, string $pinHash, int $now): void
     }
 }
 
-function savePublication(?object $palette, ?object $themes): void
+function savePublication(?object $palette, ?object $themes, ?object $radii = null): void
 {
     $css = publishedCss($palette, $themes);
-    $snapshot = ['palette' => $palette, 'themes' => $themes, 'css' => $css, 'hash' => hash('sha256', $css)];
+    if ($radii !== null) {
+        $css .= ":root {\n";
+        if (isset($radii->smoothing)) $css .= "  --blank-corner-smoothing: {$radii->smoothing};\n";
+        foreach ($radii->shapes as $key => $mode) {
+            $value = match ($mode) { 'none' => '0px', 'full' => 'var(--blank-radius-full)', default => 'initial' };
+            $css .= "  --blank-shape-$key: $value;\n";
+        }
+        $css .= "}\n";
+    }
+    $snapshot = ['radii' => $radii, 'palette' => $palette, 'themes' => $themes, 'css' => $css, 'hash' => hash('sha256', $css)];
     $pending = tempnam(STATE_DIR, 'publish-');
     if ($pending === false) throw new RuntimeException('Cannot create publication file.');
     try {
@@ -280,10 +289,12 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
 }
 
 try {
+    $isRadii = ($_GET['collection'] ?? '') === 'radii';
     $isThemes = ($_GET['collection'] ?? '') === 'themes';
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $publication = loadState(PUBLICATION_FILE);
         if (($_GET['format'] ?? '') === 'css') replyCss($publication);
+        if ($isRadii) reply(200, $publication->radii ?? null);
         reply(200, $isThemes
             ? normalizeThemes($publication->themes ?? null)
             : normalizePalette($publication->palette ?? null));
@@ -316,14 +327,27 @@ try {
     $publication = loadState(PUBLICATION_FILE);
     $previousPalette = normalizePalette($publication->palette ?? null);
     $previousThemes = normalizeThemes($publication->themes ?? null);
-    $current = $isThemes ? $previousThemes : $previousPalette;
+    $previousRadii = $publication->radii ?? null;
+    $current = $isRadii ? $previousRadii : ($isThemes ? $previousThemes : $previousPalette);
     if (($request->revision ?? null) !== ($current->revision ?? null)) {
+        if ($isRadii) reply(409, ['error' => 'Radii changed on another device. Reset to load the latest version.']);
         reply(409, ['error' => $isThemes
             ? 'Themes changed on another device. Reset to load the latest version.'
             : 'The shared palette changed on another device. Reopen Primitives before publishing.']);
     }
 
-    if ($isThemes) {
+    if ($isRadii) {
+        $shapes = $request->shapes ?? null;
+        $defaults = json_decode(file_get_contents(__DIR__ . '/radii-defaults.json'), true, 32, JSON_THROW_ON_ERROR);
+        if (!is_object($shapes) || count((array) $shapes) !== count($defaults)) reply(400, ['error' => 'Invalid radii.']);
+        foreach ($defaults as $key => $_) {
+            if (!in_array($shapes->$key ?? null, ['none', 'auto', 'full'], true)) reply(400, ['error' => 'Invalid radius mode.']);
+        }
+        $smoothing = $request->smoothing ?? null;
+        if ((!is_int($smoothing) && !is_float($smoothing)) || $smoothing < 1 || $smoothing > 2
+            || round($smoothing, 2) != $smoothing) reply(400, ['error' => 'Invalid smoothing.']);
+        $payload = ['shapes' => $shapes, 'smoothing' => $smoothing];
+    } elseif ($isThemes) {
         $roleVersion = colorRoles()->roleVersion ?? null;
         if ($roleVersion !== null && ($request->roleVersion ?? null) !== $roleVersion) {
             reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
@@ -341,7 +365,8 @@ try {
     }
 
     $next = ['revision' => bin2hex(random_bytes(16))] + $payload;
-    savePublication($isThemes ? $previousPalette : (object) $next, $isThemes ? (object) $next : $previousThemes);
+    savePublication(($isThemes || $isRadii) ? $previousPalette : (object) $next,
+        $isThemes ? (object) $next : $previousThemes, $isRadii ? (object) $next : $previousRadii);
     if (!$remembered) rememberPublication($pinHash, $now);
     reply(200, $next);
 } catch (Throwable $error) {

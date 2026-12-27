@@ -1,3 +1,4 @@
+import { declarations, validShapes, validSmoothing } from '../radii/model.ts'
 import { randomUUID } from 'node:crypto'
 import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
@@ -71,6 +72,7 @@ export function primitivesWorkspace(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const path = request.url?.split('?')[0]
+        const isRadii = request.url === '/api/primitivo/palette?collection=radii'
         const isThemes = request.url === '/api/primitivo/palette?collection=themes'
         if (path !== '/api/primitivo/palette') return next()
 
@@ -119,7 +121,7 @@ export function primitivesWorkspace(): Plugin {
 
         try {
           const directory = `${server.config.root}/src/tokens`
-          const file = `${directory}/${isThemes ? 'themes' : 'primitives'}.css`
+          const file = `${directory}/${isRadii ? 'radii' : isThemes ? 'themes' : 'primitives'}.css`
           const { base, saved: current } = readPublication(file)
           if (read) {
             if (isThemes && current) {
@@ -132,7 +134,16 @@ export function primitivesWorkspace(): Plugin {
             return reply(400, 'Invalid publication.')
           }
           if (value.revision !== (current?.revision ?? null)) {
-            return reply(409, 'Colors changed in another tab. Reset to load the latest version.')
+            return reply(409, 'Settings changed in another tab. Reset to load the latest version.')
+          }
+          if (isRadii) {
+            if (!('shapes' in value) || !validShapes(value.shapes)) return reply(400, 'Invalid radii.')
+            if (!('smoothing' in value) || !validSmoothing(value.smoothing)) return reply(400, 'Invalid smoothing.')
+            const saved = { revision: randomUUID(), shapes: value.shapes, smoothing: value.smoothing }
+            const lines = Object.entries(declarations(saved.shapes)).map(([key, mode]) => `  ${key}: ${mode};`)
+            lines.unshift(`  --blank-corner-smoothing: ${saved.smoothing};`)
+            writeCss(file, [':root {', ...lines, '}', ''].join('\n') + revisionComment(saved))
+            return reply(200, saved)
           }
           if (isThemes) {
             if (!('roleVersion' in value) || value.roleVersion !== architecture.roleVersion) {

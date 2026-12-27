@@ -57,21 +57,23 @@ and corner smoothing.
 `data-theme="light"` on the root to select a mode.
 
 In Storybook, open Blank → Tools. Use Primitives to edit the color palette and
-Themes to assign colors by mode.
+Themes to assign colors by mode. Radii sets None, Auto or Full per component family and shared corner smoothing
+in both modes. Its previews are local until Publish. Reset reloads saved settings.
+Local publication writes `src/tokens/radii.css`.
 The editors' published revisions are the source of truth for those values.
 Maintain other tokens in code.
-Apply opens the publication confirmation. In local Storybook, Publish writes
+Apply opens Cancel and Publish. Publish requests the PIN when the server requires it. In local Storybook, Publish writes
 to the corresponding workspace stylesheet. Themes updates declarations in the
 existing Light and Dark blocks and keeps the editor revision and fallback
 values with the CSS. Commit the CSS changes to carry them into the next
 build. Reset and concurrent-tab checks use the saved revision.
 
 In published Storybook, Publish generates CSS and saves it together with
-both editor revisions in one atomic publication. The frontend and Storybook
+all editor revisions in one atomic publication. The frontend and Storybook
 read the saved CSS from `/api/primitivo/palette?format=css` over the bundled
 defaults. The API runs in Blank's Apache vhost and dedicated PHP-FPM pool.
 Keep `/var/lib/blank-primitivo` across deployments to preserve published
-colors and editor revisions. The first deployment upgrades the existing color
+colors, shapes and editor revisions. The first deployment upgrades the existing color
 state once. Subsequent deployments reuse the saved publication.
 
 ## Documentation
