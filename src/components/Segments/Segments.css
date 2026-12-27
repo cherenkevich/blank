@@ -2,9 +2,10 @@
   --segments-icon-size: var(--blank-spacing-20);
   --segments-inset: var(--blank-spacing-2);
   --segments-tab-padding: var(--blank-spacing-24);
-  --segments-height: var(--blank-spacing-48);
-  --segments-radius: var(--blank-radius-l);
-  --segments-tab-radius: var(--blank-radius-m);
+  --segments-height: var(--blank-size-48);
+  --blank-shape-size: var(--segments-height);
+  --segments-radius: var(--blank-shape-segments, var(--blank-auto-radius));
+  --segments-tab-radius: max(0px, var(--segments-radius) - var(--segments-inset));
   --segments-gap: var(--blank-spacing-6);
   --segments-font-size: var(--blank-typography-body-m-font-size);
   --segments-line-height: var(--blank-typography-body-m-line-height-compact);
@@ -36,9 +37,7 @@
 .blank-segments[data-size='xs'] {
   --segments-icon-size: var(--blank-spacing-16);
   --segments-tab-padding: var(--blank-spacing-12);
-  --segments-height: var(--blank-spacing-32);
-  --segments-radius: var(--blank-radius-s);
-  --segments-tab-radius: var(--blank-radius-xs);
+  --segments-height: var(--blank-size-32);
   --segments-gap: var(--blank-spacing-4);
   --segments-font-size: var(--blank-typography-body-xs-font-size);
   --segments-line-height: var(--blank-typography-body-xs-line-height-compact);
@@ -47,9 +46,7 @@
 .blank-segments[data-size='s'] {
   --segments-icon-size: calc(var(--blank-spacing-16) + var(--blank-spacing-2));
   --segments-tab-padding: var(--blank-spacing-16);
-  --segments-height: var(--blank-spacing-40);
-  --segments-radius: var(--blank-radius-m);
-  --segments-tab-radius: var(--blank-radius-s);
+  --segments-height: var(--blank-size-40);
   --segments-gap: var(--blank-spacing-4);
   --segments-font-size: var(--blank-typography-body-s-font-size);
   --segments-line-height: var(--blank-typography-body-s-line-height-compact);
@@ -57,7 +54,7 @@
 
 .blank-segments[data-size='l'] {
   --segments-icon-size: var(--blank-spacing-24);
-  --segments-height: var(--blank-spacing-56);
+  --segments-height: var(--blank-size-56);
 }
 
 .blank-segments__tab {

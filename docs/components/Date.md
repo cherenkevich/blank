@@ -30,9 +30,11 @@ Date renders the supplied month and day directly. The tile suppresses text selec
 
 ## Token assignments
 
+Date defaults to Auto. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 | Part | Assignment |
 | --- | --- |
-| Tile | `--blank-color-bg-neutral-tertiary` and `--blank-radius-l`. |
+| Tile | `--blank-color-bg-neutral-tertiary` and 10 px in Auto. |
 | Month | Body XS and `--blank-color-content-danger-primary`. |
 | Day | Body M with the compact line-height token and `--blank-color-content-primary`. |
 

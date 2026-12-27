@@ -39,6 +39,8 @@ The nonshrinking control area uses `--blank-spacing-24` on both axes. Its center
 
 ## Token assignments
 
+Checkbox always uses `--blank-radius-xs` and is excluded from Tools → Radii.
+
 | State or part | Assignment |
 | --- | --- |
 | Label and empty edge | Content Primary label, Content Tertiary resting edge, and Border Active Neutral Primary edge on hover, press, or keyboard focus. Keyboard focus also fills the empty indicator with Bg Active Neutral Tertiary, or Bg Danger Secondary when invalid. |

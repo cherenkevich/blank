@@ -82,6 +82,21 @@
   --blank-font-family-body: "Inter";
   --blank-font-family-mono: "Inter";
   --blank-font-family-accent: "Inter";
+  --blank-size-6: var(--blank-spacing-6);
+  --blank-size-12: var(--blank-spacing-12);
+  --blank-size-16: var(--blank-spacing-16);
+  --blank-size-20: var(--blank-spacing-20);
+  --blank-size-24: var(--blank-spacing-24);
+  --blank-size-28: 28px;
+  --blank-size-32: var(--blank-spacing-32);
+  --blank-size-36: 36px;
+  --blank-size-40: var(--blank-spacing-40);
+  --blank-size-48: var(--blank-spacing-48);
+  --blank-size-56: var(--blank-spacing-56);
+  --blank-size-64: var(--blank-spacing-64);
+  --blank-size-72: 72px;
+  --blank-size-80: var(--blank-spacing-80);
+
   --blank-radius-xxxs: 2px;
   --blank-radius-xxs: 4px;
   --blank-radius-xs: 6px;

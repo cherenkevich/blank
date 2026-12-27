@@ -40,7 +40,7 @@
 }
 
 .blank-avatar {
-  --avatar-size: var(--blank-spacing-40);
+  --avatar-size: var(--blank-size-40);
   --avatar-initials-size: var(--blank-typography-body-s-font-size);
   --avatar-tracking: 0.125em;
 
@@ -50,7 +50,8 @@
   inline-size: var(--avatar-size);
   block-size: var(--avatar-size);
   overflow: hidden;
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--avatar-size);
+  border-radius: var(--blank-shape-avatar, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--blank-color-content-secondary);
   font-family: var(--blank-font-family-body), system-ui, sans-serif;
@@ -65,9 +66,9 @@
   user-select: none;
 }
 
-.blank-avatar[data-size='l'] { --avatar-size: var(--blank-spacing-24); --avatar-initials-size: 8px; }
-.blank-avatar[data-size='m'] { --avatar-size: var(--blank-spacing-20); --avatar-initials-size: 7px; }
-.blank-avatar[data-size='s'] { --avatar-size: var(--blank-spacing-16); --avatar-initials-size: 6px; }
+.blank-avatar[data-size='l'] { --avatar-size: var(--blank-size-24); --avatar-initials-size: 8px; }
+.blank-avatar[data-size='m'] { --avatar-size: var(--blank-size-20); --avatar-initials-size: 7px; }
+.blank-avatar[data-size='s'] { --avatar-size: var(--blank-size-16); --avatar-initials-size: 6px; }
 
 .blank-avatar[data-initials-tone='default'],
 .blank-avatar[data-photo] {

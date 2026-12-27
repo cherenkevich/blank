@@ -35,6 +35,8 @@ FeaturedIcon is static. It suppresses text selection and has no independent acti
 
 ## Token assignments
 
+FeaturedIcon defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 | Treatment | Background | Foreground |
 | --- | --- | --- |
 | Default | `--blank-color-bg-neutral-tertiary` | `--blank-color-content-primary` |

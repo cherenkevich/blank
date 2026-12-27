@@ -50,6 +50,8 @@ Track inset and tab gaps use `--blank-spacing-2`. Hug fits content and can shrin
 
 ## Token assignments
 
+Auto follows the track size. The inner radius subtracts the track inset. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 Use Bg Neutral Tertiary for the track and Floating with Elevation S for the active highlight in both themes. Use the size-specific track and tab radii with shared corner smoothing. Labels use compact Body XS, S, or M metrics by size. The L subline uses Body XS Compact and Content Secondary when enabled.
 
 ## Accessibility

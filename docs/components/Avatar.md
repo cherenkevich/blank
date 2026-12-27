@@ -59,6 +59,8 @@ The optional avatar edge leaves the image area intact. Status sits at the lower 
 
 ## Token assignments
 
+Avatar defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 | Part or state | Assignment |
 | --- | --- |
 | Root shape | `--blank-radius-full` with [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). |

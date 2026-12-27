@@ -3,7 +3,8 @@
   --input-trailing-text-inset: var(--blank-spacing-4);
   --input-leading-inset: var(--blank-spacing-16);
   --input-gap: var(--blank-spacing-8);
-  --input-radius: var(--blank-radius-l);
+  --blank-shape-size: calc(var(--blank-spacing-24) + 2 * var(--input-padding));
+  --input-radius: var(--blank-shape-input, var(--blank-auto-radius));
   --input-text-inset: 0px;
   --input-line-height: var(--blank-typography-body-m-line-height);
   --input-text-color: var(--blank-color-content-primary);
@@ -109,7 +110,6 @@
   --blank-icon-size: var(--blank-spacing-20);
   --input-padding: var(--blank-spacing-8);
   --input-gap: var(--blank-spacing-6);
-  --input-radius: var(--blank-radius-m);
   --input-text-inset: var(--blank-spacing-2);
 }
 
@@ -270,7 +270,7 @@
   grid-area: 1 / 1 / 2 / 4;
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: calc(var(--blank-spacing-24) + 2 * var(--input-padding));
+  min-block-size: var(--blank-shape-size);
   padding-block: var(--input-padding);
   padding-inline:
     calc(max(var(--input-padding), var(--input-start-width, 0px)) + var(--input-leading-text-inset, var(--input-text-inset)))

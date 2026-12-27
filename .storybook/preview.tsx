@@ -1,5 +1,6 @@
 import '../src/styles/fonts.css'
 import '../src/tokens/primitives.css'
+import '../src/tokens/radii.css'
 import '../src/tokens/typography.css'
 import '../src/tokens/themes.css'
 import '../src/styles/base.css'
@@ -17,7 +18,7 @@ const preview: Preview = {
     blankTheme: { description: 'Blank preview color theme' },
   },
   parameters: {
-    options: { storySort: { order: ['Blank', ['Blank', 'Tools', ['Primitives', 'Themes'], 'Components', 'Documentation', 'Examples']] } },
+    options: { storySort: { order: ['Blank', ['Blank', 'Tools', ['Primitives', 'Themes', 'Radii'], 'Components', 'Documentation', 'Examples']] } },
   },
   initialGlobals: { blankTheme: 'light' },
   decorators: [

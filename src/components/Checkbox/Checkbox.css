@@ -47,8 +47,8 @@
 .blank-checkbox__indicator {
   position: relative;
   box-sizing: border-box;
-  inline-size: var(--blank-spacing-20);
-  block-size: var(--blank-spacing-20);
+  inline-size: var(--blank-size-20);
+  block-size: var(--blank-size-20);
   border: var(--blank-stroke-m) solid var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
   border-radius: var(--blank-radius-xs);
   corner-shape: superellipse(var(--blank-corner-smoothing));

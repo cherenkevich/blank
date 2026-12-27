@@ -1,5 +1,6 @@
 import './styles/fonts.css'
 import './tokens/primitives.css'
+import './tokens/radii.css'
 import './tokens/typography.css'
 import './tokens/themes.css'
 import './styles/base.css'

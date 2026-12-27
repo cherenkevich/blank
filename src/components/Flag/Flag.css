@@ -2,11 +2,12 @@
   display: block;
   flex: none;
   overflow: hidden;
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--blank-size-24);
+  border-radius: var(--blank-shape-flag, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .blank-flag[data-default-size] {
-  inline-size: var(--blank-spacing-24);
-  block-size: var(--blank-spacing-24);
+  inline-size: var(--blank-shape-size);
+  block-size: var(--blank-shape-size);
 }

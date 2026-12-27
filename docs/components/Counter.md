@@ -36,6 +36,8 @@ The numeral renders as static text and updates when `value` changes. Choose Text
 
 ## Token assignments
 
+Counter defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 - Filled uses `--blank-color-bg-neutral-primary` and `--blank-color-content-inverted-primary`, with `--blank-radius-full` and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 - Text uses `--blank-color-content-tertiary`.
 - Both variants use the typography tokens for their size's assigned text style.

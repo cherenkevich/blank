@@ -1,5 +1,5 @@
 .blank-counter {
-  --counter-size: var(--blank-spacing-24);
+  --counter-size: var(--blank-size-24);
 
   display: inline-grid;
   flex: none;
@@ -16,7 +16,8 @@
 .blank-counter[data-variant='filled'] {
   inline-size: var(--counter-size);
   overflow: clip;
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--counter-size);
+  border-radius: var(--blank-shape-counter, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-primary);
   color: var(--blank-color-content-inverted-primary);
@@ -30,7 +31,7 @@
 }
 
 .blank-counter[data-size='l'] {
-  --counter-size: var(--blank-spacing-40);
+  --counter-size: var(--blank-size-40);
 
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-s-font-size);

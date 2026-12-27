@@ -21,3 +21,25 @@
 :where(a:any-link:active) {
   opacity: var(--blank-opacity-70);
 }
+
+/* Resolve on the surface so nested components use their own nominal size. */
+:where(
+  .blank-avatar,
+  .blank-badge,
+  .blank-badge-marker,
+  .blank-button,
+  .blank-counter[data-variant='filled'],
+  .blank-date,
+  .blank-featured-icon,
+  .blank-flag,
+  .blank-image,
+  .blank-input,
+  .blank-menu--popup[aria-orientation='horizontal'],
+  .blank-segments,
+  .blank-slider,
+  .blank-tabs__list,
+  .blank-toggle__track,
+  .radii-sample
+) {
+  --blank-auto-radius: min(var(--blank-radius-l), round(up, var(--blank-shape-size) / 4, var(--blank-radius-xxxs)));
+}

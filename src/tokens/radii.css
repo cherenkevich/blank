@@ -1,0 +1,17 @@
+:root {
+  --blank-shape-avatar: var(--blank-radius-full);
+  --blank-shape-badge: var(--blank-radius-full);
+  --blank-shape-badge-marker: var(--blank-radius-full);
+  --blank-shape-button: var(--blank-radius-full);
+  --blank-shape-counter: var(--blank-radius-full);
+  --blank-shape-date: initial;
+  --blank-shape-featured-icon: var(--blank-radius-full);
+  --blank-shape-flag: var(--blank-radius-full);
+  --blank-shape-image: initial;
+  --blank-shape-input: initial;
+  --blank-shape-menu-action: initial;
+  --blank-shape-segments: initial;
+  --blank-shape-slider: initial;
+  --blank-shape-tabs: var(--blank-radius-full);
+  --blank-shape-toggle: var(--blank-radius-full);
+}

@@ -33,7 +33,7 @@ The native input, textarea, or select spans the surface and owns its background 
 
 ## Layout and geometry
 
-| Size | Single-line minimum height | Corner radius |
+| Size | Single-line minimum height | Auto radius |
 | --- | --- | --- |
 | S | `--blank-spacing-24` plus twice `--blank-spacing-8` | Radius M |
 | M (default) | `--blank-spacing-24` plus twice `--blank-spacing-12` | Radius L |
@@ -53,6 +53,8 @@ Textarea grows with the content and keeps its leading icon and Clear on the firs
 - Textarea returns to its minimum height after clearing. Its count follows the native UTF-16 limit.
 
 ## Token assignments
+
+Input defaults to Auto. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
 Use Neutral Tertiary for the resting surface and Neutral Focus for the focused surface. Resting text, affixes, and icons use Content Primary, Secondary, and Tertiary respectively. Invalid uses Danger Secondary for the resting background, Danger Primary for the entered text, and danger treatments for affixes and icons. The neutral icon tint uses `--blank-opacity-30`. Use Body M metrics for field text, with a 16 px minimum font size, and Body S for the textarea count.
 

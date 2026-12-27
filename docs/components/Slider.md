@@ -53,6 +53,8 @@ The content uses `--blank-spacing-16` inline insets and tabular digits. On coars
 
 ## Token assignments
 
+Slider defaults to Auto. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 The neutral fill uses Bg Neutral Secondary. In Dark it mixes in Static Bg White with `--blank-opacity-10` plus `--blank-opacity-5`. At rest the neutral fill uses `--blank-opacity-40`, while text uses `--blank-opacity-80`. Press, drag, and editing restore the fill to full opacity. Visible range focus tints the full surface with Content Primary at `--blank-opacity-10`. In forced colors, the surface tint mixes Canvas with Highlight. Invalid uses a Danger Primary fill mixed with transparency through `--blank-opacity-20`, with Danger Secondary marks and handle. The surface uses size-specific radii and shared corner smoothing.
 
 ## Accessibility

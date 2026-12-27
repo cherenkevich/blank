@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, CSSProperties } from 'react'
 import { getFlagUrl } from './flagAssets'
 import './Flag.css'
 
@@ -14,6 +14,7 @@ export function Flag({ code, size, alt = '', className, ...props }: FlagProps) {
   return (
     <img
       {...props}
+      style={{ '--blank-shape-size': size === undefined ? undefined : `${size}px`, ...props.style } as CSSProperties}
       className={className ? `blank-flag ${className}` : 'blank-flag'}
       src={getFlagUrl(code)}
       data-default-size={size === undefined || undefined}

@@ -9,7 +9,10 @@
   }
 }
 
+.blank-tabs__list[data-size='s'] { --blank-shape-size: var(--blank-size-32); }
+
 .blank-tabs__list {
+  --blank-shape-size: var(--blank-size-40);
   position: relative;
   display: flex;
   inline-size: max-content;
@@ -26,7 +29,7 @@
   transform: translateX(var(--active-tab-left));
   pointer-events: none;
   background: var(--blank-color-bg-active-neutral-tertiary);
-  border-radius: var(--blank-radius-full);
+  border-radius: var(--blank-shape-tabs, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
@@ -36,10 +39,10 @@
   justify-content: center;
   gap: var(--blank-spacing-6);
   flex: none;
-  min-block-size: var(--blank-spacing-40);
+  min-block-size: var(--blank-shape-size);
   padding: 0 var(--blank-spacing-16);
   border: 0;
-  border-radius: var(--blank-radius-full);
+  border-radius: var(--blank-shape-tabs, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: transparent;
   color: var(--blank-color-content-primary);
@@ -56,7 +59,6 @@
 
 .blank-tabs__list[data-size='s'] .blank-tabs__tab {
   gap: var(--blank-spacing-4);
-  min-block-size: var(--blank-spacing-32);
   padding-inline: var(--blank-spacing-12);
   font-family: var(--blank-typography-body-s-font-family), system-ui, sans-serif;
   font-size: var(--blank-typography-body-s-font-size);

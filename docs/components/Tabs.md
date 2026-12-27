@@ -46,6 +46,8 @@ Tabs are content-sized and stay on one line. The row scrolls without a visible s
 
 ## Token assignments
 
+Tabs defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 Use Body S Emphasis or Body M Emphasis according to size. Tabs use Content Primary on a transparent background. The active pill uses `--blank-color-bg-active-neutral-tertiary`. Visible keyboard focus uses `--blank-color-bg-neutral-secondary`. Tab buttons and the pill use Radius Full and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 
 ## Accessibility

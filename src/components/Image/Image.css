@@ -3,20 +3,21 @@
   display: grid;
   inline-size: fit-content;
   flex: none;
-  border-radius: var(--blank-radius-s);
+  --blank-shape-size: var(--image-width);
+  border-radius: var(--blank-shape-image, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 
 .blank-image[data-size="s"] {
-  --image-width: var(--blank-spacing-24);
+  --image-width: var(--blank-size-24);
 }
 
 .blank-image[data-size="m"] {
-  --image-width: var(--blank-spacing-40);
+  --image-width: var(--blank-size-40);
 }
 
 .blank-image[data-size="l"] {
-  --image-width: var(--blank-spacing-56);
+  --image-width: var(--blank-size-56);
 }
 
 .blank-image:is([data-size="s"], [data-size="m"], [data-size="l"]) {
@@ -46,13 +47,9 @@
   object-fit: cover;
 }
 
-.blank-image:not([data-size="s"], [data-size="full-width"]) {
-  border-radius: var(--blank-radius-l);
-}
-
 .blank-image[data-size="full-width"] {
   inline-size: 100%;
-  border-radius: var(--blank-radius-xl);
+  border-radius: var(--blank-shape-image, var(--blank-radius-xl));
 }
 
 .blank-image[data-size="full-width"]:not([data-framed]) > .blank-image__photo {

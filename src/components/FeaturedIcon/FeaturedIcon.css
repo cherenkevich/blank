@@ -1,5 +1,5 @@
 .blank-featured-icon {
-  --featured-icon-size: var(--blank-spacing-40);
+  --featured-icon-size: var(--blank-size-40);
   --blank-icon-size: var(--blank-typography-body-s-line-height-compact);
 
   display: inline-grid;
@@ -7,7 +7,8 @@
   place-items: center;
   inline-size: var(--featured-icon-size);
   block-size: var(--featured-icon-size);
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--featured-icon-size);
+  border-radius: var(--blank-shape-featured-icon, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background-color: var(--blank-color-bg-neutral-tertiary);
   color: var(--blank-color-content-primary);
@@ -17,12 +18,12 @@
 }
 
 .blank-featured-icon[data-size='56'] {
-  --featured-icon-size: var(--blank-spacing-56);
+  --featured-icon-size: var(--blank-size-56);
   --blank-icon-size: var(--blank-typography-body-l-line-height);
 }
 
 .blank-featured-icon:is([data-size='72'], [data-size='80']) {
-  --featured-icon-size: var(--blank-spacing-80);
+  --featured-icon-size: var(--blank-size-80);
   --blank-icon-size: var(--blank-spacing-32);
 }
 

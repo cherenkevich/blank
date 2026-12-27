@@ -1,6 +1,6 @@
 .blank-toggle {
   --toggle-width: var(--blank-spacing-64);
-  --toggle-height: 28px;
+  --toggle-height: var(--blank-size-28);
   --toggle-thumb-width: 38px;
   --toggle-track-padding: var(--blank-spacing-2);
   --toggle-travel: calc(var(--toggle-width) - var(--toggle-thumb-width) - 2 * var(--toggle-track-padding));
@@ -25,7 +25,7 @@
 
 .blank-toggle[data-size='s'] {
   --toggle-width: var(--blank-spacing-48);
-  --toggle-height: var(--blank-spacing-24);
+  --toggle-height: var(--blank-size-24);
   --toggle-thumb-width: 30px;
 }
 
@@ -59,7 +59,8 @@
   display: grid;
   inline-size: 100%;
   padding: var(--toggle-track-padding);
-  border-radius: var(--blank-radius-full);
+  --blank-shape-size: var(--toggle-height);
+  border-radius: var(--blank-shape-toggle, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--toggle-track-off);
   transition: background-color 160ms var(--toggle-easing);
@@ -69,7 +70,7 @@
   position: relative;
   inset-inline-start: 0;
   inline-size: var(--toggle-thumb-width);
-  border-radius: inherit;
+  border-radius: max(0px, var(--blank-shape-toggle, var(--blank-auto-radius)) - var(--toggle-track-padding));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-static-bg-white);
   justify-self: start;

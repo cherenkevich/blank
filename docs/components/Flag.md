@@ -33,6 +33,8 @@ The [Square Flags 1.5.3 SVG catalog](../../public/flags/) is served from `flags/
 
 ## Token assignments
 
+Flag defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 The shape uses `--blank-radius-full` and the shared corner smoothing token. The SVG supplies the artwork colors. The default footprint uses `--blank-spacing-24` on both axes.
 
 ## Accessibility

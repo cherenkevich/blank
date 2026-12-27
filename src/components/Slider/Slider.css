@@ -1,6 +1,7 @@
 .blank-slider {
   --slider-padding: var(--blank-spacing-12);
-  --slider-radius: var(--blank-radius-l);
+  --blank-shape-size: calc(var(--blank-spacing-24) + 2 * var(--slider-padding));
+  --slider-radius: var(--blank-shape-slider, var(--blank-auto-radius));
   --slider-background: var(--blank-color-bg-neutral-tertiary);
   --slider-fill: var(--blank-color-bg-neutral-secondary);
   --slider-marker: var(--blank-color-content-tertiary);
@@ -25,15 +26,14 @@
 }
 
 .blank-slider[data-size='xs'] {
+  --blank-shape-size: var(--blank-size-32);
   --slider-padding: var(--blank-spacing-6);
-  --slider-radius: var(--blank-radius-s);
   font-size: var(--blank-typography-body-s-font-size);
   line-height: var(--blank-typography-body-s-line-height);
 }
 
 .blank-slider[data-size='s'] {
   --slider-padding: var(--blank-spacing-8);
-  --slider-radius: var(--blank-radius-m);
 }
 
 [data-theme='dark'] .blank-slider {

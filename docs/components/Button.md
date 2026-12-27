@@ -47,6 +47,8 @@ Dots default to Badge XS on icon-only buttons and XS text buttons, and Badge XS 
 
 ## Token assignments
 
+Button defaults to Full. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 | Variant or part | Assignment |
 | --- | --- |
 | Primary | Action Primary background roles and Static Content Inverted Primary. |

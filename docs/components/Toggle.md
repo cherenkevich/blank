@@ -38,6 +38,8 @@ The thumb fills the track height inside the `--blank-spacing-2` inset. Its trave
 
 ## Token assignments
 
+Full is the default. The thumb radius follows the track minus its inset. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+
 | Part or state | Assignment |
 | --- | --- |
 | Off | Bg Neutral Secondary. Hover on a fine pointer and visible keyboard focus mix in Content Primary at `--blank-opacity-20`. The off drag preview mixes in Static Bg Black at a local 8% weight. |

@@ -4,13 +4,14 @@ Blank has one design system with two color modes, Light and Dark. Use these foun
 
 ## Token ownership
 
-The frontend and Storybook share three CSS collections.
+The frontend and Storybook share four CSS collections.
 
 - [Primitives](../src/tokens/primitives.css) defines base values and scales, including palettes, font families, spacing, radii, and shadows.
+- [Radii](../src/tokens/radii.css) assigns a shape mode to each component family across both color modes.
 - [Typography](../src/tokens/typography.css) defines reusable text styles, including Heading, Body, and Label, using the primitive font families.
 - [Themes](../src/tokens/themes.css) defines semantic color roles and their bundled Light and Dark assignments. Light is the default. Set `data-theme="dark"` on the root to select Dark.
 
-Published revisions from Storybook Primitives and Themes are the source of truth for active published colors. They apply over the bundled CSS defaults. Maintain non-color tokens in code. See the [token workflow](../README.md#design-tokens) for editing and publication.
+Published revisions from Storybook Primitives and Themes are the source of truth for active published colors. They apply over the bundled CSS defaults. Publish shape modes in Tools → Radii. Maintain other tokens in code. See the [token workflow](../README.md#design-tokens) for editing and publication.
 
 ## Color
 
@@ -81,3 +82,13 @@ Static content and Static background remain independently editable. Themes store
 Shared elevation uses shallower vertical offsets than the Figma reference so the shadow remains visible above bottom-pinned surfaces. XXL widens the blur at the same offsets as XL. Use the shared elevation tokens and follow the component specification for local exceptions.
 
 [Blank repository on GitHub](https://github.com/cherenkevich/blank)
+
+## Component radii
+
+Use the numeric `--blank-size-*` scale for the nominal surface size. Local size names stay relative to each family. Badge M is 28 px and Button M is 48 px. Use the width for fixed Image frames and the single-line size for growing controls. Checkbox keeps Radius XS and Radio stays circular. Bookmark and Icon actions have transparent targets. These four components are excluded from Radii. Full-width Image retains Radius XL in Auto.
+
+The Corner smoothing slider in Tools → Radii previews the project-wide `--blank-corner-smoothing` coefficient from 1 (round) to 2 (squircle) in 0.01 steps. The bundled default is 1.25. Publish applies it to surfaces using the shared superellipse in both modes. Browsers without corner-shape support use the radius alone. Radio remains circular.
+
+Tools → Radii controls each family across both color modes. None sets a zero radius regardless of smoothing. Auto uses one quarter of the size rounded up to the next multiple of 2 px, capped at 12 px. Full uses the full radius at every size. The [shared rule](../src/styles/base.css) resolves Auto on the surface using `--blank-shape-size`. An initial family variable selects that fallback. Subtract the inset for the Segments highlight and Toggle thumb. Avatars and ButtonGroup follow their children. Variable-height containers keep their surface tokens.
+
+Verify None, Auto and Full on the [Radii page](../src/tools/radii/Radii.stories.tsx). Try each displayed size. Type into each Input, switch Segments and Tabs, drag Slider and Toggle, and select a horizontal Menu action. Preview interactions must preserve the draft. In Auto, check Badge M at 8 px, Button M at 12 px and Date at 10 px. Verify Full on the same samples. Reset discards the draft. After local Publish, reload the component story and check both color modes.

@@ -154,6 +154,8 @@
 }
 
 .blank-menu--popup[aria-orientation='horizontal'] {
+  --blank-shape-size: var(--blank-size-40);
+  border-radius: var(--blank-shape-menu-action, calc(var(--blank-auto-radius) + var(--menu-padding)));
   display: flex;
   align-items: center;
   gap: var(--blank-spacing-4);
@@ -161,13 +163,13 @@
 }
 
 .blank-menu .blank-menu__action {
-  --button-height: var(--blank-spacing-40);
+  --button-height: var(--blank-size-40);
   --button-active: var(--menu-highlight);
   --button-ink: var(--blank-color-content-primary);
   --button-active-ink: var(--blank-color-content-primary);
   --button-press-scale: 1;
   flex: none;
-  border-radius: var(--blank-radius-l);
+  border-radius: var(--blank-shape-menu-action, var(--blank-auto-radius));
 }
 
 .blank-menu .blank-menu__action:not([data-icon-only]) {

@@ -32,7 +32,10 @@ export function Image({ src, alt, size = 's', ratio, fit = 'cover', style }: Ima
       className="blank-image"
       data-size={resolvedSize}
       data-framed={framed || undefined}
-      style={framed ? { inlineSize: customFrameWidth, aspectRatio } : undefined}
+      style={{
+        '--image-width': customFrameWidth ? `${customFrameWidth}px` : undefined,
+        ...(framed && { inlineSize: customFrameWidth, aspectRatio }),
+      } as CSSProperties}
     >
       <img
         key={src}

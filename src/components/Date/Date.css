@@ -4,9 +4,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  inline-size: var(--blank-spacing-40);
-  block-size: var(--blank-spacing-40);
-  border-radius: var(--blank-radius-l);
+  inline-size: var(--blank-shape-size);
+  block-size: var(--blank-shape-size);
+  --blank-shape-size: var(--blank-size-40);
+  border-radius: var(--blank-shape-date, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-bg-neutral-tertiary);
   white-space: nowrap;

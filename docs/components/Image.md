@@ -24,13 +24,13 @@ A frame contains a decorative placeholder and a native image. The frame and imag
 
 ## Layout and geometry
 
-| Size | Width | Radius |
+| Size | Width | Auto radius |
 | --- | --- | --- |
-| S | `--blank-spacing-24`, square | Radius S |
-| M | `--blank-spacing-40` | Radius L |
+| S | `--blank-spacing-24`, square | 6 px |
+| M | `--blank-spacing-40` | 10 px |
 | L | `--blank-spacing-56` | Radius L |
 | XL | 72 px | Radius L |
-| Numeric | Caller-supplied width | Radius L |
+| Numeric | Caller-supplied width | Derived from width |
 | Full width | Container width | Radius XL |
 
 Sizes S, M, and L follow the shared width tokens. Fixed square images retain native dimension attributes as a fallback before CSS loads. Size M shares the same default width and corner treatment as [Date](Date.md). Full width derives its height from the image’s intrinsic proportions unless the caller supplies a ratio. Supply a ratio when the layout must reserve height before the browser knows the image dimensions.
@@ -42,6 +42,8 @@ Sizes S, M, and L follow the shared width tokens. Fixed square images retain nat
 - An invalid numeric width falls back to size S. An explicitly supplied invalid ratio falls back to a square.
 
 ## Token assignments
+
+Auto uses the nominal width for fixed frames. Full rounds the entire frame. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
 The placeholder uses `--blank-color-static-bg-neutral-secondary`. The frame and image use the assigned radius token and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 
