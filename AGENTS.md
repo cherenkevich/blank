@@ -1,14 +1,28 @@
 # Blank
 
+## Default workflow
+
+- Start small. Search for the affected rule with `rg -n`, read only the
+  relevant lines of source, story and specification, and make the smallest
+  change that meets the request. Update only the affected documentation.
+- For UI changes, run one focused local browser check. Reuse the running
+  Storybook and `npm run quick -- --help` for command syntax. For example,
+  `npm run quick -- Toast '.blank-toast' --click 'Show a toast' --hover-same background-color`.
+  Use `--next` to share Chromium across related examples. If no server is
+  running, start one with `npm run storybook -- --ci` and reuse its URL.
+- Prefer an existing targeted check or direct browser inspection if the
+  helper doesn't fit. Don't write one-off automation for small tweaks.
+  If the test setup fails, switch to a simpler check. If the UI fails,
+  fix the affected behavior and recheck it. Report any remaining blocker.
+- Only switch to deep investigation, broad searches, external design
+  comparisons or full regression suites when the user explicitly asks for
+  a careful review or extended checks. Repeated attempts alone don't
+  trigger that switch. Run independent required checks concurrently.
+
 ## Where to look
 
 - Before assembling a new screen, read [the default composition rules](DESIGN.md#assemble-with-defaults-first).
 
-- For a routine change to one component, start with its source, Storybook
-  story, and the relevant sections of its specification in `docs/components/`.
-  Use `rg -n` to locate the affected rules and verification steps. Open a
-  shared guide when the change touches a shared rule or the specification
-  points to it for the affected behavior.
 - Use [DESIGN.md](DESIGN.md) to locate design documentation when the relevant
   specification is unclear or the change spans components or foundations.
   Record reusable rules in the applicable guide and keep component decisions
@@ -16,7 +30,7 @@
 - Update the affected specification when its public API, appearance,
   behavior, accessibility, or verification steps change. For an internal
   refactor, verify that the existing specification still applies.
-- When writing a component specification, look for the closest Graphical
+- When explicitly asked for a design comparison, look for the closest Graphical
   analog in `/Users/cherenkevich/Downloads/untitled-theme/gui/components/untitled/`
   when available. Read the relevant sections for comparison and verify Blank's
   behavior and token assignments against its own source and stories.
@@ -38,20 +52,15 @@
 
 ## Checks and releases
 
-- For routine tweaks using established Blank patterns, follow the component
-  specifications and existing checks. Use additional design skills for open questions
-  or when requested.
-- Reuse one local Storybook and existing browser checks in `scripts/` during
-  iteration. For Input layout, focus, Clear, or tags, follow the
-  [Input checks](docs/components/Input.md#verification) locally before deployment.
-  Trailing accessory changes also require tag and focus checks. Report
-  physical iPhone Safari verification separately.
+- For a requested in-depth Input review, follow the
+  [Input checks](docs/components/Input.md#verification). Include tag and
+  focus checks for trailing accessories. Report physical iPhone Safari
+  verification separately.
 - Publish each requested round with `scripts/deploy.sh` so the result is
   available on a phone. Group related tweaks from the same request into one
-  deployment. Skip deployment for local-only requests and agent instructions.
+  deployment. Skip deployment for local-only requests, agent instructions and tooling-only changes.
   Run `npm run docs:check` when changing documentation or moving files it references.
-- For a routine CSS tweak, run one focused local browser check. Follow the
-  applicable component checks locally. Check production only when the user asks.
+- Check production only when the user asks.
 
 ## Context
 
