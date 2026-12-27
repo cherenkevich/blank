@@ -118,7 +118,7 @@ Run `npm run docs:check` when editing the catalog or specs. After publication, c
   Select, Slider, Tabs, Checkbox, and Toggle can change without changing the editor mode.
   Check the five initial Checkbox states in both modes and verify the disabled example stays checked.
 
-- Verify every role in [the role catalog](../src/tools/themes/color-roles.json) appears once in each supported mode, with one `black` and one
+- Verify every role in [the theme stylesheet](../src/tokens/themes.css) appears once in each supported mode, with one `black` and one
   `white` in each of Static content and Static background. Change a static
   content role and check that the corresponding background role keeps its
   value. Open a row at a narrow

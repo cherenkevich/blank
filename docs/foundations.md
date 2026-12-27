@@ -7,11 +7,11 @@ Blank has one design system with two color modes, Light and Dark. Use these foun
 The frontend and Storybook share four CSS collections.
 
 - [Primitives](../src/tokens/primitives.css) defines base values and scales, including palettes, font families, spacing, radii, and shadows.
-- [Radii](../src/tokens/radii.css) assigns a shape mode to each component family across both color modes.
+- [Radii](../src/tokens/radii.css) assigns a shape mode to each configurable family and defines shared corner smoothing across both color modes.
 - [Typography](../src/tokens/typography.css) defines reusable text styles, including Heading, Body, and Label, using the primitive font families.
 - [Themes](../src/tokens/themes.css) defines semantic color roles and their bundled Light and Dark assignments. Light is the default. Set `data-theme="dark"` on the root to select Dark.
 
-Published revisions from Storybook Primitives and Themes are the source of truth for active published colors. They apply over the bundled CSS defaults. Publish shape modes in Tools → Radii. Maintain other tokens in code. See the [token workflow](../README.md#design-tokens) for editing and publication.
+Published CSS supplies the active colors and shapes. Tools reads those assignments directly. [Editor settings](../src/tools/settings.json) store the palette recipe and active scale order. Maintain other tokens in code. See the [token workflow](../README.md#design-tokens) for editing and publication.
 
 ## Color
 

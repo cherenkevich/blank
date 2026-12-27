@@ -48,33 +48,18 @@ revision.
 
 ## Design tokens
 
-`src/tokens/` contains the CSS shared by the frontend and Storybook.
-`primitives.css` holds base values and scales, including font families, shadows,
-and corner smoothing.
-`typography.css` holds the typography styles that use those base values.
-`themes.css` defines the semantic roles and their Light and Dark assignments. Components use semantic variables such as
-`var(--blank-color-layer-page)`. Set `data-theme="dark"` or
-`data-theme="light"` on the root to select a mode.
+The frontend and Storybook share four stylesheets in `src/tokens/`.
 
-In Storybook, open Blank → Tools. Use Primitives to edit the color palette and
-Themes to assign colors by mode. Radii sets None, Auto or Full per component family and shared corner smoothing
-in both modes. Its previews are local until Publish. Reset reloads saved settings.
-Local publication writes `src/tokens/radii.css`.
-The editors' published revisions are the source of truth for those values.
-Maintain other tokens in code.
-Apply opens Cancel and Publish. Publish requests the PIN when the server requires it. In local Storybook, Publish writes
-to the corresponding workspace stylesheet. Themes updates declarations in the
-existing Light and Dark blocks and keeps the editor revision and fallback
-values with the CSS. Commit the CSS changes to carry them into the next
-build. Reset and concurrent-tab checks use the saved revision.
+- `primitives.css` holds palettes, sizes, spacing, radius steps, strokes, font families, opacity and shadows.
+- `themes.css` assigns semantic colors to primitives in Light and Dark. Set `data-theme="light"` or `data-theme="dark"` on the root.
+- `typography.css` defines text styles.
+- `radii.css` assigns None, Auto or Full to each configurable family and holds the shared smoothing coefficient.
 
-In published Storybook, Publish generates CSS and saves it together with
-all editor revisions in one atomic publication. The frontend and Storybook
-read the saved CSS from `/api/primitivo/palette?format=css` over the bundled
-defaults. The API runs in Blank's Apache vhost and dedicated PHP-FPM pool.
-Keep `/var/lib/blank-primitivo` across deployments to preserve published
-colors, shapes and editor revisions. The first deployment upgrades the existing color
-state once. Subsequent deployments reuse the saved publication.
+Blank → Tools edits Primitives, Themes and Radii. Reset reloads the latest saved state. Apply opens Cancel and Publish. The server requests a PIN when needed. A stale revision cannot overwrite a newer publication.
+
+Local Publish writes the corresponding stylesheet. Only Primitives also writes [editor settings](src/tools/settings.json), which hold the generator recipe and active scale order. Commit those files together. The workspace finishes a pending palette update before the next editor request or on startup. Revisions are derived from file contents. Keep the token declaration formats covered by [the CSS reader](src/tools/token-css.ts).
+
+The deployed site loads published CSS from `/api/primitivo/palette?format=css` over the bundled stylesheets. The collection endpoints return the current CSS and revision, plus generator settings for Primitives. The PHP service keeps the active CSS files and a small `settings.json` manifest in `/var/lib/blank-primitivo`. Keep that directory across deployments. A publish stages the changed stylesheet, atomically switches the manifest under the publication lock and removes the replaced stylesheet. There is no revision history. The first deployment imports the previous publication once. Later deployments leave the active settings in place.
 
 ## Documentation
 
