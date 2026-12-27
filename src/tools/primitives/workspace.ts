@@ -1,53 +1,36 @@
-import { declarations, validShapes, validSmoothing } from '../radii/model.ts'
-import { randomUUID } from 'node:crypto'
-import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash, randomUUID } from 'node:crypto'
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import type { Plugin } from 'vite'
 import { isColorPrimitivePalette } from './color-primitive-palette.ts'
 import { hexToOklchCss } from './engine/palette-engine.js'
-import { colorCssName, defaultThemeColor, parseThemes, themeColorCss, themes, type ThemeColors } from '../themes/color-roles.ts'
-import architecture from '../themes/color-roles.json' with { type: 'json' }
+import {
+  colorCssName, declarations, modes, primitiveNames, readRadii, readThemes, roleVersion,
+  themeColorCss, validShapes, validSmoothing, type ThemeColors,
+} from '../token-css.ts'
 
-const revisionMarker = '\n/* Blank editor revision: '
-
-function readPublication(file: string) {
-  const [base, publication] = readFileSync(file, 'utf8').split(revisionMarker)
-  return { base, saved: publication ? JSON.parse(publication.split('\n', 1)[0].slice(0, -3)) : null }
-}
-
-function revisionComment(saved: object) {
-  const metadata = JSON.stringify(saved).replaceAll('*', '\\u002a')
-  return `${revisionMarker}${metadata} */\n`
-}
-
-type ThemeDefaults = Record<string, Record<string, string>>
-
-function updateThemeCss(css: string, colors: ThemeColors, previous: ThemeDefaults = {}) {
-  const defaults: ThemeDefaults = {}
-  for (const { name, modeId } of themes.modes) {
-    const selector = `[data-theme="${name.toLowerCase()}"] {`
-    const start = css.indexOf(selector)
+function updateThemes(css: string, colors: ThemeColors, primitives: string[]) {
+  const roles = readThemes(css)
+  if (!colors || Object.keys(colors).length !== modes.length) throw new Error('Invalid modes')
+  for (const { name, modeId } of modes) {
+    const entries = colors[modeId]
+    if (Object.keys(entries).length !== Object.keys(roles[modeId]).length) throw new Error('Invalid roles')
+    const start = css.indexOf(`[data-theme="${name.toLowerCase()}"] {`)
     const end = css.indexOf('\n}', start)
-    if (start < 0 || end < 0) throw new Error(`Missing ${name} declarations`)
-
-    const oldDefaults = previous[modeId] ?? {}
-    const modeDefaults: Record<string, string> = {}
-    const changes = new Map(Object.entries(colors[modeId] ?? {}).map(([role, color]) => [
-      colorCssName(role), themeColorCss(color, defaultThemeColor(role, modeId)),
-    ]))
-    const block = css.slice(start, end).replace(/^(  (--blank-[a-z0-9-]+): )([^;]+);/gm,
-      (line, prefix: string, token: string, value: string) => {
-        const original = oldDefaults[token] ?? value
-        const changed = changes.get(token)
-        if (changed === undefined) return original === value ? line : `${prefix}${original};`
-        changes.delete(token)
-        modeDefaults[token] = original
-        return `${prefix}${changed};`
-      })
-    if (changes.size) throw new Error(`Missing ${name} color roles: ${[...changes.keys()].join(', ')}`)
-    if (Object.keys(modeDefaults).length) defaults[modeId] = modeDefaults
+    const changes = new Map<string, string>()
+    for (const role of Object.keys(roles[modeId])) {
+      const color = entries[role]
+      if (!primitives.includes(color.primitive) || (color.opacity !== null &&
+        (!Number.isInteger(color.opacity) || color.opacity < 0 || color.opacity > 100))) throw new Error('Invalid color')
+      const previous = roles[modeId][role]
+      if (previous.primitive !== color.primitive || (previous.opacity ?? 100) !== (color.opacity ?? 100)) {
+        changes.set(colorCssName(role), themeColorCss(color))
+      }
+    }
+    const block = css.slice(start, end).replace(/^(  (--blank-color-[a-z0-9-]+): )[^;]+;/gm,
+      (line, prefix, key) => changes.has(key) ? `${prefix}${changes.get(key)};` : line)
     css = css.slice(0, start) + block + css.slice(end)
   }
-  return { css, defaults }
+  return css
 }
 
 function validRecipe(recipe: unknown) {
@@ -65,11 +48,23 @@ function writeCss(file: string, css: string) {
   }
 }
 
+// A palette commit changes two files. Finish an interrupted rename before
+// serving any subsequent request, including after a dev server restart.
+function finishPalette(directory: string) {
+  const pending = directory + '/tools/settings.json.pending'
+  if (!existsSync(pending)) return
+  const css = directory + '/tokens/primitives.css'
+  if (existsSync(css + '.pending')) renameSync(css + '.pending', css)
+  renameSync(pending, directory + '/tools/settings.json')
+}
+
 export function primitivesWorkspace(): Plugin {
   return {
     name: 'blank-primitives-workspace',
     apply: 'serve',
     configureServer(server) {
+      const directory = server.config.root + '/src'
+      finishPalette(directory)
       server.middlewares.use(async (request, response, next) => {
         const path = request.url?.split('?')[0]
         const isRadii = request.url === '/api/primitivo/palette?collection=radii'
@@ -120,65 +115,65 @@ export function primitivesWorkspace(): Plugin {
         }
 
         try {
-          const directory = `${server.config.root}/src/tokens`
-          const file = `${directory}/${isRadii ? 'radii' : isThemes ? 'themes' : 'primitives'}.css`
-          const { base, saved: current } = readPublication(file)
-          if (read) {
-            if (isThemes && current) {
-              const { revision, colors, roleVersion } = current
-              return reply(200, { revision, colors, roleVersion })
-            }
-            return reply(200, current)
+          finishPalette(directory)
+          const name = isRadii ? 'radii' : isThemes ? 'themes' : 'primitives'
+          const file = `${directory}/tokens/${name}.css`
+          const settingsFile = directory + '/tools/settings.json'
+          const settings = JSON.parse(readFileSync(settingsFile, 'utf8'))
+          function snapshot() {
+            const css = readFileSync(file, 'utf8')
+            const metadata = name === 'primitives' ? settings.primitives : {}
+            const revision = createHash('sha256').update(css).update(JSON.stringify(metadata)).digest('hex')
+            return { ...metadata, revision, css }
           }
-          if (!value || typeof value !== 'object' || !('revision' in value)) {
-            return reply(400, 'Invalid publication.')
-          }
-          if (value.revision !== (current?.revision ?? null)) {
+          const current = snapshot()
+          if (read) return reply(200, current)
+          if (!value || typeof value !== 'object' || !('revision' in value)) return reply(400, 'Invalid publication.')
+          if (value.revision !== current.revision) {
             return reply(409, 'Settings changed in another tab. Reset to load the latest version.')
           }
           if (isRadii) {
-            if (!('shapes' in value) || !validShapes(value.shapes)) return reply(400, 'Invalid radii.')
+            const families = Object.keys(readRadii(current.css).shapes)
+            if (!('shapes' in value) || !validShapes(value.shapes, families)) return reply(400, 'Invalid radii.')
             if (!('smoothing' in value) || !validSmoothing(value.smoothing)) return reply(400, 'Invalid smoothing.')
-            const saved = { revision: randomUUID(), shapes: value.shapes, smoothing: value.smoothing }
-            const lines = Object.entries(declarations(saved.shapes)).map(([key, mode]) => `  ${key}: ${mode};`)
-            lines.unshift(`  --blank-corner-smoothing: ${saved.smoothing};`)
-            writeCss(file, [':root {', ...lines, '}', ''].join('\n') + revisionComment(saved))
-            return reply(200, saved)
-          }
-          if (isThemes) {
-            if (!('roleVersion' in value) || value.roleVersion !== architecture.roleVersion) {
+            const lines = Object.entries(declarations(value.shapes)).map(([key, mode]) => `  ${key}: ${mode};`)
+            lines.unshift(`  --blank-corner-smoothing: ${value.smoothing};`)
+            writeCss(file, [':root {', ...lines, '}', ''].join('\n'))
+          } else if (isThemes) {
+            if (!('roleVersion' in value) || value.roleVersion !== roleVersion) {
               return reply(409, 'Theme roles changed. Reload Themes before publishing.')
             }
             if (!('colors' in value)) return reply(400, 'Invalid theme publication.')
-            let saved
+            const primitives = primitiveNames(readFileSync(directory + '/tokens/primitives.css', 'utf8'))
+            let css
             try {
-              saved = parseThemes({ colors: value.colors, revision: randomUUID() }, true)
+              css = updateThemes(current.css, value.colors as ThemeColors, primitives)
             } catch {
               return reply(400, 'Invalid theme colors.')
             }
-            const publication = { ...saved, roleVersion: architecture.roleVersion }
-            const { css, defaults } = updateThemeCss(base, saved.colors, current?.defaults)
-            writeCss(file, css + revisionComment({ ...publication, defaults }))
-            reply(200, publication)
+            writeCss(file, css)
           } else {
             if (!('palette' in value) || !isColorPrimitivePalette(value.palette)
               || !('recipe' in value) || !validRecipe(value.recipe)) {
               return reply(400, 'Invalid recipe or color primitives.')
             }
-            const declarations = new Map(Object.entries(value.palette).map(([name, color]) => [
-              colorCssName(name), hexToOklchCss(color),
+            const palette = new Map(Object.entries(value.palette).map(([key, color]) => [
+              colorCssName(key), hexToOklchCss(color),
             ]))
-            const css = base.replace(/^(  (--blank-[a-z0-9-]+): )[^;]+;/gm, (line, prefix, name) => {
-              const color = declarations.get(name)
+            const css = current.css.replace(/^(  (--blank-color-[a-z0-9-]+): )[^;]+;/gm, (line: string, prefix: string, key: string) => {
+              const color = palette.get(key)
               if (!color) return line
-              declarations.delete(name)
+              palette.delete(key)
               return `${prefix}${color};`
             })
-            const added = [...declarations].map(([name, color]) => `  ${name}: ${color};\n`).join('')
-            const saved = { revision: randomUUID(), recipe: value.recipe, palette: value.palette }
-            writeCss(file, css.replace(/}\n$/, `${added}}\n`) + revisionComment(saved))
-            reply(200, saved)
+            const added = [...palette].map(([key, color]) => `  ${key}: ${color};\n`).join('')
+            const activeRamps = [...new Set(Object.keys(value.palette).map(key => key.split('/')[1]))]
+            settings.primitives = { recipe: value.recipe, activeRamps }
+            writeCss(file + '.pending', css.replace(/}\n$/, `${added}}\n`))
+            writeCss(settingsFile + '.pending', JSON.stringify(settings, null, 2) + '\n')
+            finishPalette(directory)
           }
+          reply(200, snapshot())
         } catch (error) {
           server.config.logger.error(String(error))
           reply(500, 'Could not update workspace tokens.')

@@ -157,13 +157,11 @@ export function Themes() {
   }
 
   function update(token: string, color: ThemeColor) {
-    const baseline = defaultThemeColor(token, modeId)
     const saved = published[modeId]?.[token]
     const matches = (other: ThemeColor) =>
       other.primitive === color.primitive && (other.opacity ?? 100) === (color.opacity ?? 100)
     const mode = { ...draft[modeId] }
     if (saved && matches(saved)) mode[token] = saved
-    else if (matches(baseline)) delete mode[token]
     else mode[token] = color
     const next = { ...draft, [modeId]: mode }
     if (!Object.keys(mode).length) delete next[modeId]

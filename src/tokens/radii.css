@@ -1,4 +1,5 @@
 :root {
+  --blank-corner-smoothing: 1.25;
   --blank-shape-avatar: var(--blank-radius-full);
   --blank-shape-badge: var(--blank-radius-full);
   --blank-shape-badge-marker: var(--blank-radius-full);

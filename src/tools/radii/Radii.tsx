@@ -21,8 +21,7 @@ import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { PublicationPinRequired } from '../primitives/publication-auth'
 import { refreshPublishedStyles } from '../primitives/published-styles'
-import defaults from './defaults.json'
-import { declarations, families, validShapes, validSmoothing, type Family, type Publication, type Shapes } from './model'
+import { bundled, declarations, families, readRadii, validShapes, validSmoothing, type Publication, type Shapes } from './model'
 import './Radii.css'
 
 const modes = [{ value: 'none', label: 'None' }, { value: 'auto', label: 'Auto' }, { value: 'full', label: 'Full' }]
@@ -48,7 +47,7 @@ function PreviewToolbar() {
   )
 }
 
-const examples: Record<Family, { name: string; example: ReactNode }> = {
+const examples: Record<string, { name: string; example: ReactNode }> = {
   avatar: { name: 'Avatar', example: (['s', 'm', 'l', 'xl'] as const).map(size =>
     <Avatar key={size} size={size} name="Sam Lee" />) },
   badge: { name: 'Badge', example: <>
@@ -93,29 +92,18 @@ async function request(publication?: Publication, pin?: string): Promise<Publica
   if (response.status === 401) throw new PublicationPinRequired()
   const data = await response.json()
   if (!response.ok) throw new Error(data?.error ?? 'Could not access radii.')
-  const root = getComputedStyle(document.documentElement)
-  const smoothing = data?.smoothing ?? Number(root.getPropertyValue('--blank-corner-smoothing'))
-  if (!validSmoothing(smoothing)) throw new Error('Invalid corner smoothing.')
-  if (data === null && !publication) {
-    const shapes = { ...defaults } as Shapes
-    for (const key of families) {
-      const radius = root.getPropertyValue(`--blank-shape-${key}`).trim()
-      shapes[key] = !radius ? 'auto' : radius === '0px' ? 'none' : 'full'
-    }
-    return { revision: null, shapes, smoothing }
+  if (data === null && !publication) return { revision: null, ...bundled }
+  const { shapes, smoothing } = readRadii(data.css)
+  if (!validShapes(shapes, families) || !validSmoothing(smoothing) || typeof data.revision !== 'string') {
+    throw new Error('Invalid saved radii.')
   }
-  // Ignore retired entries when loading a previous publication.
-  if (data?.shapes && typeof data.shapes === 'object') {
-    for (const key of ['bookmark', 'icon-action', 'checkbox', 'radio']) delete data.shapes[key]
-  }
-  if (!validShapes(data?.shapes) || typeof data.revision !== 'string') throw new Error('Invalid radii. Reload to try again.')
-  return { revision: data.revision, shapes: data.shapes, smoothing }
+  return { revision: data.revision, shapes, smoothing }
 }
 
 export function Radii() {
   const [saved, setSaved] = useState<Publication>()
-  const [draft, setDraft] = useState<Shapes>(defaults as Shapes)
-  const [smoothing, setSmoothing] = useState(1.25)
+  const [draft, setDraft] = useState<Shapes>(bundled.shapes)
+  const [smoothing, setSmoothing] = useState(bundled.smoothing)
   const [pending, setPending] = useState<'load' | 'reset' | 'save' | null>('load')
   const [confirming, setConfirming] = useState(false)
   const publicationToast = useRef<ReturnType<typeof showToast>>(undefined)
@@ -194,6 +182,7 @@ export function Radii() {
                 <h2>{name}</h2>
                 <Segments label={name + ' radius'} items={modes} size="xs" value={draft[key]}
                   onValueChange={value => {
+                    if (value !== 'none' && value !== 'auto' && value !== 'full') return
                     setDraft(current => ({ ...current, [key]: value }))
                     setMessage('')
                   }} />

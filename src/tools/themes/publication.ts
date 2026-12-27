@@ -1,15 +1,15 @@
 import { PublicationPinRequired } from '../primitives/publication-auth'
 import { BUILT_IN_RAMPS } from '../primitives/engine/palette-engine.js'
 import { refreshPublishedStyles } from '../primitives/published-styles'
-import architecture from './color-roles.json' with { type: 'json' }
+import css from '../../tokens/primitives.css?raw'
+import { primitiveNames, roleVersion } from '../token-css'
 import { parseThemes } from './color-roles'
 import type { ThemeColors } from './color-roles'
 
 const endpoint = '/api/primitivo/palette?collection=themes'
-const legacyStorageKey = 'blank:applied-color-themes'
+const snapshotNames = primitiveNames(css)
 
 export function themePalette(published: string[]) {
-  const snapshotNames = architecture.primitives
   const fixedColors = snapshotNames.filter(name => /^color\/base\//.test(name))
   // Primitives publishes only its active ramps, in display order.
   if (published.length) return [...published, ...fixedColors]
@@ -26,39 +26,17 @@ async function readResponse(response: Response) {
 }
 
 export async function fetchSharedThemes() {
-  const saved = await readResponse(await fetch(endpoint, { cache: 'no-store' }))
-  if (!import.meta.env.DEV || saved.revision !== null) return saved
-
-  let legacy
-  try {
-    legacy = parseThemes(JSON.parse(localStorage.getItem(legacyStorageKey) ?? 'null'))
-  } catch {
-    return saved
-  }
-  if (legacy.revision === null) return saved
-  try {
-    return await publishThemes(legacy.colors, null)
-  } catch {
-    // Another tab may have migrated the saved draft first.
-    return readResponse(await fetch(endpoint, { cache: 'no-store' }))
-  }
+  return readResponse(await fetch(endpoint, { cache: 'no-store' }))
 }
 
 export async function publishThemes(colors: ThemeColors, revision: string | null, pin?: string) {
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ colors, revision, pin, roleVersion: architecture.roleVersion }),
+    body: JSON.stringify({ colors, revision, pin, roleVersion }),
   })
   if (response.status === 401) throw new PublicationPinRequired()
   const saved = await readResponse(response)
-  if (import.meta.env.DEV) {
-    try {
-      localStorage.removeItem(legacyStorageKey)
-    } catch {
-      // The workspace already has the published revision.
-    }
-  }
   refreshPublishedStyles(true)
   return saved
 }

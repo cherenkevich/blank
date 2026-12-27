@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const STATE_DIR = '/var/lib/blank-primitivo';
-const PUBLICATION_FILE = STATE_DIR . '/publication.json';
+const SETTINGS_FILE = STATE_DIR . '/settings.json';
 const MAX_BODY = 192000;
 const PUBLICATION_COOKIE = '__Host-blank-publication';
 const PUBLICATION_SESSION_SECONDS = 365 * 24 * 60 * 60;
@@ -47,11 +47,6 @@ function validPalette(mixed $palette): bool
     return true;
 }
 
-function colorRoles(): object
-{
-    return json_decode(file_get_contents(__DIR__ . '/color-roles.json'), false, 32, JSON_THROW_ON_ERROR);
-}
-
 function cssName(string $name): string
 {
     return '--blank-' . str_replace('/', '-', $name);
@@ -79,81 +74,134 @@ function hexToOklchCss(string $hex): string
     return 'oklch(' . $decimal($lightness * 100, 5) . '% ' . $decimal($chroma, 7) . ' ' . $decimal($hue, 4) . ')';
 }
 
-function themeValue(object $color, ?object $fallback = null): string
-{
-    $opaque = $color->opacity === null || $color->opacity === 100;
-    if ($fallback && !$opaque) {
-        $fallback = (object) ['primitive' => $fallback->primitive, 'opacity' => null];
-    }
-    $base = 'var(' . cssName($color->primitive) . ($fallback ? ', ' . themeValue($fallback) : '') . ')';
-    return $opaque ? $base : 'color-mix(in srgb, ' . $base . ' ' . $color->opacity . '%, transparent)';
-}
-
 function normalizeThemes(?object $themes): ?object
 {
     if ($themes === null) return null;
 
-    $architecture = colorRoles();
-    $roleVersion = $architecture->roleVersion ?? null;
     $savedVersion = $themes->roleVersion ?? 0;
-    // Deployment may briefly pair the new API with the previous role catalog.
-    $migrations = $architecture->roleMigrations ?? [1 => $architecture->renamedRoles ?? new stdClass()];
+    $migrations = [
+        1 => [
+            'color/bg/neutral-secondary' => 'color/bg/neutral-tertiary',
+            'color/bg/neutral-secondary-dark' => 'color/bg/neutral-secondary',
+            'color/bg-active/neutral-secondary' => 'color/bg-active/neutral-tertiary',
+            'color/bg-active/neutral-secondary-dark' => 'color/bg-active/neutral-secondary',
+        ],
+        2 => ['color/bg/neutral-secondary-focus' => 'color/bg/neutral-focus'],
+    ];
+    $legacy = [
+        'color/static/black' => ['color/static/content/black', 'color/static/bg/black'],
+        'color/static/white' => ['color/static/content/white', 'color/static/bg/white']
+    ];
     foreach ($themes->colors as $entries) {
         foreach ($migrations as $version => $renames) {
             if ((int) $version <= $savedVersion) continue;
             $saved = clone $entries;
-            foreach (array_keys(get_object_vars($renames)) as $previous) {
+            foreach (array_keys($renames) as $previous) {
                 unset($entries->{$previous});
             }
             foreach ($renames as $previous => $role) {
                 if (isset($saved->{$previous})) $entries->{$role} = $saved->{$previous};
             }
         }
-        foreach ($architecture->legacyRoles as $legacy => $restoredRoles) {
-            if (!isset($entries->{$legacy})) continue;
+        foreach ($legacy as $oldName => $restoredRoles) {
+            if (!isset($entries->{$oldName})) continue;
             foreach ($restoredRoles as $role) {
-                $entries->{$role} ??= $entries->{$legacy};
+                $entries->{$role} ??= $entries->{$oldName};
             }
-            unset($entries->{$legacy});
+            unset($entries->{$oldName});
         }
         foreach ($entries as $role => $color) {
             if (isRetiredPrimitive($color->primitive)) unset($entries->{$role});
         }
     }
-    if ($roleVersion !== null) $themes->roleVersion = $roleVersion;
     return $themes;
 }
 
-function publishedCss(?object $palette, ?object $themes): string
-{
-    $architecture = colorRoles();
-    $css = ":root {\n";
-    foreach (($palette->palette ?? new stdClass()) as $name => $hex) {
-        $css .= '  ' . cssName($name) . ': ' . hexToOklchCss($hex) . ";\n";
-    }
-    $css .= "}\n";
-    foreach ($architecture->modes as $mode) {
-        $selector = '[data-theme="' . strtolower($mode->name) . '"]';
-        if ($mode->modeId === $architecture->defaultModeId) $selector = ':root:not([data-theme]), ' . $selector;
-        $css .= "$selector {\n";
-        foreach (($themes->colors->{$mode->modeId} ?? new stdClass()) as $role => $color) {
-            $baseline = $architecture->roles->{$role}->{$mode->modeId} ?? null;
-            if (!$baseline) continue;
-            $css .= '  ' . cssName($role) . ': ' . themeValue($color, $baseline) . ";\n";
-        }
-        $css .= "}\n";
-    }
+const MODES = ['407:0' => 'light', '414:0' => 'dark'];
+const ROLE_VERSION = 2;
 
+function bundled(string $name): string
+{
+    $css = file_get_contents(__DIR__ . "/$name.css");
+    if (!$css) throw new RuntimeException("Missing $name stylesheet.");
     return $css;
 }
 
-function replyCss(?object $publication): never
+function paletteSheet(object $palette): string
 {
-    $css = $publication->css ?? '';
+    if (!validPalette($palette)) throw new RuntimeException('Invalid palette.');
+    $css = ":root {\n";
+    foreach ($palette as $name => $hex) {
+        $css .= '  ' . cssName($name) . ': ' . hexToOklchCss($hex) . ";\n";
+    }
+    return $css . "}\n";
+}
+
+function themeSheet(object $colors, string $palette, bool $migration = false): string
+{
+    $template = bundled('themes');
+    $primitives = bundled('primitives') . $palette;
+    $css = '';
+    if (!$migration && count((array) $colors) !== count(MODES)) throw new InvalidArgumentException();
+    foreach (MODES as $id => $mode) {
+        $selector = '[data-theme="' . $mode . '"]';
+        $body = explode('}', explode("$selector {", $template)[1])[0];
+        preg_match_all('/^  (--blank-color-[a-z0-9-]+): ([^;]+);/m', $body, $matches);
+        $values = array_combine($matches[1], $matches[2]);
+        $entries = $colors->$id ?? ($migration ? new stdClass() : null);
+        if (!$values || !is_object($entries) || (!$migration && count((array) $entries) !== count($values))) {
+            throw new InvalidArgumentException();
+        }
+        $used = [];
+        foreach ($entries as $role => $color) {
+            $key = cssName($role);
+            if (!isset($values[$key]) || isset($used[$key]) || !is_object($color)
+                || !is_string($color->primitive ?? null) || !property_exists($color, 'opacity')
+                || !preg_match('~^color/(?:base/(?:white|black)|[a-z0-9]+(?:-[a-z0-9]+)*/(?:50|[1-9]00|950))$~D', $color->primitive)
+                || ($color->opacity !== null && (!is_int($color->opacity) || $color->opacity < 0 || $color->opacity > 100))) {
+                throw new InvalidArgumentException();
+            }
+            $used[$key] = true;
+            $ref = cssName($color->primitive);
+            if (!str_contains($primitives, "$ref:")) {
+                if ($migration) continue;
+                throw new InvalidArgumentException();
+            }
+            $values[$key] = $color->opacity === null || $color->opacity === 100
+                ? "var($ref)" : "color-mix(in srgb, var($ref) {$color->opacity}%, transparent)";
+        }
+        if ($mode === 'light') $css .= ':root:not([data-theme]), ';
+        $css .= "$selector {\n";
+        foreach ($values as $key => $value) $css .= "  $key: $value;\n";
+        $css .= "}\n";
+    }
+    return $css;
+}
+
+function radiiSheet(object $shapes, mixed $smoothing, bool $migration = false): string
+{
+    if ((!is_int($smoothing) && !is_float($smoothing)) || $smoothing < 1 || $smoothing > 2
+        || round($smoothing, 2) != $smoothing) throw new InvalidArgumentException();
+    $css = bundled('radii');
+    preg_match_all('/--blank-shape-([a-z-]+):/', $css, $matches);
+    if (!$matches[1] || (!$migration && count((array) $shapes) !== count($matches[1]))) throw new InvalidArgumentException();
+    $css = preg_replace('/--blank-corner-smoothing: [^;]+;/', "--blank-corner-smoothing: $smoothing;", $css);
+    foreach ($matches[1] as $key) {
+        if ($migration && !isset($shapes->$key)) continue;
+        $value = match ($shapes->$key ?? null) {
+            'none' => '0px', 'auto' => 'initial', 'full' => 'var(--blank-radius-full)', default => throw new InvalidArgumentException(),
+        };
+        $css = preg_replace("/--blank-shape-$key: [^;]+;/", "--blank-shape-$key: $value;", $css);
+    }
+    return $css;
+}
+
+function replyCss(string $css): never
+{
     header('Content-Type: text/css; charset=utf-8');
     header('Cache-Control: no-cache');
     header('X-Content-Type-Options: nosniff');
-    $hash = $publication->hash ?? hash('sha256', '');
+    $hash = hash('sha256', $css);
     header('ETag: "' . $hash . '"');
     header('Vary: Accept-Encoding');
     foreach (explode(',', $_SERVER['HTTP_IF_NONE_MATCH'] ?? '') as $clientTag) {
@@ -167,29 +215,6 @@ function replyCss(?object $publication): never
     }
     echo $css;
     exit;
-}
-
-function validThemeColors(mixed $colors, ?object $palette, ?object $previous): bool
-{
-    if (!is_object($colors)) return false;
-    $architecture = colorRoles();
-    $primitives = array_fill_keys(array_merge($architecture->primitives,
-        array_keys(get_object_vars($palette->palette ?? new stdClass()))), true);
-    $modes = array_column($architecture->modes, 'modeId');
-    foreach ($colors as $mode => $entries) {
-        if (!in_array($mode, $modes, true) || !is_object($entries)) return false;
-        foreach ($entries as $token => $color) {
-            if (!isset($architecture->roles->{$token}) || !is_object($color)
-                || count(get_object_vars($color)) !== 2 || !property_exists($color, 'opacity')
-                || !is_string($color->primitive ?? null)
-                || !preg_match('~^color/(?:base/(?:black|white)|[a-z0-9]+(?:-[a-z0-9]+)*/(?:50|[1-9]00|950))$~D', $color->primitive)) return false;
-            if (!isset($primitives[$color->primitive])
-                && $color->primitive !== ($previous->{$mode}->{$token}->primitive ?? null)) return false;
-            $opacity = $color->opacity;
-            if ($opacity !== null && (!is_int($opacity) || $opacity < 0 || $opacity > 100)) return false;
-        }
-    }
-    return true;
 }
 
 function publicationSignature(string $expires, string $pinHash): string
@@ -245,29 +270,81 @@ function verifyPublicationPin(mixed $pin, string $pinHash, int $now): void
     }
 }
 
-function savePublication(?object $palette, ?object $themes, ?object $radii = null): void
+// The manifest is the commit point. Under the publication lock readers see
+// either the previous complete set of stylesheets or the new one.
+function replaceFile(string $file, string $data): void
 {
-    $css = publishedCss($palette, $themes);
-    if ($radii !== null) {
-        $css .= ":root {\n";
-        if (isset($radii->smoothing)) $css .= "  --blank-corner-smoothing: {$radii->smoothing};\n";
-        foreach ($radii->shapes as $key => $mode) {
-            $value = match ($mode) { 'none' => '0px', 'full' => 'var(--blank-radius-full)', default => 'initial' };
-            $css .= "  --blank-shape-$key: $value;\n";
-        }
-        $css .= "}\n";
-    }
-    $snapshot = ['radii' => $radii, 'palette' => $palette, 'themes' => $themes, 'css' => $css, 'hash' => hash('sha256', $css)];
     $pending = tempnam(STATE_DIR, 'publish-');
-    if ($pending === false) throw new RuntimeException('Cannot create publication file.');
+    if ($pending === false) throw new RuntimeException('Cannot stage publication.');
     try {
-        if (file_put_contents($pending, json_encode($snapshot, JSON_THROW_ON_ERROR)) === false
-            || !rename($pending, PUBLICATION_FILE)) {
-            throw new RuntimeException('Cannot save publication file.');
+        if (file_put_contents($pending, $data) !== strlen($data) || !rename($pending, $file)) {
+            throw new RuntimeException('Cannot save publication.');
         }
     } finally {
         if (is_file($pending)) unlink($pending);
     }
+}
+
+function sheetPath(string $name, string $revision): string
+{
+    if (!preg_match('/^[a-f0-9]{32}$/D', $revision)) throw new RuntimeException('Invalid revision.');
+    return STATE_DIR . "/$name-$revision.css";
+}
+
+function readCollection(object $settings, string $name): object
+{
+    $meta = $settings->$name;
+    $css = file_get_contents(sheetPath($name, $meta->revision));
+    if (!$css) throw new RuntimeException("Missing published $name.");
+    return (object) ['css' => $css, ...(array) $meta];
+}
+
+function commitSheets(object $settings, array $sheets): object
+{
+    $obsolete = [];
+    foreach ($sheets as $name => $css) {
+        if (isset($settings->$name->revision)) $obsolete[] = sheetPath($name, $settings->$name->revision);
+        $revision = bin2hex(random_bytes(16));
+        replaceFile(sheetPath($name, $revision), $css);
+        $settings->$name->revision = $revision;
+    }
+    replaceFile(SETTINGS_FILE, json_encode($settings, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT));
+    foreach ($obsolete as $file) if (is_file($file)) unlink($file);
+    return $settings;
+}
+
+function paletteSettings(object $recipe, object $palette): object
+{
+    $ramps = [];
+    foreach ($palette as $name => $_) $ramps[explode('/', $name)[1]] = true;
+    return (object) ['recipe' => $recipe, 'activeRamps' => array_map('strval', array_keys($ramps))];
+}
+
+function loadSettings(): object
+{
+    $settings = loadState(SETTINGS_FILE);
+    if ($settings) return $settings;
+
+    // One-time import. Do not copy token values into the new manifest.
+    $old = loadState(STATE_DIR . '/publication.json');
+    $palette = normalizePalette($old ? ($old->palette ?? null) : loadState(STATE_DIR . '/palette.json'));
+    $themes = normalizeThemes($old ? ($old->themes ?? null) : loadState(STATE_DIR . '/themes.json'));
+    $radii = $old->radii ?? null;
+    $settings = loadState(__DIR__ . '/settings.json');
+    $settings->themes = new stdClass();
+    $settings->radii = new stdClass();
+    if ($palette) {
+        $settings->primitives = paletteSettings($palette->recipe, $palette->palette);
+        $primitiveCss = paletteSheet($palette->palette);
+    } else {
+        preg_match_all('/^  --blank-color-[a-z0-9-]+-\d+: [^;]+;/m', bundled('primitives'), $lines);
+        $primitiveCss = ":root {\n" . implode("\n", $lines[0]) . "\n}\n";
+    }
+    return commitSheets($settings, [
+        'primitives' => $primitiveCss,
+        'themes' => themeSheet($themes->colors ?? new stdClass(), $primitiveCss, true),
+        'radii' => $radii ? radiiSheet($radii->shapes, $radii->smoothing ?? 1.25, true) : bundled('radii'),
+    ]);
 }
 
 function publicationLock()
@@ -278,26 +355,24 @@ function publicationLock()
 }
 
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
-    // Bootstrap the snapshot once when upgrading from the two legacy state files.
     $lock = publicationLock();
-    if (!is_file(PUBLICATION_FILE)) {
-        $palette = normalizePalette(loadState(STATE_DIR . '/palette.json'));
-        $themes = normalizeThemes(loadState(STATE_DIR . '/themes.json'));
-        if ($palette !== null || $themes !== null) savePublication($palette, $themes);
-    }
+    loadSettings();
     exit;
 }
 
 try {
-    $isRadii = ($_GET['collection'] ?? '') === 'radii';
-    $isThemes = ($_GET['collection'] ?? '') === 'themes';
+    $name = match ($_GET['collection'] ?? '') {
+        'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', default => reply(400, ['error' => 'Unknown collection.']),
+    };
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-        $publication = loadState(PUBLICATION_FILE);
-        if (($_GET['format'] ?? '') === 'css') replyCss($publication);
-        if ($isRadii) reply(200, $publication->radii ?? null);
-        reply(200, $isThemes
-            ? normalizeThemes($publication->themes ?? null)
-            : normalizePalette($publication->palette ?? null));
+        $lock = publicationLock();
+        $settings = loadSettings();
+        if (($_GET['format'] ?? '') === 'css') {
+            $css = '';
+            foreach (['primitives', 'themes', 'radii'] as $collection) $css .= readCollection($settings, $collection)->css;
+            replyCss($css);
+        }
+        reply(200, readCollection($settings, $name));
     }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         header('Allow: GET, POST');
@@ -324,51 +399,45 @@ try {
     if (!$remembered) {
         verifyPublicationPin($request->pin ?? null, $pinHash, $now);
     }
-    $publication = loadState(PUBLICATION_FILE);
-    $previousPalette = normalizePalette($publication->palette ?? null);
-    $previousThemes = normalizeThemes($publication->themes ?? null);
-    $previousRadii = $publication->radii ?? null;
-    $current = $isRadii ? $previousRadii : ($isThemes ? $previousThemes : $previousPalette);
-    if (($request->revision ?? null) !== ($current->revision ?? null)) {
-        if ($isRadii) reply(409, ['error' => 'Radii changed on another device. Reset to load the latest version.']);
-        reply(409, ['error' => $isThemes
-            ? 'Themes changed on another device. Reset to load the latest version.'
-            : 'The shared palette changed on another device. Reopen Primitives before publishing.']);
+    $settings = loadSettings();
+    if (($request->revision ?? null) !== $settings->$name->revision) {
+        reply(409, ['error' => 'Settings changed on another device. Reset to load the latest version.']);
     }
-
-    if ($isRadii) {
-        $shapes = $request->shapes ?? null;
-        $defaults = json_decode(file_get_contents(__DIR__ . '/radii-defaults.json'), true, 32, JSON_THROW_ON_ERROR);
-        if (!is_object($shapes) || count((array) $shapes) !== count($defaults)) reply(400, ['error' => 'Invalid radii.']);
-        foreach ($defaults as $key => $_) {
-            if (!in_array($shapes->$key ?? null, ['none', 'auto', 'full'], true)) reply(400, ['error' => 'Invalid radius mode.']);
+    try {
+        if ($name === 'radii') {
+            if (!is_object($request->shapes ?? null)) throw new InvalidArgumentException();
+            $css = radiiSheet($request->shapes, $request->smoothing ?? null);
+        } elseif ($name === 'themes') {
+            if (($request->roleVersion ?? null) !== ROLE_VERSION) {
+                reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
+            }
+            if (!is_object($request->colors ?? null)) throw new InvalidArgumentException();
+            $css = themeSheet($request->colors, readCollection($settings, 'primitives')->css);
+        } else {
+            $recipe = $request->recipe ?? null;
+            $palette = $request->palette ?? null;
+            if (!is_object($recipe) || ($recipe->version ?? null) !== 1
+                || !is_string($recipe->brand ?? null) || !preg_match('/^#[a-f0-9]{6}$/iD', $recipe->brand)
+                || !validPalette($palette)) throw new InvalidArgumentException();
+            $css = paletteSheet($palette);
+            $previous = readCollection($settings, 'primitives');
+            $settings->primitives = paletteSettings($recipe, $palette);
+            $settings->primitives->revision = $previous->revision;
+            // Keep a removed custom scale available while a role still references it.
+            $themes = readCollection($settings, 'themes')->css;
+            preg_match_all('/^  (--blank-color-[a-z0-9-]+-\d+): [^;]+;/m', $previous->css, $lines);
+            $retained = [];
+            foreach ($lines[1] as $i => $key) {
+                if (str_contains($themes, "var($key)") && !str_contains($css, "$key:")) $retained[] = $lines[0][$i];
+            }
+            if ($retained) $css .= ":root {\n" . implode("\n", $retained) . "\n}\n";
         }
-        $smoothing = $request->smoothing ?? null;
-        if ((!is_int($smoothing) && !is_float($smoothing)) || $smoothing < 1 || $smoothing > 2
-            || round($smoothing, 2) != $smoothing) reply(400, ['error' => 'Invalid smoothing.']);
-        $payload = ['shapes' => $shapes, 'smoothing' => $smoothing];
-    } elseif ($isThemes) {
-        $roleVersion = colorRoles()->roleVersion ?? null;
-        if ($roleVersion !== null && ($request->roleVersion ?? null) !== $roleVersion) {
-            reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);
-        }
-        $colors = $request->colors ?? null;
-        if (!validThemeColors($colors, $previousPalette, $current->colors ?? null)) reply(400, ['error' => 'Invalid theme colors.']);
-        $payload = ['colors' => $colors, 'roleVersion' => $roleVersion];
-    } else {
-        $recipe = $request->recipe ?? null;
-        $palette = $request->palette ?? null;
-        if (!is_object($recipe) || ($recipe->version ?? null) !== 1
-            || !is_string($recipe->brand ?? null) || !preg_match('/^#[a-f0-9]{6}$/iD', $recipe->brand)
-            || !validPalette($palette)) reply(400, ['error' => 'Invalid recipe or color primitives.']);
-        $payload = ['recipe' => $recipe, 'palette' => $palette];
+    } catch (InvalidArgumentException) {
+        reply(400, ['error' => 'Invalid token settings.']);
     }
-
-    $next = ['revision' => bin2hex(random_bytes(16))] + $payload;
-    savePublication(($isThemes || $isRadii) ? $previousPalette : (object) $next,
-        $isThemes ? (object) $next : $previousThemes, $isRadii ? (object) $next : $previousRadii);
+    commitSheets($settings, [$name => $css]);
     if (!$remembered) rememberPublication($pinHash, $now);
-    reply(200, $next);
+    reply(200, readCollection($settings, $name));
 } catch (Throwable $error) {
     error_log('Blank color tokens: ' . $error->getMessage());
     reply(500, ['error' => 'Could not access saved color tokens.']);

@@ -105,8 +105,7 @@ for directory in "${static_directories[@]}"; do
   ln -s "$PWD/public/$directory" "$bundle/live/storybook/$directory"
 done
 cp src/tools/primitives/primitives-api.php "$bundle/primitivo/primitivo-api.php"
-cp src/tools/radii/defaults.json "$bundle/primitivo/radii-defaults.json"
-cp src/tools/themes/color-roles.json "$bundle/primitivo/"
+cp src/tokens/{primitives,themes,radii}.css src/tools/settings.json "$bundle/primitivo/"
 
 # Keep server-managed files in Primitivo while removing stale public assets.
 cd "$bundle"
@@ -120,7 +119,7 @@ rsync "${rsync_options[@]}" ${static_excludes[@]+"${static_excludes[@]}"} --copy
   --filter='P /primitivo/***' --rsync-path="$remote_rsync" \
   live primitivo "$remote:$root/"
 
-# Import the legacy color state once. Later deploys reuse the saved publication.
+# Import the current publication once. Subsequent deploys keep the active stylesheets.
 ssh -o BatchMode=yes "$remote" \
   "sudo -n -u blank-primitivo php '$root/primitivo/primitivo-api.php' --migrate-publication"
 
