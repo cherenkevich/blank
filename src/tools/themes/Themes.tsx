@@ -226,12 +226,18 @@ export function Themes() {
               const original = open ? openPicker.primitives[modeId] : undefined
               const opacity = color.opacity ?? 100
               const path = name.slice(6)
+              const isBorder = path.startsWith('border/') || path.startsWith('border-active/')
+              const swatchColor = themeColorCss(color)
               const value = `${opacity < 100 ? `${opacity}% · ` : ''}${colorLabel(color.primitive)}`
               return (
                 <Collapsible.Root key={name} open={open} className="themes-token">
                   <ListItem primary={path.slice(path.lastIndexOf('/') + 1)} end={{ secondary: value }}
                     lead={<Badge kind="dot" size="s"
-                      style={{ backgroundColor: themeColorCss(color), color: 'transparent' }} />}
+                      style={{
+                        backgroundColor: isBorder ? 'transparent' : swatchColor,
+                        boxShadow: isBorder ? `inset 0 0 0 var(--blank-stroke-m) ${swatchColor}` : undefined,
+                        color: 'transparent',
+                      }} />}
                     hasChevron={false} separator={!open && index < tokens.length - 1}
                     action={{ onClick: () => setOpenPicker(current => current?.name === name ? null : pickerBaseline(name, draft)) }}
                     renderAction={button => cloneElement(button, {
@@ -273,18 +279,16 @@ export function Themes() {
   }
 
   return (
-    <>
-      <main ref={editor} className="themes" aria-label="Themes" style={revision === undefined ? undefined : themePreviewStyles(modeId, draft) as CSSProperties} data-theme={themes.modes.find(mode => mode.modeId === modeId)?.name.toLowerCase()}>
-        <Segments label="Theme" size="s" layout="fill" value={modeId} items={themeModes}
-          sharedPanel={renderPanel()} onValueChange={setModeId} />
-        <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
-        <section className="themes-dock" aria-label="Theme settings">
-          <PublicationActions loaded={revision !== undefined} changed={changed} confirming={confirming}
-            enteringPin={enteringPin} pending={pending} status={status} onConfirm={setConfirming}
-            onBack={() => setEnteringPin(false)} reset={reset} save={save} />
-        </section>
-      </main>
+    <main ref={editor} className="themes" aria-label="Themes" style={revision === undefined ? undefined : themePreviewStyles(modeId, draft) as CSSProperties} data-theme={themes.modes.find(mode => mode.modeId === modeId)?.name.toLowerCase()}>
+      <Segments label="Theme" size="s" layout="fill" value={modeId} items={themeModes}
+        sharedPanel={renderPanel()} onValueChange={setModeId} />
+      <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
+      <section className="themes-dock" aria-label="Theme settings">
+        <PublicationActions loaded={revision !== undefined} changed={changed} confirming={confirming}
+          enteringPin={enteringPin} pending={pending} status={status} onConfirm={setConfirming}
+          onBack={() => setEnteringPin(false)} reset={reset} save={save} />
+      </section>
       <ToastViewport position="top-right" />
-    </>
+    </main>
   )
 }

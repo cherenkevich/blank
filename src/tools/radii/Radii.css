@@ -19,7 +19,7 @@
   gap: var(--blank-spacing-8);
   padding-block: var(--blank-spacing-16);
   margin-bottom: var(--blank-spacing-16);
-  background: var(--blank-color-layer-island-page);
+  background: var(--blank-color-layer-island);
   border-radius: var(--blank-radius-xl);
   font-size: var(--blank-typography-body-xs-font-size);
   font-variant-numeric: tabular-nums;

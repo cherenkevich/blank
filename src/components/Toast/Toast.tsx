@@ -54,7 +54,7 @@ export function Toast({ title, description, tone = 'neutral', action, layout = '
 
 export function ToastViewport({ position = 'bottom-right' }: Pick<ComponentProps<typeof Toaster>, 'position'>) {
   return (
-    <div data-theme="dark">
+    <div data-theme="dark" data-inherit-floating="">
       <Toaster
         className="blank-toast-viewport"
         position={position}

@@ -106,7 +106,7 @@
 }
 
 .blank-select option {
-  background: var(--blank-color-layer-floating);
+  background: var(--blank-color-layer-panel);
   color: var(--blank-color-content-primary);
 }
 

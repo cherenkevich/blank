@@ -4,7 +4,7 @@
   padding-inline: var(--blank-spacing-16);
   border-radius: var(--blank-radius-xxxl);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-island, var(--blank-color-layer-island-page));
+  background: var(--blank-color-layer-island);
 }
 
 .blank-island .blank-list-item {

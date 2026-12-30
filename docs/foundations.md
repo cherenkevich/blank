@@ -35,7 +35,7 @@ Use the shared `--blank-spacing-*` scale for padding, gaps, and margins. Choose 
 
 ## Surfaces, corners, and elevation
 
-Use Page for the screen canvas, Floating for a Drawer or floating panel shell, and Scrim for modal dimming. Use the contextual Island color for filled groups. Island uses the Page context by default. A Drawer sets the Floating context for its contents.
+Use Page for the screen canvas, Panel for modal shells and anchored action bars, Floating for menus, tooltips, and toasts, and Scrim for modal dimming. Panel uses Base White in Light and Neutral 950 in Dark. Use Island for filled groups on pages and inside panels.
 
 Use the shared radius, stroke, and elevation tokens where the treatment calls for them. For rounded elements, use `corner-shape: superellipse(var(--blank-corner-smoothing))` and retain `border-radius` for sizing and browser fallback. Follow the component specification for its edge and elevation treatment.
 

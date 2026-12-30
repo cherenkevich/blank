@@ -36,7 +36,7 @@
 }
 
 .blank-button-group[data-background] {
-  background: var(--blank-color-layer-floating);
+  background: var(--blank-color-layer-panel);
 }
 
 .blank-button-group[data-background][data-elevated] {

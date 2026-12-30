@@ -6,14 +6,13 @@
   color-scheme: light;
 }
 
-/* Storybook can keep a Dark theme above the Light editor. */
-.themes[data-theme='light'] .blank-segments__highlight {
-  background: var(--blank-color-layer-floating);
-}
-
 .themes {
   --themes-dock-inset: var(--blank-spacing-12);
   grid-template-rows: minmax(0, 1fr) auto auto auto;
+}
+
+.themes > [data-inherit-floating] {
+  display: contents;
 }
 
 .themes > [role='tabpanel'] {
@@ -24,7 +23,7 @@
 .themes::before {
   content: '';
   grid-area: 2 / 1 / 5 / 2;
-  background: var(--blank-color-layer-floating);
+  background: var(--blank-color-layer-panel);
   box-shadow: var(--blank-shadow-elevation-xl);
 }
 
@@ -47,7 +46,6 @@
   padding-block-start: var(--blank-spacing-12);
   padding-left: max(var(--themes-dock-inset), env(safe-area-inset-left, 0px));
   padding-right: max(var(--themes-dock-inset), env(safe-area-inset-right, 0px));
-  --blank-color-layer-island: var(--blank-color-layer-island-floating);
 }
 
 @supports not (scrollbar-width: none) {

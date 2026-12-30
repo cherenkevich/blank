@@ -10,7 +10,7 @@
   padding: var(--snackbar-inset);
   border-radius: var(--snackbar-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-island-page);
+  background: var(--blank-color-layer-island);
   color: var(--blank-color-content-primary);
   font: var(--blank-typography-body-m-font-weight) var(--blank-typography-body-m-font-size) /
     var(--blank-typography-body-m-line-height) var(--blank-font-family-body), system-ui, sans-serif;
@@ -63,12 +63,12 @@
 }
 
 .blank-snackbar__accessory:has(+ .blank-snackbar__text) > .blank-icon {
-  color: var(--blank-color-content-tertiary);
+  color: var(--blank-color-content-secondary);
 }
 
 .blank-snackbar__tone-icon {
   display: flex;
-  color: var(--snackbar-tone-icon, var(--blank-color-content-tertiary));
+  color: var(--snackbar-tone-icon, var(--blank-color-content-secondary));
 }
 
 .blank-snackbar[data-tone='warning'] {

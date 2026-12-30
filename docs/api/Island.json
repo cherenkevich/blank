@@ -3658,9 +3658,7 @@
     }
   ],
   "cssHooks": {
-    "customProperties": [
-      "--blank-color-layer-island"
-    ],
+    "customProperties": [],
     "dataAttributes": []
   }
 }

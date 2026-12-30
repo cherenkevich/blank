@@ -110,15 +110,32 @@ function normalizeThemes(?object $themes): ?object
             }
             unset($entries->{$oldName});
         }
+        $pageIsland = 'color/layer/island-page';
+        $floatingIsland = 'color/layer/island-floating';
+        $island = 'color/layer/island';
+        if (isset($entries->{$pageIsland}) || isset($entries->{$floatingIsland})) {
+            $entries->{$island} ??= $entries->{$pageIsland} ?? $entries->{$floatingIsland};
+            unset($entries->{$pageIsland}, $entries->{$floatingIsland});
+        }
         foreach ($entries as $role => $color) {
             if (isRetiredPrimitive($color->primitive)) unset($entries->{$role});
+        }
+    }
+    if ($savedVersion < 3) {
+        $role = 'color/layer/floating';
+        $light = $themes->colors->{'407:0'} ?? null;
+        $dark = $themes->colors->{'414:0'} ?? null;
+        $previous = $light->{$role} ?? null;
+        if ($light && ($previous->primitive ?? null) === 'color/base/white'
+            && in_array($previous->opacity ?? null, [null, 100], true)) {
+            $light->{$role} = $dark->{$role} ?? (object) ['primitive' => 'color/neutral/900', 'opacity' => null];
         }
     }
     return $themes;
 }
 
 const MODES = ['407:0' => 'light', '414:0' => 'dark'];
-const ROLE_VERSION = 2;
+const ROLE_VERSION = 4;
 
 function bundled(string $name): string
 {

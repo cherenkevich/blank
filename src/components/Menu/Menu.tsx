@@ -45,7 +45,7 @@ type MenuSurfaceProps = ComponentPropsWithRef<'div'> & {
 export function Menu({ children, className, popup = false, scrollable = false, ...props }: MenuSurfaceProps) {
   const classes = ['blank-menu', popup && 'blank-menu--popup', scrollable && 'blank-menu--scrollable', className]
   return (
-    <div {...props} className={classes.filter(Boolean).join(' ')} data-theme="dark">
+    <div {...props} className={classes.filter(Boolean).join(' ')} data-theme="dark" data-inherit-floating="">
       {scrollable ? <div className="blank-menu__scroller">{children}</div> : children}
     </div>
   )

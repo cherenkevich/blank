@@ -67,10 +67,10 @@ The grip is centered above the top edge. Its visible dimensions use `--blank-spa
 
 | Part | Assignment |
 | --- | --- |
-| Backdrop and shell | `--blank-color-layer-scrim` for the backdrop. `--blank-color-layer-floating`, Content Primary, and Elevation XXL for the shell. |
+| Backdrop and shell | `--blank-color-layer-scrim` for the backdrop. `--blank-color-layer-panel`, Content Primary, and Elevation XXL for the shell. |
 | Corners | Radius XXXL at the top with [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). |
 | Grip | Radius Full, Static Content White, and `--blank-opacity-50`. |
-| Footer and nested surfaces | Use Floating for the footer composition, an upward-clipped Elevation XL shadow for overflow, and Island Floating for filled regions inside the sheet. |
+| Footer and nested surfaces | Use Floating for the footer composition, an upward-clipped Elevation XL shadow for overflow, and Island for filled regions inside the sheet. |
 
 ## Accessibility
 
@@ -94,7 +94,7 @@ Review the [Drawer story](../../src/components/Drawer/Drawer.stories.tsx) in Lig
   ButtonGroup stay in place. Pull down from the grip with the list still
   scrolled. Start a scroll over the header and check the first and last rows.
 - In both themes, check that the sheet and footer match the bottom-pinned ButtonGroup surface
-  (Floating). Check that a filled region inside the sheet uses Island Floating.
+  (Floating). Check that a filled region inside the sheet uses Island.
   Verify the upward
   footer shadow appears only with overflow and never beneath the buttons
   while pulling upward. Resize the viewport to add and remove overflow.

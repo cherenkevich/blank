@@ -50,11 +50,11 @@ The caller owns visibility and action outcomes. With `onDismiss` and no actions,
 | Normal | `--blank-spacing-12` | `--blank-spacing-8` | XXL |
 | Tight | `--blank-spacing-8` | `--blank-spacing-4` | XL |
 
-Use Island Page and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Tertiary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
+Use Island and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Secondary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
 
 | Tone | Default leading icon | Foreground |
 | --- | --- | --- |
-| `neutral` | `circle-info` | Content Tertiary |
+| `neutral` | `circle-info` | Content Secondary |
 | `warning` | `exclamation-triangle` | Content Warning Primary |
 | `critical` | `exclamation-triangle` | Content Danger Primary |
 | `positive` | `circle-check` | Content Positive Primary |

@@ -34,7 +34,7 @@ export function Tooltip({ trigger, tail, snackbar, ...rootProps }: TooltipProps)
           collisionPadding={8}
           collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}
         >
-          <Popover.Popup className="blank-tooltip blank-floating-panel" data-theme="dark">
+          <Popover.Popup className="blank-tooltip blank-floating-panel" data-theme="dark" data-inherit-floating="">
             <Snackbar
               {...snackbar}
               title={<Popover.Title render={<div />}>{snackbar.title}</Popover.Title>}

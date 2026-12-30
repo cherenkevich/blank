@@ -1,9 +1,9 @@
 :root,
 [data-theme="light"] {
   --blank-color-layer-page: var(--blank-color-base-white);
-  --blank-color-layer-floating: var(--blank-color-base-white);
-  --blank-color-layer-island-page: color-mix(in srgb, var(--blank-color-neutral-300) 20%, transparent);
-  --blank-color-layer-island-floating: color-mix(in srgb, var(--blank-color-neutral-300) 20%, transparent);
+  --blank-color-layer-floating: var(--blank-color-neutral-900);
+  --blank-color-layer-panel: var(--blank-color-base-white);
+  --blank-color-layer-island: color-mix(in srgb, var(--blank-color-neutral-300) 20%, transparent);
   --blank-color-layer-scrim: color-mix(in srgb, var(--blank-color-base-black) 40%, transparent);
   --blank-color-content-primary: var(--blank-color-neutral-950);
   --blank-color-content-active-action-primary: var(--blank-color-brand-primary-700);
@@ -78,8 +78,8 @@
 [data-theme="dark"] {
   --blank-color-layer-page: var(--blank-color-neutral-950);
   --blank-color-layer-floating: var(--blank-color-neutral-900);
-  --blank-color-layer-island-page: color-mix(in srgb, var(--blank-color-neutral-500) 10%, transparent);
-  --blank-color-layer-island-floating: color-mix(in srgb, var(--blank-color-neutral-500) 10%, transparent);
+  --blank-color-layer-panel: var(--blank-color-neutral-950);
+  --blank-color-layer-island: color-mix(in srgb, var(--blank-color-neutral-500) 10%, transparent);
   --blank-color-layer-scrim: color-mix(in srgb, var(--blank-color-base-black) 70%, transparent);
   --blank-color-content-primary: var(--blank-color-neutral-50);
   --blank-color-content-active-action-primary: var(--blank-color-brand-primary-300);
@@ -149,4 +149,9 @@
   --blank-color-static-content-inverted-secondary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-50) * 100%), transparent);
   --blank-color-static-content-inverted-tertiary: color-mix(in srgb, var(--blank-color-neutral-50) calc(var(--blank-opacity-30) * 100%), transparent);
   --blank-color-static-content-white: var(--blank-color-base-white);
+}
+
+/* Floating surfaces follow the surrounding palette while their content uses Dark. */
+[data-theme="dark"][data-inherit-floating] {
+  --blank-color-layer-floating: inherit;
 }

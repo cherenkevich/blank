@@ -24,7 +24,7 @@ Use [Button](Button.md) for an action within the content. For a modal action are
 | `primary`, `secondary`, `layout` | Shorthand for a primary action and optional secondary action. Defaults to separate rows. Use `layout="horizontal"` to put the pair in one row. |
 | `listItem` | Optional [ListItem](ListItem.md) above the actions, with emphasized primary text. |
 | `disclaimer` | Optional supporting content below the actions. |
-| `background`, `elevated` | Enable the Floating surface. Enable both to add elevation. |
+| `background`, `elevated` | Enable the Panel surface. Enable both to add elevation. |
 
 ## Anatomy
 
@@ -46,7 +46,7 @@ A pair in a single row places the sole Primary action at the inline end. The ord
 
 ## Token assignments
 
-- A group with a background uses `--blank-color-layer-floating`. Elevation adds `--blank-shadow-elevation-xl` when the background is enabled.
+- A group with a background uses `--blank-color-layer-panel`. Elevation adds `--blank-shadow-elevation-xl` when the background is enabled.
 - The disclaimer uses Body S and `--blank-color-content-secondary`.
 - The optional ListItem's primary text uses the Body M emphasis weight.
 

@@ -27,6 +27,7 @@ const buttons = [
 ] as const satisfies readonly (readonly [ButtonVariant, string])[]
 
 export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
+  const floatingContentStyles = { ...darkStyles, '--blank-color-layer-floating': 'inherit' } as CSSProperties
   const emailIcon = <Icon name="email-1" variant="stroke" />
 
   return (
@@ -68,7 +69,7 @@ export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
           <ListItem edgeToEdge lead={<Icon name="circle-person" variant="stroke" />} primary="Profile" secondary="Basic" hasChevron />
         </Island>
       </div>
-      <Menu className="themes-preview-menu" style={darkStyles} aria-label="Preview menu" role="group">
+      <Menu className="themes-preview-menu" style={floatingContentStyles} aria-label="Preview menu" role="group">
         <Button className="blank-menu__action" label="Copy" variant="tertiary" />
         <Button className="blank-menu__action" label="Share" variant="tertiary" />
       </Menu>
@@ -92,7 +93,7 @@ export function ThemePreview({ darkStyles }: { darkStyles?: CSSProperties }) {
         { value: 'all', label: 'All', content: null },
         { value: 'saved', label: 'Saved', content: null },
       ]} />
-      <div data-theme="dark" style={darkStyles}>
+      <div data-theme="dark" style={floatingContentStyles}>
         <Toast title="Saved" layout="hug" tone="success" />
       </div>
       <Checkbox aria-label="Unchecked preview checkbox" />

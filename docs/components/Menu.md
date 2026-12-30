@@ -51,7 +51,7 @@ The horizontal action uses Auto by default (10 px at 40 px). In Auto, the horizo
 
 | Part | Assignment |
 | --- | --- |
-| Menu surface | Dark mode, Floating background, Content Primary, Radius XL for vertical menus, and Elevation L. |
+| Menu surface | Dark content, Floating background from the surrounding theme, Content Primary, Radius XL for vertical menus, and Elevation L. |
 | Command label | Body M Emphasis. |
 | Command highlight | Bg Active Neutral Tertiary and Radius L. |
 | Group divider | Full-width Separator at `--blank-opacity-50`. |

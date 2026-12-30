@@ -99,7 +99,7 @@
 }
 .fp-family .blank-list-item__primary { font-weight: var(--blank-typography-body-m-font-weight-emphasis); }
 .fp[data-selected=true] main { padding: 0; }
-.fp-current { background: var(--blank-color-layer-island-page); }
+.fp-current { background: var(--blank-color-layer-island); }
 .fp-empty {
   display: flex;
   flex-direction: column;
@@ -351,7 +351,7 @@
 .fp-footer { position: sticky; bottom: 0; z-index: 3; }
 .blank-drawer:has(.fp-roles, .fp-assignment):focus { outline: none; }
 .blank-drawer:has(.fp-assignment) .blank-drawer__footer {
-  background: var(--blank-color-layer-floating);
+  background: var(--blank-color-layer-panel);
 }
 .fp-assignment { container-type: inline-size; }
 .fp-assignment .fp-features {

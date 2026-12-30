@@ -34,7 +34,7 @@ Vertical is the default. Regular toasts fill the Sonner item and use the viewpor
 
 ## Token assignments
 
-Toast uses Blank's Dark palette in both page modes. The surface uses `--blank-color-layer-floating` with an inset edge using `--blank-stroke-s` and Static Content White mixed with transparency through `--blank-opacity-10`. Info uses an information circle, Success a check circle, Warning an exclamation triangle, and Error an exclamation circle. They share Content Secondary. Neutral omits the icon.
+Toast uses Dark content in both page modes. The surface uses `--blank-color-layer-floating` from the surrounding theme. Info uses an information circle, Success a check circle, Warning an exclamation triangle, and Error an exclamation circle. They share Content Secondary. Neutral omits the icon.
 
 ## Accessibility
 

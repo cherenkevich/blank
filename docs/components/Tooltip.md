@@ -39,7 +39,7 @@ Six individually cropped SVG files provide top and bottom corner and center shap
 
 ## Token assignments
 
-The popup uses Dark mode in both page modes. The panel and tail share `--blank-color-layer-floating`. The tail box uses `--blank-spacing-24` for its width, with asset-specific heights. One drop shadow follows the combined shape. The Snackbar supplies the content spacing and typography.
+The popup uses Dark content in both page modes. The panel and tail inherit the surrounding theme’s `--blank-color-layer-floating`. The tail box uses `--blank-spacing-24` for its width, with asset-specific heights. One drop shadow follows the combined shape. The Snackbar supplies the content spacing and typography.
 
 ## Accessibility
 

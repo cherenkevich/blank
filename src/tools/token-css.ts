@@ -3,7 +3,7 @@
 export type ThemeColor = { primitive: string; opacity: number | null }
 export type ThemeColors = Record<string, Record<string, ThemeColor>>
 export const modes = [{ name: 'Light', modeId: '407:0' }, { name: 'Dark', modeId: '414:0' }]
-export const roleVersion = 2
+export const roleVersion = 4
 
 export function colorCssName(name: string) {
   return '--blank-' + name.replaceAll('/', '-')

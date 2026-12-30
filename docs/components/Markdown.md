@@ -45,7 +45,7 @@ Prose inherits the shared pretty wrapping behavior. Preformatted code preserves 
 | H5–H6 | Body M size and line height. |
 | All headings | Display family and Heading L emphasis weight. |
 | Links | Content Action Primary and the shared underline. |
-| Inline and block code | Monospace at `0.875em` on contextual Island, with Island Page as the fallback. Blocks use Radius S and shared corner smoothing. |
+| Inline and block code | Monospace at `0.875em` on the Island surface. Blocks use Radius S and shared corner smoothing. |
 | Horizontal rules and table row dividers | [Separator](Separator.md) thickness and color. Forced colors use CanvasText borders. |
 
 ## Accessibility

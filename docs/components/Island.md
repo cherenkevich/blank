@@ -38,7 +38,7 @@ Island is a passive surface. Its fill follows the enclosing surface context. Pag
 
 ## Token assignments
 
-- The fill reads `--blank-color-layer-island` with `--blank-color-layer-island-page` as its fallback. Drawer sets the contextual value to `--blank-color-layer-island-floating`. The Page and Floating roles can be assigned independently in Light and Dark.
+- The fill uses `--blank-color-layer-island` on pages and inside panels. Light and Dark can assign the role independently.
 - The shell uses `--blank-radius-xxxl` and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 
 ## Accessibility
