@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Avatar } from '../../components/Avatar/Avatar'
 import { Badge } from '../../components/Badge/Badge'
 import { Button } from '../../components/Button/Button'
@@ -84,6 +84,36 @@ const examples: Record<string, { name: string; example: ReactNode }> = {
     <Toggle key={size} size={size} aria-label={`Enabled ${size}`} defaultChecked />) },
 }
 
+// Full is 999px. Interpolate only the visible range of each surface.
+function visibleRadius(element: HTMLElement) {
+  return Math.min(parseFloat(getComputedStyle(element).borderTopLeftRadius),
+    element.offsetWidth / 2, element.offsetHeight / 2)
+}
+
+function RadiusPreview({ family, radius, children }: { family: string; radius: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const preview = ref.current!
+    const property = `--blank-shape-${family}`
+    const animate = preview.style.getPropertyValue(property) &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    const surfaces = animate ? Array.from(preview.querySelectorAll<HTMLElement>('*:not(svg, svg *)')) : []
+    const before = surfaces.map(visibleRadius)
+    for (const animation of preview.getAnimations({ subtree: true })) {
+      if (animation.id === 'radii-preview') animation.cancel()
+    }
+    preview.style.setProperty(property, radius)
+    const after = surfaces.map(visibleRadius)
+    surfaces.forEach((element, index) => {
+      if (before[index] === after[index]) return
+      element.animate({ borderRadius: [before[index] + 'px', after[index] + 'px'] }, {
+        id: 'radii-preview', duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      })
+    })
+  }, [family, radius])
+  return <div ref={ref} className="radii-preview">{children}</div>
+}
+
 async function request(publication?: Publication, pin?: string): Promise<Publication> {
   const response = await fetch('/api/primitivo/palette?collection=radii', publication ? {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -155,7 +185,7 @@ export function Radii() {
 
   const changed = Boolean(saved && (saved.smoothing !== smoothing || families.some(key => saved.shapes[key] !== draft[key])))
   const disabled = Boolean(pending) || !saved || confirming
-  const style = declarations(draft) as CSSProperties
+  const style = declarations(draft)
   return (
     <>
       <main className="radii" data-component-demo="default" style={{ '--blank-corner-smoothing': smoothing } as CSSProperties}>
@@ -186,7 +216,7 @@ export function Radii() {
                     setDraft(current => ({ ...current, [key]: value }))
                     setMessage('')
                   }} />
-                <div className="radii-preview" style={style}>{example}</div>
+                <RadiusPreview family={key} radius={style[`--blank-shape-${key}`]}>{example}</RadiusPreview>
               </section>
             )
           })}
