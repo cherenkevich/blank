@@ -1,6 +1,7 @@
 .blank-slider {
   --slider-padding: var(--blank-spacing-12);
   --blank-shape-size: calc(var(--blank-spacing-24) + 2 * var(--slider-padding));
+  --slider-inset: var(--blank-spacing-2);
   --slider-radius: var(--blank-shape-slider, var(--blank-auto-radius));
   --slider-background: var(--blank-color-bg-neutral-tertiary);
   --slider-fill: var(--blank-color-bg-neutral-secondary);
@@ -59,7 +60,7 @@
   border-radius: inherit;
   corner-shape: inherit;
   background: var(--slider-fill);
-  opacity: var(--blank-opacity-40);
+  opacity: var(--blank-opacity-30);
 }
 
 .blank-slider__range {
@@ -87,15 +88,10 @@
   opacity: var(--blank-opacity-80);
 }
 
-.blank-slider[data-dragging],
-.blank-slider[data-editing] {
-  --slider-handle-opacity: 1;
-}
-
 .blank-slider[data-pressed] .blank-slider__fill,
 .blank-slider[data-dragging] .blank-slider__fill,
 .blank-slider[data-editing] .blank-slider__fill {
-  opacity: 1;
+  opacity: var(--blank-opacity-60);
 }
 
 .blank-slider__label {
@@ -148,11 +144,6 @@
   pointer-events: none;
 }
 
-.blank-slider[data-dragging],
-.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) {
-  --slider-handle-opacity: 1;
-}
-
 .blank-slider__editor {
   inline-size: 8ch;
   outline: 0;
@@ -175,18 +166,19 @@
 
 .blank-slider__handle {
   position: absolute;
-  inset-block: var(--blank-spacing-12);
-  left: 0;
-  inline-size: var(--blank-spacing-2);
+  inset-block: 0;
+  aspect-ratio: 1;
+  max-inline-size: 100%;
+  corner-shape: inherit;
 }
 
 .blank-slider__handle > span {
-  display: block;
-  block-size: 100%;
-  border-radius: var(--blank-radius-full);
-  background: var(--slider-marker);
-  opacity: 0;
-  transform: scaleX(0.5);
+  position: absolute;
+  inset: var(--slider-inset);
+  border-radius: max(0px, var(--slider-radius) - var(--slider-inset));
+  corner-shape: inherit;
+  background: var(--blank-color-layer-floating);
+  box-shadow: var(--blank-shadow-elevation-s);
 }
 
 .blank-slider__ticks {
@@ -203,38 +195,17 @@
   background: var(--slider-marker);
 }
 
-.blank-slider[data-dragging] .blank-slider__handle > span,
-.blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__handle > span {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
 .blank-slider[data-pressed] .blank-slider__ticks,
 .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks {
   opacity: var(--blank-opacity-50);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .blank-slider:not([data-disabled]):hover {
-    --slider-handle-opacity: 1;
-  }
-
-  .blank-slider:not([data-disabled]):hover .blank-slider__handle > span {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
   .blank-slider:not([data-disabled]):hover .blank-slider__ticks {
     opacity: var(--blank-opacity-50);
   }
 }
 
-.blank-slider .blank-slider__handle[data-over-text] > span {
-  opacity: calc(var(--slider-handle-opacity, 0) * var(--blank-opacity-10));
-  transform: scaleX(0.5);
-}
-
-.blank-slider[data-editing] .blank-slider__handle > span,
 .blank-slider[data-editing] .blank-slider__ticks {
   opacity: 0;
 }
@@ -248,7 +219,7 @@
 }
 
 .blank-slider[data-invalid] .blank-slider__fill {
-  opacity: 1;
+  opacity: var(--blank-opacity-70);
 }
 
 .blank-slider[data-disabled] {
@@ -270,10 +241,6 @@
     transition: none;
   }
 
-  .blank-slider__handle > span {
-    transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
   .blank-slider__ticks,
   .blank-slider__fill {
     transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -283,7 +250,6 @@
     transition-duration: 100ms;
   }
 
-  .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__handle > span,
   .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks {
     transition: none;
   }
@@ -296,7 +262,7 @@
     outline: 1px solid CanvasText;
   }
   .blank-slider__fill { background: Highlight; forced-color-adjust: none; opacity: var(--blank-opacity-30); }
-  .blank-slider__handle > span { background: CanvasText; opacity: 1; }
+  .blank-slider__handle > span { background: Canvas; outline: 1px solid CanvasText; }
   .blank-slider {
     --slider-focus-background: color-mix(in srgb, Canvas, Highlight 20%);
   }

@@ -30,7 +30,7 @@ Use `editable={false}` to disable the precise editor, `snapOnClick={false}` to c
 
 ## Anatomy
 
-The full surface is the track. It contains the fill, optional marks, and an inset handle, with the label and formatted value above them. The visually hidden native range owns keyboard adjustment and the submitted value. The value button can open a precise text editor through keyboard activation.
+The full surface is the track. It contains the fill, optional marks, and a persistent square handle, with the label and formatted value above them. The visually hidden native range owns keyboard adjustment and the submitted value. The value button can open a precise text editor through keyboard activation.
 
 ## Layout and geometry
 
@@ -41,21 +41,23 @@ The full surface is the track. It contains the fill, optional marks, and an inse
 | M (default) | `--blank-spacing-48` | Body M |
 | L | `--blank-spacing-56` | Body M |
 
+The square drag target matches the surface height and travels the track width minus that height. Like Segments, the visible square is inset by `--blank-spacing-2` on all sides. This leaves 2 px at the leading edge at minimum and the trailing edge at maximum. The fill extends to the end of the drag target, leaving 2 px of fill beyond the visible handle at every value, including minimum. Dragging preserves the grab point. Tapping the handle leaves the value unchanged.
+
 The content uses `--blank-spacing-16` inline insets and tabular digits. On coarse pointers, XS and S expand the touch target using `--blank-spacing-48`. The editor keeps a 16 px minimum font size.
 
 ## States and behavior
 
-- Clicking the track, including the number, adjusts the value. Clicks snap to the nearest available round mark or selectable endpoint. Without valid marks or with click snapping off, use the nearest valid step. Marks use round intervals and only include interior values allowed by the step. Clicking the number leaves the editor closed.
+- Clicking outside the handle on the track, including the number, adjusts the value. Clicks snap to the nearest available round mark or selectable endpoint. Without valid marks or with click snapping off, use the nearest valid step. Marks use round intervals and only include interior values allowed by the step. Clicking the number leaves the editor closed.
 - A dominant horizontal movement of 4 px claims the drag. Tracking follows the pointer without easing. Vertical-first scrolling and pinch zoom remain available. Once claimed, the drag continues through vertical drift. Pointer cancellation restores the initial value.
 - Beyond either bound, an 8 px dead zone precedes resistance. The surface stretches by up to 4% around the opposite edge while the text and hit area stay fixed. The range stays bounded. Reduced motion preserves tracking and skips springs, stretching, and spatial transitions.
 - Arrow keys adjust by step and Home and End select the bounds. Enter or F2 opens precise editing when enabled. Enter or blur commits a finite value clamped and rounded to step. Escape cancels. Empty or nonnumeric drafts leave the value unchanged. Decimal commas are accepted.
-- Press strengthens the fill. Visible range focus tints the full surface and reveals the handle and marks where applicable. Visible focus underlines the value button. Hover uses the horizontal resize cursor and reveals the handle and step marks where applicable. The surface and value keep their resting appearance. The precise editor has its own underline, including in forced colors. Keyboard and precise-entry changes update immediately. Uncontrolled form reset restores the initial value without emitting a change callback.
+- Press strengthens the fill. Visible range focus tints the full surface and reveals marks where applicable. Visible focus underlines the value button. Hover uses the horizontal resize cursor and reveals step marks where applicable. The surface and value keep their resting appearance. The precise editor has its own underline, including in forced colors. Keyboard and precise-entry changes update immediately. Uncontrolled form reset restores the initial value without emitting a change callback.
 
 ## Token assignments
 
 Slider defaults to Auto. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
-The neutral fill uses Bg Neutral Secondary. In Dark it mixes in Static Bg White with `--blank-opacity-10` plus `--blank-opacity-5`. At rest the neutral fill uses `--blank-opacity-40`, while text uses `--blank-opacity-80`. Press, drag, and editing restore the fill to full opacity. Visible range focus tints the full surface with Content Primary at `--blank-opacity-10`. In forced colors, the surface tint mixes Canvas with Highlight. Invalid uses a Danger Primary fill mixed with transparency through `--blank-opacity-20`, with Danger Secondary marks and handle. The surface uses size-specific radii and shared corner smoothing.
+The neutral fill uses Bg Neutral Secondary. In Dark it mixes in Static Bg White with `--blank-opacity-10` plus `--blank-opacity-5`. At rest the neutral fill uses `--blank-opacity-30`, while text uses `--blank-opacity-80`. Press, drag, and editing raise fill opacity to `--blank-opacity-60`. Visible range focus tints the full surface with Content Primary at `--blank-opacity-10`. In forced colors, the surface tint mixes Canvas with Highlight. Invalid uses a Danger Primary fill mixed with transparency through `--blank-opacity-20` at a constant `--blank-opacity-70` layer opacity, with Danger Secondary marks. The handle uses the track radius minus the inset, clamped to zero, and uses Layer Floating and Elevation S like Segments, keeping overlaid text legible in both themes. The surface uses size-specific radii and shared corner smoothing.
 
 ## Accessibility
 

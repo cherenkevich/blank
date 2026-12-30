@@ -33,7 +33,7 @@ export type SliderProps = Omit<ComponentPropsWithoutRef<'input'>,
 
 type Drag = {
   pointerId: number
-  x: number
+  grabbed: boolean
   left: number
   width: number
   rtl: boolean
@@ -120,7 +120,7 @@ export function Slider({
     const thumb = handle.current
     if (!track || !thumb) return
 
-    // Read geometry before changing clip, transform, or visibility for this frame.
+    // Read geometry before changing fill, transform, or visibility for this frame.
     const { left } = track.getBoundingClientRect()
     const width = track.clientWidth
     const rtl = getComputedStyle(track).direction === 'rtl'
@@ -128,14 +128,10 @@ export function Slider({
     const overlapsText = (x: number) => textBounds.some(rect => rect && x >= rect.left - 8 && x <= rect.right + 8)
 
     const ratio = max > min ? Math.min(1, Math.max(0, (number - min) / (max - min))) : 0
-    if (fill.current) fill.current.style.clipPath = rtl
-      ? `inset(0 0 0 ${(1 - ratio) * 100}% round var(--slider-radius))`
-      : `inset(0 ${(1 - ratio) * 100}% 0 0 round var(--slider-radius))`
-    const inset = 8
-    const logical = Math.min(Math.max(inset, ratio * width - inset), Math.max(inset, width - inset))
-    const x = rtl ? width - logical : logical
-    thumb.style.transform = `translateX(${x}px)`
-    thumb.toggleAttribute('data-over-text', overlapsText(left + x))
+    // The fill ends at the outer edge of the square drag target.
+    if (fill.current) fill.current.style.insetInlineEnd = `calc((100% - ${thumb.offsetWidth}px) * ${1 - ratio})`
+    thumb.style.insetInlineStart = `${ratio * 100}%`
+    thumb.style.transform = `translateX(${(rtl ? ratio : -ratio) * 100}%)`
     tickNodes.current?.childNodes.forEach((node, index) => {
       const tick = node as HTMLElement
       const ratio = markRatios[index]
@@ -265,9 +261,13 @@ export function Slider({
     horizontalDrag.start(event)
     stopAnimation()
     const bounds = event.currentTarget.getBoundingClientRect()
+    const thumb = handle.current!.getBoundingClientRect()
+    const grabbed = event.clientX >= thumb.left && event.clientX <= thumb.right
     drag.current = {
-      pointerId: event.pointerId, x: event.clientX,
-      left: bounds.left, width: bounds.width, rtl: getComputedStyle(event.currentTarget).direction === 'rtl',
+      pointerId: event.pointerId, grabbed,
+      left: bounds.left + (grabbed ? event.clientX - thumb.left : 0),
+      width: Math.max(1, bounds.width - (grabbed ? thumb.width : 0)),
+      rtl: getComputedStyle(event.currentTarget).direction === 'rtl',
       moved: false, before: live.current,
     }
     range.current?.focus({ preventScroll: true })
@@ -304,6 +304,7 @@ export function Slider({
       if (gesture.moved) { update(gesture.before); commit() }
       return
     }
+    if (!gesture.moved && gesture.grabbed) return
     if (!gesture.moved) {
       let next = position(event.clientX, gesture)
       if (snapOnClick && marks.length) {

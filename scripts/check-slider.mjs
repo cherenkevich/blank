@@ -76,8 +76,20 @@ try {
   assert.equal(await value(), .51, 'Native arrow-key step')
   await key('Home','Home',36)
   assert.equal(await value(), 0, 'Home')
+  assert.ok(await run(`(() => {
+    const slider=document.querySelector('.blank-slider')
+    const thumb=slider.querySelector('.blank-slider__handle > span').getBoundingClientRect()
+    const track=slider.getBoundingClientRect()
+    return thumb.width===track.height-4 && thumb.height===thumb.width && thumb.top===track.top+2 && Math.abs(thumb.left-track.left-2)<0.1
+  })()`), 'Square handle aligns at Home')
   await key('End','End',35)
   assert.equal(await value(), 1, 'End')
+  assert.ok(await run(`(() => {
+    const slider=document.querySelector('.blank-slider')
+    const thumb=slider.querySelector('.blank-slider__handle > span').getBoundingClientRect()
+    const track=slider.getBoundingClientRect()
+    return thumb.width===track.height-4 && thumb.height===thumb.width && thumb.top===track.top+2 && Math.abs(thumb.right-track.right+2)<0.1
+  })()`), 'Square handle aligns at End')
   await key('Enter','Enter',13)
   assert.ok(await run("!!document.querySelector('.blank-slider__editor:focus')"), 'Keyboard precise edit')
   await page('Input.insertText', {text:'0.37'})
@@ -111,7 +123,7 @@ try {
   let r=await rect()
   await mouse('mousePressed', r.x+r.width*.49,r.y+r.height/2,1)
   await delay(130)
-  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'1','Press restores full fill intensity')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'0.6','Press increases fill opacity to 60%')
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__content')).opacity"),'0.8','Press leaves text opacity unchanged')
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__ticks')).opacity"),'0.5','Press reveals ticks')
   await mouse('mouseReleased', r.x+r.width*.49,r.y+r.height/2)
@@ -121,19 +133,20 @@ try {
     const samples=[];
     const start=performance.now();
     function sample(now) {
-      const css=getComputedStyle(fill).clipPath;
-      const inset=Number(css.match(/inset\\(0(?:px)? ([0-9.]+)%/)?.[1]);
-      samples.push(1-inset/100);
+      const track=fill.parentElement.getBoundingClientRect();
+      const thumb=fill.parentElement.querySelector('.blank-slider__handle > span').getBoundingClientRect();
+      const end=fill.getBoundingClientRect().right;
+      samples.push(Math.abs(end-thumb.right-2)<0.1 ? (end-track.left-track.height)/(track.width-track.height) : NaN);
       if(now-start<850)requestAnimationFrame(sample);else resolve(samples);
     }
     requestAnimationFrame(sample);
   })`)
-  assert.ok(progress.every(p=>p>=.4999 && p<=1.0001),'Click does not overshoot its destination')
-  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'0.4','Resting fill is subtle')
+  assert.ok(progress.every(p=>p>=.4999 && p<=1.0001),'Fill stays 2 px beyond the handle throughout the click without overshoot')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__fill')).opacity"),'0.3','Resting fill is subtle')
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__content')).opacity"),'0.8','Resting text returns to its normal intensity')
   const surfaceColor = () => run("getComputedStyle(document.querySelector('.blank-slider__surface')).backgroundColor")
   const hoveredSurface = await surfaceColor()
-  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__handle > span')).opacity"), '1', 'Hover reveals the handle')
+  assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__handle > span')).opacity"), '1', 'Handle remains visible on hover')
   assert.equal(await run("getComputedStyle(document.querySelector('.blank-slider__ticks')).opacity"), '0.5', 'Hover reveals ticks')
   const valueRect = await run("document.querySelector('.blank-slider__value').getBoundingClientRect().toJSON()")
   await mouse('mouseMoved', valueRect.x + valueRect.width / 2, valueRect.y + valueRect.height / 2)
@@ -261,8 +274,8 @@ try {
       const ticks=getComputedStyle(s.querySelector('.blank-slider__ticks > span')).backgroundColor;
       const handle=getComputedStyle(s.querySelector('.blank-slider__handle > span')).backgroundColor;
       probe.remove();
-      return ticks===expected && handle===expected;
-    })()`),'Invalid ticks and handle use danger tokens')
+      return ticks===expected && handle===getComputedStyle(document.querySelector('.blank-slider__handle > span')).backgroundColor;
+    })()`),'Invalid ticks use danger and the handle retains its floating surface')
     const shot=await page('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
     await writeFile('.tmp/blank-slider-'+theme+'.png',Buffer.from(shot.data,'base64'))
   }
