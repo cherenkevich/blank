@@ -1,3 +1,4 @@
+import '../src/tools/fonts/assignments'
 import '../src/styles/fonts.css'
 import '../src/tokens/primitives.css'
 import '../src/tokens/radii.css'
