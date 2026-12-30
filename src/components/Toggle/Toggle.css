@@ -127,7 +127,12 @@
 }
 
 .blank-toggle__input:disabled + .blank-toggle__track .blank-toggle__thumb {
+  background: var(--blank-color-layer-page);
   opacity: var(--blank-opacity-80);
+}
+
+[data-theme='dark'] .blank-toggle__input:disabled + .blank-toggle__track .blank-toggle__thumb {
+  background: var(--blank-color-layer-panel);
 }
 
 @media (forced-colors: active) {

@@ -840,7 +840,8 @@
     "customProperties": [],
     "dataAttributes": [
       "data-dragging",
-      "data-size"
+      "data-size",
+      "data-theme"
     ]
   }
 }

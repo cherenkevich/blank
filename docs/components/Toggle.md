@@ -45,7 +45,7 @@ Full is the default. The thumb radius follows the track minus its inset. See [co
 | Off | Bg Neutral Secondary. Hover on a fine pointer and visible keyboard focus mix in Content Primary at `--blank-opacity-20`. The off drag preview mixes in Static Bg Black at a local 8% weight. |
 | On | Bg Positive Primary. Hover, visible keyboard focus, and the on drag preview use Bg Active Positive Primary. |
 | Thumb | Static Bg White. Track and thumb use Radius Full and shared corner smoothing. |
-| Disabled | Bg Neutral Tertiary track, Content Tertiary label, and `--blank-opacity-80` on the thumb. |
+| Disabled | Bg Neutral Tertiary track, Content Tertiary label, and a thumb using Layer Page in Light and Layer Panel in Dark at `--blank-opacity-80`. |
 
 ## Accessibility
 
