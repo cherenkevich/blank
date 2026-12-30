@@ -273,9 +273,13 @@ try {
       const expected=getComputedStyle(probe).backgroundColor;
       const ticks=getComputedStyle(s.querySelector('.blank-slider__ticks > span')).backgroundColor;
       const handle=getComputedStyle(s.querySelector('.blank-slider__handle > span')).backgroundColor;
+      probe.style.background=s.closest('[data-theme]').dataset.theme === 'dark'
+        ? 'color-mix(in srgb, var(--blank-color-content-danger-primary) 20%, transparent)'
+        : 'var(--blank-color-bg-neutral-focus)';
+      const expectedHandle=getComputedStyle(probe).backgroundColor;
       probe.remove();
-      return ticks===expected && handle===getComputedStyle(document.querySelector('.blank-slider__handle > span')).backgroundColor;
-    })()`),'Invalid ticks use danger and the handle retains its floating surface')
+      return ticks===expected && handle===expectedHandle;
+    })()`),'Invalid ticks and handle match their theme tokens')
     const shot=await page('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})
     await writeFile('.tmp/blank-slider-'+theme+'.png',Buffer.from(shot.data,'base64'))
   }

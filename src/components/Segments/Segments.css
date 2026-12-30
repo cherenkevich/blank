@@ -111,7 +111,7 @@
   transform-origin: left center;
   border-radius: var(--segments-tab-radius);
   corner-shape: superellipse(var(--blank-corner-smoothing));
-  background: var(--blank-color-layer-floating);
+  background: var(--blank-color-bg-neutral-focus);
   box-shadow: var(--blank-shadow-elevation-s);
 }
 

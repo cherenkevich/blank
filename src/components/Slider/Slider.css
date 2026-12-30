@@ -5,9 +5,12 @@
   --slider-radius: var(--blank-shape-slider, var(--blank-auto-radius));
   --slider-background: var(--blank-color-bg-neutral-tertiary);
   --slider-fill: var(--blank-color-bg-neutral-secondary);
+  --slider-fill-rest-opacity: var(--blank-opacity-30);
+  --slider-fill-active-opacity: var(--blank-opacity-60);
+  --slider-focus-tint: var(--blank-opacity-10);
   --slider-marker: var(--blank-color-content-tertiary);
   --slider-focus: var(--blank-color-content-action-primary);
-  --slider-focus-background: color-mix(in srgb, var(--slider-background), var(--blank-color-content-primary) calc(var(--blank-opacity-10) * 100%));
+  --slider-focus-background: color-mix(in srgb, var(--slider-background), var(--blank-color-bg-neutral-primary) calc(var(--slider-focus-tint) * 100%));
   position: relative;
   isolation: isolate;
   min-inline-size: 0;
@@ -39,6 +42,9 @@
 
 [data-theme='dark'] .blank-slider {
   --slider-fill: color-mix(in srgb, var(--blank-color-bg-neutral-secondary), var(--blank-color-static-bg-white) calc((var(--blank-opacity-10) + var(--blank-opacity-5)) * 100%));
+  --slider-fill-rest-opacity: var(--blank-opacity-20);
+  --slider-fill-active-opacity: calc(var(--blank-opacity-20) + var(--blank-opacity-5) / 2);
+  --slider-focus-tint: var(--blank-opacity-5);
 }
 
 .blank-slider[data-size='l'] {
@@ -60,7 +66,7 @@
   border-radius: inherit;
   corner-shape: inherit;
   background: var(--slider-fill);
-  opacity: var(--blank-opacity-30);
+  opacity: var(--slider-fill-rest-opacity);
 }
 
 .blank-slider__range {
@@ -91,7 +97,7 @@
 .blank-slider[data-pressed] .blank-slider__fill,
 .blank-slider[data-dragging] .blank-slider__fill,
 .blank-slider[data-editing] .blank-slider__fill {
-  opacity: var(--blank-opacity-60);
+  opacity: var(--slider-fill-active-opacity);
 }
 
 .blank-slider__label {
@@ -177,7 +183,7 @@
   inset: var(--slider-inset);
   border-radius: max(0px, var(--slider-radius) - var(--slider-inset));
   corner-shape: inherit;
-  background: var(--blank-color-layer-floating);
+  background: var(--slider-handle-background, var(--blank-color-bg-neutral-focus));
   box-shadow: var(--blank-shadow-elevation-s);
 }
 
@@ -212,10 +218,14 @@
 
 .blank-slider[data-invalid] {
   --slider-background: var(--blank-color-bg-danger-secondary);
-  --slider-fill: color-mix(in srgb, var(--blank-color-content-danger-primary) calc(var(--blank-opacity-20) * 100%), transparent);
+  --slider-fill: color-mix(in srgb, var(--blank-color-bg-danger-primary) calc(var(--blank-opacity-20) * 100%), transparent);
   --slider-focus: var(--blank-color-content-danger-secondary);
   --slider-marker: var(--blank-color-content-danger-secondary);
   color: var(--blank-color-content-danger-primary);
+}
+
+[data-theme='dark'] .blank-slider[data-invalid] {
+  --slider-handle-background: color-mix(in srgb, var(--blank-color-content-danger-primary) calc(var(--blank-opacity-20) * 100%), transparent);
 }
 
 .blank-slider[data-invalid] .blank-slider__fill {
