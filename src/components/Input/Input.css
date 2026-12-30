@@ -10,7 +10,7 @@
   --input-text-color: var(--blank-color-content-primary);
   --input-affix-color: var(--blank-color-content-secondary);
   --input-placeholder: var(--input-affix-color);
-  --input-icon-color: var(--blank-color-content-tertiary);
+  --input-icon-color: var(--blank-color-content-secondary);
   --input-background: var(--blank-color-bg-neutral-tertiary);
   --input-focus-border: var(--blank-color-content-action-primary);
 
@@ -117,15 +117,12 @@
   --input-background: var(--blank-color-bg-danger-secondary);
   --input-text-color: var(--blank-color-content-danger-primary);
   --input-affix-color: var(--blank-color-content-danger-secondary);
-  --input-icon-color: color-mix(
-    in srgb,
-    var(--blank-color-content-danger-primary) calc(var(--blank-opacity-30) * 100%),
-    transparent
-  );
+  --input-icon-color: var(--input-affix-color);
   --input-focus-border: var(--blank-color-content-danger-secondary);
 }
 
 .blank-input:disabled {
+  --input-icon-color: var(--blank-color-content-tertiary);
   --input-text-color: var(--blank-color-content-tertiary);
   --input-placeholder: var(--input-text-color);
 }
@@ -326,6 +323,10 @@
   padding-block: var(--input-entry-top, var(--input-padding)) var(--input-entry-bottom, var(--input-padding));
 }
 
+[data-theme='dark'] .blank-input[data-invalid] [data-input-control]:focus {
+  background-color: var(--blank-color-bg-danger-secondary);
+}
+
 .blank-input [data-input-control]:focus {
   background-color: var(--blank-color-bg-neutral-focus);
   box-shadow: inset 0 0 0 var(--blank-stroke-s) var(--input-focus-border);
@@ -438,7 +439,11 @@
     outline: 1px solid ButtonText;
   }
 
-  .blank-input [data-input-control]:focus {
+  [data-theme='dark'] .blank-input[data-invalid] [data-input-control]:focus {
+  background-color: var(--blank-color-bg-danger-secondary);
+}
+
+.blank-input [data-input-control]:focus {
     outline: 2px solid Highlight;
   }
 }

@@ -83,7 +83,9 @@ try {
         control.scrollIntoView({ block: 'center' })
         const { left, top, height } = control.getBoundingClientRect()
         const swatch = document.createElement('span')
-        swatch.style.backgroundColor = 'var(--blank-color-bg-neutral-focus)'
+        swatch.style.backgroundColor = control.closest('.blank-input[data-invalid]') && document.documentElement.dataset.theme === 'dark'
+          ? 'var(--blank-color-bg-danger-secondary)'
+          : 'var(--blank-color-bg-neutral-focus)'
         control.parentElement.append(swatch)
         const expected = getComputedStyle(swatch).backgroundColor
         swatch.remove()

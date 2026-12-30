@@ -9073,7 +9073,8 @@
       "data-input-control",
       "data-invalid",
       "data-size",
-      "data-tags"
+      "data-tags",
+      "data-theme"
     ]
   }
 }

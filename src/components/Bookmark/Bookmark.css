@@ -30,7 +30,7 @@
 }
 
 .blank-bookmark__outline {
-  color: var(--blank-color-content-tertiary);
+  color: var(--blank-color-content-secondary);
 }
 
 .blank-bookmark__artwork {
@@ -52,7 +52,7 @@
 
 @media (forced-colors: none) {
   .blank-bookmark__input:disabled:checked + .blank-bookmark__artwork .blank-bookmark__fill {
-    color: var(--blank-color-content-tertiary);
+    color: var(--blank-color-content-secondary);
   }
 }
 

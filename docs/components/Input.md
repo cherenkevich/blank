@@ -45,18 +45,18 @@ Textarea grows with the content and keeps its leading icon and Clear on the firs
 
 ## States and behavior
 
-- Focus applies Neutral Focus even when invalid. On desktop the focus background takes precedence over the press overlay while the pointer is still down. Input uses an inset focus edge sized by `--blank-stroke-s`, with the action or danger color for the field state. Forced colors use a system focus outline.
+- Focus uses Bg Neutral Focus. In Dark, a focused invalid field keeps its resting Bg Danger Secondary surface. On desktop the focus background takes precedence over the press overlay while the pointer is still down. Input uses an inset focus edge sized by `--blank-stroke-s`, with the action or danger color for the field state. Forced colors use a system focus outline.
 - Enabled full-field selects use a pointer cursor over the value and chevron.
 - Clear appears when an editable native control has a value. By default it empties the value and dispatches a bubbling input event. A pointer press preserves focus if the main control was already focused. Tag fields retain Clear's space on the entry row. Clear is unavailable for select, disabled, and read-only controls.
 - The caller owns tag entry and removal. In the Storybook pattern, Enter adds a nonempty tag, and a separate Backspace on an empty draft removes the last tag without removing more through key repeat.
-- Disabled controls use tertiary text and placeholder colors while retaining full opacity. Native interactive accessories inherit disabled behavior from the enclosing fieldset. Loading adds a decorative spinner and sets `aria-busy` on the main control.
+- Disabled controls use Content Tertiary for text, placeholders, and leading icons while retaining full opacity. Native interactive accessories inherit disabled behavior from the enclosing fieldset. Loading adds a decorative spinner and sets `aria-busy` on the main control.
 - Textarea returns to its minimum height after clearing. Its count follows the native UTF-16 limit.
 
 ## Token assignments
 
 Input defaults to Auto. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
-Use Neutral Tertiary for the resting surface and Neutral Focus for the focused surface. Resting text, affixes, and icons use Content Primary, Secondary, and Tertiary respectively. Invalid uses Danger Secondary for the resting background, Danger Primary for the entered text, and danger treatments for affixes and icons. The neutral icon tint uses `--blank-opacity-30`. Use Body M metrics for field text, with a 16 px minimum font size, and Body S for the textarea count.
+Use Neutral Tertiary for the resting surface and Neutral Focus for the focused surface. Resting text uses Content Primary. Resting affixes and icons use Content Secondary. Invalid uses Danger Secondary for the resting background, Danger Primary for the entered text, and Content Danger Secondary for affixes, placeholders, and leading icons. Use Body M metrics for field text, with a 16 px minimum font size, and Body S for the textarea count.
 
 ## Accessibility
 

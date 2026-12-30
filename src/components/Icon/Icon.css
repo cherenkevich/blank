@@ -32,7 +32,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--blank-color-content-tertiary);
+  color: var(--blank-color-content-secondary);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

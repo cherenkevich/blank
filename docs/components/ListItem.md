@@ -74,7 +74,7 @@ For a divider between ListItems, use `separator` so its inline start aligns with
 
 ## Token assignments
 
-Use Body M with its regular line height for primary text in top-aligned rows. Use Body M Compact for primary text in vertically centered rows. Use Body S for secondary and plain bottom text, with secondary line height set by the layout. The primary path prefix and navigation chevron use Content Tertiary. Primary text markers use Badge S for counts and compact labels. Use the shared `blank-text-accent` class for the eyebrow with Content Secondary.
+Use Body M with its regular line height for primary text in top-aligned rows. Use Body M Compact for primary text in vertically centered rows. Use Body S for secondary and plain bottom text, with secondary line height set by the layout. The primary path prefix uses Content Tertiary. Slot icons and the navigation chevron use Content Secondary. Primary text markers use Badge S for counts and compact labels. Use the shared `blank-text-accent` class for the eyebrow with Content Secondary.
 
 ## Accessibility
 

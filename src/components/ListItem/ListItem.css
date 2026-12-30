@@ -170,7 +170,7 @@
 
 .blank-list-item__slot > .blank-icon,
 .blank-list-item__chevron {
-  color: var(--blank-color-content-tertiary);
+  color: var(--blank-color-content-secondary);
 }
 
 .blank-list-item__chevron {
