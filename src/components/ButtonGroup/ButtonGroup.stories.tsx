@@ -85,7 +85,7 @@ function Examples() {
     <div ref={demoRef} className="blank-button-group-demo">
       {examples.map(({ id, props }, index) => (
         <Fragment key={id}>
-          {index > 0 && <Separator variant="no-bleed" />}
+          {index > 0 && <Separator />}
           <ButtonGroup {...props} />
         </Fragment>
       ))}

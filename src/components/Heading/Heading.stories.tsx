@@ -111,23 +111,23 @@ function CompactHeaders() {
   return (
     <section aria-label="Compact headings">
       <Heading compact as="h2" title="Settings" />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Release activity" description="November 2026"
         toolbarStart={<Icon name="arrow-left" variant="stroke" aria-label="Back to project" onClick={() => setMessage('Back to project')} />}
       />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Profile"
         toolbarEnd={<GhostButton label="Edit" hasChevron={false} onClick={() => setMessage('Edit profile')} />}
       />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Edit profile" description="Personal details"
         toolbarStart={<Icon name="cross-medium" variant="stroke" aria-label="Close editor" onClick={() => setMessage('Editor closed')} />}
         toolbarEnd={<GhostButton label="Done" hasChevron={false} onClick={() => setMessage('Profile saved')} />}
       />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Design references for the next release"
         description="Shared with the Product Design team"
@@ -140,16 +140,16 @@ function CompactHeaders() {
           </>
         }
       />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading compact as="h2" title="Activity" badge={{ label: 'New' }} />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading compact as="h2" title="Inbox" badge={{ kind: 'dot', label: 'Unread messages' }} />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Release notes" description="November 2026"
         descriptionIcon={<Icon name="calendar-1" variant="stroke" />}
       />
-      <Separator variant="no-bleed" />
+      <Separator />
       <Heading
         compact as="h2" title="Design references for the next release"
         badge={{ label: 'Draft', tone: 'filled' }}

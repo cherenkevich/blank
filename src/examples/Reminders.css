@@ -111,10 +111,6 @@
   color: var(--blank-color-content-warning-primary);
 }
 
-.blank-reminders-detail__section {
-  position: relative;
-}
-
 .blank-reminders-tag__results {
   padding-block-start: var(--blank-spacing-8);
 }

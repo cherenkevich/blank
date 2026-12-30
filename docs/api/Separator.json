@@ -37,7 +37,7 @@
         "left-36",
         "no-bleed"
       ],
-      "default": "full-width",
+      "default": "no-bleed",
       "description": null,
       "callbacks": [],
       "slot": false

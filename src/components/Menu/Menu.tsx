@@ -194,7 +194,7 @@ export function MenuToolbar({ actions, more }: { actions: readonly ToolbarAction
 export function MenuSeparator() {
   return (
     <div className="blank-menu__separator">
-      <Separator variant="no-bleed" />
+      <Separator />
     </div>
   )
 }

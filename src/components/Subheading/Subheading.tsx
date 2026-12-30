@@ -48,7 +48,7 @@ export function Subheading({
         {trail && <SubheadingAccessory item={trail} />}
       </Heading>
       {action && <div className="blank-subheading__action">{action}</div>}
-      {hasSeparator && <Separator position="bottom" />}
+      {hasSeparator && <Separator variant="full-width" position="bottom" />}
     </div>
   )
 }

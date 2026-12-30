@@ -3,13 +3,13 @@ import './Separator.css'
 export type SeparatorVariant = 'no-bleed' | 'full-width' | 'left-20' | 'left-36'
 
 export type SeparatorProps = {
-  /** @default 'full-width' */
+  /** @default 'no-bleed' */
   variant?: SeparatorVariant
   position?: 'top' | 'bottom'
   className?: string
 }
 
-export function Separator({ variant = 'full-width', position, className }: SeparatorProps) {
+export function Separator({ variant = 'no-bleed', position, className }: SeparatorProps) {
   return (
     <div
       aria-hidden="true"

@@ -18,15 +18,15 @@ export const Variants: Story = {
   name: 'Separator',
   render: () => (
     <>
-      <Subheading hasSeparator={false}>Container edges</Subheading>
-      <div style={{ position: 'relative' }}>
-        <ListItem primary="Top edge" />
-        <Separator variant="no-bleed" position="top" />
-      </div>
-      <div style={{ position: 'relative' }}>
-        <ListItem primary="Bottom edge" />
-        <Separator variant="no-bleed" position="bottom" />
-      </div>
+      <Subheading hasSeparator={false}>Normal flow</Subheading>
+      <ListItem primary="Edge to edge" />
+      <Separator />
+      <ListItem primary="Inset on both sides" />
+      <Separator variant="full-width" />
+      <ListItem primary="24 px lead inset" />
+      <Separator variant="left-20" />
+      <ListItem primary="40 px lead inset" />
+      <Separator variant="left-36" />
       <Subheading>List Item insets</Subheading>
       <ListItem primary="No lead" secondary="24 px from the start" separator />
       <ListItem primary="24 px lead" secondary="60 px from the start" lead={<Icon name="home" variant="stroke" />} separator />

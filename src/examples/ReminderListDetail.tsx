@@ -76,7 +76,7 @@ function ReminderGroup({ listId, section, checked, onChange, separator, ...tagLi
   const [expanded, setExpanded] = useState(true)
 
   return (
-    <section className="blank-reminders-detail__section" aria-labelledby={`${id}-heading`}>
+    <section aria-labelledby={`${id}-heading`}>
       <Subheading
         id={`${id}-heading`}
         typography="body"
@@ -108,7 +108,7 @@ function ReminderGroup({ listId, section, checked, onChange, separator, ...tagLi
           return <ReminderRow key={key} reminder={reminder} checked={checked.has(key)} onChange={value => onChange(key, value)} {...tagLinks} />
         })}
       </div>
-      {separator && <Separator variant="no-bleed" position="bottom" />}
+      {separator && <Separator />}
     </section>
   )
 }

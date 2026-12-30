@@ -224,12 +224,12 @@ function ReadingSample({ item, styles, cutKey, reconnect, selected }: { styles: 
         <p>On the 1<span className="fp-super">st</span> of May, the paper came wrapped in a blue ribbon. “It’s his birthday,” said Jill. “He’s been delivering the news for longer than I’ve worked here.” She untied the ribbon and found a note tucked inside the fold. In a child’s careful handwriting it said, “Please read him the sports page. He likes to hear how the Tigers did.”</p>
         {traits(item).has('Cyrillic') && <p lang="ru">Утром пёс вернулся без газеты. В зубах он бережно нёс бумажный пакет. «Неужели нам?» — спросила Юля. Пёс вильнул хвостом и скрылся под столом.</p>}
         <table className="fp-receipt" aria-label="Café receipt">
-          <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Amount<Separator variant="no-bleed" position="bottom" /></th></tr></thead>
+          <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Amount<Separator position="bottom" /></th></tr></thead>
           <tbody>
-            <tr><td>Flat white</td><td>2</td><td>4.50</td><td>9.00<Separator variant="no-bleed" position="bottom" /></td></tr>
-            <tr><td>Espresso</td><td>1</td><td>2.80</td><td>2.80<Separator variant="no-bleed" position="bottom" /></td></tr>
-            <tr><td>Croissant</td><td>3</td><td>3.75</td><td>11.25<Separator variant="no-bleed" position="bottom" /></td></tr>
-            <tr><td>H<span className="fp-sub">2</span>O · <span className="fp-fraction">1/2</span> L</td><td>1</td><td>1.95</td><td>1.95<Separator variant="no-bleed" position="bottom" /></td></tr>
+            <tr><td>Flat white</td><td>2</td><td>4.50</td><td>9.00<Separator position="bottom" /></td></tr>
+            <tr><td>Espresso</td><td>1</td><td>2.80</td><td>2.80<Separator position="bottom" /></td></tr>
+            <tr><td>Croissant</td><td>3</td><td>3.75</td><td>11.25<Separator position="bottom" /></td></tr>
+            <tr><td>H<span className="fp-sub">2</span>O · <span className="fp-fraction">1/2</span> L</td><td>1</td><td>1.95</td><td>1.95<Separator position="bottom" /></td></tr>
           </tbody>
           <tfoot>
             <tr><th scope="row" colSpan={3}>Total</th><td>€25.00</td></tr>
