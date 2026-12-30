@@ -15,7 +15,7 @@ Use [Subheading](Subheading.md) for a heading inside the screen. Use [ButtonGrou
 <Heading as="h2" size="s" title="Delivery details" />
 ```
 
-Pass a `title` and optional `description`. Expanded defaults to `as="h1"` and `size="l"`. Choose the heading level from the page outline and the visual size independently. In [Drawer](Drawer.md), use expanded `as="h2"` with `size="s"`.
+Pass a `title` (text or an inline element) and optional `description`. The description accepts inline content such as a text link inside the existing paragraph. Expanded defaults to `as="h1"` and `size="l"`. Choose the heading level from the page outline and the visual size independently. In [Drawer](Drawer.md), use expanded `as="h2"` with `size="s"`.
 
 In expanded mode, supply `toolbarStart` when using `toolbarEnd`. Use the start for back navigation and the end for actions or a [Menu](Menu.md). Use filled Button variants at the default M size for icon-only toolbar actions. Let expanded actions wrap when space is tight. In compact mode, the two slots are optional and independent. Use [Icon actions](Icon.md) for icon-only controls, including when the expanded toolbar uses filled Buttons for the same actions. Pass `descriptionIcon` for a decorative glyph before compact secondary text.
 

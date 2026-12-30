@@ -23,6 +23,7 @@ Use [Menu](Menu.md) for commands anchored to a trigger and [Tooltip](Tooltip.md)
 
 | Prop | Use |
 | --- | --- |
+| `trigger` | Optional custom trigger element. Forward the supplied ref and button props to its interactive surface. |
 | `triggerLabel`, `title`, `description` | Name the trigger and dialog. Supply a description when opening the sheet should announce a short summary. |
 | `header`, `children` | Provide content or a render function that receives `(close, requestClose)`. Use an expanded [Heading](Heading.md) with `as="h2"` and `size="s"` for a visible heading. |
 | `footer` | Render persistent actions with the same callbacks. Put actions in the body when they should scroll with the content. |
@@ -34,7 +35,7 @@ Put `data-vaul-no-drag` on interactive header controls that should own their poi
 
 ## Anatomy
 
-A secondary [Button](Button.md) opens the Vaul modal. The portal contains the backdrop and sheet. The shell carries an external grip, the dialog title and optional description, a scrollable body with its header, and an optional footer outside the scrollport. Form protection can open a second sheet with Back and Don’t save actions. The default title is “Discard changes?” The configured title supplies both the visible heading and the accessible dialog name.
+By default, a secondary [Button](Button.md) opens the Vaul modal. The portal contains the backdrop and sheet. The shell carries an external grip, the dialog title and optional description, a scrollable body with its header, and an optional footer outside the scrollport. Form protection can open a second sheet with Back and Don’t save actions. The default title is “Discard changes?” The configured title supplies both the visible heading and the accessible dialog name.
 
 ## Layout and geometry
 

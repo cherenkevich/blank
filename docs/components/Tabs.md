@@ -21,7 +21,7 @@ Use [Segments](Segments.md) when all choices should fit in one track. Use links 
 />
 ```
 
-Give each item a unique `value`, a visible `label`, and panel `content`. Set `disabled` for an unavailable tab. Use `defaultValue` for initial selection or `value` with `onValueChange` for controlled selection. Use `size="s"` for a compact row. Size M is the default. An optional Badge `indicator` follows the label and defaults to the tab size. Use XS or XS Large for a compact dot.
+Give each item a unique `value`, a visible `label`, and panel `content`. The item label accepts text or inline content such as a group of noninteractive badges. Give abbreviated badges accessible names. Set `disabled` for an unavailable tab. Use `defaultValue` for initial selection or `value` with `onValueChange` for controlled selection. Use `size="s"` for a compact row. Size M is the default. An optional Badge `indicator` follows the label and defaults to the tab size. Use XS or XS Large for a compact dot.
 
 ## Anatomy
 

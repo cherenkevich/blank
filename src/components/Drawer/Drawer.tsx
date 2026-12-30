@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Drawer as Vaul } from 'vaul'
 import { Button } from '../Button/Button'
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
@@ -22,6 +22,7 @@ const defaultDiscardConfirmation: DiscardConfirmation = {
 
 type DrawerProps = {
   triggerLabel: string
+  trigger?: ReactElement
   title: string
   description?: string
   header?: ReactNode | DrawerActions
@@ -45,7 +46,7 @@ function focusedField(drawer: HTMLElement | null) {
   return null
 }
 
-export function Drawer({ triggerLabel, title, description, header, nested, autoFocus, children, footer, formProtection }: DrawerProps) {
+export function Drawer({ triggerLabel, trigger, title, description, header, nested, autoFocus, children, footer, formProtection }: DrawerProps) {
   const Root = nested ? Vaul.NestedRoot : Vaul.Root
   const confirmation = formProtection?.confirmation ?? defaultDiscardConfirmation
   const focusFirstControl = autoFocus ?? !formProtection
@@ -106,7 +107,7 @@ export function Drawer({ triggerLabel, title, description, header, nested, autoF
   return (
     <Root open={open} onOpenChange={setOpen} autoFocus={focusFirstControl}>
       <Vaul.Trigger asChild>
-        <Button label={triggerLabel} variant="secondary" />
+        {trigger ?? <Button label={triggerLabel} variant="secondary" />}
       </Vaul.Trigger>
       <Vaul.Portal>
         <Vaul.Overlay

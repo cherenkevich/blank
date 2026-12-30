@@ -1,3 +1,4 @@
+import type { ReactElement, ReactNode } from 'react'
 import { Button } from '../src/components/Button/Button'
 import { Icon } from '../src/components/Icon/Icon'
 import { ScrollHeading } from '../src/components/Heading/ScrollHeading'
@@ -43,8 +44,8 @@ const componentInfo: Record<string, { description: string; badge?: string }> = {
 }
 
 export function ComponentHeading({
-  name, dark, onThemeChange,
-}: { name: string; dark: boolean; onThemeChange: (dark: boolean) => void }) {
+  name, title, dark, onThemeChange, description, action, back,
+}: { name: string; title?: string | ReactElement; description?: ReactNode; action?: ReactNode; back?: { label: string; onClick: () => void }; dark: boolean; onThemeChange: (dark: boolean) => void }) {
   const info = componentInfo[name]
   const badge = info?.badge
 
@@ -60,21 +61,21 @@ export function ComponentHeading({
     <div className="blank-component-heading">
       <ScrollHeading
         expanded={{
-          title: name,
-          description: info?.description,
+          title: title ?? name,
+          description: description ?? info?.description,
           badge: badge ? { label: badge } : undefined,
           toolbarStart: (
             <Button
-              aria-label="Back to Welcome"
+              aria-label={back?.label ?? 'Back to Welcome'}
               variant="secondary"
               icon={<Icon name="arrow-left" variant="stroke" />}
-              onClick={goBack}
+              onClick={back?.onClick ?? goBack}
             />
           ),
-          toolbarEnd: <ThemeButton dark={dark} onChange={onThemeChange} />,
+          toolbarEnd: <>{action}<ThemeButton dark={dark} onChange={onThemeChange} /></>,
         }}
         compact={{
-          toolbarStart: <Icon name="arrow-left" variant="stroke" aria-label="Back to Welcome" onClick={goBack} />,
+          toolbarStart: <Icon name="arrow-left" variant="stroke" aria-label={back?.label ?? 'Back to Welcome'} onClick={back?.onClick ?? goBack} />,
         }}
       />
     </div>

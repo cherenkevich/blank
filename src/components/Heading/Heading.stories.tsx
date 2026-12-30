@@ -5,7 +5,7 @@ import { GhostButton } from '../GhostButton/GhostButton'
 import { Icon } from '../Icon/Icon'
 import { MenuItem, MenuPopup, MenuRoot, MenuTrigger } from '../Menu/Menu'
 import { Separator } from '../Separator/Separator'
-import { Heading } from './Heading'
+import { Heading, type HeadingProps } from './Heading'
 
 const meta = {
   title: 'Blank/Components/Heading',
@@ -16,7 +16,7 @@ const meta = {
 
 export default meta
 
-function CollectionHeader({ title }: { title: string }) {
+function CollectionHeader({ title }: Pick<HeadingProps, 'title'>) {
   const [showCollection, setShowCollection] = useState(true)
   const [saved, setSaved] = useState(false)
   const [pinned, setPinned] = useState(false)

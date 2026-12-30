@@ -52,13 +52,14 @@ export function Menu({ children, className, popup = false, scrollable = false, .
 }
 
 export function MenuPopup({
-  children, horizontal = false, side = horizontal ? 'top' : 'bottom', align = 'start', anchor,
-}: MenuProps & Pick<BaseMenu.Positioner.Props, 'side' | 'align' | 'anchor'> & { horizontal?: boolean }) {
+  children, horizontal = false, side = horizontal ? 'top' : 'bottom', align = 'start', anchor, positionMethod,
+}: MenuProps & Pick<BaseMenu.Positioner.Props, 'side' | 'align' | 'anchor' | 'positionMethod'> & { horizontal?: boolean }) {
   const popup = useRef<HTMLDivElement>(null)
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner
         className="blank-menu-positioner"
+        positionMethod={positionMethod}
         anchor={anchor}
         side={side}
         align={align}

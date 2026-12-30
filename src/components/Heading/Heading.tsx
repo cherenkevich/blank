@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { Badge } from '../Badge/Badge'
 import type { BadgeLabelProps, BadgeMarkerProps } from '../Badge/Badge'
 import './Heading.css'
@@ -9,8 +9,8 @@ type HeadingDot = Extract<BadgeMarkerProps, { kind: 'dot' }> & { size?: never }
 export type HeadingProps = {
   /** @default 'h1' */
   as?: 'h1' | 'h2' | 'h3'
-  title: string
-  description?: string
+  title: string | ReactElement
+  description?: ReactNode
 } & (
   | {
       compact: true
@@ -69,7 +69,7 @@ export function Heading({
       <HeadingTag className="blank-heading__title">
         {badge ? (
           <>
-            {title.trimEnd()}{'\u00a0'}<span className="blank-heading__badge"><Badge {...badge} size="s" /></span>
+            {typeof title === 'string' ? title.trimEnd() : title}{'\u00a0'}<span className="blank-heading__badge"><Badge {...badge} size="s" /></span>
           </>
         ) : title}
       </HeadingTag>

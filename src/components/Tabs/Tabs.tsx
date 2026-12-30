@@ -6,7 +6,7 @@ import './Tabs.css'
 
 type Tab = {
   value: string
-  label: string
+  label: ReactNode
   content: ReactNode
   disabled?: boolean
   indicator?: EmbeddedBadgeMarkerProps

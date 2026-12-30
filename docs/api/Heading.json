@@ -206,13 +206,13 @@
     },
     {
       "name": "description",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "allowedValues": null,
       "default": null,
       "description": null,
       "callbacks": [],
-      "slot": false
+      "slot": true
     },
     {
       "name": "descriptionIcon",
@@ -270,7 +270,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "string | ReactElement",
       "required": true,
       "allowedValues": null,
       "default": null,
