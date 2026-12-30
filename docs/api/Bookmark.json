@@ -64,6 +64,19 @@
       "slot": false
     },
     {
+      "name": "icon",
+      "type": "'bookmark' | 'heart'",
+      "required": false,
+      "allowedValues": [
+        "bookmark",
+        "heart"
+      ],
+      "default": "bookmark",
+      "description": null,
+      "callbacks": [],
+      "slot": false
+    },
+    {
       "name": "id",
       "type": "string | undefined",
       "required": false,

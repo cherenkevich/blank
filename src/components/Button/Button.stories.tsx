@@ -16,12 +16,12 @@ export default meta
 type Story = StoryObj<typeof Button>
 
 const sizes = ['l', 'm', 's', 'xs'] as const
-const variants: ButtonVariant[] = ['primary', 'secondary', 'tertiary', 'floating', 'warning', 'danger']
+const variants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'tertiary', 'floating', 'warning', 'danger']
 const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--blank-spacing-8)' } as const
 
 function Examples() {
   const [examples] = useState(() => {
-    const positions = ['leading', 'trailing', 'leading', 'trailing', 'leading', 'trailing']
+    const positions = variants.map((_, index) => index % 2 ? 'trailing' : 'leading')
     for (let index = positions.length - 1; index > 0; index--) {
       const swap = Math.floor(Math.random() * (index + 1))
       const position = positions[index]

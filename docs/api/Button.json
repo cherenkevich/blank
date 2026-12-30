@@ -3789,6 +3789,7 @@
       "allowedValues": [
         "danger",
         "floating",
+        "outline",
         "primary",
         "secondary",
         "tertiary",

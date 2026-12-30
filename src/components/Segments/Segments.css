@@ -71,7 +71,7 @@
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: transparent;
   color: var(--blank-color-content-primary);
-  font: 500 var(--segments-font-size)/var(--segments-line-height) var(--blank-font-family-body), system-ui, sans-serif;
+  font: var(--blank-typography-label-m-font-weight) var(--segments-font-size)/var(--segments-line-height) var(--blank-typography-label-m-font-family), system-ui, sans-serif;
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;

@@ -38,6 +38,10 @@ Keep open entries actionable, with evidence and a way to verify the result. For 
 
 ## Resolved
 
+### Button and Segments label weights
+
+Both components used a fixed weight of 500, so a custom Label weight had no effect. They now use the Label family and weight alongside their existing Body metrics. Assign a distinct Label weight in [Fonts](foundations.md) and inspect both controls after reloading Storybook.
+
 ### Single-digit Badge marker proportions
 
 The S count in Radii measured 19.53 × 18 px for 3 because text padding widened it. [Badge](components/Badge.md) now reserves a square for one digit. Compare S and M with 99 and 99+ to verify expansion.

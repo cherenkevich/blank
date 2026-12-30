@@ -18,11 +18,13 @@ Use [Toggle](Toggle.md) for an on/off setting and [Checkbox](Checkbox.md) for an
 />
 ```
 
+Use `icon="heart"` for a heart. The default icon is `bookmark`. Both use the same checked and unchecked states.
+
 Use `defaultChecked` for local state or `checked` with `onChange` when the caller owns state. The caller handles persistence. The native input accepts `id`, `name`, `value`, `disabled`, and `aria-describedby`. In a [ListItem](ListItem.md), place Bookmark in the lead or trail as an independent control with its own hit area.
 
 ## Anatomy
 
-A native checkbox fills the root. Decorative [Icon](Icon.md) artwork renders a stroked or filled bookmark over the input. The input owns focus, activation, and form participation.
+A native checkbox fills the root. Decorative [Icon](Icon.md) artwork renders the selected pictogram in stroke or fill over the input. The input owns focus, activation, and form participation.
 
 ## Layout and geometry
 

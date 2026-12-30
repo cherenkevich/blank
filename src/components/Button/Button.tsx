@@ -6,7 +6,7 @@ import { Spinner } from '../Spinner/Spinner'
 import '../shared/button-sizing.css'
 import './Button.css'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'floating' | 'warning' | 'danger'
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'tertiary' | 'floating' | 'warning' | 'danger'
 export type ButtonSize = 'xs' | 's' | 'm' | 'l'
 
 type ButtonContent =
@@ -88,7 +88,7 @@ export function Button({
           <span className="blank-button__loading">
             <Spinner
               size={size === 'xs' ? 'xs' : size === 's' ? 's' : 'm'}
-              tone={variant === 'secondary' || variant === 'tertiary' ? 'neutral' : 'inherit'}
+              tone={variant === 'secondary' || variant === 'outline' || variant === 'tertiary' ? 'neutral' : 'inherit'}
               decorative
             />
           </span>

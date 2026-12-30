@@ -17,7 +17,7 @@ Use a link for navigation, [GhostButton](GhostButton.md) for compact text action
 
 Pass `label` with optional `leadingIcon` and `trailingIcon`, or pass `icon` with `aria-label`. Defaults are `type="button"`, `size="m"`, and `variant="primary"`. Use `type="submit"` for form submission. The button forwards native button attributes.
 
-Use `primary` for the main action, `secondary` for a neutral supporting action, and `tertiary` for a supporting action with a transparent resting surface. Use `floating` for an elevated white control, `warning` for a cautionary action, and `danger` for a destructive action.
+Use `primary` for the main action, `secondary` for a neutral supporting action, `outline` for a neutral filter with a visible edge, and `tertiary` for a supporting action with a transparent resting surface. Use `floating` for an elevated white control, `warning` for a cautionary action, and `danger` for a destructive action.
 
 Use `indicator` to attach a dot, count, or compact label through [Badge](Badge.md). The default placement is the upper trailing corner. Set `indicatorPlacement="inline"` on a text button to put the marker after its label. Use `fullWidth` to fill the available width with a text button, including while loading.
 
@@ -41,7 +41,7 @@ Dots default to Badge XS on icon-only buttons and XS text buttons, and Badge XS 
 ## States and behavior
 
 - Loading sets `aria-busy` and keeps native activation available. Set `disabled` if the action must be unavailable while work runs.
-- Loading uses a neutral Spinner for Secondary and Tertiary. Other variants use the button foreground.
+- Loading uses a neutral Spinner for Secondary, Outline and Tertiary. Other variants use the button foreground.
 - Hover on a fine pointer and pointer press use the active color or elevation. Press scales the inner surface to 97% in XS through M and 98.5% in L. Compression takes 100 ms and return takes 160 ms. Reduced motion skips the scale and transitions.
 - Visible keyboard focus uses the hover colors or elevation. Forced colors use a Highlight surface with HighlightText.
 
@@ -53,10 +53,11 @@ Button defaults to Full. See [component radii](../foundations.md#component-radii
 | --- | --- |
 | Primary | Action Primary background roles and Static Content Inverted Primary. |
 | Secondary | Neutral Tertiary background roles and Content Primary. |
+| Outline | Transparent with Content Primary and a 1 px inset shadow (`--blank-stroke-s`). Resting and disabled buttons share Border Neutral Secondary. Enabled buttons use Neutral Primary on hover and press. Keyboard focus adds an inset Action Primary outline. |
 | Tertiary | Transparent at rest. Action Secondary active background and Action Primary content roles. |
 | Floating | Static White background with Static Content Primary. Elevation M at rest and S on hover or press. |
 | Warning and Danger | Their respective semantic background roles for rest and active states, with Static Content Inverted Primary. |
-| Shape and typography | `--blank-radius-full` with [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). Body family, with size and line-height tokens from Body S in XS and S, Body M in M, and Body L in L. |
+| Shape and typography | `--blank-radius-full` with [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). Label family and weight, with size and line-height tokens from Body S in XS and S, Body M in M, and Body L in L. |
 
 ## Accessibility
 

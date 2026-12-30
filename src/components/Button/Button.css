@@ -23,7 +23,7 @@
   corner-shape: superellipse(var(--blank-corner-smoothing));
   color: var(--button-ink);
   background: transparent;
-  font: 500 var(--button-font-size)/var(--button-line-height) var(--blank-font-family-body), system-ui, sans-serif;
+  font: var(--blank-typography-label-m-font-weight) var(--button-font-size)/var(--button-line-height) var(--blank-typography-label-m-font-family), system-ui, sans-serif;
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
@@ -92,6 +92,24 @@
   --button-background: var(--blank-color-bg-neutral-tertiary);
   --button-active: var(--blank-color-bg-active-neutral-tertiary);
   --button-ink: var(--blank-color-content-primary);
+}
+
+.blank-button[data-variant='outline'] {
+  --button-background: transparent;
+  --button-active: transparent;
+  --button-ink: var(--blank-color-content-primary);
+  --button-disabled-background: transparent;
+  --button-shadow: inset 0 0 0 var(--blank-stroke-s) var(--blank-color-border-neutral-secondary);
+  --button-active-shadow: inset 0 0 0 var(--blank-stroke-s) var(--blank-color-border-neutral-primary);
+}
+
+.blank-button[data-variant='outline']:disabled {
+  --button-surface-shadow: var(--button-shadow);
+}
+
+.blank-button[data-variant='outline']:focus-visible {
+  outline: var(--blank-stroke-s) solid var(--blank-color-border-action-primary);
+  outline-offset: calc(-1 * var(--blank-stroke-s));
 }
 
 .blank-button[data-variant='tertiary'] {
