@@ -68,5 +68,5 @@ body:has(:is(.blank-bookmark-demo, .blank-date)),
   border-radius: var(--blank-radius-s);
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-floating);
-  box-shadow: 0 0 0 var(--blank-stroke-xs) var(--blank-color-border-separator);
+  box-shadow: 0 0 0 var(--blank-stroke-s) var(--blank-color-border-separator);
 }

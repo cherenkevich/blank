@@ -103,7 +103,7 @@
   --badge-surface: var(--blank-color-static-bg-neutral-primary);
   --badge-ink: var(--blank-color-static-content-inverted-primary);
   --badge-outline-opacity: var(--blank-opacity-30);
-  box-shadow: 0 0 0 var(--blank-stroke-xs)
+  box-shadow: 0 0 0 var(--blank-stroke-s)
     color-mix(in srgb, var(--blank-color-static-content-white) calc(var(--badge-outline-opacity) * 100%), transparent);
 }
 

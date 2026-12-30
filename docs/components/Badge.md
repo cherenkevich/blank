@@ -57,7 +57,7 @@ Badge and Badge marker default to Full and can be changed independently. See [co
 | --- | --- |
 | Default and `light` alias | Transparent surface and an outer edge using `--blank-stroke-s` and `--blank-color-border-separator`. |
 | `filled` / `inverted` | Filled uses Neutral Tertiary with Content Primary. Inverted uses Neutral Primary with Content Inverted Primary. |
-| `always-inverted` | Static neutral primary background and static inverted primary text. The white edge uses `--blank-stroke-xs`, `--blank-opacity-30` in Light, and a local opacity of 12.5% in Dark. |
+| `always-inverted` | Static neutral primary background and static inverted primary text. The white edge uses `--blank-stroke-s`, `--blank-opacity-30` in Light, and a local opacity of 12.5% in Dark. |
 | `colored` | Shared Avatar palette with static white text. Full badges use shade 500. XXS uses shade 600, or 700 for Yellow. |
 | Markers | Attention, Action Primary, Positive, and Neutral Primary use the corresponding danger, action, positive, and neutral background roles. S and M marker text uses Body XS Emphasis. |
 
