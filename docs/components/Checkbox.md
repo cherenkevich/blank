@@ -45,7 +45,7 @@ Checkbox always uses `--blank-radius-xs` and is excluded from Tools → Radii.
 | --- | --- |
 | Label and empty edge | Content Primary label, Content Tertiary resting edge, and Border Active Neutral Primary edge on hover, press, or keyboard focus. Keyboard focus also fills the empty indicator with Bg Active Neutral Tertiary, or Bg Danger Secondary when invalid. |
 | Checked and mixed | Bg Action Primary at rest and Bg Active Action Primary on hover, press, or keyboard focus, with Static Content White marks. |
-| Invalid and enabled | Danger Primary label, danger border roles when unchecked, and danger background roles when checked or mixed. |
+| Invalid and enabled | Danger Primary label, Border Danger Secondary when unchecked at rest, on hover, and during pointer press, Border Active Danger Primary on keyboard focus, and danger background roles when checked or mixed. |
 | Disabled | Bg Neutral Tertiary fill, Content Tertiary label, and Static Content Tertiary marks. |
 
 ## Accessibility

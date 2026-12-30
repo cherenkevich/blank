@@ -13,8 +13,9 @@
 }
 
 .blank-checkbox:has(.blank-checkbox__input:enabled[aria-invalid]:not([aria-invalid='false'])) {
-  --control-default-stroke: var(--blank-color-border-danger-primary);
-  --control-active-stroke: var(--blank-color-border-active-danger-primary);
+  --control-default-stroke: var(--blank-color-border-danger-secondary);
+  --control-active-stroke: var(--control-default-stroke);
+  --control-focus-stroke: var(--blank-color-border-active-danger-primary);
   --control-checked-background: var(--blank-color-bg-danger-primary);
   --control-active-checked-background: var(--blank-color-bg-active-danger-primary);
   --control-focus-background: var(--blank-color-bg-danger-secondary);
@@ -65,7 +66,7 @@
 }
 
 .blank-checkbox__input:focus-visible + .blank-checkbox__indicator {
-  --control-stroke-color: var(--control-active-stroke, var(--blank-color-border-active-neutral-primary));
+  --control-stroke-color: var(--control-focus-stroke, var(--blank-color-border-active-neutral-primary));
   background: var(--control-focus-background, var(--blank-color-bg-active-neutral-tertiary));
 }
 
