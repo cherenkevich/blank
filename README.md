@@ -51,7 +51,7 @@ revision.
 The frontend and Storybook share four stylesheets in `src/tokens/`.
 
 - `primitives.css` holds palettes, sizes, spacing, radius steps, strokes, font families, opacity and shadows.
-- `themes.css` assigns semantic colors to primitives in Light and Dark. Set `data-theme="light"` or `data-theme="dark"` on the root.
+- `themes.css` assigns semantic colors to primitives in Light and Dark. Set `data-theme="light"` or `data-theme="dark"` on the root. Storybook starts in Light and remembers the last theme selected from any preview button in this browser.
 - `typography.css` defines text styles.
 - `radii.css` assigns None, Auto or Full to each configurable family and holds the shared smoothing coefficient.
 

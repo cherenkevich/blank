@@ -8,7 +8,7 @@ import '../src/styles/base.css'
 import type { Preview } from '@storybook/react-vite'
 import { useGlobals } from 'storybook/preview-api'
 import { ComponentHeading } from './ComponentHeading'
-import { PreviewTheme, ThemeButton } from './ThemeButton'
+import { getPreviewTheme, PreviewTheme, ThemeButton } from './ThemeButton'
 import './preview.css'
 import { watchPublishedStyles } from '../src/tools/primitives/published-styles'
 
@@ -21,7 +21,7 @@ const preview: Preview = {
   parameters: {
     options: { storySort: { order: ['Blank', ['Blank', 'Tools', ['Primitives', 'Themes', 'Radii'], 'Components', 'Documentation', 'Examples']] } },
   },
-  initialGlobals: { blankTheme: 'light' },
+  initialGlobals: { blankTheme: getPreviewTheme() },
   decorators: [
     (Story, { title, parameters }) => {
       const [globals, updateGlobals] = useGlobals()

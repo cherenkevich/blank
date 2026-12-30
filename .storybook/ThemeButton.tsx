@@ -2,8 +2,27 @@ import { useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '../src/components/Button/Button'
 
+const themeKey = 'blank.preview.theme'
+
+export function getPreviewTheme() {
+  try {
+    return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
+
 export function ThemeButton({ dark, onChange }: { dark: boolean; onChange: (dark: boolean) => void }) {
-  return <Button label={dark ? 'Light Theme' : 'Dark Theme'} variant="secondary" onClick={() => onChange(!dark)} />
+  function toggleTheme() {
+    try {
+      localStorage.setItem(themeKey, dark ? 'light' : 'dark')
+    } catch {
+      // Switching still works when browser storage is disabled.
+    }
+    onChange(!dark)
+  }
+
+  return <Button label={dark ? 'Light Theme' : 'Dark Theme'} variant="secondary" onClick={toggleTheme} />
 }
 
 export function PreviewTheme({ dark, children }: { dark: boolean; children: ReactNode }) {
