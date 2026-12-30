@@ -249,11 +249,11 @@ function hasPublicationSession(string $pinHash, int $now): bool
     return (int) $expires > $now && hash_equals(publicationSignature($expires, $pinHash), $signature);
 }
 
-function rememberPublication(string $pinHash, int $now): void
+function rememberPublication(string $pinHash, int $now, bool $clear = false): void
 {
     $expires = (string) ($now + PUBLICATION_SESSION_SECONDS);
-    setcookie(PUBLICATION_COOKIE, $expires . '.' . publicationSignature($expires, $pinHash), [
-        'expires' => (int) $expires,
+    setcookie(PUBLICATION_COOKIE, $clear ? '' : $expires . '.' . publicationSignature($expires, $pinHash), [
+        'expires' => $clear ? 1 : (int) $expires,
         'path' => '/',
         'secure' => true,
         'httponly' => true,
@@ -379,9 +379,9 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
 
 try {
     $name = match ($_GET['collection'] ?? '') {
-        'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', default => reply(400, ['error' => 'Unknown collection.']),
+        'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', 'session' => 'session', default => reply(400, ['error' => 'Unknown collection.']),
     };
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    if ($name !== 'session' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $lock = publicationLock();
         $settings = loadSettings();
         if (($_GET['format'] ?? '') === 'css') {
@@ -413,6 +413,16 @@ try {
     }
     $now = time();
     $remembered = hasPublicationSession($pinHash, $now);
+    if ($name === 'session') {
+        if (($request->action ?? '') === 'logout') {
+            if ($remembered) rememberPublication($pinHash, $now, true);
+            reply(200, ['result' => $remembered ? 'signedOut' : 'pinRequired']);
+        }
+        if (($request->action ?? '') !== 'login') reply(400, ['error' => 'Unknown session action.']);
+        verifyPublicationPin($request->pin ?? null, $pinHash, $now);
+        rememberPublication($pinHash, $now);
+        reply(200, ['result' => 'signedIn']);
+    }
     if (!$remembered) {
         verifyPublicationPin($request->pin ?? null, $pinHash, $now);
     }

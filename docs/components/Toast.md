@@ -24,7 +24,7 @@ Sonner manages the viewport and stack. Blank uses Sonner’s headless `toast.cus
 
 ## Layout and geometry
 
-Vertical is the default. Regular toasts fill the Sonner item and use the viewport's position, bottom right by default. Hug sizes to its content within the available viewport width and uses bottom center. Viewport offsets use `--blank-spacing-24` on desktop and `--blank-spacing-16` on mobile, with safe-area space added at the top and bottom. Primitives and Themes place their regular toasts at the top right.
+Vertical is the default. Regular toasts fill the Sonner item and use the viewport's position, bottom right by default. Hug sizes to its content within the available viewport width and uses bottom center. Viewport offsets use `--blank-spacing-24` on desktop and `--blank-spacing-16` on mobile, with safe-area space added at the top and bottom. Use top placement only when explicitly requested. Existing top-right placements include Primitives, Themes and Radii.
 
 ## States and behavior
 

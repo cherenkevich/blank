@@ -1,4 +1,5 @@
 .blank-welcome {
+  position: relative;
   display: grid;
   min-block-size: 100dvh;
   place-items: center;
@@ -6,4 +7,24 @@
 
 .blank-welcome h2 {
   margin: 0;
+}
+
+.blank-welcome > button {
+  position: absolute;
+  bottom: env(safe-area-inset-bottom, 0px);
+  width: 96px;
+  height: 56px;
+  background: transparent;
+  border: 0;
+}
+
+.blank-welcome > button,
+.blank-welcome .publication-pin input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blank-welcome > [role="status"] {
+  position: absolute;
+  top: calc(50% + var(--blank-spacing-40));
+  text-align: center;
 }

@@ -55,7 +55,7 @@ The frontend and Storybook share four stylesheets in `src/tokens/`.
 - `typography.css` defines text styles.
 - `radii.css` assigns None, Auto or Full to each configurable family and holds the shared smoothing coefficient.
 
-Blank → Tools edits Primitives, Themes and Radii. Reset reloads the latest saved state. Apply opens Cancel and Publish. The server requests a PIN when needed. A stale revision cannot overwrite a newer publication.
+Blank → Tools edits Primitives, Themes and Radii. Reset reloads the latest saved state. Apply opens Cancel and Publish. The server requests a PIN when needed. On the Blank welcome screen, tap the invisible bottom-center button to enter the same PIN or sign out of an active session. Tap there again or press Escape to cancel PIN entry. A stale revision cannot overwrite a newer publication.
 
 Local Publish writes the corresponding stylesheet. Only Primitives also writes [editor settings](src/tools/settings.json), which hold the generator recipe and active scale order. Commit those files together. The workspace finishes a pending palette update before the next editor request or on startup. Revisions are derived from file contents. Keep the token declaration formats covered by [the CSS reader](src/tools/token-css.ts).
 
