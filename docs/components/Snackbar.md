@@ -44,13 +44,13 @@ The caller owns visibility and action outcomes. With `onDismiss` and no actions,
 
 ## Token assignments
 
-| Fit | Surface inset | Body gap | Radius |
-| --- | --- | --- | --- |
-| Relaxed | `--blank-spacing-16` | `--blank-spacing-12` | XXXL |
-| Normal | `--blank-spacing-12` | `--blank-spacing-8` | XXL |
-| Tight | `--blank-spacing-8` | `--blank-spacing-4` | XL |
+| Fit | Surface inset | Body gap |
+| --- | --- | --- |
+| Relaxed | `--blank-spacing-16` | `--blank-spacing-12` |
+| Normal | `--blank-spacing-12` | `--blank-spacing-8` |
+| Tight | `--blank-spacing-8` | `--blank-spacing-4` |
 
-Tools → Radii scales the fit radii in Auto. Full rounds the ends at every fit. Toast inherits this setting. Use Island and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Secondary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
+All fits use the shared 48 px Auto cap (12 px at 100%). Wrapping and extra rows leave the radius unchanged. Full rounds the ends at every fit. Toast inherits this setting. Use Island and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Secondary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
 
 | Tone | Default leading icon | Foreground |
 | --- | --- | --- |

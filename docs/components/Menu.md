@@ -47,7 +47,7 @@ Toolbar uses `--blank-spacing-40` for action height and keeps labels on one line
 
 ## Token assignments
 
-The horizontal action uses Auto by default (10 px at 40 px). For nonzero Auto radii, the horizontal surface adds the 4 px inset to the action radius so the corners stay concentric. Full rounds both ends of the Toolbar and its actions. Vertical items retain their inset radius. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+The horizontal action uses Auto by default (10 px at 40 px). The 48 px horizontal surface uses the shared Auto cap (12 px at 100%). Full rounds both ends of the Toolbar and its actions. Vertical items retain their inset radius. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
 | Part | Assignment |
 | --- | --- |

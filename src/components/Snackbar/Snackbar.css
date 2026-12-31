@@ -1,14 +1,14 @@
 .blank-snackbar {
   --snackbar-inset: var(--blank-spacing-16);
   --snackbar-gap: var(--blank-spacing-12);
-  --snackbar-radius: var(--blank-radius-xxxl);
 
   box-sizing: border-box;
   display: flex;
   align-items: center;
   inline-size: 100%;
   padding: var(--snackbar-inset);
-  border-radius: var(--blank-shape-snackbar, calc(var(--snackbar-radius) * var(--blank-radius-scale, 100) / 100));
+  --blank-shape-size: var(--blank-size-48);
+  border-radius: var(--blank-shape-snackbar, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island);
   color: var(--blank-color-content-primary);
@@ -21,13 +21,11 @@
 .blank-snackbar[data-fit='normal'] {
   --snackbar-inset: var(--blank-spacing-12);
   --snackbar-gap: var(--blank-spacing-8);
-  --snackbar-radius: var(--blank-radius-xxl);
 }
 
 .blank-snackbar[data-fit='tight'] {
   --snackbar-inset: var(--blank-spacing-8);
   --snackbar-gap: var(--blank-spacing-4);
-  --snackbar-radius: var(--blank-radius-xl);
 }
 
 .blank-snackbar[data-layout='vertical'] {

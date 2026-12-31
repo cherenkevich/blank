@@ -154,8 +154,8 @@
 }
 
 .blank-menu--popup[aria-orientation='horizontal'] {
-  --blank-shape-size: var(--blank-size-40);
-  border-radius: var(--blank-shape-menu-action, calc(var(--blank-auto-radius) + var(--menu-padding) * min(1, var(--blank-radius-scale, 100))));
+  --blank-shape-size: var(--blank-size-48);
+  border-radius: var(--blank-shape-menu-action, var(--blank-auto-radius));
   display: flex;
   align-items: center;
   gap: var(--blank-spacing-4);

@@ -50,12 +50,19 @@ mkdir -p .tmp
 bundle=$(mktemp -d "$PWD/.tmp/deploy.XXXXXXXX")
 trap 'rm -rf "$bundle"' EXIT
 
+# Load published radii before first paint in both entry points.
+export VITE_PUBLISHED_TOKENS=1
+link_published_tokens() {
+  perl -pi -e 's|</head>|<link rel="stylesheet" href="/api/primitivo/palette?format=css"></head>|' "$@"
+}
+
 if [[ "$mode" == storybook ]]; then
   if ! BLANK_SKIP_STORYBOOK_STATIC=1 STORYBOOK_OUTPUT_DIR="$bundle/storybook" \
     npm run build-storybook > "$bundle/storybook.log" 2>&1; then
     tail -n 60 "$bundle/storybook.log" >&2
     exit 1
   fi
+  link_published_tokens "$bundle/storybook/iframe.html"
   static_excludes=()
   for directory in "${static_directories[@]}"; do static_excludes+=("--exclude=/$directory/"); done
   rsync "${rsync_options[@]}" "${static_excludes[@]}" \
@@ -89,6 +96,7 @@ if ! wait "$storybook_pid"; then
   build_failed=1
 fi
 [[ "$build_failed" == 0 ]] || exit 1
+link_published_tokens "$bundle/frontend/index.html" "$bundle/storybook/iframe.html"
 
 # Build into sibling directories so neither builder can clean the other's output.
 mkdir -p "$bundle/primitivo"

@@ -2,7 +2,8 @@
   min-inline-size: 0;
   padding-block: 0;
   padding-inline: var(--blank-spacing-16);
-  border-radius: var(--blank-shape-island, calc(var(--blank-radius-xxxl) * var(--blank-radius-scale, 100) / 100));
+  --blank-shape-size: var(--blank-size-48);
+  border-radius: var(--blank-shape-island, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island);
 }

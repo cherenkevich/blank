@@ -1,7 +1,6 @@
 import '../src/tools/fonts/assignments'
 import '../src/styles/fonts.css'
 import '../src/tokens/primitives.css'
-import '../src/tokens/radii.css'
 import '../src/tokens/typography.css'
 import '../src/tokens/themes.css'
 import '../src/styles/base.css'

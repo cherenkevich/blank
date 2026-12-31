@@ -49,7 +49,7 @@
 
 .blank-image[data-size="full-width"] {
   inline-size: 100%;
-  border-radius: var(--blank-shape-image, var(--blank-radius-xl));
+  --blank-shape-size: var(--blank-size-48);
 }
 
 .blank-image[data-size="full-width"]:not([data-framed]) > .blank-image__photo {

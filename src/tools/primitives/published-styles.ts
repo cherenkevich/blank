@@ -1,5 +1,5 @@
 const stylesheetUrl = '/api/primitivo/palette?format=css'
-let stylesheet: HTMLLinkElement | undefined
+let stylesheet = document.querySelector<HTMLLinkElement>(`link[href="${stylesheetUrl}"]`)
 let pending = false
 let publicationQueued = false
 
@@ -34,8 +34,9 @@ export function refreshPublishedStyles(afterPublication = false) {
 }
 
 export function watchPublishedStyles() {
+  if (!import.meta.env.VITE_PUBLISHED_TOKENS) void import('../../tokens/radii.css')
   if (import.meta.env.DEV) return
-  refreshPublishedStyles()
+  if (!stylesheet) refreshPublishedStyles()
   window.addEventListener('focus', () => refreshPublishedStyles())
   window.setInterval(() => {
     if (!document.hidden) refreshPublishedStyles()

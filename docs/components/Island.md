@@ -39,7 +39,7 @@ Island is a passive surface. Its fill follows the enclosing surface context. Pag
 ## Token assignments
 
 - The fill uses `--blank-color-layer-island` on pages and inside panels. Light and Dark can assign the role independently.
-- The shell uses `--blank-radius-xxxl` scaled by Auto or a Full radius in Tools → Radii and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
+- The shell uses the shared 48 px Auto cap or a Full radius in Tools → Radii and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation).
 
 ## Accessibility
 

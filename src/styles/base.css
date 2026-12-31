@@ -42,6 +42,8 @@ a:any-link {
   .blank-flag,
   .blank-image,
   .blank-input,
+  .blank-island,
+  .blank-snackbar,
   .blank-menu--popup[aria-orientation='horizontal'],
   .blank-segments,
   .blank-slider,

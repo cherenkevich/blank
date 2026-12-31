@@ -31,7 +31,7 @@ A frame contains a decorative placeholder and a native image. The frame and imag
 | L | `--blank-spacing-56` | Radius L |
 | XL | 72 px | Radius L |
 | Numeric | Caller-supplied width | Derived from width |
-| Full width | Container width | Radius XL |
+| Full width | Container width | Radius L |
 
 Sizes S, M, and L follow the shared width tokens. Fixed square images retain native dimension attributes as a fallback before CSS loads. Size M shares the same default width and corner treatment as [Date](Date.md). Full width derives its height from the image’s intrinsic proportions unless the caller supplies a ratio. Supply a ratio when the layout must reserve height before the browser knows the image dimensions.
 
