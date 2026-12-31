@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 const STATE_DIR = '/var/lib/blank-primitivo';
+require_once __DIR__ . '/font-publication.php';
 const SETTINGS_FILE = STATE_DIR . '/settings.json';
 const MAX_BODY = 192000;
 const PUBLICATION_COOKIE = '__Host-blank-publication';
@@ -381,10 +382,11 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
 try {
     $name = match ($_GET['collection'] ?? '') {
         'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', 'session' => 'session',
-        'bookmarks' => 'bookmarks', default => reply(400, ['error' => 'Unknown collection.']),
+        'bookmarks' => 'bookmarks', 'fonts' => 'fonts', default => reply(400, ['error' => 'Unknown collection.']),
     };
     if (!in_array($name, ['session', 'bookmarks'], true) && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $lock = publicationLock();
+        if ($name === 'fonts') readFonts($lock);
         $settings = loadSettings();
         if (($_GET['format'] ?? '') === 'css') {
             $css = '';
@@ -415,6 +417,10 @@ try {
     }
     $now = time();
     $remembered = hasPublicationSession($pinHash, $now);
+    if ($name === 'fonts') {
+        if (!$remembered) reply(401, ['error' => 'Sign in to publish fonts.']);
+        publishFont($request);
+    }
     if ($name === 'bookmarks') {
         if (!$remembered) reply(401, ['error' => 'Sign in to sync favorites.']);
         $file = STATE_DIR . '/font-bookmarks.json';

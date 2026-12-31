@@ -7,7 +7,7 @@ import { ListItem } from '../../components/ListItem/ListItem'
 import { ButtonGroup } from '../../components/ButtonGroup/ButtonGroup'
 import { Slider } from '../../components/Slider/Slider'
 import { Select } from '../../components/Select/Select'
-import { apply, current, defaults, ready, roles, type Role, type Choice } from './assignments'
+import { apply, current, defaults, publisher, ready, roles, type Role, type Choice } from './assignments'
 import { closest, label, weight, type Entry } from './model'
 import { readPreview } from './cache'
 import { usePreview, cssWeight } from './loading'
@@ -88,9 +88,9 @@ function Editor({ cut, role, close, id, pending, setPending }: {
       await apply(role, { key: cut.key, name: cut.name, preview, features, choices, files })
       setPending(false)
       close()
-      showToast({ title: cut.name + ' applied to ' + role, tone: 'success' })
+      showToast({ title: cut.name + (publisher ? ' published to ' : ' applied to ') + role, tone: 'success' })
     } catch {
-      setError('Could not save this font. Check browser storage and reconnect your font folder.')
+      setError(publisher ? 'Could not publish. Check your sign-in, connection and file size (16 MB per font).' : 'Could not save this font. Check browser storage and reconnect your font folder.')
       setPending(false)
     }
   }
@@ -144,7 +144,7 @@ export function FontActions({ cut }: { cut: Cut }) {
             pointer.current = event.detail > 0
             chooseRole(undefined, event.currentTarget)
           } }}
-            primary={{ label: 'Apply to ' + role, type: 'submit', form: id, loading: pending }} />
+            primary={{ label: (publisher ? 'Publish to ' : 'Apply to ') + role, type: 'submit', form: id, loading: pending }} />
         : <ButtonGroup rows={[[{ label: 'Cancel', variant: 'secondary', onClick: close }]]} />}>
       {close => role ? <Editor {...{ cut, role, close, id, pending, setPending }} /> :
         <div className="fp-roles" ref={list} onPointerDownCapture={() => { pointer.current = true }}

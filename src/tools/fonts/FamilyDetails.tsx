@@ -11,7 +11,7 @@ import { Button } from '../../components/Button/Button'
 import { FeatureBar } from './FeatureBar'
 import { useFeatures } from './useFeatures'
 import { previewFeatures } from './featureNames'
-import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Tabs } from '../../components/Tabs/Tabs'
 import { displayWeights, type Entry, label, weight } from './model'
 import { usePreview } from './loading'
@@ -247,14 +247,14 @@ function ReadingSample({ item, styles, cutKey, reconnect, selected, images, titl
 }
 
 export function GalleryImage({ picture, title }: { picture: GalleryPicture; title: string }) {
-  const [url, setUrl] = useState<string>()
+  const image = useRef<HTMLImageElement>(null)
   useLayoutEffect(() => {
-    if ('url' in picture) { setUrl(picture.url); return }
+    if ('url' in picture || !image.current) return
     const src = URL.createObjectURL(picture.file)
-    setUrl(src)
+    image.current.src = src
     return () => URL.revokeObjectURL(src)
   }, [picture])
-  return <img loading="lazy" decoding="async" src={url} alt={'file' in picture ? title + ' — ' + picture.file.name : picture.alt || title}
+  return <img loading="lazy" decoding="async" ref={image} src={'url' in picture ? picture.url : undefined} alt={'file' in picture ? title + ' — ' + picture.file.name : picture.alt || title}
     onError={event => { if ('url' in picture) event.currentTarget.hidden = true }} />
 }
 

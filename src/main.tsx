@@ -1,4 +1,5 @@
 import './styles/fonts.css'
+import './tools/fonts/assignments'
 import './tokens/primitives.css'
 import './tokens/radii.css'
 import './tokens/typography.css'

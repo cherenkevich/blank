@@ -28,3 +28,6 @@ dist-ssr
 
 # Storybook build
 storybook-static/
+
+# Local mirror of published role fonts
+/public/fonts/*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*

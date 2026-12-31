@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "fonts:sync": "node scripts/sync-assigned-fonts.mjs",
     "prebuild": "npm run docs:api",
     "build": "node ./node_modules/typescript/bin/tsc -b && vite build",
     "lint": "oxlint",

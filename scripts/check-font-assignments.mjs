@@ -8,7 +8,7 @@ try {
   page.on('pageerror', error => console.error(error.message))
   const url = (process.env.STORYBOOK_URL || 'http://127.0.0.1:6006') + '/iframe.html?viewMode=story&id='
   await page.goto(url + 'blank-tools-fonts--default')
-  await page.locator('input[webkitdirectory]').setInputFiles('public/fonts')
+  await page.locator('input[type=file]:not([webkitdirectory])').setInputFiles('public/fonts/InterVariable.woff2')
   const click = name => page.getByRole('button', { name, exact: true }).click()
   await page.locator('.fp-family, .fp-dock').first().waitFor()
   if (!await page.locator('.fp-dock').count()) await page.locator('.fp-family').first().click()
@@ -85,6 +85,15 @@ try {
   await click('Cancel')
   await page.goto(url + 'blank-components-button--variants')
   await page.waitForFunction(() => getComputedStyle(document.querySelector('.blank-button') || document.body).fontWeight === '650')
+  const stacks = await page.evaluate(async () => {
+    const style = getComputedStyle(document.documentElement)
+    return [
+      (await document.fonts.load('400 16px Inter')).length,
+      ...['font-family-body', 'typography-body-m-font-family', 'typography-label-m-font-family']
+        .map(token => style.getPropertyValue('--blank-' + token).trim()),
+    ]
+  })
+  assert.deepEqual(stacks, [1, 'BlankBody0, "Inter"', 'BlankBody0, "Inter"', 'BlankBody2, "Inter"'])
   await page.goBack()
   await bar.getByRole('button', { name: 'Reset OpenType' }).click()
   await click('Apply font')

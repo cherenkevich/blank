@@ -3,6 +3,7 @@ import { showToast } from '../components/Toast/notifications'
 import { ToastViewport } from '../components/Toast/Toast'
 import { PublicationPin } from '../tools/primitives/PublicationPin'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { refreshFontSession } from '../tools/fonts/assignments'
 import './Welcome.css'
 
 const meta = {
@@ -44,6 +45,7 @@ function WelcomeScreen() {
       if (!response.ok) setMessage(data.error ?? 'Could not update session.')
       else if (data.result === 'pinRequired') setEnterPin(true)
       else {
+        refreshFontSession()
         setEnterPin(false)
         showToast({ title: data.result === 'signedIn' ? 'Signed in' : 'Signed out', tone: 'success' })
       }

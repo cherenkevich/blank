@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '../src/components/Button/Button'
+import { Icon } from '../src/components/Icon/Icon'
 
 const themeKey = 'blank.preview.theme'
 
@@ -26,7 +27,14 @@ export function ThemeButton({ dark, onChange }: { dark: boolean; onChange: (dark
     onChange(!dark)
   }
 
-  return <Button label={dark ? 'Light Theme' : 'Dark Theme'} variant="secondary" onClick={toggleTheme} />
+  return (
+    <Button
+      icon={<Icon name={dark ? 'sun' : 'moon'} variant="stroke" />}
+      aria-label={dark ? 'Light' : 'Dark'}
+      variant="secondary"
+      onClick={toggleTheme}
+    />
+  )
 }
 
 export function PreviewTheme({ dark, children }: { dark: boolean; children: ReactNode }) {

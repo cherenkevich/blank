@@ -1,3 +1,4 @@
+import { download, publish, readFonts } from './publication'
 import { readAssignment, writeAssignment } from './cache'
 
 export const roles = ['Display', 'Body', 'Accent', 'Mono'] as const
@@ -26,17 +27,21 @@ async function install(role: Role, value: Assignment, persist = false) {
     })
     return face.load()
   }))
-  if (persist) await writeAssignment(role, value)
+  if (persist) {
+    if (publisher) await publish(role, value)
+    else await writeAssignment(role, value)
+  }
   installed.get(role)?.forEach(face => document.fonts.delete(face))
   faces.forEach(face => document.fonts.add(face))
   installed.set(role, faces)
   current.set(role, value)
-  root.setProperty(family, faces[0].family)
+  const stack = (index: number) => `${faces[index].family}, "Inter"`
+  root.setProperty(family, stack(0))
   const prefix = role === 'Display' ? 'heading' : role.toLowerCase()
   const sizes = role === 'Accent' ? [''] : role === 'Mono' ? [] : ['-l', '-m', '-s', '-xs']
   function set(token: string, index: number, emphasis = false) {
     const base = '--blank-typography-' + token + '-font-'
-    if (!emphasis) root.setProperty(base + 'family', faces[index].family)
+    if (!emphasis) root.setProperty(base + 'family', stack(index))
     root.setProperty(base + 'weight' + (emphasis ? '-emphasis' : ''), String(value.choices[index].weight))
   }
   for (const size of sizes) {
@@ -48,9 +53,29 @@ async function install(role: Role, value: Assignment, persist = false) {
   }
 }
 
-export const ready = Promise.all(roles.map(async role => {
-  const value = await readAssignment<Assignment>(role)
-  if (value) await install(role, value)
-})).catch(error => console.warn('Could not restore local fonts', error))
+export let publisher = false
+async function restore() {
+  const manifest = await readFonts().catch(error => {
+    console.warn('Shared fonts unavailable', error)
+    return { publisher: false, roles: {} as Partial<Record<Role, Assignment>> }
+  })
+  publisher = manifest.publisher
+  await Promise.all(roles.map(async role => {
+    const shared = manifest.roles[role]
+    try {
+      const local = publisher && shared ? undefined : await readAssignment<Assignment>(role).catch(() => undefined)
+      if (local) await install(role, local)
+      else if (shared) await install(role, await download(shared))
+    } catch (error) {
+      console.warn('Could not restore font for ' + role, error)
+    }
+  }))
+}
+
+export let ready = restore()
+
+export function refreshFontSession() {
+  ready = ready.then(restore)
+}
 
 export const apply = (role: Role, value: Assignment) => install(role, value, true)

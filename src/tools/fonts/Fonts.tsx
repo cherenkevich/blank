@@ -8,7 +8,7 @@ import { shuffleRanks, nextShuffle } from './shuffle'
 import { foundryLink } from './FoundryLink'
 import { resolveFoundry } from './catalog'
 import { useBookmarks } from './bookmarks'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ReactElement, type ChangeEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ReactElement, type ChangeEvent, type MouseEvent } from 'react'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { showToast } from '../../components/Toast/notifications'
 import { Badge } from '../../components/Badge/Badge'
@@ -30,7 +30,16 @@ import { galleries, pictures, type Picture, type GalleryPicture } from './galler
 import { FamilyDetails, GalleryImage } from './FamilyDetails'
 import './Fonts.css'
 
-type Selection = { item?: Entry; select: (item: Entry) => void }
+function animateEntrance(content: Element | null | undefined, transform: string) {
+  if (!content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const animation = content.animate([
+    { transform, opacity: 0.85 },
+    { transform: 'none', opacity: 1 },
+  ], { duration: 190, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' })
+  return () => animation.cancel()
+}
+
+type Selection = { item?: Entry; select: (item: Entry, direction?: 1 | -1) => void }
 
 const enableAlphabeticalView = false
 const enableShuffle = false
@@ -139,9 +148,9 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
     {controls && current >= 0 && order.length > 1 && createPortal(
       <div className="fp-family-controls">
         <Button variant="floating" aria-label="Previous font" icon={<Icon name="arrow-up" variant="stroke" />}
-          onClick={() => select(order[(current + order.length - 1) % order.length])} />
+          onClick={() => select(order[(current + order.length - 1) % order.length], -1)} />
         <Button variant="floating" aria-label="Next font" icon={<Icon name="arrow-down" variant="stroke" />}
-          onClick={() => select(order[(current + 1) % order.length])} />
+          onClick={() => select(order[(current + 1) % order.length], 1)} />
       </div>, controls
     )}
     <div className="fp-search">
@@ -391,6 +400,20 @@ export function Fonts({ heading }: { heading: (title: string | ReactElement, des
     }
   }
   const sidebar = useRef<HTMLElement>(null)
+  const animateView = useRef(false)
+  function switchView(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
+    animateView.current = event.detail > 0
+    writeExamples(!examples)
+    setExamples(!examples)
+  }
+  useLayoutEffect(() => {
+    if (!animateView.current) return
+    animateView.current = false
+    const content = sidebar.current?.querySelector(examples ? ':scope > .fp-examples' : ':scope > nav')
+    return animateEntrance(content, `translateX(${examples ? 8 : -8}px)`)
+  }, [examples])
+
   const position = useRef<{ page: number; list: number; initial: Entry; target?: Element | null } | null>(null)
   useLayoutEffect(() => {
     if (!position.current) return
@@ -409,7 +432,15 @@ export function Fonts({ heading }: { heading: (title: string | ReactElement, des
     window.scrollTo({ top: page, behavior: 'instant' })
   }, [item])
 
-  function openFromList(next: Entry) {
+  const entranceDirection = useRef<1 | -1 | null>(null)
+  useLayoutEffect(() => {
+    const direction = entranceDirection.current
+    entranceDirection.current = null
+    if (item && direction) return animateEntrance(preview.current, `translateY(${direction * 12}px)`)
+  }, [item])
+
+  function openFromList(next: Entry, direction: 1 | -1 = 1) {
+    entranceDirection.current = next === item ? null : direction
     if (!item) position.current = { initial: next, page: window.scrollY, list: sidebar.current?.scrollTop ?? 0 }
 
     preview.current?.scrollTo(0,0)
@@ -419,9 +450,11 @@ export function Fonts({ heading }: { heading: (title: string | ReactElement, des
   }
   if (restoring) return null
   const showLibrary = !!items.length && !busy
-  const open = <Button label={directory ? (showLibrary ? 'Rescan' : 'Open folder') : 'Add files'}
-    variant={directory && showLibrary ? 'secondary' : 'primary'}
-    loading={waiting} disabled={waiting} onClick={openPicker} />
+  const pickerProps = { loading: waiting, disabled: waiting, onClick: openPicker }
+  const open = directory && showLibrary
+    ? <Button {...pickerProps} variant="secondary" aria-label="Rescan" title="Rescan"
+        icon={<Icon name="arrows-repeat-circle" variant="stroke" />} />
+    : <Button {...pickerProps} variant="primary" label={directory ? 'Open folder' : 'Add files'} />
   return <>
     {showLibrary && item && family
       ? heading(family.title, `By ${family.foundry.name}`,
@@ -429,8 +462,8 @@ export function Fonts({ heading }: { heading: (title: string | ReactElement, des
           icon={<Icon name="heart" variant={liked ? 'fill' : 'stroke'} />}
           onClick={() => favorites.changeBookmark(keys[0], keys, !liked)} />, returnToList)
       : heading(showLibrary ? <span className="fp-view-title">
-        {examples ? <><a href={examplesHref(false)} onClick={event => { event.preventDefault(); writeExamples(false); setExamples(false) }}>Fonts</a>{' '}and examples</>
-          : <>Fonts and{' '}<a href={examplesHref(true)} onClick={event => { event.preventDefault(); writeExamples(true); setExamples(true) }}>examples</a></>}
+        {examples ? <><a href={examplesHref(false)} onClick={switchView}>Fonts</a>{' '}and examples</>
+          : <>Fonts and{' '}<a href={examplesHref(true)} onClick={switchView}>examples</a></>}
       </span> : 'Fonts', undefined, showLibrary ? open : undefined)}
     <ToastViewport position="bottom-center" />
     <div className="fp" data-selected={showLibrary && !!item} data-empty={!showLibrary}>

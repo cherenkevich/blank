@@ -94,7 +94,9 @@ fi
 mkdir -p "$bundle/primitivo"
 mv "$bundle/frontend" "$bundle/live"
 mv "$bundle/storybook" "$bundle/live/storybook"
-static_excludes=()
+# Keep the local mirror out of both static builds.
+mirror_pattern='*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*'
+static_excludes=("--exclude=/live/fonts/$mirror_pattern" "--exclude=/live/storybook/fonts/$mirror_pattern")
 for directory in "${static_directories[@]}"; do
   if [[ "$mode" == default && "$directory" != fonts ]]; then
     static_excludes+=("--exclude=/live/$directory/" "--exclude=/live/storybook/$directory/")
@@ -104,6 +106,7 @@ for directory in "${static_directories[@]}"; do
   ln -s "$PWD/public/$directory" "$bundle/live/$directory"
   ln -s "$PWD/public/$directory" "$bundle/live/storybook/$directory"
 done
+cp src/tools/primitives/font-publication.php "$bundle/primitivo/"
 cp src/tools/primitives/primitives-api.php "$bundle/primitivo/primitivo-api.php"
 cp src/tokens/{primitives,themes,radii}.css src/tools/settings.json "$bundle/primitivo/"
 
