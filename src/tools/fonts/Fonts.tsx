@@ -7,7 +7,7 @@ import { tags, readTags, readCutTags, taggedCuts, migrateStoredTags, saveTags, t
 import { shuffleRanks, nextShuffle } from './shuffle'
 import { foundryLink } from './FoundryLink'
 import { resolveFoundry } from './catalog'
-import { readBookmarks, saveBookmarks } from './bookmarks'
+import { useBookmarks } from './bookmarks'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent } from 'react'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { showToast } from '../../components/Toast/notifications'
@@ -39,22 +39,6 @@ type Family = ReturnType<typeof library>[number][number]
 function bookmarkKeys(family: Family) {
   return [family.title, ...family.names, ...family.originals].map(name =>
     JSON.stringify([family.foundry.id, name.toLowerCase()]))
-}
-
-function useBookmarks() {
-  const [bookmarks, setBookmarks] = useState(readBookmarks)
-  function changeBookmark(key: string, aliases: string[], checked: boolean) {
-    const next = new Set(bookmarks)
-    if (checked) next.add(key)
-    else for (const alias of aliases) next.delete(alias)
-    setBookmarks(next)
-    try {
-      saveBookmarks(next)
-    } catch {
-      showToast({ title: 'Bookmark changes are available in this tab only.' })
-    }
-  }
-  return { bookmarks, changeBookmark }
 }
 
 function Navigation({ controls, groups, previews, item, select, added, familyTags, bookmarks, changeBookmark }:

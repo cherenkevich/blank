@@ -439,34 +439,25 @@ export function Primitives() {
           <tbody>
             {visibleRamps.map(ramp => {
               const source = ramp.brandSyncName && visibleRamps.find(item => item.name === ramp.brandSyncName)
-              const sourceBase = source ? source.generatedScale.find(shade => shade.anchor) : undefined
+              const base = ramp.generatedScale.find(shade => shade.anchor)
               const sourceLabel = source ? `, from ${source.name}` : ''
+              const label = base
+                ? `Edit ${ramp.name}, base color ${base.hex}, shade ${base.shade}${sourceLabel}`
+                : `Edit ${ramp.name}`
               return (
                 <tr key={ramp.id} aria-label={ramp.name}>
-                  {ramp.generatedScale.map(shade => {
-                    const editSwatch = shade.anchor || (ramp.type === 'neutral' && shade.shade === 500)
-                    const label = shade.anchor
-                      ? `Edit ${ramp.name}, base color ${shade.hex}, shade ${shade.shade}${sourceLabel}`
-                      : `Edit ${ramp.name}`
-                    return (
-                      <td className="primitives-swatch-cell" key={shade.shade} aria-label={`Shade ${shade.shade}`}
-                        style={{
-                          '--swatch-fallback': shade.hex,
-                          '--swatch-color': shade.css,
-                          '--source-fallback': sourceBase?.hex,
-                          '--source-color': sourceBase?.css,
-                        } as CSSProperties}>
-                        {editSwatch && <button {...touchPress} className="primitives-swatch-edit" type="button"
-                          aria-label={label} title={label}
-                          aria-expanded={editorRampId === ramp.id} disabled={revision === undefined || applying || publishing}
-                          onClick={event => openEditor(ramp.id, event.detail > 0)}>
-                          <span className="primitives-base-dot" aria-hidden="true">
-                            {sourceBase && <span className="primitives-source-dot" />}
-                          </span>
-                        </button>}
-                      </td>
-                    )
-                  })}
+                  {ramp.generatedScale.map((shade, index) => (
+                    <td className="primitives-swatch-cell" key={shade.shade} aria-label={`Shade ${shade.shade}`}
+                      style={{
+                        '--swatch-fallback': shade.hex,
+                        '--swatch-color': shade.css,
+                      } as CSSProperties}>
+                      {index === 0 && <button className="primitives-swatch-edit" type="button"
+                        aria-label={label} title={label}
+                        aria-expanded={editorRampId === ramp.id} disabled={revision === undefined || applying || publishing}
+                        onClick={event => openEditor(ramp.id, event.detail > 0)} />}
+                    </td>
+                  ))}
                 </tr>
               )
             })}

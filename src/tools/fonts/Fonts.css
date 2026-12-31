@@ -2,15 +2,21 @@
   --gap: var(--blank-spacing-16);
   --line: var(--blank-stroke-xs) solid var(--blank-color-border-separator);
   display: grid;
-  grid-template-columns: 300px minmax(0,1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   color: var(--blank-color-content-primary);
   font: var(--blank-typography-body-s-font-size)/var(--blank-typography-body-s-line-height) var(--blank-font-family-body), sans-serif;
   overflow-wrap: anywhere;
 }
 .fp aside, .fp main { padding: var(--gap); min-width: 0; }
 .fp aside { --inset: var(--blank-spacing-24); padding-inline: var(--inset); padding-block-start: 0; display: flex; flex-direction: column; gap: var(--gap); border-right: var(--line); }
+@media (max-width: 1280px) {
+  .fp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fp[data-selected=true] main { padding: 0; }
 @media (min-width: 701px) {
+  .fp[data-empty=false] { border-block-start: var(--line); }
   .fp aside, .fp main { height: 78vh; overflow: auto; box-sizing: border-box; }
+  .fp[data-empty=false] :is(aside, main) { padding-block-start: var(--blank-spacing-24); }
   .fp aside { overflow-x: hidden; }
   .fp main { padding-inline: var(--blank-spacing-32); }
 }
@@ -98,7 +104,6 @@
   block-size: var(--blank-size-48);
 }
 .fp-family .blank-list-item__primary { font-weight: var(--blank-typography-body-m-font-weight-emphasis); }
-.fp[data-selected=true] main { padding: 0; }
 .fp-current { background: var(--blank-color-layer-island); }
 .fp-empty {
   display: flex;

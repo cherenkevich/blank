@@ -173,8 +173,11 @@ body:has(.primitives) {
   border-spacing: 0;
 }
 
-.primitives-swatch-cell {
+.primitives-table tr {
   position: relative;
+}
+
+.primitives-swatch-cell {
   padding: 0;
   background-color: var(--swatch-fallback);
 }
@@ -186,8 +189,7 @@ body:has(.primitives) {
 .primitives-swatch-edit {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  z-index: 1;
   inline-size: 100%;
   padding: 0;
   border: 0;
@@ -202,33 +204,12 @@ body:has(.primitives) {
   box-shadow: inset 0 0 0 3px var(--blank-color-static-bg-black);
 }
 
-.primitives-base-dot {
-  display: grid;
-  place-items: center;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background-color: currentColor;
-}
-
-.primitives-source-dot {
-  inline-size: 4px;
-  block-size: 4px;
-  border-radius: 50%;
-  background-color: var(--source-fallback);
-}
-
-.primitives-color-chip:is(:active, [data-touch-pressed]),
-.primitives-swatch-edit:is(:active, [data-touch-pressed]) .primitives-base-dot {
+.primitives-color-chip:is(:active, [data-touch-pressed]) {
   opacity: var(--blank-opacity-80);
 }
 
 @supports (color: color(display-p3 1 0 0)) {
   .primitives-swatch-cell {
     background-color: var(--swatch-color);
-  }
-
-  .primitives-source-dot {
-    background-color: var(--source-color);
   }
 }

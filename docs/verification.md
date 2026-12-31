@@ -80,12 +80,10 @@ Run `npm run docs:check` when editing the catalog or specs. After publication, c
 - Confirm that the eleven shade names and the exact brand and custom sRGB
   seeds survive generation. Include light and dark seeds that land at the
   endpoints. Check that lightness decreases across each scale.
-- Open Storybook → Blank → Tools → Primitives and inspect neighboring swatches in
-  the green, yellow, and brand scales. With the default recipe, check
-  for dots at green 600, yellow 400, and brand 600.
-- Verify the inherited blue scale shows a colored center in its white dot.
-  Open brand and neutral by mouse and keyboard. Check that the base dot
-  moves to the correct shade after Save.
+- Open Storybook → Blank → Tools → Primitives. Check that no dots appear.
+  Click the first, middle and last shades of brand, neutral and inherited
+  blue. Each should open its own scale's editor. Tab once per scale and
+  check that the focus ring spans the row and Enter opens the editor.
 - Change neutral tint and the base color of an existing scale. Check the
   swatches update before Save, Cancel restores the saved colors, and Save
   keeps the previewed colors. Inspect the rounded native color control in

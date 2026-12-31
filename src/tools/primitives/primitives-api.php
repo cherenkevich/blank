@@ -379,9 +379,10 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--migrate-publication') {
 
 try {
     $name = match ($_GET['collection'] ?? '') {
-        'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', 'session' => 'session', default => reply(400, ['error' => 'Unknown collection.']),
+        'themes' => 'themes', 'radii' => 'radii', '' => 'primitives', 'session' => 'session',
+        'bookmarks' => 'bookmarks', default => reply(400, ['error' => 'Unknown collection.']),
     };
-    if ($name !== 'session' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (!in_array($name, ['session', 'bookmarks'], true) && $_SERVER['REQUEST_METHOD'] === 'GET') {
         $lock = publicationLock();
         $settings = loadSettings();
         if (($_GET['format'] ?? '') === 'css') {
@@ -413,6 +414,29 @@ try {
     }
     $now = time();
     $remembered = hasPublicationSession($pinHash, $now);
+    if ($name === 'bookmarks') {
+        if (!$remembered) reply(401, ['error' => 'Sign in to sync favorites.']);
+        $file = STATE_DIR . '/font-bookmarks.json';
+        $saved = loadState($file);
+        $keys = array_fill_keys($saved->bookmarks ?? [], true);
+        foreach (['add', 'remove'] as $action) {
+            $changes = $request->$action ?? null;
+            if (!is_array($changes)) reply(400, ['error' => 'Expected bookmark list.']);
+            foreach ($changes as $key) {
+                $pair = is_string($key) ? json_decode($key) : null;
+                if (!is_array($pair) || count($pair) !== 2 || !is_string($pair[0]) || !is_string($pair[1])) {
+                    reply(400, ['error' => 'Invalid font bookmark.']);
+                }
+                if ($action === 'add') $keys[$key] = true;
+                else unset($keys[$key]);
+            }
+        }
+        $result = ['bookmarks' => array_keys($keys)];
+        if ($result['bookmarks'] !== ($saved->bookmarks ?? [])) {
+            replaceFile($file, json_encode($result, JSON_THROW_ON_ERROR));
+        }
+        reply(200, $result);
+    }
     if ($name === 'session') {
         if (($request->action ?? '') === 'logout') {
             if ($remembered) rememberPublication($pinHash, $now, true);
