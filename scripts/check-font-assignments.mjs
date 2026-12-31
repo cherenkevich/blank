@@ -23,7 +23,7 @@ try {
     const buttons = page.locator('.fp-family-controls button')
     await buttons.first().waitFor()
     const top = (await dock.boundingBox()).y
-    assert.deepEqual(await buttons.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().bottom)), [top - 16, top - 16])
+    assert.deepEqual(await buttons.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().bottom)), [top - 12, top - 12])
     const original = page.url()
     await click('Next font')
     await page.waitForURL(url => url.href !== original)

@@ -127,6 +127,8 @@
 }
 
 .blank-component-heading:has(~ .fp .fp-single > .fp-tags) .blank-heading:has(.blank-heading__description) { padding-block-end: var(--blank-spacing-16); }
+.fp-gallery { width: 100%; min-width: 0; display: flex; flex-direction: column; }
+.fp-gallery img { display: block; width: 100%; height: auto; }
 .fp-details { padding-block-end: var(--blank-spacing-16); }
 .fp-details [role=tabpanel]:not(.fp-cafe *) { padding-block-start: var(--blank-spacing-16); }
 .fp-reading {
@@ -250,9 +252,9 @@
 .fp-family-controls {
   position: absolute;
   z-index: 3;
-  bottom: calc(100% + var(--blank-spacing-16));
-  left: calc(var(--blank-spacing-16) + env(safe-area-inset-left));
-  right: calc(var(--blank-spacing-16) + env(safe-area-inset-right));
+  bottom: calc(100% + var(--blank-spacing-12));
+  left: calc(var(--blank-spacing-12) + env(safe-area-inset-left));
+  right: calc(var(--blank-spacing-12) + env(safe-area-inset-right));
   display: flex;
   justify-content: space-between;
   pointer-events: none;

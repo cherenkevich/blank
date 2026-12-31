@@ -26,6 +26,7 @@ import { restoreIndex, saveIndex, savePreviews } from './cache'
 import { filters, traits, type Filter } from './filters'
 import { backToList, readPage, readView, watchPage, writePage, writeView } from './viewUrl'
 import { indexFiles } from './import'
+import { galleries, pictures, type Picture } from './gallery'
 import { FamilyDetails } from './FamilyDetails'
 import './Fonts.css'
 
@@ -41,8 +42,8 @@ function bookmarkKeys(family: Family) {
     JSON.stringify([family.foundry.id, name.toLowerCase()]))
 }
 
-function Navigation({ controls, groups, previews, item, select, added, familyTags, bookmarks, changeBookmark }:
-  Selection & ReturnType<typeof useBookmarks> & { controls: HTMLDivElement | null; groups: Family[][]; previews: ReadonlyMap<Family, ReturnType<typeof taggedCuts>>; added: Set<string>; familyTags: FamilyTags }) {
+function Navigation({ controls, groups, previews, item, select, added, familyTags, gallery, bookmarks, changeBookmark }:
+  Selection & ReturnType<typeof useBookmarks> & { controls: HTMLDivElement | null; groups: Family[][]; previews: ReadonlyMap<Family, ReturnType<typeof taggedCuts>>; added: Set<string>; familyTags: FamilyTags; gallery: ReadonlyMap<Family, Picture[]> }) {
   const [initial] = useState(readView)
   const [selected, setSelected] = useState(initial.selected)
   const byFont = useMemo(() => {
@@ -68,7 +69,7 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
   const filterBar = useChipScroll(filtered)
   const term = query.trim().toLowerCase()
   const required = tags.filter(tag => selected.includes(tag))
-  const technical = selected.filter(filter => filter !== 'Untagged' && !tags.some(tag => tag === filter))
+  const technical = selected.filter(filter => filter !== 'Untagged' && filter !== 'Examples' && !tags.some(tag => tag === filter))
   const available = new Set<Filter>()
   type Row = { family: typeof groups[number][number]; aliases: string[]; checked: boolean; missing?: Filter }
   const close: Row[] = []
@@ -80,6 +81,7 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
     const aliases = bookmarkKeys(family)
     const checked = aliases.some(alias => bookmarks.has(alias))
     if (onlyBookmarks && !checked) return []
+    if (selected.includes('Examples') && !gallery.has(family)) return []
     const personal = familyTags[aliases[0]] ?? []
     if (selected.includes('Untagged') && personal.length) return []
     if (required.some(tag => !personal.includes(tag))) return []
@@ -97,6 +99,7 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
       for (const tag of tags) available.add(tag)
     }
     if (matchesFamily) {
+      if (gallery.has(family)) available.add('Examples')
       if (!personal.length) available.add('Untagged')
       personal.forEach(tag => available.add(tag))
     }
@@ -173,7 +176,7 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
           const { title, styles } = family
           const foundry = family.foundry.name
           const key = aliases[0]
-          const details = [...(familyTags[key] ?? []), missing && `Missing ${missing}`].filter(Boolean).join(' · ')
+          const details = [...(familyTags[key] ?? []), gallery.has(family) && 'Examples', missing && `Missing ${missing}`].filter(Boolean).join(' · ')
           const active = item && styles.includes(item)
           return <ListItem key={key} primary={title} end={{ secondary: number(previews.get(family)!.length) }}
             secondary={showGroups ? details || undefined : <>
@@ -202,6 +205,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
   const [controls, setControls] = useState<HTMLDivElement | null>(null)
   const folder = useRef<HTMLInputElement>(null)
   const files = useRef<HTMLInputElement>(null)
+  const [images, setImages] = useState<Picture[]>([])
   const [items, update] = useState<Entry[]>([])
   const [page, setPage] = useState(readPage)
   useEffect(() => watchPage(() => {
@@ -228,6 +232,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
     restoreIndex().then(index => {
       if (!active || !index) return
       update(index.items)
+      setImages(index.images ?? [])
       setDuplicates(index.duplicates)
       setSkipped(index.skipped)
       setAdded(new Set(index.added))
@@ -241,6 +246,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
     }
   }, [])
   const groups = useMemo(() => library(items), [items])
+  const gallery = useMemo(() => galleries(groups, images), [groups, images])
   const families = groups.flat()
   const foundryId = page.foundry && resolveFoundry(page.foundry, page.family ?? '').id
   const family = families.find(group => group.foundry.id === foundryId &&
@@ -339,10 +345,11 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
       const entries = [...next.values()]
       const duplicateCount = repeated + (rescan ? 0 : duplicates)
       const unreadable = result.skipped + (rescan ? 0 : skipped)
+      const nextImages = rescan ? pictures(selected) : images
       let saved = true
       let cached = false
       try {
-        await saveIndex(entries, duplicateCount, unreadable, fresh)
+        await saveIndex(entries, duplicateCount, unreadable, fresh, nextImages)
       } catch {
         saved = false
       }
@@ -352,6 +359,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
           report('Saving previews ' + number(done) + ' / ' + number(total))).catch(() => false)
       }
       if (signal.aborted) return
+      setImages(nextImages)
       update(entries)
       setAdded(fresh)
       setDuplicates(duplicateCount)
@@ -411,7 +419,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
       <input hidden type="file" multiple ref={files} onChange={add} />
       {!!items.length && <aside ref={sidebar} hidden={busy}>
         {!busy && status && <div role="status">{status}</div>}
-        <Navigation controls={controls} {...favorites} previews={previews} familyTags={familyTags} added={added} groups={groups} item={item} select={openFromList} />
+        <Navigation gallery={gallery} controls={controls} {...favorites} previews={previews} familyTags={familyTags} added={added} groups={groups} item={item} select={openFromList} />
       </aside>}
       <main ref={preview}>
         {busy ? (
@@ -425,7 +433,7 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
             </div>
           </div>
         ) : showLibrary && item && family ? (
-          <FamilyDetails key={item.id} reconnect={open}
+          <FamilyDetails images={gallery.get(family)} key={item.id} reconnect={open}
             foundry={family.foundry.id} title={family.title} cuts={cuts!} onToggle={toggleTag}
             tab={page.tab} onTab={tab => navigate({ ...page, tab })} />
         ) : showLibrary ? <div className="fp-empty"><h3>Select a family</h3></div> :

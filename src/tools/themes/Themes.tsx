@@ -66,11 +66,11 @@ function pickerBaseline(name: string, colors: ThemeColors) {
   }
 }
 
-export function Themes() {
+export function Themes({ dark, onThemeChange }: { dark: boolean; onThemeChange: (dark: boolean) => void }) {
   const editor = useRef<HTMLElement>(null)
   const selectionMotion = useRef<(() => void) | null>(null)
   const publicationToast = useRef<ReturnType<typeof showToast>>(undefined)
-  const [modeId, setModeId] = useState(themes.defaultModeId)
+  const modeId = themes.modes.find(mode => mode.name === (dark ? 'Dark' : 'Light'))?.modeId ?? themes.defaultModeId
   const [published, setPublished] = useState<ThemeColors>({})
   const [draft, setDraft] = useState<ThemeColors>({})
   const [palette, setPalette] = useState(() => themePalette([]))
@@ -281,7 +281,7 @@ export function Themes() {
   return (
     <main ref={editor} className="themes" aria-label="Themes" style={revision === undefined ? undefined : themePreviewStyles(modeId, draft) as CSSProperties} data-theme={themes.modes.find(mode => mode.modeId === modeId)?.name.toLowerCase()}>
       <Segments label="Theme" size="s" layout="fill" value={modeId} items={themeModes}
-        sharedPanel={renderPanel()} onValueChange={setModeId} />
+        sharedPanel={renderPanel()} onValueChange={value => onThemeChange(value === darkModeId)} />
       <ThemePreview darkStyles={revision === undefined || darkModeId === undefined ? undefined : themePreviewStyles(darkModeId, draft)} />
       <section className="themes-dock" aria-label="Theme settings">
         <PublicationActions loaded={revision !== undefined} changed={changed} confirming={confirming}

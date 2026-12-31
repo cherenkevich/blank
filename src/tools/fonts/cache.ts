@@ -1,6 +1,8 @@
 import { displayWeights, previewCuts, library, type Entry } from './model'
 
-type Index = { items: Omit<Entry, 'file'>[]; duplicates: number; skipped: number; added: string[] }
+import type { Picture } from './gallery'
+
+type Index = { images?: Picture[]; items: Omit<Entry, 'file'>[]; duplicates: number; skipped: number; added: string[] }
 
 function openLibrary() {
   return new Promise<IDBDatabase>((resolve, reject) => {
@@ -45,10 +47,10 @@ export async function saveSamples(id: string, labels: Record<string, string>) {
   }
 }
 
-export async function saveIndex(items: Entry[], duplicates: number, skipped: number, added: Set<string>) {
+export async function saveIndex(items: Entry[], duplicates: number, skipped: number, added: Set<string>, images: Picture[]) {
   const db = await openLibrary()
   try {
-    const index: Index = { items: items.map(({ file: _file, ...data }) => data), duplicates, skipped, added: [...added] }
+    const index: Index = { images, items: items.map(({ file: _file, ...data }) => data), duplicates, skipped, added: [...added] }
     await access(db, 'readwrite', store => store.put(index, 'latest'))
   } finally {
     db.close()

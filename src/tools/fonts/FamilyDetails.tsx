@@ -1,3 +1,4 @@
+import type { Picture } from './gallery'
 import { CharacterGrid } from './CharacterGrid'
 import { CafeSample } from './CafeSample'
 import { cutLabels } from './cutOrder'
@@ -161,7 +162,7 @@ function DisplayPair({ item, value, italic, settings, sentences, word, updateWor
   </div>
 }
 
-function ReadingSample({ item, styles, cutKey, reconnect, selected }: { styles: Entry[]; selected: Tag[]; item: Entry; cutKey: string; reconnect: ReactNode }) {
+function ReadingSample({ item, styles, cutKey, reconnect, selected, images, title }: { images?: Picture[]; title: string; styles: Entry[]; selected: Tag[]; item: Entry; cutKey: string; reconnect: ReactNode }) {
   const [input, setInput] = useState(() => {
     try { return localStorage.getItem(displayWordKey) ?? '' } catch { return '' }
   })
@@ -205,7 +206,7 @@ function ReadingSample({ item, styles, cutKey, reconnect, selected }: { styles: 
   const { tags: features, labels, article } = useFeatures(item, applied)
   const axis = item.axes.wght
   const regular = axis ? axis.min <= 400 && axis.max >= 400 : weight(item) === 400
-  const drive = <TestDrive cutKey={cutKey} styles={styles} reconnect={reconnect} fontFeatureSettings={fontFeatureSettings} />
+  const drive = <>{images?.length ? <div className="fp-gallery">{images.map(picture => <GalleryImage key={picture.path} picture={picture} title={title} />)}</div> : null}<TestDrive cutKey={cutKey} styles={styles} reconnect={reconnect} fontFeatureSettings={fontFeatureSettings} /></>
   if (failed) return <div ref={ref} className="fp-reading">
     {item.file ? 'This font file could not be displayed.' : <>Select your font folder again to load the preferred text style.{reconnect}</>}
     {drive}
@@ -245,10 +246,21 @@ function ReadingSample({ item, styles, cutKey, reconnect, selected }: { styles: 
   </div>
 }
 
-export function FamilyDetails({ foundry, title, cuts, onToggle, reconnect, tab, onTab }: {
+function GalleryImage({ picture, title }: { picture: Picture; title: string }) {
+  const [url, setUrl] = useState<string>()
+  useLayoutEffect(() => {
+    const src = URL.createObjectURL(picture.file)
+    setUrl(src)
+    return () => URL.revokeObjectURL(src)
+  }, [picture])
+  return <img loading="lazy" decoding="async" src={url} alt={title + ' — ' + picture.file.name} />
+}
+
+export function FamilyDetails({ images, foundry, title, cuts, onToggle, reconnect, tab, onTab }: {
   foundry: string; title: string
   cuts: ReturnType<typeof taggedCuts>
   onToggle: (key: string, selected: Tag[], tag: Tag) => void
+  images?: Picture[]
   reconnect: ReactNode; tab: string; onTab: (tab: string) => void
 }) {
   function synopsis(name: string) {
@@ -277,7 +289,7 @@ export function FamilyDetails({ foundry, title, cuts, onToggle, reconnect, tab, 
       </div>
       {synopsis(name)}
       <ReadingSample key={key + item.id} cutKey={key} item={item} styles={styles} reconnect={reconnect}
-        selected={selected} />
+        selected={selected} images={images} title={title} />
       <CharacterGrid item={item} />
     </>,
   }))

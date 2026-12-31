@@ -67,7 +67,7 @@ For Input and Select, the inline vertical grabber is imported at build time from
 
 ## Pointer and motion
 
-Place component hover styles inside `@media (hover: hover)`. Keep press and keyboard focus feedback available independently of hover. Interactive Blank surfaces use transparent native tap highlights and supply their own immediate press feedback. Scope text selection restrictions to the interactive surface so nearby text remains copyable. Use `blank-touch-target` when a compact control needs a `--blank-spacing-48` coarse-pointer target without changing its visible bounds.
+Place component hover styles inside `@media (hover: hover)`. Keep press and keyboard focus feedback available independently of hover. The universal selector in `base.css` disables the native tap highlight on every element, including form controls. Interactive surfaces supply their own immediate press feedback. Scope text selection restrictions to the interactive surface so nearby text remains copyable. Use `blank-touch-target` when a compact control needs a `--blank-spacing-48` coarse-pointer target without changing its visible bounds.
 
 Keep reversible transitions short and interruptible. Transition explicit properties and prefer transforms and opacity for motion and fades. Read geometry before writing visual styles during frame-driven gestures. Apply `will-change` only when profiling shows a benefit and release it after the interaction. Remove spatial motion under reduced motion.
 

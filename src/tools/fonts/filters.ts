@@ -1,7 +1,7 @@
 import { tags as personalTags } from './tags'
 import type { Entry } from './model'
 
-export const filters = [...personalTags, 'Sans', 'Serif', 'Mono', 'Slab', 'Cyrillic', 'Small caps', 'Oldstyle', 'Tabular', 'Untagged'] as const
+export const filters = [...personalTags, 'Sans', 'Serif', 'Mono', 'Slab', 'Cyrillic', 'Small caps', 'Oldstyle', 'Tabular', 'Examples', 'Untagged'] as const
 export type Filter = typeof filters[number]
 
 // Require the basic А–Я and а–я alphabets, not just punctuation or a few shared letters.

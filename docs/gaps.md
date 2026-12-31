@@ -304,3 +304,5 @@ Fixed family radii prevented project-level shape changes. Named and numeric Imag
 - **Where** [Avatar prop table](components/Avatar.md) in Storybook.
 - **Previous behavior** Body M and the surrounding prose wrap rule let the prop column shrink until identifiers broke across several lines.
 - **Resolution** Tables use Body S and preserve the intrinsic width of headings and inline code. See the [Markdown verification steps](components/Markdown.md#verification).
+
+- Input dark focus uses Neutral 400 at 10% opacity without a dedicated semantic token. The component currently defines this value locally. Verify against the [Input specification](components/Input.md#token-assignments) when the shared background scale is revised.
