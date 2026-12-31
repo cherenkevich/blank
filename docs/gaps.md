@@ -306,3 +306,15 @@ Fixed family radii prevented project-level shape changes. Named and numeric Imag
 - **Resolution** Tables use Body S and preserve the intrinsic width of headings and inline code. See the [Markdown verification steps](components/Markdown.md#verification).
 
 - Input dark focus uses Neutral 400 at 10% opacity without a dedicated semantic token. The component currently defines this value locally. Verify against the [Input specification](components/Input.md#token-assignments) when the shared background scale is revised.
+
+### Slider marks after adding the handle
+
+- **Where** Slider marks and track clicks used the full surface width, while the handle center travels a shorter distance.
+- **Needed** Align marks and click positions with the handle center at each value.
+- **Resolution** Both use the handle's travel range. See the [Slider specification](components/Slider.md#layout-and-geometry).
+
+### Link underline geometry in Fonts
+
+- **Where** The Fonts view switch applied its own underline offset, and component decoration could override the shared thickness.
+- **Needed** Keep link underlines at 0.5 px with a consistent 0.25 em offset throughout the project.
+- **Resolution** The shared link rule enforces underline thickness and offset. See [foundations](foundations.md#typography).

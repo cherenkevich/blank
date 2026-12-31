@@ -8,7 +8,7 @@
   align-items: center;
   inline-size: 100%;
   padding: var(--snackbar-inset);
-  border-radius: var(--snackbar-radius);
+  border-radius: var(--blank-shape-snackbar, calc(var(--snackbar-radius) * var(--blank-radius-scale, 100) / 100));
   corner-shape: superellipse(var(--blank-corner-smoothing));
   background: var(--blank-color-layer-island);
   color: var(--blank-color-content-primary);

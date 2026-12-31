@@ -1,6 +1,8 @@
 import type { library } from './model'
+import contrast from './catalog/contrast-examples.json'
 
 export type Picture = { path: string; file: File }
+export type GalleryPicture = Picture | { path: string; url: string; alt: string; source: string }
 
 export function pictures(files: File[]): Picture[] {
   return files.filter(file => file.webkitRelativePath && !file.name.startsWith('.') &&
@@ -13,8 +15,19 @@ type Family = ReturnType<typeof library>[number][number]
 const normalize = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 
 export function galleries(groups: Family[][], images: Picture[]) {
-  const result = new Map<Family, Picture[]>()
-  if (!images.length) return result
+  const result = new Map<Family, GalleryPicture[]>()
+  for (const family of groups.flat()) {
+    if (family.foundry.id !== 'llc contrast foundry (llc cofo)') continue
+    const names = [family.title, ...family.names, ...family.originals].map(normalize)
+    const entries = Object.entries(contrast).filter(([slug]) => {
+      const key = normalize(slug)
+      return names.some(name => name === key || (key === 'cofopeshka' && name.startsWith('cofopeshkavariable')))
+    })
+    const remote = entries.flatMap(([, entry]) => entry.images.map(image => ({
+      path: image.url, ...image, source: entry.source,
+    })))
+    if (remote.length) result.set(family, remote)
+  }
   const folders = new Map<string, Set<Family>>()
   for (const family of groups.flat()) {
     for (const style of family.styles) {

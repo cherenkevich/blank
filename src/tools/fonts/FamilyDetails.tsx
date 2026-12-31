@@ -1,4 +1,4 @@
-import type { Picture } from './gallery'
+import type { GalleryPicture } from './gallery'
 import { CharacterGrid } from './CharacterGrid'
 import { CafeSample } from './CafeSample'
 import { cutLabels } from './cutOrder'
@@ -162,7 +162,7 @@ function DisplayPair({ item, value, italic, settings, sentences, word, updateWor
   </div>
 }
 
-function ReadingSample({ item, styles, cutKey, reconnect, selected, images, title }: { images?: Picture[]; title: string; styles: Entry[]; selected: Tag[]; item: Entry; cutKey: string; reconnect: ReactNode }) {
+function ReadingSample({ item, styles, cutKey, reconnect, selected, images, title }: { images?: GalleryPicture[]; title: string; styles: Entry[]; selected: Tag[]; item: Entry; cutKey: string; reconnect: ReactNode }) {
   const [input, setInput] = useState(() => {
     try { return localStorage.getItem(displayWordKey) ?? '' } catch { return '' }
   })
@@ -246,21 +246,23 @@ function ReadingSample({ item, styles, cutKey, reconnect, selected, images, titl
   </div>
 }
 
-function GalleryImage({ picture, title }: { picture: Picture; title: string }) {
+export function GalleryImage({ picture, title }: { picture: GalleryPicture; title: string }) {
   const [url, setUrl] = useState<string>()
   useLayoutEffect(() => {
+    if ('url' in picture) { setUrl(picture.url); return }
     const src = URL.createObjectURL(picture.file)
     setUrl(src)
     return () => URL.revokeObjectURL(src)
   }, [picture])
-  return <img loading="lazy" decoding="async" src={url} alt={title + ' — ' + picture.file.name} />
+  return <img loading="lazy" decoding="async" src={url} alt={'file' in picture ? title + ' — ' + picture.file.name : picture.alt || title}
+    onError={event => { if ('url' in picture) event.currentTarget.hidden = true }} />
 }
 
 export function FamilyDetails({ images, foundry, title, cuts, onToggle, reconnect, tab, onTab }: {
   foundry: string; title: string
   cuts: ReturnType<typeof taggedCuts>
   onToggle: (key: string, selected: Tag[], tag: Tag) => void
-  images?: Picture[]
+  images?: GalleryPicture[]
   reconnect: ReactNode; tab: string; onTab: (tab: string) => void
 }) {
   function synopsis(name: string) {

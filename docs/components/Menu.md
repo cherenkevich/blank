@@ -47,7 +47,7 @@ Toolbar uses `--blank-spacing-40` for action height and keeps labels on one line
 
 ## Token assignments
 
-The horizontal action uses Auto by default (10 px at 40 px). In Auto, the horizontal surface adds the 4 px inset to the action radius so the corners stay concentric. Full rounds both ends of the Toolbar and its actions. Vertical items retain their inset radius. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
+The horizontal action uses Auto by default (10 px at 40 px). For nonzero Auto radii, the horizontal surface adds the 4 px inset to the action radius so the corners stay concentric. Full rounds both ends of the Toolbar and its actions. Vertical items retain their inset radius. See [component radii](../foundations.md#component-radii) for the theme setting and checks.
 
 | Part | Assignment |
 | --- | --- |
@@ -62,7 +62,7 @@ Give the trigger an accessible name and name icon-only actions. MenuItem forward
 
 ## Verification
 
-Check square corners on both actions and the Toolbar in None. Check the horizontal Toolbar in Auto and Full. The outer corner and first highlighted action should share a center. Verify the vertical submenu keeps Radius XL.
+Check square corners on both actions and the Toolbar at 0% Auto. Check the horizontal Toolbar in Auto and Full. The outer corner and first highlighted action should share a center. Verify the vertical submenu keeps Radius XL.
 
 Review the [Menu story](../../src/components/Menu/Menu.stories.tsx) on Light and Dark pages. Check command names and descriptions, keyboard navigation, Escape, focus return, hover and press, reduced motion, and forced colors. At narrow widths, check alignment and side flips, vertical scrolling, and which Toolbar actions move into More options. For suggestions, verify that arrow keys move the active option while focus remains in Input.
 

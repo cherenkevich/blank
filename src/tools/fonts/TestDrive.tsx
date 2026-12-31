@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Slider } from '../../components/Slider/Slider'
-import { cssWeight, usePreview } from './loading'
+import { cssWeight, useDrivePreview } from './loading'
 import { label, weight, readingStyle, type Entry } from './model'
 
 const defaultSize = 32
@@ -29,13 +29,22 @@ function DriveText({ item, italic, text, setText, size, axes, reconnect, fontFea
   item: Entry; italic: boolean; text: string; setText: (text: string) => void
   size: number; axes: Record<string, number>; reconnect: ReactNode; fontFeatureSettings: string
 }) {
-  const { ref, family, failed } = usePreview(item, 'eager')
-  const values = Object.fromEntries(Object.entries(item.axes).map(([tag, axis]) => {
-    const value = tag === 'ital' ? Number(italic) : axes[tag] ?? axis.default
+  const { state, failed } = useDrivePreview(item)
+  const previousAxes = useRef(axes)
+  if (state?.item === item) previousAxes.current = axes
+  const displayed = state?.item ?? item
+  const family = state?.family
+  const displayedAxes = state?.item === item ? axes : previousAxes.current
+  const values = Object.fromEntries(Object.entries(displayed.axes).map(([tag, axis]) => {
+    const value = tag === 'ital' ? Number(italic) : displayedAxes[tag] ?? axis.default
     return [tag, Math.max(axis.min, Math.min(axis.max, value))]
   }))
   const variations = Object.entries(values).map(([tag, value]) => `"${tag}" ${value}`).join(', ')
-  const lineHeight = Math.max(1, Math.min(1.5, 1.5 - (size - 16) / 112))
+  // Match the reading sample at 16/24 and the heading at 30/36,
+  // then approach the display sample's single line at 51px.
+  const lineHeight = size <= 30
+    ? Math.max(1.2, Math.min(1.5, 1.5 - (size - 16) * 0.3 / 14))
+    : Math.max(1, 1.2 - (size - 30) * 0.2 / 21)
   const editor = useRef<HTMLTextAreaElement>(null)
   useLayoutEffect(() => {
     const field = editor.current
@@ -54,14 +63,14 @@ function DriveText({ item, italic, text, setText, size, axes, reconnect, fontFea
     return () => observer.disconnect()
   }, [text, size, family, variations, fontFeatureSettings, item, failed])
 
-  return <div ref={ref}>
-    {failed ? <div>{item.file ? 'This font file could not be displayed.' : <>Reconnect your font folder to preview this file.{reconnect}</>}</div> :
+  return <div>
+    {failed && !state ? <div>{item.file ? 'This font file could not be displayed.' : <>Reconnect your font folder to preview this file.{reconnect}</>}</div> : family ?
       <textarea ref={editor} rows={1} aria-label={italic ? "Italic test drive text" : "Test drive text"} spellCheck={false} autoCorrect="off" autoCapitalize="none"
         onPointerDown={event => { event.currentTarget.dataset.pointerFocus = "" }}
         onBlur={event => { delete event.currentTarget.dataset.pointerFocus }}
         value={text} placeholder="Type here" onChange={event => setText(event.currentTarget.value)}
-        style={{ fontFamily: family, fontFeatureSettings, fontSize: size, lineHeight, fontWeight: cssWeight(values.wght ?? weight(item)),
-          fontStyle: item.slant ?? 'normal', fontVariationSettings: variations || 'normal' }} />}
+        style={{ fontFamily: family, fontFeatureSettings, fontSize: size, lineHeight, fontWeight: cssWeight(values.wght ?? weight(displayed)),
+          fontStyle: displayed.slant ?? 'normal', fontVariationSettings: variations || 'normal' }} /> : null}
   </div>
 }
 

@@ -41,7 +41,7 @@ The full surface is the track. It contains the fill, optional marks, and a persi
 | M (default) | `--blank-spacing-48` | Body M |
 | L | `--blank-spacing-56` | Body M |
 
-The square drag target matches the surface height and travels the track width minus that height. Like Segments, the visible square is inset by `--blank-spacing-2` on all sides. This leaves 2 px at the leading edge at minimum and the trailing edge at maximum. The fill extends to the end of the drag target, leaving 2 px of fill beyond the visible handle at every value, including minimum. Dragging preserves the grab point. Tapping the handle leaves the value unchanged.
+The square drag target matches the surface height and travels the track width minus that height. Like Segments, the visible square is inset by `--blank-spacing-2` on all sides. This leaves 2 px at the leading edge at minimum and the trailing edge at maximum. The fill extends to the end of the drag target, leaving 2 px of fill beyond the visible handle at every value, including minimum. Marks align with the center of the handle across its travel, and clicking a mark selects its value. Dragging preserves the grab point. Tapping the handle leaves the value unchanged.
 
 The content uses `--blank-spacing-16` inline insets and tabular digits. On coarse pointers, XS and S expand the touch target using `--blank-spacing-48`. The editor keeps a 16 px minimum font size.
 

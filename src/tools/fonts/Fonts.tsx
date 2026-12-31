@@ -8,7 +8,7 @@ import { shuffleRanks, nextShuffle } from './shuffle'
 import { foundryLink } from './FoundryLink'
 import { resolveFoundry } from './catalog'
 import { useBookmarks } from './bookmarks'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ReactElement, type ChangeEvent } from 'react'
 import { ToastViewport } from '../../components/Toast/Toast'
 import { showToast } from '../../components/Toast/notifications'
 import { Badge } from '../../components/Badge/Badge'
@@ -24,10 +24,10 @@ import { Input } from '../../components/Input/Input'
 import { type Entry, library, previewCuts } from './model'
 import { restoreIndex, saveIndex, savePreviews } from './cache'
 import { filters, traits, type Filter } from './filters'
-import { backToList, readPage, readView, watchPage, writePage, writeView } from './viewUrl'
+import { backToList, readPage, readView, watchPage, writePage, writeView, writeExamples, examplesHref } from './viewUrl'
 import { indexFiles } from './import'
-import { galleries, pictures, type Picture } from './gallery'
-import { FamilyDetails } from './FamilyDetails'
+import { galleries, pictures, type Picture, type GalleryPicture } from './gallery'
+import { FamilyDetails, GalleryImage } from './FamilyDetails'
 import './Fonts.css'
 
 type Selection = { item?: Entry; select: (item: Entry) => void }
@@ -42,8 +42,8 @@ function bookmarkKeys(family: Family) {
     JSON.stringify([family.foundry.id, name.toLowerCase()]))
 }
 
-function Navigation({ controls, groups, previews, item, select, added, familyTags, gallery, bookmarks, changeBookmark }:
-  Selection & ReturnType<typeof useBookmarks> & { controls: HTMLDivElement | null; groups: Family[][]; previews: ReadonlyMap<Family, ReturnType<typeof taggedCuts>>; added: Set<string>; familyTags: FamilyTags; gallery: ReadonlyMap<Family, Picture[]> }) {
+function Navigation({ controls, groups, previews, item, select, added, familyTags, gallery, examples, bookmarks, changeBookmark }:
+  Selection & ReturnType<typeof useBookmarks> & { controls: HTMLDivElement | null; groups: Family[][]; previews: ReadonlyMap<Family, ReturnType<typeof taggedCuts>>; added: Set<string>; familyTags: FamilyTags; gallery: ReadonlyMap<Family, GalleryPicture[]>; examples: boolean }) {
   const [initial] = useState(readView)
   const [selected, setSelected] = useState(initial.selected)
   const byFont = useMemo(() => {
@@ -62,6 +62,14 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
   const ranks = useMemo(() => seed ? shuffleRanks(groups, seed) : null, [groups, seed])
   const showGroups = grouped && !seed
   const [query, search] = useState(initial.query)
+  const feed = useMemo(() => {
+    const entries = groups.flat().flatMap(family => (gallery.get(family) ?? []).map(picture => ({ family, picture })))
+    for (let i = entries.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[entries[i], entries[j]] = [entries[j], entries[i]]
+    }
+    return entries
+  }, [groups, gallery])
   useEffect(() => {
     writeView({ seed, grouped, onlyBookmarks, query, selected })
   }, [seed, grouped, onlyBookmarks, query, selected])
@@ -106,7 +114,7 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
     if (!matchesFamily && missing) close.push({ family, aliases, checked, missing })
     return matchesFamily ? [{ family, aliases, checked }] : []
   })).filter(group => group.length)
-  const count = matches.reduce((total, group) => total + group.length, 0)
+  const count = matches.reduce((total, group) => total + group.filter(row => !examples || gallery.has(row.family)).length, 0)
   const compare = (a: Row, b: Row) => ranks
     ? ranks.get(a.family)! - ranks.get(b.family)!
     : a.family.title.localeCompare(b.family.title)
@@ -123,6 +131,8 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
   }
   const sections = exact.map(rows => ({ rows, heading: showGroups ? rows[0].family.foundry.name : undefined, near: false }))
   if (close.length) sections.push({ rows: close.sort(compare), heading: 'Close matches', near: true })
+  const matchingFamilies = new Set(matches.flat().map(row => row.family))
+  const visibleFeed = examples ? feed.filter(entry => matchingFamilies.has(entry.family)) : []
   const order = item ? sections.flatMap(section => section.rows.map(row => row.family.styles[0])) : []
   const current = item ? order.indexOf(item) : -1
   return <>
@@ -166,7 +176,12 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
           onClick={() => setSelected(pressed ? selected.filter(value => value !== filter) : [...selected, filter])} />
       })}
     </div>
-    <nav aria-label="Font library" data-grouped={showGroups}>
+    {examples ? <div className="fp-examples" aria-label="Font examples">
+      {visibleFeed.length ? visibleFeed.map(({ family, picture }) => <button type="button" className="fp-example" key={family.foundry.id + family.title + picture.path} onClick={() => select(family.styles[0])}>
+        <GalleryImage picture={picture} title={family.title} />
+        <span>{family.title} · {family.foundry.name}</span>
+      </button>) : <div className="fp-no-results">No matching examples</div>}
+    </div> : <nav aria-label="Font library" data-grouped={showGroups}>
       {!matches.length && <div className="fp-no-results">
         {close.length ? 'No exact matches' : onlyBookmarks && !term && !selected.length ? 'No bookmarked families' : 'No matching families'}
       </div>}
@@ -191,13 +206,14 @@ function Navigation({ controls, groups, previews, item, select, added, familyTag
             action={{ onClick: () => select(styles[0]) }} />
         })}
       </section>)}
-    </nav>
+    </nav>}
   </>
 }
 
 const number = new Intl.NumberFormat('en-US').format
 
-export function Fonts({ heading }: { heading: (title: string, description?: ReactNode, action?: ReactNode, onBack?: () => void) => ReactNode }) {
+export function Fonts({ heading }: { heading: (title: string | ReactElement, description?: ReactNode, action?: ReactNode, onBack?: () => void) => ReactNode }) {
+  const [examples, setExamples] = useState(() => readView().examples)
   const [added, setAdded] = useState(new Set<string>())
   const [duplicates, setDuplicates] = useState(0)
   const [skipped, setSkipped] = useState(0)
@@ -412,14 +428,17 @@ export function Fonts({ heading }: { heading: (title: string, description?: Reac
         <Button className="fp-favorite" aria-label="Favorite family" aria-pressed={liked} variant="secondary"
           icon={<Icon name="heart" variant={liked ? 'fill' : 'stroke'} />}
           onClick={() => favorites.changeBookmark(keys[0], keys, !liked)} />, returnToList)
-      : heading('Fonts', undefined, showLibrary ? open : undefined)}
+      : heading(showLibrary ? <span className="fp-view-title">
+        {examples ? <><a href={examplesHref(false)} onClick={event => { event.preventDefault(); writeExamples(false); setExamples(false) }}>Fonts</a>{' '}and examples</>
+          : <>Fonts and{' '}<a href={examplesHref(true)} onClick={event => { event.preventDefault(); writeExamples(true); setExamples(true) }}>examples</a></>}
+      </span> : 'Fonts', undefined, showLibrary ? open : undefined)}
     <ToastViewport position="bottom-center" />
     <div className="fp" data-selected={showLibrary && !!item} data-empty={!showLibrary}>
       <input hidden type="file" multiple ref={folder} {...{ webkitdirectory: '' }} onChange={add} />
       <input hidden type="file" multiple ref={files} onChange={add} />
       {!!items.length && <aside ref={sidebar} hidden={busy}>
         {!busy && status && <div role="status">{status}</div>}
-        <Navigation gallery={gallery} controls={controls} {...favorites} previews={previews} familyTags={familyTags} added={added} groups={groups} item={item} select={openFromList} />
+        <Navigation examples={examples} gallery={gallery} controls={controls} {...favorites} previews={previews} familyTags={familyTags} added={added} groups={groups} item={item} select={openFromList} />
       </aside>}
       <main ref={preview}>
         {busy ? (

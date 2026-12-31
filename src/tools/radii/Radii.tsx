@@ -2,6 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { Avatar } from '../../components/Avatar/Avatar'
 import { Badge } from '../../components/Badge/Badge'
 import { Button } from '../../components/Button/Button'
+import { Checkbox } from '../../components/Checkbox/Checkbox'
+import { Island } from '../../components/Island/Island'
+import { ListItem } from '../../components/ListItem/ListItem'
+import { Snackbar } from '../../components/Snackbar/Snackbar'
 import { Counter } from '../../components/Counter/Counter'
 import { Date } from '../../components/Date/Date'
 import { FeaturedIcon } from '../../components/FeaturedIcon/FeaturedIcon'
@@ -21,10 +25,10 @@ import { ToastViewport } from '../../components/Toast/Toast'
 import { dismissToast, showToast } from '../../components/Toast/notifications'
 import { PublicationPinRequired } from '../primitives/publication-auth'
 import { refreshPublishedStyles } from '../primitives/published-styles'
-import { bundled, declarations, families, readRadii, validShapes, validSmoothing, type Publication, type Shapes } from './model'
+import { bundled, declarations, families, readRadii, validScale, validShapes, validSmoothing, type Publication, type Shapes } from './model'
 import './Radii.css'
 
-const modes = [{ value: 'none', label: 'None' }, { value: 'auto', label: 'Auto' }, { value: 'full', label: 'Full' }]
+const modes = [{ value: 'auto', label: 'Auto' }, { value: 'full', label: 'Full' }]
 const items = ['Day', 'Week', 'Month'].map(label => ({ label, value: label, content: null }))
 const controls = ['xs', 's', 'm', 'l'] as const
 const small = ['s', 'm'] as const
@@ -60,6 +64,10 @@ const examples: Record<string, { name: string; example: ReactNode }> = {
     {small.map(size => <BadgeMarker key={size} size={size} kind="count" value={3} />)}
   </> },
   button: { name: 'Button', example: controls.map(size => <PreviewButton key={size} size={size} />) },
+  checkbox: { name: 'Checkbox', example: <>
+    <Checkbox label="Email" defaultChecked />
+    <Checkbox label="Push notifications" />
+  </> },
   counter: { name: 'Counter', example: <>
     <Counter value={5} /><Counter size="l" value={5} />
   </> },
@@ -73,11 +81,21 @@ const examples: Record<string, { name: string; example: ReactNode }> = {
   </> },
   input: { name: 'Input', example: (['s', 'm', 'l'] as const).map(size =>
     <Input key={size} size={size} aria-label={`Name ${size}`} placeholder={`Name · ${size.toUpperCase()}`} />) },
+  island: { name: 'Island', example: <Island>
+    <ListItem primary="Botanical garden" secondary="Troja" end={{ secondary: '2.4 km' }} edgeToEdge separator />
+    <ListItem primary="Letná Park" secondary="Prague 7" end={{ secondary: '3.1 km' }} edgeToEdge />
+  </Island> },
   'menu-action': { name: 'Menu action', example: <PreviewToolbar /> },
   segments: { name: 'Segments', example: controls.map(size =>
     <div key={size}><Segments size={size} label={`Period ${size}`} layout="fill" items={items} /></div>) },
   slider: { name: 'Slider', example: controls.map(size =>
     <Slider key={size} size={size} label={`Zoom · ${size.toUpperCase()}`} defaultValue={60} />) },
+  snackbar: { name: 'Snackbar', example: <div className="radii-snackbars" data-theme="dark" data-inherit-floating="">
+    <Snackbar className="blank-toast" fit="tight" layout="hug" title="Link copied" />
+    <Snackbar className="blank-toast" fit="normal" layout="horizontal" title="Saved to favorites"
+      leading={<Icon name="circle-check" variant="stroke" />} />
+    <Snackbar className="blank-toast" title="Download complete" description="Your map is available offline." />
+  </div> },
   tabs: { name: 'Tabs', example: small.map(size =>
     <Tabs key={size} size={size} label={`View ${size}`} items={items} defaultValue="Day" />) },
   toggle: { name: 'Toggle', example: small.map(size =>
@@ -123,16 +141,19 @@ async function request(publication?: Publication, pin?: string): Promise<Publica
   const data = await response.json()
   if (!response.ok) throw new Error(data?.error ?? 'Could not access radii.')
   if (data === null && !publication) return { revision: null, ...bundled }
-  const { shapes, smoothing } = readRadii(data.css)
-  if (!validShapes(shapes, families) || !validSmoothing(smoothing) || typeof data.revision !== 'string') {
+  const { shapes, smoothing, scale } = readRadii(data.css)
+  // Older publications predate these three configurable families.
+  for (const key of ['checkbox', 'island', 'snackbar']) shapes[key] ??= 'auto'
+  if (!validShapes(shapes, families) || !validScale(scale) || !validSmoothing(smoothing) || typeof data.revision !== 'string') {
     throw new Error('Invalid saved radii.')
   }
-  return { revision: data.revision, shapes, smoothing }
+  return { revision: data.revision, shapes, smoothing, scale }
 }
 
 export function Radii() {
   const [saved, setSaved] = useState<Publication>()
   const [draft, setDraft] = useState<Shapes>(bundled.shapes)
+  const [scale, setScale] = useState(bundled.scale)
   const [smoothing, setSmoothing] = useState(bundled.smoothing)
   const [pending, setPending] = useState<'load' | 'reset' | 'save' | null>('load')
   const [confirming, setConfirming] = useState(false)
@@ -155,6 +176,7 @@ export function Radii() {
       if (active) {
         setSaved(data)
         setDraft(data.shapes)
+        setScale(data.scale)
         setSmoothing(data.smoothing)
       }
     }).catch(error => {
@@ -168,7 +190,7 @@ export function Radii() {
     setPending('save')
     setMessage('')
     try {
-      const data = await request({ revision: saved.revision, shapes: draft, smoothing }, pin)
+      const data = await request({ revision: saved.revision, shapes: draft, scale, smoothing }, pin)
       setSaved(data)
       setDraft(data.shapes)
       setEnterPin(false)
@@ -183,25 +205,19 @@ export function Radii() {
     }
   }
 
-  const changed = Boolean(saved && (saved.smoothing !== smoothing || families.some(key => saved.shapes[key] !== draft[key])))
+  const changed = Boolean(saved && (saved.scale !== scale || saved.smoothing !== smoothing || families.some(key => saved.shapes[key] !== draft[key])))
   const disabled = Boolean(pending) || !saved || confirming
   const style = declarations(draft)
+  const settings = { '--blank-radius-scale': scale, '--blank-corner-smoothing': smoothing }
   return (
     <>
-      <main className="radii" data-component-demo="default" style={{ '--blank-corner-smoothing': smoothing } as CSSProperties}>
-        <div className="radii-smoothing" inert={disabled}>
-          <div className="radii-limits"><span>1 · Round</span><span>2 · Squircle</span></div>
-          <Slider label="Corner smoothing" min={1} max={2} step={0.01} value={smoothing}
-            formatValue={value => value.toFixed(2)}
-            onValueChange={value => {
-              setSmoothing(value)
-              setMessage('')
-            }} />
-        </div>
+      <main className="radii" data-component-demo="default" style={{
+        ...settings, '--blank-shape-segments': style['--blank-shape-segments'],
+      } as CSSProperties}>
         <div className="radii-scale" aria-label="Size and automatic radius in pixels">
           {[16, 20, 24, 28, 32, 36, 40, 48, 56].map(size =>
             <span key={size}><i className="radii-sample" style={{ '--blank-shape-size': size + 'px' } as CSSProperties} />
-              {size} → {Math.min(12, Math.ceil(size / 8) * 2)}
+              {size} → {Math.min(size / 2, Math.min(12, Math.ceil(size / 8) * 2) * scale / 100)}
             </span>)}
         </div>
         <div inert={disabled}>
@@ -210,7 +226,7 @@ export function Radii() {
             return (
               <section key={key} data-family={key} className="radii-row">
                 <h2>{name}</h2>
-                <Segments label={name + ' radius'} items={modes} size="xs" value={draft[key]}
+                <Segments label={name + ' radius'} items={draft[key] === 'none' ? [{ value: 'none', label: 'None' }, ...modes] : modes} size="xs" value={draft[key]}
                   onValueChange={value => {
                     if (value !== 'none' && value !== 'auto' && value !== 'full') return
                     setDraft(current => ({ ...current, [key]: value }))
@@ -222,7 +238,24 @@ export function Radii() {
           })}
         </div>
       </main>
-      <section className="radii-dock" aria-label="Radii settings">
+      <section className="radii-dock" aria-label="Radii settings" style={{
+        ...settings,
+        '--blank-shape-slider': style['--blank-shape-slider'],
+        '--blank-shape-button': style['--blank-shape-button'],
+      } as CSSProperties}>
+        <div className="radii-smoothing" inert={disabled}>
+          <Slider size="s" label="Auto radius" min={0} max={200} step={1} value={scale}
+            formatValue={value => value + '%'} onValueChange={value => {
+              setScale(value)
+              setMessage('')
+            }} />
+          <Slider size="s" label="Corner smoothing" min={1} max={2} step={0.01} value={smoothing}
+            formatValue={value => value.toFixed(2)}
+            onValueChange={value => {
+              setSmoothing(value)
+              setMessage('')
+            }} />
+        </div>
         <PublicationActions loaded={Boolean(saved)} changed={changed} confirming={confirming}
           enteringPin={enterPin} pending={pending} status={message} onConfirm={setConfirming}
           onBack={() => setEnterPin(false)} save={publish} reset={() => {

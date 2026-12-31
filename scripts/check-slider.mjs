@@ -108,6 +108,16 @@ try {
     mark => mark.style.insetInlineStart)`)
   assert.deepEqual(await markPositions('Minimum'), ['25%', '50%', '75%'], '30–70 marks 40, 50, and 60')
   assert.deepEqual(await markPositions('Maximum'), ['20%', '40%', '60%', '80%'], '100–150 marks every ten')
+  assert.ok(await run(`(() => {
+    const slider = document.querySelector('input[aria-label="Minimum"]').closest('.blank-slider')
+    const track = slider.getBoundingClientRect()
+    const handle = slider.querySelector('.blank-slider__handle').getBoundingClientRect()
+    return [...slider.querySelectorAll('.blank-slider__ticks > span')].every((tick, index) => {
+      const box = tick.getBoundingClientRect()
+      const expected = track.left + handle.width / 2 + (track.width - handle.width) * (index + 1) / 4
+      return Math.abs(box.left + box.width / 2 - expected) < 1
+    })
+  })()`), 'Marks align with the handle center')
   const rect = (label = 'Opacity') => run(`(() => {
     const root=document.querySelector('input[aria-label="${label}"]').closest('.blank-slider');
     root.scrollIntoView({block:'center'});
@@ -157,9 +167,9 @@ try {
   assert.notEqual(await surfaceColor(), hoveredSurface, 'Keyboard focus tints the surface')
   await delay(150)
   await mouse('mousePressed', r.x+r.width*.3,r.y+r.height/2,1)
-  await mouse('mouseMoved', r.x+r.width*.673,r.y+r.height/2,1)
+  await mouse('mouseMoved', r.x+r.height/2+(r.width-r.height)*.673,r.y+r.height/2,1)
   assert.equal(await value(), .67, 'Drag remains precise')
-  await mouse('mouseReleased', r.x+r.width*.673,r.y+r.height/2)
+  await mouse('mouseReleased', r.x+r.height/2+(r.width-r.height)*.673,r.y+r.height/2)
   assert.equal(await value(), .67)
   await mouse('mousePressed', r.x+r.width*.6,r.y+r.height/2,1)
   await mouse('mouseMoved', r.x+r.width+80,r.y+r.height/2,1)
@@ -220,7 +230,7 @@ try {
   assert.equal(await ticksOpacity(), '0.5', 'Touch shows ticks before any movement')
   const scrollBefore=await run('scrollY')
   await touch('touchMove',r.x+r.width*.36,r.y+r.height/2)
-  await touch('touchMove',r.x+r.width*.42,r.y+r.height/2+140)
+  await touch('touchMove',r.x+r.height/2+(r.width-r.height)*.42,r.y+r.height/2+140)
   await touch('touchEnd')
   assert.equal(await value(),.42,'Horizontal touch drag survives later vertical drift')
   assert.equal(await run('scrollY'),scrollBefore,'Drag does not become page scroll')

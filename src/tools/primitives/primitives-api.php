@@ -195,11 +195,12 @@ function themeSheet(object $colors, string $palette, bool $migration = false): s
     return $css;
 }
 
-function radiiSheet(object $shapes, mixed $smoothing, bool $migration = false): string
+function radiiSheet(object $shapes, mixed $smoothing, mixed $scale, bool $migration = false): string
 {
     if ((!is_int($smoothing) && !is_float($smoothing)) || $smoothing < 1 || $smoothing > 2
         || round($smoothing, 2) != $smoothing) throw new InvalidArgumentException();
-    $css = bundled('radii');
+    if (!is_int($scale) || $scale < 0 || $scale > 200) throw new InvalidArgumentException();
+    $css = preg_replace('/--blank-radius-scale: [^;]+;/', "--blank-radius-scale: $scale;", bundled('radii'));
     preg_match_all('/--blank-shape-([a-z-]+):/', $css, $matches);
     if (!$matches[1] || (!$migration && count((array) $shapes) !== count($matches[1]))) throw new InvalidArgumentException();
     $css = preg_replace('/--blank-corner-smoothing: [^;]+;/', "--blank-corner-smoothing: $smoothing;", $css);
@@ -360,7 +361,7 @@ function loadSettings(): object
     return commitSheets($settings, [
         'primitives' => $primitiveCss,
         'themes' => themeSheet($themes->colors ?? new stdClass(), $primitiveCss, true),
-        'radii' => $radii ? radiiSheet($radii->shapes, $radii->smoothing ?? 1.25, true) : bundled('radii'),
+        'radii' => $radii ? radiiSheet($radii->shapes, $radii->smoothing ?? 1.25, $radii->scale ?? 100, true) : bundled('radii'),
     ]);
 }
 
@@ -457,7 +458,7 @@ try {
     try {
         if ($name === 'radii') {
             if (!is_object($request->shapes ?? null)) throw new InvalidArgumentException();
-            $css = radiiSheet($request->shapes, $request->smoothing ?? null);
+            $css = radiiSheet($request->shapes, $request->smoothing ?? null, $request->scale ?? 100);
         } elseif ($name === 'themes') {
             if (($request->roleVersion ?? null) !== ROLE_VERSION) {
                 reply(409, ['error' => 'Theme roles changed. Reload Themes before publishing.']);

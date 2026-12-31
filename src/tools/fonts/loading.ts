@@ -63,3 +63,36 @@ export function usePreview(item: Entry, mode: 'lazy' | 'eager' = 'lazy') {
   }, [item, mode])
   return { ref, ...(state?.item === item ? state : {}) }
 }
+
+// Keep the displayed face registered while the next file is loading.
+export function useDrivePreview(item: Entry) {
+  const [state, set] = useState<{ item: Entry; family: string }>()
+  const [failed, setFailed] = useState(false)
+  const current = useRef<(() => void) | undefined>(undefined)
+  useEffect(() => {
+    const resource = cache.get(item) ?? register(item)
+    cache.set(item, resource)
+    resource.users++
+    let active = true
+    let retained = false
+    const release = () => {
+      if (!--resource.users) {
+        if (resource.face) document.fonts.delete(resource.face)
+        cache.delete(item)
+      }
+    }
+    setFailed(false)
+    resource.ready.then(() => {
+      if (!active) return
+      retained = true
+      const previous = current.current
+      current.current = release
+      set({ item, family: resource.family })
+      // Keep the old face until React has committed the new style.
+      requestAnimationFrame(() => previous?.())
+    }, () => { if (active) setFailed(true) })
+    return () => { active = false; if (!retained) release() }
+  }, [item])
+  useEffect(() => () => { current.current?.(); current.current = undefined }, [])
+  return { state, failed }
+}

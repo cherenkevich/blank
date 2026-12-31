@@ -197,9 +197,12 @@
   position: absolute;
   inset-block-start: calc(50% - var(--blank-spacing-2));
   inline-size: var(--blank-spacing-1);
+  transform: translateX(-50%);
   block-size: var(--blank-spacing-4);
   background: var(--slider-marker);
 }
+
+.blank-slider:dir(rtl) .blank-slider__ticks > span { transform: translateX(50%); }
 
 .blank-slider[data-pressed] .blank-slider__ticks,
 .blank-slider:not([data-pointer-focus]):has(.blank-slider__range:focus-visible) .blank-slider__ticks {

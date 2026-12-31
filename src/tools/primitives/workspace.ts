@@ -5,7 +5,7 @@ import { isColorPrimitivePalette } from './color-primitive-palette.ts'
 import { hexToOklchCss } from './engine/palette-engine.js'
 import {
   colorCssName, declarations, modes, primitiveNames, readRadii, readThemes, roleVersion,
-  themeColorCss, validShapes, validSmoothing, type ThemeColors,
+  themeColorCss, validScale, validShapes, validSmoothing, type ThemeColors,
 } from '../token-css.ts'
 
 function updateThemes(css: string, colors: ThemeColors, primitives: string[]) {
@@ -136,8 +136,9 @@ export function primitivesWorkspace(): Plugin {
             const families = Object.keys(readRadii(current.css).shapes)
             if (!('shapes' in value) || !validShapes(value.shapes, families)) return reply(400, 'Invalid radii.')
             if (!('smoothing' in value) || !validSmoothing(value.smoothing)) return reply(400, 'Invalid smoothing.')
+            if (!('scale' in value) || !validScale(value.scale)) return reply(400, 'Invalid radius scale.')
             const lines = Object.entries(declarations(value.shapes)).map(([key, mode]) => `  ${key}: ${mode};`)
-            lines.unshift(`  --blank-corner-smoothing: ${value.smoothing};`)
+            lines.unshift(`  --blank-radius-scale: ${value.scale};`, `  --blank-corner-smoothing: ${value.smoothing};`)
             writeCss(file, [':root {', ...lines, '}', ''].join('\n'))
           } else if (isThemes) {
             if (!('roleVersion' in value) || value.roleVersion !== roleVersion) {

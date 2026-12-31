@@ -123,6 +123,7 @@ export function Slider({
     // Read geometry before changing fill, transform, or visibility for this frame.
     const { left } = track.getBoundingClientRect()
     const width = track.clientWidth
+    const handleWidth = thumb.offsetWidth
     const rtl = getComputedStyle(track).direction === 'rtl'
     const textBounds = [labelNode.current?.getBoundingClientRect(), valueNode.current?.getBoundingClientRect()]
     const overlapsText = (x: number) => textBounds.some(rect => rect && x >= rect.left - 8 && x <= rect.right + 8)
@@ -132,10 +133,11 @@ export function Slider({
     if (fill.current) fill.current.style.insetInlineEnd = `calc((100% - ${thumb.offsetWidth}px) * ${1 - ratio})`
     thumb.style.insetInlineStart = `${ratio * 100}%`
     thumb.style.transform = `translateX(${(rtl ? ratio : -ratio) * 100}%)`
+    if (tickNodes.current) tickNodes.current.style.insetInline = `${handleWidth / 2}px`
     tickNodes.current?.childNodes.forEach((node, index) => {
       const tick = node as HTMLElement
       const ratio = markRatios[index]
-      const tickX = left + width * (rtl ? 1 - ratio : ratio)
+      const tickX = left + handleWidth / 2 + (width - handleWidth) * (rtl ? 1 - ratio : ratio)
       const visibility = overlapsText(tickX) ? 'hidden' : ''
       if (tick.style.visibility !== visibility) tick.style.visibility = visibility
     })
@@ -265,8 +267,8 @@ export function Slider({
     const grabbed = event.clientX >= thumb.left && event.clientX <= thumb.right
     drag.current = {
       pointerId: event.pointerId, grabbed,
-      left: bounds.left + (grabbed ? event.clientX - thumb.left : 0),
-      width: Math.max(1, bounds.width - (grabbed ? thumb.width : 0)),
+      left: bounds.left + (grabbed ? event.clientX - thumb.left : thumb.width / 2),
+      width: Math.max(1, bounds.width - thumb.width),
       rtl: getComputedStyle(event.currentTarget).direction === 'rtl',
       moved: false, before: live.current,
     }

@@ -53,7 +53,12 @@ export function readRadii(css: string) {
     shapes[name] = mode
   }
   const smoothing = Number(/--blank-corner-smoothing:\s*([\d.]+);/.exec(css)?.[1])
-  return { shapes, smoothing }
+  const scale = Number(/--blank-radius-scale:\s*([^;]+);/.exec(css)?.[1] ?? 100)
+  return { shapes, smoothing, scale }
+}
+
+export function validScale(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 200
 }
 
 export function validSmoothing(value: unknown): value is number {

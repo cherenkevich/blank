@@ -51,7 +51,8 @@
   inline-size: var(--blank-size-20);
   block-size: var(--blank-size-20);
   border: var(--blank-stroke-m) solid var(--control-stroke-color, var(--control-default-stroke, var(--blank-color-content-tertiary)));
-  border-radius: var(--blank-radius-xs);
+  --blank-shape-size: var(--blank-size-20);
+  border-radius: var(--blank-shape-checkbox, var(--blank-auto-radius));
   corner-shape: superellipse(var(--blank-corner-smoothing));
 }
 

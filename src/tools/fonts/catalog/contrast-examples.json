@@ -1,0 +1,799 @@
+{
+  "cofo-chimera": {
+    "source": "https://contrastfoundry.com/typeface/cofo-chimera",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_1_promo-24423a9f58d440628d0e7a892f178f5f.png",
+        "alt": "A letter in CoFo Chimera font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_2_promo-0862165fad104637b2d1d6e410fddbe8.png",
+        "alt": "CoFo Chimera font Regular"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_3_promo-6d949a12436649ca9af3579b956449a3.png",
+        "alt": "ornamental display font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_4_promo-a5cbe0421a4043b483ee7102316d81b0.png",
+        "alt": "rounded display typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_5_depatriarchisedesign-5461b67723cd4f158786202e3a1bb867.png",
+        "alt": "organic display font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_6_promo-72dbdfa3a7674bc2940ffdf6d24691fb.png",
+        "alt": "experimental reversed font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_7_pierrejeanneau-aeb89d857a204093ba4b7e93d6c867f6.png",
+        "alt": "soft display font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_8_promo-5c9dfc07124145908e8ae8a39bf5580a.png",
+        "alt": "CoFo Chimera numbers and signs"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_9_12_magazine-804fb7a8a50c4f3395669fa605e9105e.png",
+        "alt": "font for posters"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_chimera_10_promo-10b4c1e7c99d4ad7be63ca38e043b209.png",
+        "alt": "versatile typeface"
+      }
+    ]
+  },
+  "cofo-cinema1909": {
+    "source": "https://contrastfoundry.com/typeface/cofo-cinema1909",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_1.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_2.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_3.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_4.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_5.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_6.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_7.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoсinema_web_8.webp",
+        "alt": ""
+      }
+    ]
+  },
+  "cofo-drifter": {
+    "source": "https://contrastfoundry.com/typeface/cofo-drifter",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_drifter_7.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_drifter_5.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_drifter_8.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_drifter_2.png",
+        "alt": "contempopary monospaced font"
+      }
+    ]
+  },
+  "cofo-flicflac": {
+    "source": "https://contrastfoundry.com/typeface/cofo-flicflac",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_1_twist-df013d15aff9425197b0b2665cba75a3.jpg",
+        "alt": "rounded font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_2_strip-54f186d1e9c24125a6305c8eb2484f4d.jpg",
+        "alt": "bubble font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_3_ballet-72d0948765944862b802a9b397c539e9.jpg",
+        "alt": "bubbly font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_4_cancan-71fb4dbb980c4a3e85dacc12985e765c.jpg",
+        "alt": "soft font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_5_polonez-76f4afbee5fe41beab2020b1d444afb5.jpg",
+        "alt": "organic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_6_lilac-42d67ea7b11a4da1b11d7df8e42421d0.jpg",
+        "alt": "rhythmic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_7_break_dance-f31ac205cfd548f9a8992436cdee4b8c.jpg",
+        "alt": "funny font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_flicflac_8_waltz-3a7c93df60fe4b78b2a67c59741e82ae.jpg",
+        "alt": "rounded modular font"
+      }
+    ]
+  },
+  "cofo-friend": {
+    "source": "https://contrastfoundry.com/typeface/cofo-friend",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_1_.webp",
+        "alt": "CoFo Friend lettering on lime and blue with drawn birds"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_2_.webp",
+        "alt": "CoFo Friend styles from Thin to ExtraBlack, Latin and Cyrillic"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_3_.webp",
+        "alt": "the word friend in many languages, Latin and Cyrillic"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_4_.webp",
+        "alt": "Cyrillic headlines in Ukrainian, Belarusian and Kazakh"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_5_.webp",
+        "alt": "Help charity platform identity set in CoFo Friend"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_6_.webp",
+        "alt": "Help charity app on a smartphone"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_7_.webp",
+        "alt": "CoFo Friend in a dense data layout"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_friend_web_8_.webp",
+        "alt": "French club night poster set in CoFo Friend"
+      }
+    ]
+  },
+  "cofo-glassier": {
+    "source": "https://contrastfoundry.com/typeface/cofo-glassier",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215425.webp",
+        "alt": "elegant display font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215428.webp",
+        "alt": "font inspired by modernism"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215432.webp",
+        "alt": "modernist font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215435.webp",
+        "alt": "architectural lettering"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215438.webp",
+        "alt": "elegant display typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215440.webp",
+        "alt": "luxury classy logo fonts"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215444.webp",
+        "alt": "luxury font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215447.webp",
+        "alt": "elegant display font CoFo Drifter"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215450.webp",
+        "alt": "elegant condensed font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215453.webp",
+        "alt": "architectural font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20250905_215456-2.webp",
+        "alt": "condensed typeface CoFo Drifter"
+      }
+    ]
+  },
+  "cofo-gothic": {
+    "source": "https://contrastfoundry.com/typeface/cofo-gothic",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_gothic_0.png",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_gothic_01.jpg",
+        "alt": "grotesque font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_gothic_02.jpeg",
+        "alt": "strong sans font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_gothic_03.jpeg",
+        "alt": "bold sans font"
+      }
+    ]
+  },
+  "cofo-hand": {
+    "source": "https://contrastfoundry.com/typeface/cofo-hand",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_01.webp",
+        "alt": "script font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_03.webp",
+        "alt": "handwritten font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_04.webp",
+        "alt": "handwritten typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_05.webp",
+        "alt": "hand-lettering font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_06.webp",
+        "alt": "handwritten script font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofohand_web_1_02.webp",
+        "alt": "handwritten typeface"
+      }
+    ]
+  },
+  "cofo-holz": {
+    "source": "https://contrastfoundry.com/typeface/cofo-holz",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoholz_web_00.png",
+        "alt": "elegant serif font CoFo Holz"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoholz_web_01.png",
+        "alt": "sharp serif font CoFo Holz"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoholz_web_02.png",
+        "alt": "font CoFo Holz styles"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofoholz_web_03.png",
+        "alt": "modern playful font"
+      }
+    ]
+  },
+  "cofo-kabeltouw": {
+    "source": "https://contrastfoundry.com/typeface/cofo-kabeltouw",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_5.png",
+        "alt": "stencil font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/сofo_kabeltouw_5.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/сofo_kabeltouw_6.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_0.png",
+        "alt": "CoFo Kabeltouw"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_2.png",
+        "alt": "monolinear font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/artboard-1-copy-5.png",
+        "alt": "modular font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_3.png",
+        "alt": "modern font CoFo Kabeltouw"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/artboard-1-copy-6.png",
+        "alt": "stencil typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_4.png",
+        "alt": "industrial font CoFo Kabeltouw"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kabeltouw_1.png",
+        "alt": "stencil typeface CoFo Kabeltouw"
+      }
+    ]
+  },
+  "cofo-kak": {
+    "source": "https://contrastfoundry.com/typeface/cofo-kak",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_01.png",
+        "alt": "sans serif font CoFo Kak"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_02.jpg",
+        "alt": "functional font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofokak_web_inuse_04.jpg",
+        "alt": "sans serif font for brands"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_04.jpg",
+        "alt": "CoFo Kak numbers"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/keepyourheadinthegame.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_3_bangbang.jpg",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_1_nike_01.jpg",
+        "alt": "logo typeface Nike"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_1_nike_02.jpg",
+        "alt": "brand font Nike Berlin"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_1_nike_03.jpg",
+        "alt": "Nike font by CoFo"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_1_nike_04.jpg",
+        "alt": "logo font Nike Run"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_4_02.jpg",
+        "alt": "flyer font CoFo Kak"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_4_06.jpg",
+        "alt": "festive font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_4_07.jpg",
+        "alt": "theater font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_5_01.jpg",
+        "alt": "newspaper font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_kak_5_04.jpg",
+        "alt": "newspaper font CoFo Kak"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofokak_web_inuse_lissitzky_003.jpg",
+        "alt": "poster font cyrillic"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofokak_web_inuse_lissitzky_004.jpg",
+        "alt": "booklet font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/tickets.jpg",
+        "alt": "ticket font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/poster_3.jpg",
+        "alt": "Festival Font"
+      }
+    ]
+  },
+  "cofo-peshka": {
+    "source": "https://contrastfoundry.com/typeface/cofo-peshka",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_0.png",
+        "alt": "industrial font CoFo Peshka"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_2.png",
+        "alt": "cover on book by CoFo Peshka"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_3.png",
+        "alt": "CoFo Peshka font examples"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_4.png",
+        "alt": "industrial sans serif CoFo Peshka"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_5.png",
+        "alt": "industrial typeface CoFo Peshka"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_6.png",
+        "alt": "CoFo Peshka in use"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_7.png",
+        "alt": "brutal font CoFo Peshka"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_peshka_8.png",
+        "alt": "square font CoFo Peshka"
+      }
+    ]
+  },
+  "cofo-raffine": {
+    "source": "https://contrastfoundry.com/typeface/cofo-raffine",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_01.webp",
+        "alt": "CoFo Raffine font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_02-2.webp",
+        "alt": "display sans serif font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_03-2.webp",
+        "alt": "eclectic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_04-21.webp",
+        "alt": "elegant font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_05-2.webp",
+        "alt": "cinematic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_06.webp",
+        "alt": "film font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/coforaffine_web_07.webp",
+        "alt": "elegant display font"
+      }
+    ]
+  },
+  "cofo-robert-sans": {
+    "source": "https://contrastfoundry.com/typeface/cofo-robert-sans",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/1.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/2.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/3.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/4.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/5.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/6.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/7.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/8.webp",
+        "alt": ""
+      }
+    ]
+  },
+  "cofo-robert": {
+    "source": "https://contrastfoundry.com/typeface/cofo-robert",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_01-4475712f589f4343bdb803b191197375.png",
+        "alt": "slab-serif font CoFo Robert"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_02-b01881e44d5147348b679c7a3cdb82dc.png",
+        "alt": "modern typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_03-39773fc3dba04e48946b5aee7783f1df.png",
+        "alt": "slab-serif typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_04-519e2172e530483785e6523b51e0abe1.png",
+        "alt": "mechanical font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_05-4dee6c92837241848b7292f97620e444.png",
+        "alt": "legible font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_06-71a8e37b2eb44e96bb1e23e0ebb1518e.png",
+        "alt": "font CoFo Robert symbols"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_inuse_07-92cf8222db92431eaa7b80b3efec6bf3.png",
+        "alt": "modern font CoFo Robert"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_1_korneev_annenkov-3c49f2be91be49da821dbe94fc0f685f.jpg",
+        "alt": "classic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_2_korneev_vereshagin-75997000591a45dba5dd88a24c738ad1.jpg",
+        "alt": "modern slab-serif"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_3_grigoriev-e33692c926fb4cab9348587d41e5ca7b.jpg",
+        "alt": "rational font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_4_vikakibe_sgt-dea2824945e3483f83b8113de5d4f652.jpg",
+        "alt": "classic slab-serif"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_5_korneev_monumentducostume-5ec7d69373ec4bec83b8cb5bf9724eec.jpg",
+        "alt": "multifunctional font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_6_korneev_avantgard-7bf090dc0eac42a88773b3d17c7eac3e.jpg",
+        "alt": "legible slab-serif"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_robert_7_smallrivers-f8fce8dd4513459992bb47f041a4fad3.jpg",
+        "alt": "modern slab serif"
+      }
+    ]
+  },
+  "cofo-sans-mono": {
+    "source": "https://contrastfoundry.com/typeface/cofo-sans-mono",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_mono_inuse_06.png",
+        "alt": "numbers Sans Mono"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_mono_inuse_02.png",
+        "alt": "CoFo Sans Mono"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/1.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_mono_inuse_04.png",
+        "alt": "font CoFo Sans Mono numbers"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/b6d698156774329638462b7cc8be0.webp",
+        "alt": ""
+      }
+    ]
+  },
+  "cofo-sans-pixel": {
+    "source": "https://contrastfoundry.com/typeface/cofo-sans-pixel",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_00_cover.jpg",
+        "alt": "Sans Pixel font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_02.jpg",
+        "alt": "Pixel font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_03.jpg",
+        "alt": "Pixel font cyrillic"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_04.png",
+        "alt": "square font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_05.jpg",
+        "alt": "CoFo Sans Pixel numbers"
+      }
+    ]
+  },
+  "cofo-sans-semi-mono": {
+    "source": "https://contrastfoundry.com/typeface/cofo-sans-semi-mono",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofosanssemimono_00.png",
+        "alt": "semi mono font"
+      }
+    ]
+  },
+  "cofo-sans": {
+    "source": "https://contrastfoundry.com/typeface/cofo-sans",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_inuse_01_upd-dc9e4af827cb4eb79b6776887e1a08a7.png",
+        "alt": "sans serif font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_2_promo-106ccf5d882d41d5b2cc883fb63ad5bb.png",
+        "alt": "font for small text CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_3_gravity-2e3d42638f2e486984b78da05ce7190d.png",
+        "alt": "universal font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_4_promo-5bde002361ec4192a9dbb081a624ab37.png",
+        "alt": "legible font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_5_promo-1661b26f1ab84697994c86d66bfc0cd5.png",
+        "alt": "versatile font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_6_ivanannenkov-725ca4d5892644298158ce623c1e825c.png",
+        "alt": "interface font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_7_promo-8900dfd61eb0411a96fe4d76f607fc79.png",
+        "alt": "clean font CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_8_debutdebut_juniordesignconf-d318901a910e418fa2422bfd1a5d49a0.jpg",
+        "alt": "CoFo Sans in use"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_9_promo-85887026607244e9a2eefc00d1771d0b.png",
+        "alt": "sans typeface CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_10_analoglab-ef5037ba260d4c2da0ee46a2e98db2a3.jpg",
+        "alt": "our sans serif for small text"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_11_konstantineremenko_theverge-01ff2c2ad389465dbcf329f92a4a9016.jpg",
+        "alt": "sans serif for small text"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_12_konstantineremenko_theverge-2f015c42fc97428680884b95fea4b744.jpg",
+        "alt": "CoFo Sans in use for Verge magazine"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_13_promo-09ccf07b7c48419d8c9edfcb24245d6d.png",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_14_lamoda-612c4c1cfce64c10a71ac8bed6a7d877.jpg",
+        "alt": "CoFo Sans for Lamoda brand"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_15_loochstudio-ff268e0c44da443aafbc066d03a31a63.jpg",
+        "alt": "versatile typeface in use"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_16_bigmuseum-b6789451cfa44dec8d48459468f54868.jpg",
+        "alt": "cyrillic latin font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_17_gravity-97f9cbb10c3f492e997e2f502e691f2b.png",
+        "alt": "business card on CoFo Sans"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_18_korneev_admarginem-b8eaf3ee152a477f803ad74798310ff5.jpg",
+        "alt": "CoFo sans font on book cover"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_19_beatfest-adc771a020b64a0f9f67bc76a9f92e48.jpg",
+        "alt": "sans serif typeface"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sans_20_beatfest-97318d9527304f39ae801bd540e22b1e.jpg",
+        "alt": "legible typeface CoFo Sans"
+      }
+    ]
+  },
+  "cofo-sona": {
+    "source": "https://contrastfoundry.com/typeface/cofo-sona",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sona_0.png",
+        "alt": "font CoFo Sona"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sona_1.png",
+        "alt": "geometric font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/5_linii_nygift_calendar.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sona_2.png",
+        "alt": "geometric sans font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/6_linii_nygift_dripspack.webp",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sona_3.png",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_sona_4.png",
+        "alt": "modern sans serif font"
+      }
+    ]
+  },
+  "cofo-weather": {
+    "source": "https://contrastfoundry.com/typeface/cofo-weather",
+    "images": [
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_weather_4.webp",
+        "alt": "variable font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_weather_4.png",
+        "alt": "variable sans serif"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_weather_1.png",
+        "alt": "Variable font CoFo Weather"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_weather_3.png",
+        "alt": ""
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/cofo_weather_0.png",
+        "alt": "variable dynamic font"
+      },
+      {
+        "url": "https://s3.eu-west-1.amazonaws.com/cofo-uploads-prod/fonts/images/photo_20260321-221149.webp",
+        "alt": ""
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@ export function readView() {
   const selected = params.get('filters')?.split(',').map(migrateTag)
   return {
     seed,
+    examples: params.get('examples') === '1',
     grouped: params.get('view') !== 'az',
     onlyBookmarks: params.get('favorites') === '1',
     query: params.get('q') ?? '',
@@ -78,4 +79,23 @@ export function backToList() {
   if (!history.state?.fromFontList) return false
   history.back()
   return true
+}
+
+export function examplesHref(examples: boolean) {
+  const url = new URL(viewWindow().location.href)
+  const params = new URLSearchParams(url.hash.slice(1))
+  if (examples) params.set('examples', '1')
+  else params.delete('examples')
+  url.hash = params.toString()
+  return url.href
+}
+
+export function writeExamples(examples: boolean) {
+  const target = viewWindow()
+  const url = new URL(target.location.href)
+  const params = new URLSearchParams(url.hash.slice(1))
+  if (examples) params.set('examples', '1')
+  else params.delete('examples')
+  url.hash = params.toString()
+  target.history.replaceState(target.history.state, '', url)
 }

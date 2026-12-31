@@ -28,7 +28,7 @@ A wrapping label contains the native checkbox, a decorative square indicator, an
 
 ## Layout and geometry
 
-The nonshrinking control area uses `--blank-spacing-24` on both axes. Its centered square uses `--blank-spacing-20`, `--blank-radius-xs`, and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). The Body M label aligns at the top and sits `--blank-spacing-8` from the control. The empty indicator uses a 1.5 px border using `--blank-stroke-m`. Selection and press feedback keep the label and hit area in place.
+The nonshrinking control area uses `--blank-spacing-24` on both axes. Its centered square uses `--blank-spacing-20`, the Checkbox radius, and [shared corner smoothing](../foundations.md#surfaces-corners-and-elevation). The Body M label aligns at the top and sits `--blank-spacing-8` from the control. The empty indicator uses a 1.5 px border using `--blank-stroke-m`. Selection and press feedback keep the label and hit area in place.
 
 ## States and behavior
 
@@ -39,7 +39,7 @@ The nonshrinking control area uses `--blank-spacing-24` on both axes. Its center
 
 ## Token assignments
 
-Checkbox always uses `--blank-radius-xs` and is excluded from Tools → Radii.
+In Tools → Radii, check both states at 6 px in Auto at 100% and circular in Full.
 
 | State or part | Assignment |
 | --- | --- |

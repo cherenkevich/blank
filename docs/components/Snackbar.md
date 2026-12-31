@@ -50,7 +50,7 @@ The caller owns visibility and action outcomes. With `onDismiss` and no actions,
 | Normal | `--blank-spacing-12` | `--blank-spacing-8` | XXL |
 | Tight | `--blank-spacing-8` | `--blank-spacing-4` | XL |
 
-Use Island and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Secondary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
+Tools → Radii scales the fit radii in Auto. Full rounds the ends at every fit. Toast inherits this setting. Use Island and shared corner smoothing. The title uses Body M Emphasis and Content Primary. The description uses Body M Regular and Content Secondary. A direct leading Icon uses Content Secondary. The trailing accessory inherits Content Secondary. Close uses the filled `circle-x` glyph and Content Primary at `--blank-opacity-20` at rest and `--blank-opacity-40` on hover. The caller supplies elevation as needed.
 
 | Tone | Default leading icon | Foreground |
 | --- | --- | --- |
