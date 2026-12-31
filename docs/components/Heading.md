@@ -34,7 +34,7 @@ Compact uses a minimum height of `--blank-spacing-56`, with `--blank-spacing-4` 
 ## States and behavior
 
 - Compact renders in normal flow unless the screen places it in a fixed container.
-- ScrollHeading shows the compact surface after the expanded header's top passes 50 px above the viewport by default. Override this with `threshold`. The compact surface uses a reversible 200 ms slide and 160 ms opacity transition. Reduced motion keeps opacity alone.
+- ScrollHeading shows the compact surface after the expanded header's top passes 50 px above the viewport by default. Override this with `threshold`. The fixed compact surface uses `--blank-color-layer-panel` to match ButtonGroup with a background. It uses a reversible 200 ms slide and 160 ms opacity transition. Reduced motion keeps opacity alone.
 - Hidden compact actions are inert. When compact closes with focus inside it, focus returns to the expanded header without scrolling.
 
 ## Token assignments

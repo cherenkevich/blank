@@ -3,7 +3,7 @@
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 10;
-  background: var(--blank-color-layer-page);
+  background: var(--blank-color-layer-panel);
   box-shadow: var(--blank-shadow-elevation-m);
   opacity: 0;
   transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
